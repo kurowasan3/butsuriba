@@ -66,15 +66,25 @@ export function latexToPlain(src) {
       s = s.slice(0, at) + ` ((${a.body})/(${b.body}))` + s.slice(b.end);
     }
   }
-  s = s.replace(/\\(?:mathrm|text|rm|operatorname)\s*\{([^{}]*)\}/g, '$1')
-    .replace(/\\left\s*|\\right\s*/g, '')
-    .replace(/\\(?:cdot|times)/g, '*').replace(/\\div/g, '/')
-    .replace(/\\(?:leqq|leq|le)(?![a-zA-Z])/g, '<=').replace(/\\(?:geqq|geq|ge)(?![a-zA-Z])/g, '>=').replace(/\\(?:neq|ne)(?![a-zA-Z])/g, '≠')
-    .replace(/\\(?:lt)(?![a-zA-Z])/g, '<').replace(/\\(?:gt)(?![a-zA-Z])/g, '>').replace(/\\pm/g, '±')
-    .replace(/\\prime/g, "'")
-    .replace(/\\(sin|cos|tan|log|ln|exp)(?![a-zA-Z])/g, '$1')
-    .replace(/\\([A-Za-z]+)/g, (all, name) => { if (GREEK[name]) return GREEK[name]; throw new Error(`読めない命令「\\${name}」があります`); })
-    .replace(/\\[,;:! ]/g, ' ');
+  s = s.replace(/\\(?:mathrm|text|rm|operatorname)\s*\{([^{}]*)\}/g, '$1');
+  // 残りの命令は、もとの文字列の区切り（\ から英字の終わりまで）で1回だけ読む。
+  // 置き換えた結果どうしがつながって別の命令に見えることがない（\omega\sin → ω sin。v0.7.1 では \omegasin になった：E3）
+  s = s.replace(/\\([A-Za-z]+)|\\([,;:! ])/g, (all, name, space) => {
+    if (space) return ' ';
+    if (name === 'left' || name === 'right') return '';
+    if (name === 'cdot' || name === 'times') return '*';
+    if (name === 'div') return '/';
+    if (['le', 'leq', 'leqq'].includes(name)) return '<=';
+    if (['ge', 'geq', 'geqq'].includes(name)) return '>=';
+    if (name === 'ne' || name === 'neq') return '≠';
+    if (name === 'lt') return '<';
+    if (name === 'gt') return '>';
+    if (name === 'pm') return '±';
+    if (name === 'prime') return "'";
+    if (['sin', 'cos', 'tan', 'log', 'ln', 'exp'].includes(name)) return ` ${name}`;
+    if (GREEK[name]) return GREEK[name];
+    throw new Error(`読めない命令「\\${name}」があります`);
+  });
   return s;
 }
 export function normalizeInput(src) {

@@ -19,7 +19,7 @@
 import { checkField, parseSpec } from './answer.js';
 import { parse, compile, freeVars, normalizeInput } from './parser.js';
 import { parseUnit, convert, sameDim, dimName, isDimensionless } from './units.js';
-export const FILE_VERSION = '0.7.1';
+export const FILE_VERSION = '0.7.1';   // v0.7.1 の範囲の修正（E1〜E4、2026-12-12）は版を上げない
 
 export const VERDICTS = {
   correct: '正解', wrong: '不正解', unit: '単位の誤り', sign: '符号の誤り', sigfig: '有効数字の誤り',
@@ -168,11 +168,7 @@ function gradeExpr(field, raw, ctx) {
     // 答えの単位を読めない（問題データの単位）：単位なしの入力は答えの単位とみなす（今までと同じ）
   }
   if (close(v, e)) return { verdict: 'correct', ok: true };
-  // 単位を換算した値は、生徒が書いた桁の精度でしか比べられない（30° の答えに 0.52 rad など）
-  if (userUnit && u !== 0 && Math.abs(v / u - 1) > 1e-9) {
-    const ku = sigDigits(body, { integers: true });
-    if (ku && Math.abs(v - e) <= 0.55 * ulp(u, ku) * Math.abs(v / u)) return { verdict: 'unknown', ok: null, message: `${sp.unit} から換算すると、書いた桁の範囲で答えと合います。丸め方の違いか判断できないので、答えと見比べて自己採点してください` };
-  }
+  const scale = u !== 0 ? v / u : 1;                // 生徒の単位 → 答えの単位の倍率（単位を書かなければ 1）
 
   // 有効数字：答えの書き方から桁数がわかるときだけ
   // 1桁の小数（0.1・0.5 など）は、ちょうどの値のことが多いので、問題が有効数字を求めるか指数表記のときだけ丸めて比べる
@@ -188,8 +184,23 @@ function gradeExpr(field, raw, ctx) {
     if (close(-v, e)) return { verdict: 'sign', ok: false, message: '大きさは合っていますが、符号（向き）が逆です' };
     return { verdict: 'unknown', ok: null, sig: 1, message: '答えが1桁の値なので、近い値が丸め方の違いか判断できません。答えと見比べて自己採点してください' };
   }
+  // ちょうどの値の答え（√5・1000/π・2/3・整数の 125 など。答えに小数・指数表記の数が無い）：
+  // 生徒が小数・指数表記で2桁以上（問題文の指定があればその桁数以上）書き、答えをその桁数に丸めた値と一致すれば正解。
+  // 許容の幅は生徒が書いた最後の桁の丸めだけで、一律の誤差は認めない。生徒の単位のまま比べる（換算の誤差を持ち込まない）
+  if (isInt && e !== 0) {
+    const kx = sigDigits(body);                       // 小数点・指数表記で書いたときだけ桁数が決まる（130 のような整数は null）
+    const kmin = hintK || 2;
+    const eU = e / scale;                             // 答えを生徒の単位で表した値
+    if (kx && close(roundSig(eU, kx), u)) {
+      if (kx >= kmin) return { verdict: 'correct', ok: true, sig: kx, approx: true };
+      if (hintK) return { verdict: 'sigfig', ok: false, sig: hintK, message: `値は合っていますが、有効数字${hintK}桁で答えます` };
+    }
+    if (kx && kx >= kmin && close(roundSig(-eU, kx), u)) return { verdict: 'sign', ok: false, message: '大きさは合っていますが、符号（向き）が逆です' };
+  }
   if (k) {
     if (close(roundSig(v, k), e)) return { verdict: 'correct', ok: true, sig: k };
+    // 単位を換算した入力：生徒の単位で書いた桁のまま答えと比べる（2.50 eV を J に直すと 4.005×10^-19 で、4.0×10^-19 の2桁に丸めて一致）
+    if (userUnit && close(roundSig(e / scale, Math.max(k, sigDigits(body, { integers: true }) || 0)), roundSig(u, Math.max(k, sigDigits(body, { integers: true }) || 0)))) return { verdict: 'correct', ok: true, sig: k };
     // 桁が足りない：生徒の書いた桁数で答えを丸めると一致する
     const ku = sigDigits(body, { integers: true });
     if (ku && ku < k && close(roundSig(e, ku), roundSig(v, ku)) && close(v, roundSig(v, ku))) {
@@ -200,6 +211,12 @@ function gradeExpr(field, raw, ctx) {
     if (Math.abs(v - e) <= ulp(e, k) * 0.55) {
       return { verdict: 'unknown', ok: null, sig: k, message: `答え（${k}桁に丸めた値）にとても近いので、丸め方の違いか判断できません。答えと見比べて自己採点してください` };
     }
+  }
+  // 単位を換算した値は、生徒が書いた桁の精度でしか比べられない（30° の答えに 0.52 rad など）。
+  // 正解の判定（有効数字の丸め）のあとで調べる（v0.7.1 では先に調べていて、正しく換算した値まで判定不能にしていた：E1）
+  if (userUnit && Math.abs(scale - 1) > 1e-9) {
+    const ku = sigDigits(body, { integers: true });
+    if (ku && Math.abs(v - e) <= 0.55 * ulp(u, ku) * Math.abs(scale)) return { verdict: 'unknown', ok: null, message: `${sp.unit} から換算すると、書いた桁の範囲で答えと合います。丸め方の違いか判断できないので、答えと見比べて自己採点してください` };
   }
   // 符号だけ違う
   if (close(-v, e) || (k && close(roundSig(-v, k), e))) return { verdict: 'sign', ok: false, message: '大きさは合っていますが、符号（向き）が逆です' };

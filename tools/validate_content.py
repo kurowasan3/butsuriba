@@ -37,7 +37,8 @@ SUM_TOL = 0.04        # 和が 0 になるべきときの許容（最大の矢�
 # 高校物理で使う単位（入力用の答えの [ ] に書けるもの）。次元の判定は今後 grade/units.js で行う
 UNITS = set('''m s kg N J W Pa Hz V A Ω C F T Wb H K mol eV
 m/s m/s^2 m/s² N/m kg·m/s kg*m/s N·s N*s rad rad/s J/K J/(mol·K) J/(kg·K) km km/h cm mm g min h
-mA μA kV kΩ μF pF nm μm Pa·m^3 m^3 L ℃ °C deg ° 倍 回 個'''.split())
+mA μA kV kΩ μF pF nm μm Pa·m^3 m^3 L ℃ °C deg ° 倍 回 個
+MeV /s V/m kg/m kg/m^2 C/kg W/K K/s'''.split())
 
 
 class Report:

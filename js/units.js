@@ -41,6 +41,7 @@ export function parseUnit(src) {
   if (src == null) return null;
   let s = String(src).trim().normalize('NFKC');
   if (!s) return null;
+  if (s.startsWith('/')) s = '1' + s;               // "/s"・"/(m·s)"：分子の 1 を省いた書き方（v0.7.1 では読めなかった：E4）
   if (CELSIUS.test(s.replace(/\s/g, ''))) return { dim: D(0, 0, 0, 0, 1), k: 1, celsius: true, src: s };
   s = s.replace(/²/g, '^2').replace(/³/g, '^3').replace(/[·•⋅∙*]/g, '·').replace(/\s+/g, '·').replace(/·+/g, '·')
     .replace(/μ/g, 'μ').replace(/Ω/g, 'Ω');
