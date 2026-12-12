@@ -18,6 +18,7 @@ for (let i = 0; i < 50; i++) { try { await (await fetch(U + '/api/review')).text
 try {
   const r0 = await (await fetch(U + '/api/review')).json();
   ok(r0.ledger.checks.length === 12 && r0.ledger.queue.length === 50, `確認項目12・最初の50問（${r0.ledger.queue.length}）`);
+  ok(new Set(r0.ledger.checks.map(c => c.group)).size === 8 && r0.ledger.checks.some(c => c.id === 'physics') && r0.ledger.checks.some(c => c.id === 'rights'), '8分類（物理的妥当性と解答を分ける・権利を含む）');
   ok(r0.problems.length === 947 && r0.problems.every(p => p.hv === false), '公開947問・人間確認済み0問');
   const id = r0.ledger.queue[0].id;
   // 応答の本文はかならず読み切る（読み残すと Node の fetch が次の接続で失敗することがある）
@@ -31,11 +32,15 @@ try {
   ok(r.status === 400 && (await r.json()).error.includes('answer'), '項目が欠けた「人間確認済み」は保存しない');
   r = await post({ state: 'human_ok', checks });
   ok(r.status === 400, '確認者がいない「人間確認済み」は保存しない');
-  r = await post({ state: 'needs_fix', checks: { ...checks, units: false }, reviewer: 'テスト', notes: '単位が違う', note: '1回目' });
+  r = await post({ state: 'needs_fix', checks: { ...checks, units: false, links: false }, reviewer: 'テスト', notes: '単位が違う', note: '1回目', minutes: 12, criteria: true, criteriaNote: '有効数字の基準があいまい' });
   ok(r.status === 200, '要修正を保存');
   r = await post({ state: 'human_ok', checks: { ...checks, figure: null, na: ['figure'] }, reviewer: 'テスト', note: '2回目' });
   const j = await r.json();
   ok(r.status === 200 && j.hv === true && j.item.history.length >= 2 && /^\d{4}-\d{2}-\d{2}$/.test(j.item.date) && /^[0-9a-f]{16}$/.test(j.item.hash), '12項目（該当なしを含む）＋確認者で人間確認済み・履歴2件・日付とハッシュ');
+  r = await post({ state: 'human_ok', checks: { ...checks, physics: null, na: ['physics'] }, reviewer: 'テスト' });
+  ok(r.status === 400 && (await r.json()).error.includes('physics'), '物理的妥当性は「該当なし」にできない');
+  r = await post({ state: 'human_ok', checks: { ...checks, rights: null, na: ['rights'] }, reviewer: 'テスト' });
+  ok(r.status === 400 && (await r.json()).error.includes('rights'), '権利は「該当なし」にできない');
   // 「該当なし」だけでは人間確認済みにできない（問題文・答え・解説・採点の指定・単位は必ず確認）
   r = await post({ state: 'human_ok', checks: { na: r0.ledger.checks.map(c => c.id) }, reviewer: 'テスト' });
   ok(r.status === 400 && (await r.json()).error.includes('該当なしにできない'), '全部「該当なし」の人間確認済みは保存しない');
@@ -56,12 +61,26 @@ try {
   ok(r.status === 403, 'ほかのオリジンからの書き込みは断る');
   r = await post({ state: 'unchecked' }, { Origin: 'http://localhost:3000' });
   ok(r.status === 403, '同じ端末でも別のポート（ほかの開発サーバー）からの書き込みは断る');
+  // 別の確認者による再確認 → 指標（時間・修正の割合・基準への疑問・一致率）
+  r = await post({ state: 'human_ok', checks: { ...checks, links: false, figure: null, na: ['figure'] }, reviewer: '別の人', reconfirm: true, minutes: 8 });
+  ok(r.status === 400, '問題ありの項目が残ると人間確認済みにしない');
+  r = await post({ state: 'needs_fix', checks: { ...checks, links: false, units: true }, reviewer: '別の人', minutes: 8 });
+  ok(r.status === 200, '別の確認者が再確認');
+  {
+    const rep = execFileSync('python3', ['tools/review_report.py'], { cwd: ROOT, env: { ...process.env, BUTSURIBA_REVIEWS: tmp } }).toString();
+    ok(/総時間：20分/.test(rep), `指標1：確認の総時間（${rep.split('\n')[1]}）`);
+    ok(/解答・解説に修正が要った：1 \/ 1問/.test(rep) && /リンクに修正が要った：1 \/ 1問/.test(rep) && /問題文に修正が要った：0 \/ 1問/.test(rep), '指標2〜4：分類ごとの修正の割合');
+    ok(/判断に迷い、確認基準の変更が要った：1 \/ 1問/.test(rep) && rep.includes('有効数字の基準があいまい'), '指標6：確認基準への疑問と理由');
+    ok(/確認者どうしの一致率：\d+%/.test(rep) && rep.includes('units：'), `確認者どうしの一致率（${(rep.match(/一致率：.*/) || [''])[0]}）`);
+  }
+  r = await post({ state: 'human_ok', checks: { ...checks, figure: null, na: ['figure'] }, reviewer: '別の人', minutes: 3 });
+  ok(r.status === 200 && (await r.json()).hv === true, 'リンクを直したあと、人間確認済みに');
   // 読めるのは決めたフォルダだけ
   ok(await st('/content/reviews.json') === 404 && await st('/tools/review_server.py') === 404 && await st('/data/../tools/review_lib.py') === 404 && await raw('/js/../content/reviews.json') === 404 && await raw('/js/../.git/config') === 404, '台帳・サーバーのファイル・上のフォルダは配らない');
   ok(await st('/tools/review/') === 200 && await st('/js/grading.js') === 200, '確認の画面と採点のモジュールは配る');
   // CSV：書き出し → 読み込み（不正な行は読み飛ばす）
   const csv = await (await fetch(U + '/api/csv')).text();
-  ok(csv.includes(id) && csv.includes('human_ok') && csv.split('\n')[0].includes('statement'), 'CSV に書き出す');
+  ok(csv.includes(id) && csv.split('\n')[0].includes('physics') && csv.split('\n')[0].includes('確認にかかった分'), 'CSV に書き出す（8分類の項目・時間・基準への疑問の列）');
   const bad = csv.trimEnd() + '\nXXX-YYY-999,human_ok,a,2026-01-01,,1,1,1,1,1,1,1,1,1,1,1,1,\n' + `${r0.ledger.queue[1].id},human_ok,テスト,2026-01-01,,1,1,,1,1,1,1,1,1,1,1,1,\n`;
   const ci = await (await fetch(U + '/api/csv', { method: 'POST', headers: { 'Content-Type': 'text/csv' }, body: bad })).json();
   ok(ci.ok === 0 && ci.unchanged === 50 && ci.skipped.length === 2, `CSV の読み込み：変わらない50行は履歴を増やさず、不正な2行（ない問題・項目の欠けた確認済み）は読み飛ばす（${JSON.stringify(ci)}）`);

@@ -15,7 +15,7 @@
 各段から少なくとも数問は入るように、上の段で埋まりきらないぶんを下の段に回す。
 
 --write で content/reviews.json の queue を書き、選んだ問題を「未確認」で台帳に登録する（状態は変えない）。
-最初の50問の確認が済んだら、--report で段ごとに見つかった問題の割合を出し、選び方を見直す。
+最初の50問の確認が済んだら、--report（＝ tools/review_report.py --queue）で段ごとの修正の割合などを出し、選び方を見直す。
 """
 import argparse
 import csv
@@ -107,24 +107,6 @@ def select(probs, n, gflags, disp, per_tier_min=3):
     return chosen[:n], rows
 
 
-def report(led):
-    """確認が済んだ問題について、段ごとに「要修正」になった割合を出す（選び方の見直しに使う）"""
-    tiers = {}
-    for q in led.get('queue', []):
-        it = led['items'].get(q['id'], {})
-        st = it.get('state', 'unchecked')
-        if st == 'unchecked':
-            continue
-        t = tiers.setdefault(q['tier'], {'done': 0, 'fix': 0})
-        t['done'] += 1
-        if st in ('needs_fix', 'fixed', 'recheck') or any(h.get('state') == 'needs_fix' for h in it.get('history', [])):
-            t['fix'] += 1
-    if not tiers:
-        print('まだ確認した問題がありません（選び方の見直しは、確認の結果が出てから）')
-    for t, v in sorted(tiers.items()):
-        print(f'  段{t} {TIERS[t]}：確認 {v["done"]}問・修正が要った {v["fix"]}問（{v["fix"] / v["done"]:.0%}）')
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--n', type=int, default=50)
@@ -134,7 +116,9 @@ def main():
     a = ap.parse_args()
     led = RV.load()
     if a.report:
-        report(led); return
+        import review_report
+        probs = {p['id']: p for _, p in load_problems()}
+        print(review_report.report(led, probs, only_queue=True)); return
     probs = load_problems()
     chosen, rows = select([p for _, p in probs], a.n, grading_flags(), disputes(a.disputes))
     cnt = {t: sum(1 for r in rows if r['tier'] == t) for t in TIERS}

@@ -4,7 +4,7 @@ import { gradeField, sigHintOf, VERDICTS } from '/js/grading.js';
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let R = null, index = null, cur = null;
+let R = null, index = null, cur = null, opened = 0, timer = null;
 const bodies = new Map();
 const math = (el) => window.renderMathInElement && window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }, { left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true }], throwOnError: false });
 
@@ -58,8 +58,8 @@ async function open(id) {
       ${b.in ? `<div class="try" style="margin-top:8px"><select id="tf"></select><input type="text" id="tv" placeholder="別の書き方を入れて採点を確かめる（例：72 km/h・6.6e-34・\\frac{mv^2}{r}）"><button id="tb">採点</button><span id="tr"></span></div>` : ''}
       ${b.wrong ? `<pre class="note">典型的な誤答：${esc(JSON.stringify(b.wrong))}</pre>` : ''}</div>
     <div class="box"><h3>解説</h3><div>${b.s || ''}</div>${b.k ? `<p><b>核となる考え方</b> ${b.k}</p>` : ''}</div>
-    <div class="box"><h3>確認項目（12）</h3>
-      <table class="chk">${R.ledger.checks.map(c => `<tr><td>
+    <div class="box"><h3>確認項目（12・8分類）</h3>
+      <table class="chk">${R.ledger.checks.map((c, i) => `${i === 0 || R.ledger.checks[i - 1].group !== c.group ? `<tr><td colspan="2"><b>${esc(c.groupLabel || c.group)}</b></td></tr>` : ''}<tr><td>
         <label><input type="radio" name="c-${c.id}" value="1" ${v(c.id) === true && !na.has(c.id) ? 'checked' : ''}>確認した</label>
         <label><input type="radio" name="c-${c.id}" value="0" ${v(c.id) === false ? 'checked' : ''}>問題あり</label>
         <label><input type="radio" name="c-${c.id}" value="na" ${na.has(c.id) ? 'checked' : ''}>該当なし</label>
@@ -69,11 +69,18 @@ async function open(id) {
       <select id="state">${Object.entries(R.states).map(([k, l]) => `<option value="${k}" ${k === it.state ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>
       <textarea id="notes" placeholder="見つけた問題・直し方・根拠（教科書・文献など）">${esc(it.notes || '')}</textarea>
       <input type="text" id="hnote" placeholder="この変更の一言（履歴に残る）" style="width:100%;box-sizing:border-box">
+      <p class="try"><label>確認にかかった時間 <input type="number" id="minutes" min="0" max="600" step="0.5" style="width:5em"> 分</label><span class="note">（開いてからの時間を自動で入れます。席を外したら直してください）</span></p>
+      <p><label><input type="checkbox" id="criteria"> 判断に迷った（確認基準の見直しが要ると思う）</label>
+        <input type="text" id="criteriaNote" placeholder="どの項目で、なぜ迷ったか" style="width:100%;box-sizing:border-box"></p>
       ${stale ? '<p><label><input type="checkbox" id="reconfirm"> 問題の変更を確かめ、12項目を付け直した</label></p>' : ''}
       <p><button id="save">保存</button> <span id="msg" class="msg"></span></p>
-      ${(it.history || []).length ? `<details><summary>履歴（${it.history.length}）</summary><pre>${esc(it.history.map(h => `${h.date} ${R.states[h.state]} ${h.reviewer || ''} ${h.note || ''}`).join('\n'))}</pre></details>` : ''}
+      ${(it.history || []).length ? `<details><summary>履歴（${it.history.length}）</summary><pre>${esc(it.history.map(h => `${h.date} ${R.states[h.state]} ${h.reviewer || ''}${h.minutes ? ` ${h.minutes}分` : ''}${h.criteria ? ' 【基準に疑問】' + (h.criteriaNote || '') : ''} ${h.note || ''}`).join('\n'))}</pre></details>` : ''}
     </div>`;
   math($('#detail'));
+  opened = Date.now();
+  const tick = () => { const m = $('#minutes'); if (m && !m.dataset.touched) m.value = Math.max(0.5, Math.round((Date.now() - opened) / 30000) / 2); };
+  tick(); clearInterval(timer); timer = setInterval(tick, 15000);
+  $('#minutes').addEventListener('input', (ev) => { ev.target.dataset.touched = '1'; });
   if (b.in) {
     const spec = parseSpec(b.in);
     const fields = spec.parts.flatMap(p => p.fields.map(f => ({ f, n: p.n }))).filter(x => x.f.kind !== 'self');
@@ -96,7 +103,8 @@ async function save(id) {
   const reviewer = $('#reviewer').value.trim();
   localStorage.setItem('reviewer', reviewer);
   const res = await fetch(`/api/review/${encodeURIComponent(id)}`, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ state: $('#state').value, checks, reviewer, notes: $('#notes').value, note: $('#hnote').value, reconfirm: !!$('#reconfirm')?.checked }) });
+    body: JSON.stringify({ state: $('#state').value, checks, reviewer, notes: $('#notes').value, note: $('#hnote').value, reconfirm: !!$('#reconfirm')?.checked,
+      minutes: Number($('#minutes').value) || null, criteria: $('#criteria').checked, criteriaNote: $('#criteriaNote').value }) });
   const j = await res.json();
   if (!res.ok) { $('#msg').className = 'msg err'; $('#msg').textContent = j.error; return; }
   R.ledger.items[id] = j.item;

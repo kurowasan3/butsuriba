@@ -33,7 +33,7 @@ import review_lib as RV  # noqa: E402
 
 SERVE = ('tools/review/', 'data/', 'js/', 'vendor/', 'css/')
 LOCK = threading.Lock()   # 読む → 直す → 書く を同時に2つ走らせない
-CSV_COLS = ['問題ID', '状態', '確認者', '日付', 'メモ'] + [c[0] for c in RV.CHECKS] + ['該当なし']
+CSV_COLS = ['問題ID', '状態', '確認者', '日付', 'メモ'] + [c[0] for c in RV.CHECKS] + ['該当なし', '確認にかかった分', '確認基準への疑問']
 
 
 def problems():
@@ -42,6 +42,22 @@ def problems():
 
 def today():
     return datetime.date.today().isoformat()
+
+
+def hist_entry(st, body, checks):
+    """確認1回の記録：状態・確認者・日付・一言に加えて、かかった分・その時点の項目・確認基準への疑問（指標の集計に使う）"""
+    h = {'state': st, 'reviewer': str(body.get('reviewer') or '').strip()[:80], 'date': today(), 'note': str(body.get('note') or '')[:500],
+         'checks': {k: v for k, v in checks.items()}}
+    try:
+        m = float(body.get('minutes'))
+        if 0 < m <= 600:
+            h['minutes'] = round(m, 1)
+    except (TypeError, ValueError):
+        pass
+    if body.get('criteria'):
+        h['criteria'] = True
+        h['criteriaNote'] = str(body.get('criteriaNote') or '')[:500]
+    return h
 
 
 def apply(led, pid, body, probs):
@@ -70,7 +86,7 @@ def apply(led, pid, body, probs):
         'reviewer': str(body.get('reviewer') or '').strip()[:80],
         'date': today(), 'notes': str(body.get('notes') or '')[:4000],
         'hash': RV.problem_hash(probs[pid]),
-        'history': (old.get('history') or []) + [{'state': st, 'reviewer': str(body.get('reviewer') or ''), 'date': today(), 'note': str(body.get('note') or '')[:500]}],
+        'history': (old.get('history') or []) + [hist_entry(st, body, checks)],
     }
     errs = RV.problems_of(it, probs[pid])
     if errs:
@@ -88,7 +104,7 @@ def to_csv(led):
     for pid, it in sorted(led['items'].items()):
         c = it.get('checks', {})
         w.writerow([pid, it.get('state', ''), it.get('reviewer', ''), it.get('date', ''), it.get('notes', '')]
-                   + ['' if c.get(k) is None else ('1' if c[k] else '0') for k in RV.CHECK_IDS] + [' '.join(c.get('na') or [])])
+                   + ['' if c.get(k) is None else ('1' if c[k] else '0') for k in RV.CHECK_IDS] + [' '.join(c.get('na') or []), '', ''])
     return '﻿' + buf.getvalue()
 
 
@@ -96,6 +112,8 @@ def same(it, body):
     """CSV の行が台帳と同じ（読み込んでも変わらない）か。同じなら履歴を増やさない"""
     c = it.get('checks', {})
     b = body['checks']
+    if body.get('minutes') or body.get('criteria'):
+        return False
     return (it.get('state') == body['state'] and (it.get('reviewer') or '') == (body['reviewer'] or '') and (it.get('notes') or '') == (body['notes'] or '')
             and all(c.get(k) == b.get(k) for k in RV.CHECK_IDS) and sorted(c.get('na') or []) == sorted(b.get('na') or []))
 
@@ -111,7 +129,8 @@ def from_csv(led, text, probs):
         if na:
             checks['na'] = na
         body = {'state': (row.get('状態') or 'unchecked').strip(), 'checks': checks, 'reviewer': row.get('確認者') or '',
-                'notes': row.get('メモ') or '', 'note': 'CSV から読み込み'}
+                'notes': row.get('メモ') or '', 'note': 'CSV から読み込み', 'minutes': row.get('確認にかかった分') or None,
+                'criteria': bool((row.get('確認基準への疑問') or '').strip()), 'criteriaNote': row.get('確認基準への疑問') or ''}
         if pid in led['items'] and same(led['items'][pid], body):
             unchanged += 1
             continue
