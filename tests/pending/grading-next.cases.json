@@ -1,0 +1,235 @@
+{
+ "note": "採点の次の修正（docs/design-grading-next.md）の既知解テスト。期待値は手計算。まだ実行しない（実装と同時に tests/grading.test.mjs から読む）。ctx.sig は欄ごとの有効数字の指定、ctx.constants は問題文が決めた換算定数。current は今の採点の結果（参考）",
+ "cases": [
+  {
+   "id": "A1",
+   "spec": "62.5 [Ω]",
+   "ctx": {
+    "sig": 2
+   },
+   "input": "63",
+   "expect": "correct",
+   "current": "sigfig",
+   "why": "ELM-ACC-406 (3)：問題文の指示は2桁。62.5 を2桁に丸めると 63（四捨五入）。いまは答えの書き方の3桁を求めて有効数字の誤りにする"
+  },
+  {
+   "id": "A2",
+   "spec": "62.5 [Ω]",
+   "ctx": {
+    "sig": 2
+   },
+   "input": "62.5",
+   "expect": "correct",
+   "current": "correct",
+   "why": "指定より多い桁で正しい値を書いても誤りにしない"
+  },
+  {
+   "id": "A3",
+   "spec": "62.5 [Ω]",
+   "ctx": {
+    "sig": 2
+   },
+   "input": "6×10^1",
+   "expect": "sigfig",
+   "current": "sigfig",
+   "why": "1桁は指定（2桁）に足りない。メッセージは「有効数字2桁で答えます」（いまは3桁と言う）"
+  },
+  {
+   "id": "A4",
+   "spec": "62.5 [Ω]",
+   "ctx": {
+    "sig": 2
+   },
+   "input": "61",
+   "expect": "wrong",
+   "current": "wrong",
+   "why": "2桁に丸めた値（63）と違う"
+  },
+  {
+   "id": "A5",
+   "spec": "10.29 [N]",
+   "ctx": {
+    "sig": null
+   },
+   "input": "10.3",
+   "expect": "sigfig",
+   "current": "sigfig",
+   "why": "MEC-FRC-308 (3) 台ばかり：指定がなければ答えの書き方（4桁）に従う。データの表記を 10.3 に直すのは計画6（エンジンでは救わない）"
+  },
+  {
+   "id": "A6",
+   "spec": "6.0*10^3",
+   "ctx": {
+    "sig": 2
+   },
+   "input": "6.0e3",
+   "expect": "correct",
+   "current": "correct",
+   "why": "MEC-FRC-308 (3) 密度：欄ごとの指定2桁"
+  },
+  {
+   "id": "A7",
+   "spec": "4.87 [MeV]",
+   "ctx": {
+    "sig": 3
+   },
+   "input": "4.9",
+   "expect": "sigfig",
+   "current": "sigfig",
+   "why": "ATM-RCT-101 (2)：小問の指示は3桁。いまは問題に2桁・3桁が混在して指定が無効になり、答えの書き方（3桁）で同じ結果になっている"
+  },
+  {
+   "id": "A8",
+   "spec": "1.5*10^7 [m/s]",
+   "ctx": {
+    "sig": 2
+   },
+   "input": "1.52e7",
+   "expect": "correct",
+   "current": "correct",
+   "why": "ATM-RCT-101 (3)：小問の指示は2桁。3桁で書いても正しい値なら正解"
+  },
+  {
+   "id": "A9",
+   "spec": "280 [m/s]",
+   "ctx": {
+    "sig": null
+   },
+   "input": "2.8×10^2",
+   "expect": "correct",
+   "current": "correct",
+   "why": "MEC-MOM-404 (2)：指定のない小問の整数の答え。ちょうどの値の規則（最低2桁）で正解"
+  },
+  {
+   "id": "A10",
+   "spec": "99.5",
+   "ctx": {
+    "sig": null
+   },
+   "input": "99.5",
+   "expect": "correct",
+   "current": "correct",
+   "why": "MEC-MOM-404 (3)：指定のない小問。ほかの小問の2桁指定は及ばない"
+  },
+  {
+   "id": "A11",
+   "spec": "99.5",
+   "ctx": {
+    "sig": null
+   },
+   "input": "1.0×10^2",
+   "expect": "sigfig",
+   "current": "sigfig",
+   "why": "MEC-MOM-404 (3)：ほかの小問の2桁指定が及ばないので、答えの書き方（3桁）を求める。いまも同じ結果（問題全体の2桁指定より答えの書き方の3桁が優先されるため）。設計の変更後も結果が変わらないことの確認"
+  },
+  {
+   "id": "B1",
+   "spec": "4.87 [MeV]",
+   "ctx": {
+    "sig": 3,
+    "constants": {
+     "e": 1.6e-19
+    }
+   },
+   "input": "7.79e-13 J",
+   "expect": "correct",
+   "current": "wrong",
+   "why": "ATM-RCT-101：1 MeV = 1.6×10^-13 J（問題文）で換算すると 4.87 MeV = 7.792×10^-13 J。いまは定義値で 7.80×10^-13 J を求めて不正解"
+  },
+  {
+   "id": "B2",
+   "spec": "4.87 [MeV]",
+   "ctx": {
+    "sig": 3,
+    "constants": {
+     "e": 1.6e-19
+    }
+   },
+   "input": "7.80e-13 J",
+   "expect": "unknown",
+   "current": "correct",
+   "why": "定義値（1.602…×10^-19）でだけ一致する。生徒が標準値を使った可能性があるので判定不能にして、問題の換算値を使うよう添える"
+  },
+  {
+   "id": "B3",
+   "spec": "2.5 [eV]",
+   "ctx": {
+    "sig": 2,
+    "constants": {
+     "e": 1.6e-19
+    }
+   },
+   "input": "4.0e-19 J",
+   "expect": "correct",
+   "current": "correct",
+   "why": "ATM-PHT-201 (3)：4.0×10^-19 / 1.6×10^-19 = 2.5 eV"
+  },
+  {
+   "id": "B4",
+   "spec": "4.0*10^(-19) [J]",
+   "ctx": {
+    "sig": 2,
+    "constants": {
+     "e": 1.6e-19
+    }
+   },
+   "input": "2.5 eV",
+   "expect": "correct",
+   "current": "correct",
+   "why": "2.5 × 1.6×10^-19 = 4.0×10^-19 J"
+  },
+  {
+   "id": "B5",
+   "spec": "1.55*10^3 [eV]",
+   "ctx": {
+    "sig": 3,
+    "constants": {
+     "e": 1.6e-19
+    }
+   },
+   "input": "2.48e-16 J",
+   "expect": "correct",
+   "current": "correct",
+   "why": "2.48×10^-16 / 1.6×10^-19 = 1.550×10^3 eV"
+  },
+  {
+   "id": "B6",
+   "spec": "1.55*10^3 [eV]",
+   "ctx": {
+    "sig": 3
+   },
+   "input": "2.48e-16 J",
+   "expect": "correct",
+   "current": "correct",
+   "why": "定数のない問題は定義値で換算（1.548×10^3 → 3桁で 1.55×10^3）。今と同じ"
+  },
+  {
+   "id": "B7",
+   "spec": "4.87 [MeV]",
+   "ctx": {
+    "sig": 3,
+    "constants": {
+     "e": 1.6e-19
+    }
+   },
+   "input": "7.79e-13 W",
+   "expect": "unit",
+   "current": "unit",
+   "why": "次元の違う単位は、定数によらず単位の誤り"
+  },
+  {
+   "id": "B8",
+   "spec": "4.87 [MeV]",
+   "ctx": {
+    "sig": 3,
+    "constants": {
+     "e": 1.6e-19
+    }
+   },
+   "input": "9.0e-13 J",
+   "expect": "wrong",
+   "current": "wrong",
+   "why": "どちらの定数でも 5.6 MeV 前後で一致しない"
+  }
+ ]
+}
