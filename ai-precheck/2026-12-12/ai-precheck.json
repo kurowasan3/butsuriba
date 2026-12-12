@@ -1,0 +1,2618 @@
+{
+ "format": "butsuriba.ai-precheck/1",
+ "date": "2026-12-12",
+ "base_commit": "1e2db56",
+ "reviewer": "AI（Claude Opus 5.5）",
+ "sample": {
+  "ids": [
+   "ATM-RCT-101",
+   "THM-FST-208",
+   "ATM-CMP-101",
+   "MEC-SHM-402",
+   "ELM-CAP-307",
+   "ELM-CAP-308",
+   "WAV-HRM-215",
+   "ELM-CAP-301",
+   "WAV-STS-204",
+   "ELM-ACC-203",
+   "ELM-ACC-405",
+   "ELM-CAP-306",
+   "ELM-FLD-306",
+   "ESY-PEN-206",
+   "WAV-SNP-205",
+   "ATM-DBR-101",
+   "ATM-SAI-207",
+   "ATM-THM-208",
+   "ELM-ACC-204",
+   "ELM-ACC-205",
+   "ELM-ACC-407",
+   "ELM-ACC-408",
+   "ELM-CAP-104",
+   "ELM-DCC-308",
+   "ELM-FLD-105",
+   "ELM-FLD-307",
+   "ELM-FLD-308",
+   "ELM-IND-204",
+   "ELM-LOR-202",
+   "ELM-SLF-403",
+   "ESY-CYC-101",
+   "ESY-ROD-101",
+   "ESY-ROT-207",
+   "MEC-GRV-507",
+   "MEC-MOM-408",
+   "MSY-BRD-207",
+   "THM-FST-207",
+   "WAV-ENC-207",
+   "WAV-STR-101",
+   "ATM-PHT-201",
+   "ATM-RYD-202",
+   "THM-KIN-201",
+   "WAV-BAS-101",
+   "WAV-LNG-201",
+   "ELM-IND-401",
+   "MEC-FRC-306",
+   "ELM-ACC-402",
+   "ELM-DCC-301",
+   "MEC-ENE-401",
+   "ELM-ACC-202"
+  ],
+  "how": "content/reviews.json の queue（優先順位で選んだ最初の50問）",
+  "caution": "無作為抽出ではない。採点の誤りの疑い・複雑な数式と単位の問題に偏っているので、結果を全947問に一般化しない"
+ },
+ "method": [
+  "問題文と図の説明・図中の文字だけを抜き出し、答え・解説を開く前に解いて記録した（mine/）。数値は Python で計算",
+  "そのあとで答え・解説と照合し、解説を全文読んだ（12項目の所見は findings/）",
+  "採点エンジンで、正しい別表現（単位の換算・指数表記・有効数字2〜3桁・LaTeX・答えの表記の単位）と誤答（符号・2倍・半分・10倍・選択肢の誤答・典型的な誤答）を機械的に試した",
+  "全947問との問題文の重なり（文字3-gram）を調べた。権利の判断はしていない"
+ ],
+ "limits": [
+  "AI の解き直しは、問題を作った AI と同じ見落としをもつおそれがある（独立性は人の確認より弱い）",
+  "図は説明文と図中の文字だけで、描画そのもの（位置・向き・目盛り）は見ていない",
+  "明瞭さ・難易度・リンクは AI の判断で、確度は低い",
+  "権利（出典・独自性・利用許諾）は判断していない"
+ ],
+ "counts": {
+  "problems": 50,
+  "parts": 298,
+  "answer_mismatch": 0,
+  "grading_inputs_tried": 3650,
+  "grading_data_issues_problems": 8,
+  "engine_findings": 5
+ },
+ "engine_findings": [
+  {
+   "id": "E1",
+   "what": "単位を換算した入力の「書いた桁の範囲で一致 → 判定不能」の判定が、有効数字の丸めの判定より先に行われる。正しく換算した値（例：4.0×10^-19 J の答えに 2.50 eV）が「正解」でなく「判定不能」になる",
+   "where": "js/grading.js gradeExpr",
+   "examples": "ATM-PHT-201 (2)(3)、ATM-RYD-202 (5)、ATM-CMP-101 (4)、ELM-CAP-301 (4)(6)、ELM-ACC-405 (2)(6)、ELM-ACC-402 (1)(2)、MEC-ENE-401 (2)"
+  },
+  {
+   "id": "E2",
+   "what": "答えが無理数・分数のちょうどの値（√5、100√10、500√2、1000/π、π/10、1/√3、2/3）のとき、小数の近似値が正解にならない。答えの表記自体が「≈2.2 A」「≈3.2×10^2 Ω」などの近似値を示している問題でも不正解（1/√3 は「判定不能」）",
+   "where": "js/grading.js（有効数字の比較は答えの書き方の桁数だけを使う）",
+   "examples": "ELM-ACC-203 (7)、ELM-ACC-405 (2)(5)、ELM-ACC-402 (1)(2)、ATM-SAI-207 (6)、ELM-CAP-104 (5)"
+  },
+  {
+   "id": "E3",
+   "what": "LaTeX でギリシャ文字の命令の直後に別の命令が続く（\\omega\\sin）と「読めない命令 \\omegasin」で書き方の誤りになる",
+   "where": "js/parser.js latexToPlain",
+   "examples": "ELM-ACC-205 (2)(4)"
+  },
+  {
+   "id": "E4",
+   "what": "単位「/s」（1/s の省略）を単位として読めず、判定不能になる",
+   "where": "js/units.js parseUnit / js/grading.js splitUserUnit",
+   "examples": "ATM-RCT-101 (4)"
+  },
+  {
+   "id": "E5",
+   "what": "反発係数・熱効率の文字 e は採点ではネイピア数（2.718…）として扱われ、同値性は e=2.718 の1点だけで確かめられる。今回の誤答はすべて区別できたが、e の値によってだけ違う式は見分けられない（危険は小さい）",
+   "where": "js/parser.js CONST_NAMES",
+   "examples": "MEC-MOM-408、THM-FST-207 (4)"
+  }
+ ],
+ "items": {
+  "ATM-RCT-101": {
+   "tier": 1,
+   "reasons": [
+    "有効数字の指定があり、答えの桁数が1通りに決まらない",
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致（5小問すべて）",
+   "ai_answers": {
+    "1": "K_α = MQ/(m+M)",
+    "2": "4.87 MeV",
+    "3": "1.5×10^7 m/s",
+    "4": "3.6×10^10 /s",
+    "5": "2.8×10^-2 W"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "issue",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "issue",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(2) 単位 MeV がラベル「Q（MeV）」に入っていて入力用の答えに単位がない。「4.87 MeV」と単位を付けると「単位の誤り」になる"
+    },
+    {
+     "check": "tolerance",
+     "what": "(4) 答えは 1秒あたりの数だが、入力用の答えに /s がない（答えの表記は「個」）"
+    }
+   ],
+   "unsure": [],
+   "notes": [
+    "(4) の答えは「1秒あたりの崩壊数」だが、答えの表記が「個」、入力用の答えに単位が無い（/s が付かない）。単位の表記の不一致（軽微）",
+    "問題文に有効数字の指定が3桁と2桁の両方あるので、整数の答えの桁は採点で推定されない（この問題は整数の答えが無いので影響なし）"
+   ],
+   "grading_probe": {
+    "tried": 70,
+    "mismatch": 4,
+    "engine_findings": [
+     "E4"
+    ]
+   },
+   "similar": [
+    [
+     0.11,
+     "ATM-BND-101"
+    ],
+    [
+     0.11,
+     "ATM-FIS-204"
+    ]
+   ]
+  },
+  "THM-FST-208": {
+   "tier": 1,
+   "reasons": [
+    "有効数字の指定があり、答えの桁数が1通りに決まらない",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致（数値・式とも）",
+   "ai_answers": {
+    "1": "P1 = P0 + mg/S",
+    "2": "F = -γ P1 S^2 x / V0",
+    "3": "T = 2π sqrt(m V0/(γ P1 S^2))",
+    "4": "γ = 1.40（P1=1.0098e5 Pa, T=1.182 s）→ 2原子分子（自由度5）",
+    "5": "T_iso = T sqrt(γ) = 1.4 s",
+    "6": "振動が速く熱の出入りが間に合わない。極端にゆっくりだと等温に近づき γ は1に近い値になる"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(6) の記述は物理的に妥当（等温に近づき γ→1）。ただし実際の装置では摩擦・漏れも γ を下げる要因で、触れてもよい（任意）"
+   ],
+   "grading_probe": {
+    "tried": 51,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.13,
+     "PHY-OSC-016"
+    ],
+    [
+     0.12,
+     "PHY-THD-015"
+    ]
+   ]
+  },
+  "ATM-CMP-101": {
+   "tier": 1,
+   "reasons": [
+    "有効数字の指定があり、答えの桁数が1通りに決まらない",
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "hc/λ = hc/λ' + mv²/2, h/λ = h/λ' cosφ + mv cosα, 0 = h/λ' sinφ - mv sinα",
+    "2": "λ'-λ = h/(mc)(1-cosφ)",
+    "3": "6.24×10^-11 m",
+    "4": "1.55×10^3 eV",
+    "5": "9.7×10^-6（可視光では無視できる→粒子性はX線で顕著）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "電子を非相対論的に扱い、λ'/λ+λ/λ'≈2 と近似して標準のコンプトンの式を導く。これは高校教科書の標準的な導出で妥当だが、(4) で電子の運動エネルギー 1.55 keV（速さは光速の約8%）なので非相対論の扱いは許容範囲。物理的妥当性は人の判断に委ねる"
+   ],
+   "grading_probe": {
+    "tried": 56,
+    "mismatch": 7,
+    "engine_findings": [
+     "E1"
+    ]
+   },
+   "similar": [
+    [
+     0.16,
+     "ATM-DBR-101"
+    ],
+    [
+     0.12,
+     "PHY-PHO-010"
+    ]
+   ]
+  },
+  "MEC-SHM-402": {
+   "tier": 1,
+   "reasons": [
+    "有効数字の指定があり、答えの桁数が1通りに決まらない",
+    "接頭語・組立単位・指数表記の答え",
+    "シミュレーション連携",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "1.79 s",
+    "2": "反応時間などの誤差を1/20にする",
+    "3": "傾き4.0 s²/m → g = 9.9 m/s²",
+    "4": "1倍",
+    "5": "ほぼ変わらない（等時性。厳密にはわずかに長くなる：5°→10°で約0.14%）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "図の測定値の最小二乗の傾きは 4.02 s²/m で、解説の 4.0 と整合",
+    "(5) 5°→10°の周期の差は約0.14%（解説は「0.1%程度」で妥当）"
+   ],
+   "grading_probe": {
+    "tried": 48,
+    "mismatch": 3,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.11,
+     "MEC-FRC-304"
+    ],
+    [
+     0.1,
+     "MEC-FRC-302"
+    ]
+   ]
+  },
+  "ELM-CAP-307": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "E = kQ/r^2、r>b では 0",
+    "2": "V = kQ(1/a - 1/b)",
+    "3": "C = ab/(k(b-a))",
+    "4": "C ≈ ε0 S/d（平行板コンデンサー）",
+    "5": "C∞ = a/k = 4πε0 a（孤立導体球の容量）",
+    "6": "7.1×10^-4 F",
+    "7": "1.4×10^-3 V。容量が大きく電位がほとんど変わらない"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 69,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.19,
+     "ELM-FLD-105"
+    ],
+    [
+     0.12,
+     "ELM-FLD-308"
+    ]
+   ]
+  },
+  "ELM-CAP-308": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式",
+    "シミュレーション連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "ΔV/Δt = -V/(RC)",
+    "2": "RC = 20 s（傾き -0.050/s）",
+    "3": "C = 2.0×10^-4 F",
+    "4": "3.6×10^-3 J",
+    "5": "R∥r_V = 9.09×10^4 Ω → C = 2.2×10^-4 F",
+    "6": "3.6×10^-3 J。R の熱は ∫V²/R dt で、V(t) は同じ測定値なので変わらない",
+    "7": "τ = r_V C = 2.2×10^2 s。r_V ≫ R のとき"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "グラフの t=0 の値 1.79 が ln6.0 と一致・傾き -0.050/s で整合"
+   ],
+   "grading_probe": {
+    "tried": 107,
+    "mismatch": 2,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.12,
+     "ELM-CAP-103"
+    ],
+    [
+     0.11,
+     "ELM-SLF-402"
+    ]
+   ]
+  },
+  "WAV-HRM-215": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "v = 140 m/s、f1 = 100 Hz",
+    "2": "n f1",
+    "3": "300 Hz",
+    "4": "500 Hz（0.28 m = 2L/5）",
+    "5": "150 Hz。押さえると PB が独立な弦になる。触れるだけだと全体の倍振動のうち P が節のものだけが残る",
+    "6": "0.44 kg",
+    "7": "q f1。L/√2 では節になる倍振動がなく、音はすぐ消える（鳴り続ける音がない）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(7) の「L/√2 では鳴り続ける音がない」は理想化した説明として妥当（実際は近い倍振動がわずかに残る）"
+   ],
+   "grading_probe": {
+    "tried": 111,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.16,
+     "WAV-STS-204"
+    ],
+    [
+     0.13,
+     "WAV-STR-101"
+    ]
+   ]
+  },
+  "ELM-CAP-301": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "8.9×10^-10 F",
+    "2": "1.1×10^-7 C",
+    "3": "3.0×10^4 V/m",
+    "4": "6.4×10^-6 J",
+    "5": "V = 2.4×10^2 V、E = 3.0×10^4 V/m",
+    "6": "U1 = 1.3×10^-5 J、W = 6.4×10^-6 J"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(3)(5) E の入力用の答えに単位 V/m がない。「3.0×10^4 V/m」と書くと「単位の誤り」になる"
+    }
+   ],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 132,
+    "mismatch": 5,
+    "engine_findings": [
+     "E1"
+    ]
+   },
+   "similar": [
+    [
+     0.19,
+     "ELM-CAP-001"
+    ],
+    [
+     0.17,
+     "ELM-CAP-104"
+    ]
+   ]
+  },
+  "WAV-STS-204": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "20 m/s",
+    "2": "4.9 N",
+    "3": "1.2×10^-2 kg/m",
+    "4": "0.030 s",
+    "5": "0.40 m",
+    "6": "2倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(3) 入力用の答えに単位 kg/m がない。単位を付けると「単位の誤り」になる"
+    }
+   ],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 98,
+    "mismatch": 1,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.16,
+     "WAV-HRM-215"
+    ],
+    [
+     0.15,
+     "WAV-STR-101"
+    ]
+   ]
+  },
+  "ELM-ACC-203": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "シミュレーション連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "50 Ω",
+    "2": "2.0 A",
+    "3": "遅れている",
+    "4": "0.75",
+    "5": "80 W",
+    "6": "100 V",
+    "7": "3.2×10^2 rad/s（1/√(LC)=316）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 96,
+    "mismatch": 6,
+    "engine_findings": [
+     "E2"
+    ]
+   },
+   "similar": [
+    [
+     0.31,
+     "ELM-ACC-001"
+    ],
+    [
+     0.26,
+     "ELM-ACC-405"
+    ]
+   ]
+  },
+  "ELM-ACC-405": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "I_R=2.0 A, I_L=1.0 A, I_C=2.0 A",
+    "2": "√5 A",
+    "3": "進んでいる、tanφ=1/2",
+    "4": "200 W",
+    "5": "ω0=1/√(LC)=5√2×10^2≈7.1×10^2 rad/s、I=2.0 A",
+    "6": "√2 A≈1.4 A。L と C の電流は大きさが等しく逆位相で打ち消し、L と C の間を往復する"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 142,
+    "mismatch": 20,
+    "engine_findings": [
+     "E1",
+     "E2"
+    ]
+   },
+   "similar": [
+    [
+     0.26,
+     "ELM-ACC-203"
+    ],
+    [
+     0.23,
+     "ELM-ACC-408"
+    ]
+   ]
+  },
+  "ELM-CAP-306": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "0.30 A",
+    "2": "0.10 A",
+    "3": "0.24 A",
+    "4": "3.6×10^-4 C",
+    "5": "0.080 A、向きは同じ（P→Q）",
+    "6": "8.6×10^-4 J（全体 1.296e-3 J の 60/90）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(6) だけ答えが3桁（8.64×10^-4 J）。他の小問は2桁で、問題文に有効数字の指定がない。表記の揃え方の問題（軽微）"
+   ],
+   "grading_probe": {
+    "tried": 98,
+    "mismatch": 4,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.45,
+     "ESY-CAP-001"
+    ],
+    [
+     0.35,
+     "ELM-CAP-002"
+    ]
+   ]
+  },
+  "ELM-FLD-306": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "-200 V",
+    "2": "x=0.20 m、-300 V",
+    "3": "-100 V",
+    "4": "0.10≦x≦0.30 m を往復、最大 1.6×10^-17 J（100 eV）",
+    "5": "4.8×10^-17 J（300 eV）",
+    "6": "3.2×10^-17 J（200 eV）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 120,
+    "mismatch": 3,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.32,
+     "ELM-FLD-103"
+    ],
+    [
+     0.12,
+     "ATM-PHG-101"
+    ]
+   ]
+  },
+  "ESY-PEN-206": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "V/d",
+    "2": "qV/(mgd)",
+    "3": "mg/cosα = √((mg)²+(qV/d)²)",
+    "4": "2π√(L/√(g²+(qV/(md))²))",
+    "5": "1.96×10^-7 C≈2.0×10^-7 C",
+    "6": "糸の延長方向（支点と反対向き）への等加速度直線運動、14 m/s²"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(5) は q=1.96×10^-7 C を 2.0×10^-7 としている。問題文の数値は2桁なので妥当"
+   ],
+   "grading_probe": {
+    "tried": 61,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.17,
+     "ELM-LOR-401"
+    ],
+    [
+     0.15,
+     "MEC-CIR-202"
+    ]
+   ]
+  },
+  "WAV-SNP-205": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "シミュレーション連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "0.20 m、4.0 m",
+    "2": "2.0 m/s",
+    "3": "2.0 s",
+    "4": "1.5 s",
+    "5": "v = 2.0+8.0n m/s",
+    "6": "2.0 m/s（+x）または 6.0 m/s（-x）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 96,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.16,
+     "PHY-WAV-001"
+    ],
+    [
+     0.15,
+     "WAV-BAS-101"
+    ]
+   ]
+  },
+  "ATM-DBR-101": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "λ = h/√(2meV)",
+    "2": "1.0×10^-10 m",
+    "3": "d sinθ = nλ、d = 2.2×10^-10 m（λ=9.99e-11 を使う）",
+    "4": "0.23",
+    "5": "c√(2m/(eV)) 倍",
+    "6": "83 倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(4)(6) の入力用の答え（0.23・83倍）に単位なし：無次元なので妥当"
+   ],
+   "grading_probe": {
+    "tried": 79,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.19,
+     "ATM-XRY-101"
+    ],
+    [
+     0.17,
+     "ATM-EDS-206"
+    ]
+   ]
+  },
+  "ATM-SAI-207": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "n = ISλ/(hc)",
+    "2": "F0 = 2IS/c",
+    "3": "F = 2IS cos²θ/c、帆の法線の向き（帆を押す向き）",
+    "4": "9.3×10^-2 N、1.9×10^-3 m/s²",
+    "5": "σc = 2I/(c g0) = 1.6×10^-3 kg/m²",
+    "6": "sinθ = 1/√3"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(5) σc の入力用の答えに単位 kg/m² がない。単位を付けると「単位の誤り」になる"
+    }
+   ],
+   "unsure": [],
+   "notes": [
+    "(5) σc の入力用の答えに単位 kg/m² が無い（答えの表記にはある）→ 採点の試験で確認"
+   ],
+   "grading_probe": {
+    "tried": 83,
+    "mismatch": 7,
+    "engine_findings": [
+     "E2"
+    ]
+   },
+   "similar": [
+    [
+     0.11,
+     "ATM-LAS-203"
+    ],
+    [
+     0.1,
+     "ATM-PMG-205"
+    ]
+   ]
+  },
+  "ATM-THM-208": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "a = eV/(md)",
+    "2": "y1 = eVl²/(2mdv0²)、tanφ = eVl/(mdv0²)",
+    "3": "Y = eVl(l/2+L)/(mdv0²)",
+    "4": "紙面の裏から表へ（x右・y上の座標で +z）、v0 = V/(Bd)",
+    "5": "e/m = YV/(B²dl(l/2+L))",
+    "6": "v0 = 4.0×10^7 m/s、e/m = 1.8×10^11 C/kg",
+    "7": "加速電圧によらず速さを直接決められる。速さにばらつきがあっても、直進する電子だけが O′ に集まるので速さがそろい、点がはっきりする"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(6) e/m の入力用の答えに単位 C/kg がない。単位を付けると「単位の誤り」になる"
+    }
+   ],
+   "unsure": [],
+   "notes": [
+    "(6) e/m の入力用の答えに単位 C/kg が無い → 採点の試験で確認",
+    "v0=4.0×10^7 m/s は光速の13%。非相対論の扱いの誤差は約1%で、有効数字2桁には影響しない"
+   ],
+   "grading_probe": {
+    "tried": 74,
+    "mismatch": 1,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.15,
+     "ELM-FLD-305"
+    ],
+    [
+     0.15,
+     "ELM-LOR-401"
+    ]
+   ]
+  },
+  "ELM-ACC-204": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "2π√(LC)",
+    "2": "V0√(C/L)",
+    "3": "t1 = (π/3)√(LC) = T/6",
+    "4": "(√3/2)V0√(C/L)",
+    "5": "2π√(2LC)",
+    "6": "V0/√2"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 42,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.17,
+     "ELM-ACC-001"
+    ],
+    [
+     0.12,
+     "ELM-SLF-201"
+    ]
+   ]
+  },
+  "ELM-ACC-205": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "Φ = BS cosωt",
+    "2": "V = NBSω sinωt",
+    "3": "(NBSω)²/(2R)",
+    "4": "τ = N²B²S²ω sin²ωt/R",
+    "5": "πN²B²S²ω/R",
+    "6": "4倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 50,
+    "mismatch": 2,
+    "engine_findings": [
+     "E3"
+    ]
+   },
+   "similar": [
+    [
+     0.12,
+     "ELM-IND-404"
+    ],
+    [
+     0.12,
+     "ELM-IND-201"
+    ]
+   ]
+  },
+  "ELM-ACC-407": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "V0²/(4R)",
+    "2": "V0/2",
+    "3": "V0/(πR)",
+    "4": "ΔV = V0T/(RC)",
+    "5": "4.0×10^-4 F",
+    "6": "√(2ΔV/V0)/(2π)、約0.050（5%）。D には短い時間に平均の約20倍の大きな電流が流れる"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 51,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.14,
+     "ELM-ACC-408"
+    ],
+    [
+     0.14,
+     "PHY-IND-029"
+    ]
+   ]
+  },
+  "ELM-ACC-408": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "I = V/√(R²+(ωL-1/(ωC))²)",
+    "2": "ω0 = 1/√(LC)、P0 = V²/R",
+    "3": "ω2-ω1 = R/L、ω1ω2 = 1/(LC)",
+    "4": "(1/R)√(L/C) 倍 = ω0L/R = ω0/(ω2-ω1)",
+    "5": "32 V",
+    "6": "U = LV²/R²、2πU/W = (1/R)√(L/C)（Q値として (4) と同じ）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(3) は ω1ω2=ω0² の証明も問うが、入力用の答えは ω2-ω1 だけ（証明は自己採点にならず、採点の対象外のまま）"
+   ],
+   "grading_probe": {
+    "tried": 66,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.23,
+     "ELM-ACC-405"
+    ],
+    [
+     0.16,
+     "ELM-ACC-203"
+    ]
+   ]
+  },
+  "ELM-CAP-104": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "2ε0S/d",
+    "2": "ε0SV²/d",
+    "3": "-ε0SV²/(2d)、引き込まれる",
+    "4": "2V/3",
+    "5": "2/3 倍",
+    "6": "-ε0SV²/(6d)"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 50,
+    "mismatch": 6,
+    "engine_findings": [
+     "E2"
+    ]
+   },
+   "similar": [
+    [
+     0.24,
+     "ELM-CAP-001"
+    ],
+    [
+     0.17,
+     "ELM-CAP-301"
+    ]
+   ]
+  },
+  "ELM-DCC-308": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "4.0 A、32 W",
+    "2": "1.6×10^3 J/K",
+    "3": "0.80 W/K",
+    "4": "1.0×10^-2 K/s",
+    "5": "R = 1.0 Ω、65 ℃",
+    "6": "t1 = Ch/k、温度が最終温度に近づく速さの目安（時定数。t1 で差が 1/e）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(3) k・(4) の入力用の答えに単位 W/K・K/s がない。単位を付けると「単位の誤り」になる。k=0.80 が 0.8 と書かれ、2桁の意図が採点に伝わらない"
+    }
+   ],
+   "unsure": [],
+   "notes": [
+    "(3) k=0.80 W/K・(4) 1.0×10^-2 K/s の入力用の答えが 0.8・0.01 で単位なし → 採点の試験で確認。0.8 は1桁の小数なので、0.80 の意図（2桁）が採点に伝わらない"
+   ],
+   "grading_probe": {
+    "tried": 118,
+    "mismatch": 2,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.12,
+     "ELM-SLF-402"
+    ],
+    [
+     0.11,
+     "ELM-CAP-103"
+    ]
+   ]
+  },
+  "ELM-FLD-105": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "内側 -Q、外側 +Q",
+    "2": "kQ/R",
+    "3": "2kQ/R",
+    "4": "Q（球殻から大地へ）",
+    "5": "kQ/R",
+    "6": "-kQ/R"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 49,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.19,
+     "ELM-CAP-307"
+    ],
+    [
+     0.16,
+     "ELM-FLD-102"
+    ]
+   ]
+  },
+  "ELM-FLD-307": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致（(5)(6) は g1=g/cosθ0 を使った同じ式）",
+   "ai_answers": {
+    "1": "qE/(mg)",
+    "2": "√((mg)²+(qE)²) = mg/cosθ0",
+    "3": "2π√(l cosθ0/g)",
+    "4": "2θ0",
+    "5": "√(2gl(1-cosθ0)/cosθ0)",
+    "6": "mg(3-2cosθ0)/cosθ0",
+    "7": "見かけの重力の向きから測った振幅 θ0 が 90° 未満で、見かけの重力に対して水平より上がらない。E > mg/q（θ0>45°）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(1)〜(6) は θ0 と g・qE/m のどちらで書いても同値。入力用の答えは qE・mg で書く形なので、θ0 で書いた答え（mg/cosθ0 など）は文字が違うため採点で正解にならない（別の正しい書き方が通らない例）→ 採点の試験で確認"
+   ],
+   "grading_probe": {
+    "tried": 42,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.17,
+     "MSY-NAL-208"
+    ],
+    [
+     0.16,
+     "MEC-CIR-404"
+    ]
+   ]
+  },
+  "ELM-FLD-308": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "kQ²/(2a)",
+    "2": "QA = aQ/(a+b)、QB = bQ/(a+b)",
+    "3": "kQ/(a+b)",
+    "4": "kQ²b/(2a(a+b))、導線のジュール熱（と電磁波）",
+    "5": "b/a",
+    "6": "3.0×10^4 V",
+    "7": "同じ電位なら半径が小さいほど表面の電場が強い。とがった先端は曲率半径が小さく電場が強くなり放電しやすい"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 59,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.12,
+     "ELM-CAP-307"
+    ],
+    [
+     0.12,
+     "ELM-FLD-303"
+    ]
+   ]
+  },
+  "ELM-IND-204": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "Bav/R、反時計回り",
+    "2": "0",
+    "3": "2B²a³v/R",
+    "4": "v0 - B²a²s/(mR)",
+    "5": "v0 > 2B²a³/(mR)",
+    "6": "v0 - 2B²a³/(mR)"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 39,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.16,
+     "PHY-IND-010"
+    ],
+    [
+     0.15,
+     "ELM-LOR-201"
+    ]
+   ]
+  },
+  "ELM-LOR-202": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "E/B",
+    "2": "R = mE/(qB²)",
+    "3": "2mE/(qB²)",
+    "4": "2E/B、qE·ymax = ½m(2E/B)² で一致",
+    "5": "2πmE/(qB²)",
+    "6": "E/B"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 42,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.2,
+     "ELM-LOR-201"
+    ],
+    [
+     0.16,
+     "PHY-MAG-020"
+    ]
+   ]
+  },
+  "ELM-SLF-403": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "μ0NI/l",
+    "2": "μ0N²S/l·ΔI/Δt、L = μ0N²S/l",
+    "3": "½LI²",
+    "4": "B²/(2μ0)",
+    "5": "1.0×10^-3 H",
+    "6": "2倍。B は同じで磁場のある体積が2倍、エネルギーも2倍なので L も2倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 58,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.2,
+     "ELM-MAG-401"
+    ],
+    [
+     0.13,
+     "ELM-SLF-401"
+    ]
+   ]
+  },
+  "ESY-CYC-101": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式",
+    "シミュレーション連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "πm/(qB)",
+    "2": "qB/(2πm)",
+    "3": "√(2nqV/m)",
+    "4": "(1/B)√(2nmV/q)",
+    "5": "r ∝ √n なので差は小さくなっていく（1/√n に比例して 0 に近づく）",
+    "6": "q²B²R0²/(2m)",
+    "7": "N = qB²R0²/(2mV)、t_tot = N·πm/(qB) = πBR0²/(2V)"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(7) t_tot は N 回の半円の合計として πBR0²/(2V)。最後に取り出すまでの半周の数え方で ±1 回の差があるが、N が大きければ無視できる（問題の「整数になるものとする」の範囲で妥当）"
+   ],
+   "grading_probe": {
+    "tried": 49,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.14,
+     "PHY-MAG-015"
+    ],
+    [
+     0.11,
+     "ESY-SEL-001"
+    ]
+   ]
+  },
+  "ESY-ROD-101": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "Blv cosθ",
+    "2": "B²l²v cosθ/R、水平で斜面に向かう向き（運動を妨げる向き。斜面に沿った成分は上向き）",
+    "3": "g sinθ - B²l²v cos²θ/(mR)",
+    "4": "mgR sinθ/(B²l²cos²θ)",
+    "5": "mg/cosθ",
+    "6": "P = m²g²R sin²θ/(B²l²cos²θ) = mg vf sinθ"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 42,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.32,
+     "ESY-INC-001"
+    ],
+    [
+     0.22,
+     "PHY-IND-003"
+    ]
+   ]
+  },
+  "ESY-ROT-207": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "½Bωa²",
+    "2": "I = Bωa²/(2R)、N = B²ωa⁴/(4R)",
+    "3": "g - B²a⁴v/(4MRb²)",
+    "4": "4MgRb²/(B²a⁴)",
+    "5": "P = 4M²g²Rb²/(B²a⁴) = Mg vf",
+    "6": "I_f = 2Mgb/(Ba²)。R を小さくすると vf も P も R に比例して小さくなる（トルクのつり合いで I_f が決まり、P=I_f²R）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 49,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.21,
+     "ESY-ROD-101"
+    ],
+    [
+     0.2,
+     "ELM-IND-404"
+    ]
+   ]
+  },
+  "MEC-GRV-507": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "√(GM/r)",
+    "2": "-GMm/(2r)",
+    "3": "2πrf",
+    "4": "4πr³f/(GMm)",
+    "5": "2πf r^(3/2)/(m√(GM))",
+    "6": "W_G = 4πrf。らせん状に内側へ進み、道すじが万有引力の向きの成分をもつので万有引力が正の仕事をし、その半分が抵抗で失われ、半分が運動エネルギーの増加になる"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 42,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.18,
+     "MEC-GRV-504"
+    ],
+    [
+     0.12,
+     "MEC-GRV-204"
+    ]
+   ]
+  },
+  "MEC-MOM-408": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "√(2gl)",
+    "2": "v1 = (m-eM)v0/(m+M)、V = (1+e)m v0/(m+M)",
+    "3": "m²(1+e)² l/(μ(m+M)²)",
+    "4": "e = ((m+M)/m)√(μs/l) - 1",
+    "5": "eM > m、H = (eM-m)² l/(m+M)²",
+    "6": "4倍。小球は衝突後に最下点で静止する"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "反発係数の文字 e が採点でネイピア数（2.718…）として読まれる可能性 → 採点の試験で確認"
+   ],
+   "grading_probe": {
+    "tried": 57,
+    "mismatch": 0,
+    "engine_findings": [
+     "E5"
+    ]
+   },
+   "similar": [
+    [
+     0.19,
+     "MSY-NAL-208"
+    ],
+    [
+     0.18,
+     "MEC-CIR-404"
+    ]
+   ]
+  },
+  "MSY-BRD-207": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "mv0/(m+M)",
+    "2": "Mv0/(μg(m+M))",
+    "3": "Mv0²/(2μg(m+M))",
+    "4": "mMv0²/(2(m+M))。完全非弾性衝突と同じく、運動量が保存して最後に同じ速度になるので失われる運動エネルギーが等しい",
+    "5": "V2 = (m-M)m v0/(m+M)²（左向き）",
+    "6": "Mv0²/(2μg(m+M))·(1 + 4m²/(m+M)²)"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 42,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.32,
+     "MEC-MOM-205"
+    ],
+    [
+     0.17,
+     "PHY-RIG-019"
+    ]
+   ]
+  },
+  "THM-FST-207": {
+   "tier": 2,
+   "reasons": [
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "4T0",
+    "2": "4T0",
+    "3": "Q入 = 30nRT0、Q出 = 15nRT0/2",
+    "4": "W = 45nRT0/2、e = 3/4",
+    "5": "1 - r^(-2/5)",
+    "6": "W = (5/2)nR(17T0 - TB - 16T0²/TB)、TB = 4T0 で最大",
+    "7": "e → 15/16（T0 と 16T0 の間のカルノー効率）、W → 0。効率は上がるが1サイクルの仕事が小さくなり、同じ出力に巨大な装置が要る"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(6) は W の式も問うが、入力用の答えは T_B=4T0 だけ"
+   ],
+   "grading_probe": {
+    "tried": 63,
+    "mismatch": 0,
+    "engine_findings": [
+     "E5"
+    ]
+   },
+   "similar": [
+    [
+     0.19,
+     "PHY-THD-002"
+    ],
+    [
+     0.17,
+     "THM-FST-104"
+    ]
+   ]
+  },
+  "WAV-ENC-207": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "(V+u)/λ",
+    "2": "(V-u)/λ",
+    "3": "λ = 10 m、V = 3.0 m/s",
+    "4": "0.30 Hz",
+    "5": "(V - u cosθ)/λ",
+    "6": "60°",
+    "7": "波の進む向きの速度成分が V に等しく、残りの成分は山に沿った向き。θ=0° で 0.30 Hz（山は前からやって来る＝船が追い越す）、θ=180° で 0.90 Hz"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 87,
+    "mismatch": 1,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.07,
+     "PHY-WAV-012"
+    ],
+    [
+     0.07,
+     "WAV-USD-216"
+    ]
+   ]
+  },
+  "WAV-STR-101": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え",
+    "文字が3つ以上・関数を含む式",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "(3/(2L))√(Mg/ρ)",
+    "2": "9M/4",
+    "3": "1.0×10^2 m/s",
+    "4": "1.3×10^2 Hz（125 Hz）",
+    "5": "0.68 m",
+    "6": "0.68 m（振動数はおんさで決まり変わらない）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(4) 答えが整数 125 Hz。データは2桁なので 1.3×10^2 Hz と答えると不正解になる"
+    }
+   ],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 83,
+    "mismatch": 3,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.15,
+     "WAV-STS-204"
+    ],
+    [
+     0.13,
+     "WAV-HRM-215"
+    ]
+   ]
+  },
+  "ATM-PHT-201": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "6.0×10^14 Hz",
+    "2": "4.0×10^-19 J",
+    "3": "2.5 eV",
+    "4": "1.3×10^-27 kg·m/s",
+    "5": "2倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "(3) 3.96/1.6 = 2.475 で、丸めの境目にある（2.5 eV）。途中で丸めた値によって 2.4 と 2.5 に分かれうる"
+   ],
+   "grading_probe": {
+    "tried": 81,
+    "mismatch": 2,
+    "engine_findings": [
+     "E1"
+    ]
+   },
+   "similar": [
+    [
+     0.25,
+     "ATM-LAS-203"
+    ],
+    [
+     0.17,
+     "ATM-RYD-202"
+    ]
+   ]
+  },
+  "ATM-RYD-202": {
+   "tier": 2,
+   "reasons": [
+    "接頭語・組立単位・指数表記の答え"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "6.5×10^-7 m",
+    "2": "4.8×10^-7 m",
+    "3": "3.6×10^-7 m",
+    "4": "1.2×10^-7 m、紫外線",
+    "5": "1.9 eV"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 89,
+    "mismatch": 1,
+    "engine_findings": [
+     "E1"
+    ]
+   },
+   "similar": [
+    [
+     0.17,
+     "ATM-PHT-201"
+    ],
+    [
+     0.11,
+     "ATM-FHZ-205"
+    ]
+   ]
+  },
+  "THM-KIN-201": {
+   "tier": 3,
+   "reasons": [
+    "シミュレーション連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "2倍",
+    "2": "力積 2倍、回数 2倍",
+    "3": "4倍",
+    "4": "1/2倍、当たる回数が減った（力積は同じ）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 75,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.13,
+     "THM-KIN-102"
+    ],
+    [
+     0.1,
+     "THM-KIN-205"
+    ]
+   ]
+  },
+  "WAV-BAS-101": {
+   "tier": 3,
+   "reasons": [
+    "シミュレーション連携",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "0.10 m",
+    "2": "2.0 s",
+    "3": "0.50 Hz",
+    "4": "4.0 m",
+    "5": "負の向き"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 68,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.27,
+     "WAV-BAS-001"
+    ],
+    [
+     0.19,
+     "WAV-LNG-201"
+    ]
+   ]
+  },
+  "WAV-LNG-201": {
+   "tier": 3,
+   "reasons": [
+    "シミュレーション連携",
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "4.0 m",
+    "2": "x = 4.0 m",
+    "3": "x = 2.0 m、6.0 m",
+    "4": "x = 1.0 m、3.0 m",
+    "5": "負の向き",
+    "6": "運ばれない。媒質はその場で振動するだけで、伝わるのは振動の状態（エネルギー）"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 44,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.2,
+     "WAV-BAS-001"
+    ],
+    [
+     0.19,
+     "WAV-BAS-101"
+    ]
+   ]
+  },
+  "ELM-IND-401": {
+   "tier": 4,
+   "reasons": [
+    "誤概念連携",
+    "予測連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "0.80 V",
+    "2": "0.40 A",
+    "3": "0",
+    "4": "0.40 V、逆",
+    "5": "4.0×10^-2 C"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "予測（predict）つき。予測の内容は別に確認（予測・実験の検査は v0.7 のテストで物理モデルと照合済み）"
+   ],
+   "grading_probe": {
+    "tried": 77,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.22,
+     "ELM-IND-201"
+    ],
+    [
+     0.16,
+     "ELM-IND-001"
+    ]
+   ]
+  },
+  "MEC-FRC-306": {
+   "tier": 4,
+   "reasons": [
+    "誤概念連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "N1 = 19.6 N（20 N）、N2 = 49 N",
+    "2": "19.6 N（2.0×10 N）",
+    "3": "4.9 N",
+    "4": "左向き 4.9 N",
+    "5": "9.8 N"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "unsure",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "unsure",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [
+    {
+     "check": "units",
+     "what": "(1)(2) 答えが 19.6 N（3桁）だが、問題のデータ（3.0 kg・0.50・9.8）は2桁。有効数字2桁の 20 N と答えた生徒は採点で「有効数字の誤り」になる。どちらを正とするかは人の判断"
+    }
+   ],
+   "notes": [
+    "B を動かし始める力（19.6 N）より動き続ける力（9.8 N）が小さいことは、静止摩擦と動摩擦の違いとして物理的に整合"
+   ],
+   "grading_probe": {
+    "tried": 102,
+    "mismatch": 6,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.26,
+     "MEC-NEW-308"
+    ],
+    [
+     0.22,
+     "MEC-NEW-104"
+    ]
+   ]
+  },
+  "ELM-ACC-402": {
+   "tier": 4,
+   "reasons": [
+    "誤概念連携",
+    "予測連携"
+   ],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "1000/π Ω（≈3.2×10^2 Ω）",
+    "2": "π/10 A（≈0.31 A）",
+    "3": "通り抜けていない。極板への充電・放電で導線の電荷が行き来する",
+    "4": "π/2 進む",
+    "5": "0",
+    "6": "2倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [
+    "予測（predict）つき"
+   ],
+   "grading_probe": {
+    "tried": 58,
+    "mismatch": 15,
+    "engine_findings": [
+     "E1",
+     "E2"
+    ]
+   },
+   "similar": [
+    [
+     0.24,
+     "ELM-ACC-202"
+    ],
+    [
+     0.22,
+     "ELM-ACC-405"
+    ]
+   ]
+  },
+  "ELM-DCC-301": {
+   "tier": 6,
+   "reasons": [],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "4.4 Ω",
+    "2": "0.50 A",
+    "3": "4倍",
+    "4": "1.1 Ω",
+    "5": "6.8×10^-2 Ω"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 82,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.08,
+     "ELM-DCC-002"
+    ],
+    [
+     0.08,
+     "ELM-DCC-302"
+    ]
+   ]
+  },
+  "MEC-ENE-401": {
+   "tier": 6,
+   "reasons": [],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "4.9×10^2 N",
+    "2": "4.9×10^3 J",
+    "3": "25 s、196 W（2.0×10^2 W）",
+    "4": "245 W（2.5×10^2 W）",
+    "5": "仕事 1倍、仕事率 2倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "issue",
+    "rights": "not_judged"
+   },
+   "issues": [
+    {
+     "check": "tolerance",
+     "what": "(3) 196 W・(4) 245 W が整数の答え。2.0×10^2 W・2.5×10^2 W（答えの表記にも「約 2.0×10^2 W」）と答えると不正解になる"
+    }
+   ],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 114,
+    "mismatch": 7,
+    "engine_findings": [
+     "E1"
+    ]
+   },
+   "similar": [
+    [
+     0.12,
+     "MSY-PLY-202"
+    ],
+    [
+     0.1,
+     "MSY-SPS-101"
+    ]
+   ]
+  },
+  "ELM-ACC-202": {
+   "tier": 6,
+   "reasons": [],
+   "solve": "一致",
+   "ai_answers": {
+    "1": "50 Ω",
+    "2": "0.20 A",
+    "3": "π/2 遅れる",
+    "4": "0",
+    "5": "0.20 A",
+    "6": "(a) 1/2倍、(b) 2倍"
+   },
+   "checks": {
+    "statement": "ok",
+    "figure": "partial",
+    "physics": "ok",
+    "answer": "ok",
+    "units": "ok",
+    "solution": "ok",
+    "clarity": "ok_low_confidence",
+    "level": "ok_low_confidence",
+    "links": "ok_low_confidence",
+    "grading": "ok",
+    "tolerance": "ok",
+    "rights": "not_judged"
+   },
+   "issues": [],
+   "unsure": [],
+   "notes": [],
+   "grading_probe": {
+    "tried": 89,
+    "mismatch": 0,
+    "engine_findings": []
+   },
+   "similar": [
+    [
+     0.24,
+     "ELM-ACC-402"
+    ],
+    [
+     0.21,
+     "ELM-ACC-203"
+    ]
+   ]
+  }
+ },
+ "not_fixed": "問題データ・採点エンジンとも修正していない（人の確認との比較が終わるまで保留）"
+}
