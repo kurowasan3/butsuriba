@@ -1,0 +1,150 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "celestia.experiments/1",
+ "type": "object",
+ "required": [
+  "schema",
+  "experiments"
+ ],
+ "additionalProperties": false,
+ "properties": {
+  "schema": {
+   "const": "celestia.experiments/1"
+  },
+  "experiments": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "sim",
+     "title",
+     "concepts",
+     "prompt",
+     "base",
+     "vary",
+     "measure",
+     "choices",
+     "answer",
+     "expect",
+     "explain"
+    ],
+    "additionalProperties": false,
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^EXP-[A-Z]{3}-\\d{3}$"
+     },
+     "sim": {
+      "type": "string",
+      "pattern": "^[a-z]+\\.[a-z0-9-]+$"
+     },
+     "title": {
+      "type": "string"
+     },
+     "concepts": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      }
+     },
+     "prompt": {
+      "type": "string"
+     },
+     "base": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "number"
+      }
+     },
+     "vary": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": {
+       "type": "array",
+       "minItems": 2,
+       "items": {
+        "type": "number"
+       }
+      }
+     },
+     "measure": {
+      "type": "string"
+     },
+     "choices": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "object",
+       "required": [
+        "id",
+        "tex"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "id": {
+         "type": "string",
+         "pattern": "^[a-z]$"
+        },
+        "tex": {
+         "type": "string"
+        },
+        "misconception": {
+         "type": "string",
+         "pattern": "^MC-[A-Z0-9]+(-[A-Z0-9]+)*$"
+        }
+       }
+      }
+     },
+     "answer": {
+      "type": "string"
+     },
+     "expect": {
+      "type": "object",
+      "required": [
+       "rel"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "rel": {
+        "enum": [
+         "up",
+         "down",
+         "same"
+        ]
+       },
+       "ratio": {
+        "type": "number"
+       },
+       "tol": {
+        "type": "number",
+        "exclusiveMinimum": 0
+       }
+      }
+     },
+     "explain": {
+      "type": "object",
+      "required": [
+       "tex",
+       "laws"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "tex": {
+        "type": "string"
+       },
+       "laws": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

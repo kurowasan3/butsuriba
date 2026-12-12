@@ -29,6 +29,8 @@ def load_knowledge(content=CONTENT):
         'laws': read(c / 'laws.json')['laws'],
         'misconceptions': read(c / 'misconceptions.json')['misconceptions'],
         'simulations': read(c / 'simulations.json')['simulations'],
+        # v0.7：予測 → 実験（シミュレーション画面から選ぶ実験。問題の predict とは別）
+        'experiments': read(c / 'experiments.json')['experiments'] if (c / 'experiments.json').exists() else [],
     }
 
 

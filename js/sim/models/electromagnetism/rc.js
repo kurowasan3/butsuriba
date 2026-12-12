@@ -3,7 +3,7 @@
 //   放電（はじめ電圧 E）：q = CE e^(−t/τ)、I = −(E/R) e^(−t/τ)
 //   充電が終わるまでに電池がした仕事 QE = CE² のうち、半分 ½CE² がコンデンサーに、残り半分が抵抗の熱になる
 // p = { E [V], R [kΩ], C [μF], mode（1：充電、0：放電） }
-export const FILE_VERSION = '0.6.0';
+export const FILE_VERSION = '0.7.0';
 export default {
   id: 'elm.rc',
   integrator: 'analytic',
@@ -20,6 +20,7 @@ export default {
     const heat = 0.5 * C * p.E * p.E * (1 - e * e);
     return { t, q: q * 1e6, I: I * 1e3, Vc: q / C, VR: I * R, U: q * q / (2 * C), heat };
   },
-  measures(p) { const C = p.C * 1e-6; return { tau: this.tau(p), Q: C * p.E * 1e6, Uf: 0.5 * C * p.E * p.E }; },
+  // 十分に時間がたったあと：充電なら Q = CE・½CE²、放電なら 0（v0.7。それまでは放電でも CE を返していた）
+  measures(p) { const C = p.C * 1e-6, on = p.mode >= 0.5; return { tau: this.tau(p), Q: on ? C * p.E * 1e6 : 0, Uf: on ? 0.5 * C * p.E * p.E : 0 }; },
   validity() { return []; },
 };

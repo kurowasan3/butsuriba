@@ -32,6 +32,8 @@ def main():
                        ('concepts', 'concepts.json'), ('laws', 'laws.json'), ('misconceptions', 'misconceptions.json'),
                        ('simulations', 'simulations.json')):
         check(validator(name), read(C / file), file, errs)
+    if (C / 'experiments.json').exists():   # v0.7：予測 → 実験の登録簿
+        check(validator('experiments'), read(C / 'experiments.json'), 'experiments.json', errs)
     pv, fv = validator('problem'), validator('figure')
     dirs = problem_dirs()
     nfig = 0

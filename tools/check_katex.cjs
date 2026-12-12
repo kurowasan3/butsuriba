@@ -21,7 +21,7 @@ for (const f of fs.readdirSync(dir).filter((f) => f.startsWith('f-'))) {
     }
     // 文字列の項目（q・a・s・k）と、図の説明・別解・予測の選択肢などの中の HTML をすべて集める
     const strs = [];
-    const walk = (v, k) => { if (typeof v === 'string') { if (k !== 'in' && k !== 'src' && !/^(role|kind|format|alt|id|answer|prompt|measure|show)$/.test(k)) strs.push([k, v]); } else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) walk(vv, `${k}.${kk}`.replace(/^\./, '').split('.').pop()); };
+    const walk = (v, k) => { if (typeof v === 'string') { if (k !== 'in' && k !== 'src' && !/^(role|kind|format|alt|id|answer|measure|show|sim)$/.test(k)) strs.push([k, v]); } else if (v && typeof v === 'object') for (const [kk, vv] of Object.entries(v)) walk(vv, `${k}.${kk}`.replace(/^\./, '').split('.').pop()); };
     walk({ ...b, ch: undefined }, '');   // ch は上で確かめた
     for (const [k, html] of strs) {
       // 表示数式 \[...\] と 行内 $...$ を取り出す（\text{} の中の $ を考慮）
@@ -55,6 +55,20 @@ for (const f of fs.readdirSync(dir).filter((f) => f.startsWith('f-'))) {
 const kp = path.join(dir, 'knowledge.json');
 if (fs.existsSync(kp)) {
   const K = JSON.parse(fs.readFileSync(kp, 'utf8'));
+  // v0.7：予測 → 実験の登録（問い・選択肢・説明）
+  for (const x of K.experiments || []) {
+    const parts = [['問い', x.html], ...x.choices.map(c => [`選択肢${c.id}`, c.html]), ['説明', x.explain.html]];
+    for (const [k, html] of parts) {
+      const segs = [];
+      let s2 = String(html).replace(/\\\[([\s\S]*?)\\\]/g, (_, m) => { segs.push([m, true]); return ' '; });
+      s2.replace(/\$([^$]+)\$/g, (_, m) => { segs.push([m, false]); return ' '; });
+      for (const [m, disp] of segs) {
+        total++;
+        try { katex.renderToString(unesc(m), { throwOnError: true, displayMode: disp, strict: false }); }
+        catch (e) { bad.push([`exp:${x.id}`, k, e.message.replace(/^KaTeX parse error: /, '').slice(0, 120), unesc(m).slice(0, 100)]); }
+      }
+    }
+  }
   for (const l of K.laws) {
     const parts = [['式', l.html], ['条件', l.condHtml || ''], ['根拠', l.basisHtml || ''], ...(l.steps || []).map((x, i) => [`導出${i + 1}`, x])];
     for (const [k, html] of parts) {

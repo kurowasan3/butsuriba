@@ -324,9 +324,20 @@ def check_problem(d, p, K, R, ids_seen):
         if ex:
             sim = check_sim_ref(ex['sim'], {}, [], K, R, f'{where} 予測')
             if sim:
-                for k in ex.get('vary', {}):
+                for k, vals in ex.get('vary', {}).items():
                     if k not in sim['params']:
                         R.err(where, f'予測の実験で変える {k} がシミュレーション {sim["id"]} のパラメータにありません')
+                    else:
+                        check_values_in_range(sim, k, vals, R, f'{where} 予測の実験')
+                for k, v in ex.get('base', {}).items():
+                    if k not in sim['params']:
+                        R.err(where, f'予測の実験の base の {k} がシミュレーション {sim["id"]} のパラメータにありません')
+                    else:
+                        check_values_in_range(sim, k, [v], R, f'{where} 予測の実験の base')
+                if ex.get('expect'):
+                    vals = list(ex.get('vary', {}).values())
+                    if not vals or len(vals[0]) < 2 or ex.get('measure') not in (sim.get('measures') or {}):
+                        R.err(where, '予測の実験に expect があるのに、比べられない（変える値が2つ以上・measures にある量を測る、のどちらかが欠けている）')
                 if ex.get('measure') and ex['measure'] not in (sim.get('measures') or {}) and ex['measure'] not in sim['observables']:
                     R.err(where, f'予測の実験で測る {ex["measure"]} を {sim["id"]} は測れません')
         for x in pr.get('explain', {}).get('laws', []):
@@ -343,6 +354,64 @@ def check_problem(d, p, K, R, ids_seen):
     q = p['quality']
     if q['status'] == 'published' and any(f.get('format') in ('png', 'webp') for f in p['figures']) and not q['checks'].get('human'):
         R.warn(where, '写真・画像の図は人の確認（checks.human）を付けてから公開してください')
+
+
+def check_values_in_range(sim, k, vals, R, where):
+    """実験の条件の値が、シミュレーションの範囲と刻みに収まっているか（外れると画面で丸められ、黙って別の実験になる）"""
+    prm = sim['params'][k]
+    for v in vals:
+        if ('min' in prm and v < prm['min'] - 1e-12) or ('max' in prm and v > prm['max'] + 1e-12):
+            R.err(where, f'{k}={v} がシミュレーション {sim["id"]} の範囲 [{prm.get("min")}, {prm.get("max")}] の外です（丸められて別の条件になる）')
+        elif prm.get('step'):
+            q = (v - prm.get('min', 0)) / prm['step']
+            if abs(q - round(q)) > 1e-6:
+                R.err(where, f'{k}={v} がシミュレーション {sim["id"]} の刻み {prm["step"]} に合いません（丸められて別の条件になる）')
+
+
+def check_experiments(K, R):
+    """予測 → 実験の登録（content/experiments.json）：シミュレーション・条件・測る量・選択肢・誤概念・法則・概念"""
+    sims = {s['id']: s for s in K['simulations']}
+    laws = {x['id'] for x in K['laws']}
+    concepts = {c['id'] for c in K['concepts']}
+    mcs = {m['id'] for m in K['misconceptions']}
+    seen = set()
+    for x in K.get('experiments', []):
+        where = f'experiments.json {x["id"]}'
+        if x['id'] in seen:
+            R.err('experiments.json', f'ID {x["id"]} が重複しています')
+        seen.add(x['id'])
+        sim = sims.get(x['sim'])
+        if not sim:
+            R.err(where, f'シミュレーション {x["sim"]} が simulations.json にありません')
+            continue
+        for k, v in x['base'].items():
+            if k not in sim['params']:
+                R.err(where, f'base の {k} は {sim["id"]} のパラメータにありません')
+            else:
+                check_values_in_range(sim, k, [v], R, where + ' base')
+        for k, vals in x['vary'].items():
+            if k not in sim['params']:
+                R.err(where, f'vary の {k} は {sim["id"]} のパラメータにありません')
+            else:
+                check_values_in_range(sim, k, vals, R, where + ' vary')
+        if x['measure'] not in (sim.get('measures') or {}):
+            R.err(where, f'測る量 {x["measure"]} は {sim["id"]} の measures にありません')
+        ids = [c['id'] for c in x['choices']]
+        if len(set(ids)) != len(ids):
+            R.err(where, '選択肢の id が重複しています')
+        if x['answer'] not in ids:
+            R.err(where, f'正解 {x["answer"]} が選択肢にありません')
+        for c in x['choices']:
+            if c.get('misconception') and c['misconception'] not in mcs:
+                R.err(where, f'誤概念 {c["misconception"]} が misconceptions.json にありません')
+            if c.get('misconception') and c['id'] == x['answer']:
+                R.err(where, f'正解の選択肢 {c["id"]} に誤概念が付いています')
+        for l in x['explain']['laws']:
+            if l not in laws:
+                R.err(where, f'法則 {l} が laws.json にありません')
+        for c in x['concepts']:
+            if c not in concepts:
+                R.err(where, f'概念 {c} が concepts.json にありません')
 
 
 def check_sim_ref(sid, preset, locked, K, R, where):
@@ -405,6 +474,9 @@ def check_knowledge(K, problem_ids, R):
             if c not in concepts:
                 R.err('laws.json', f'{x["id"]} の概念 {c} が concepts.json にありません')
     for m in K['misconceptions']:
+        for x in m.get('laws', []):
+            if x not in laws:
+                R.err('misconceptions.json', f'{m["id"]} の法則 {x} が laws.json にありません')
         for c in m['concepts']:
             if c not in concepts:
                 R.err('misconceptions.json', f'{m["id"]} の概念 {c} がありません')
@@ -434,6 +506,7 @@ def main():
     for d, p in probs:
         check_problem(d, p, K, R, ids_seen)
     check_knowledge(K, set(ids_seen), R)
+    check_experiments(K, R)
     ids = sorted(ids_seen)
     if '--write-golden' in sys.argv:
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)

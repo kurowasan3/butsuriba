@@ -49,12 +49,14 @@ sys.exit(0 if ok else 1)`]],
   ['シミュレーションの物理モデル（解析解・保存則・登録簿・依存の向き）', 'node', ['tests/sim.test.mjs']],
   // v0.6：Lemma v0.28 の学習記録の保全・推薦を引き継いだもの
   ['今日の演習の推薦（架空の学習者・境界条件）', 'node', ['tests/recommend.test.mjs']],
+  ['予測 → 実験：登録した実験と問題の予測を物理モデルで走らせ、正解と計算結果が一致する（v0.7）', 'node', ['tests/experiments.test.mjs']],
+  ['予測・誤概念の記録の規則（確かめ直し・前提・端末どうしの合わせ方・サーバーの書き込み制限）', 'node', ['tests/predict.test.mjs']],
   ['学習記録の保存・点検・バックアップ・移行（store.js。v0.5 の記録の移行を含む）', 'node', ['tests/store.test.mjs']],
   ['学習記録の保全の境界条件（新しい schema・バックアップ形式・保存先の障害・複数タブ・移行の再試行）', 'node', ['tests/store_edge.test.mjs']],
   ['学習記録の点検ツール（v0.5 の実際の形の記録にエラーが無い）', 'node', ['tools/audit_state.mjs', 'tests/fixtures/state-v0.5.json']],
   ['サーバー側の書き込み制限（supabase/guard.sql を PostgreSQL＝PGlite で。Lemma と共通のプロジェクトでも Lemma 側を変えない）', 'node', ['tests/server_guard.test.mjs']],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['予測 → 実験 → 比較 → 考え方のくせ → 確かめ直し（スマートフォンの幅で通し操作）', 'node', ['tests/e2e_predict.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {

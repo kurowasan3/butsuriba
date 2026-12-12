@@ -1,0 +1,770 @@
+{
+ "schema": "celestia.experiments/1",
+ "experiments": [
+  {
+   "id": "EXP-SHM-001",
+   "sim": "mech.spring",
+   "title": "ばね振り子の振幅と周期",
+   "concepts": [
+    "simple-harmonic-motion"
+   ],
+   "prompt": "ばね振り子の振幅を $0.1\\ \\mathrm m$ から $0.3\\ \\mathrm m$ に大きくすると，周期はどうなると思う？",
+   "base": {
+    "m": 1,
+    "k": 10
+   },
+   "vary": {
+    "A": [
+     0.1,
+     0.3
+    ]
+   },
+   "measure": "period",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "長くなる（往復する距離が長くなるので）",
+     "misconception": "MC-SHM-PERIOD-AMPLITUDE"
+    },
+    {
+     "id": "b",
+     "tex": "短くなる"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない"
+    }
+   ],
+   "answer": "c",
+   "expect": {
+    "rel": "same"
+   },
+   "explain": {
+    "tex": "復元力が変位に比例する単振動では，周期 $T=2\\pi\\sqrt{m/k}$ に振幅は入らない．振幅を3倍にすると往復の距離は3倍になるが，最大の速さも3倍になるので，かかる時間は同じ．",
+    "laws": [
+     "shm-period"
+    ]
+   }
+  },
+  {
+   "id": "EXP-PEN-001",
+   "sim": "mech.pendulum",
+   "title": "振り子の長さと周期",
+   "concepts": [
+    "simple-pendulum"
+   ],
+   "prompt": "振れ角 $10^\\circ$ の振り子で，糸の長さを $0.5\\ \\mathrm m$ から $2.0\\ \\mathrm m$（4倍）にすると，周期は何倍になると思う？",
+   "base": {
+    "theta0": 10,
+    "g": 9.8
+   },
+   "vary": {
+    "l": [
+     0.5,
+     2.0
+    ]
+   },
+   "measure": "period",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "$\\sqrt2$ 倍"
+    },
+    {
+     "id": "b",
+     "tex": "$2$ 倍"
+    },
+    {
+     "id": "c",
+     "tex": "$4$ 倍"
+    },
+    {
+     "id": "d",
+     "tex": "変わらない"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "up",
+    "ratio": 2,
+    "tol": 0.01
+   },
+   "explain": {
+    "tex": "振れ角が小さいとき $T=2\\pi\\sqrt{l/g}$．長さを4倍にすると周期は $\\sqrt4=2$ 倍．長さに比例するのではなく，長さの平方根に比例する．",
+    "laws": [
+     "pendulum-period"
+    ]
+   }
+  },
+  {
+   "id": "EXP-PRJ-001",
+   "sim": "mech.projectile",
+   "title": "投射角と到達距離",
+   "concepts": [
+    "projectile-motion"
+   ],
+   "prompt": "同じ速さ $15\\ \\mathrm{m/s}$ で地面から投げるとき，投射角 $30^\\circ$ と $60^\\circ$ では，どちらが遠くまで届くと思う？",
+   "base": {
+    "v0": 15,
+    "h0": 0,
+    "g": 9.8
+   },
+   "vary": {
+    "theta": [
+     30,
+     60
+    ]
+   },
+   "measure": "range",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "$60^\\circ$ の方が遠い（高く上がるぶん長く飛ぶので）"
+    },
+    {
+     "id": "b",
+     "tex": "$30^\\circ$ の方が遠い（水平方向に速いので）"
+    },
+    {
+     "id": "c",
+     "tex": "同じ距離"
+    }
+   ],
+   "answer": "c",
+   "expect": {
+    "rel": "same"
+   },
+   "explain": {
+    "tex": "到達距離は $\\dfrac{v_0^{\\,2}\\sin2\\theta}{g}$．$\\sin60^\\circ=\\sin120^\\circ$ なので同じ．$60^\\circ$ は長く飛ぶが水平方向の速さが小さく，$30^\\circ$ はその逆で，ちょうど打ち消し合う（$\\theta$ と $90^\\circ-\\theta$ は同じ距離）．",
+    "laws": [
+     "uniform-acceleration-eq"
+    ]
+   }
+  },
+  {
+   "id": "EXP-INC-001",
+   "sim": "mech.incline",
+   "title": "斜面をすべる物体の質量と加速度",
+   "concepts": [
+    "equation-of-motion",
+    "normal-force"
+   ],
+   "prompt": "傾き $30^\\circ$ のあらい斜面（動摩擦係数 $0.2$）をすべり下りる物体の質量を $1\\ \\mathrm{kg}$ から $4\\ \\mathrm{kg}$ にすると，加速度の大きさはどうなると思う？",
+   "base": {
+    "theta": 30,
+    "mu": 0.3,
+    "muk": 0.2,
+    "g": 9.8
+   },
+   "vary": {
+    "m": [
+     1,
+     4
+    ]
+   },
+   "measure": "a",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "大きくなる（重いほど速くすべる）"
+    },
+    {
+     "id": "b",
+     "tex": "小さくなる（摩擦力が大きくなるので）"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない"
+    }
+   ],
+   "answer": "c",
+   "expect": {
+    "rel": "same"
+   },
+   "explain": {
+    "tex": "運動方程式 $ma=mg\\sin\\theta-\\mu\\prime mg\\cos\\theta$ の両辺に $m$ があるので $a=g(\\sin\\theta-\\mu\\prime\\cos\\theta)$．重くすると下向きの力も摩擦力も同じ割合で大きくなり，加速度は変わらない．",
+    "laws": [
+     "newton-2nd",
+     "friction-law"
+    ]
+   }
+  },
+  {
+   "id": "EXP-COL-001",
+   "sim": "mech.collision",
+   "title": "はね返り係数と運動エネルギー",
+   "concepts": [
+    "restitution",
+    "momentum-conservation"
+   ],
+   "prompt": "速さ $2\\ \\mathrm{m/s}$ の台車が静止した同じ質量の台車に衝突する．はね返り係数を $1$ から $0.5$ にすると，衝突による運動エネルギーの変化（後 − 前）はどうなると思う？",
+   "base": {
+    "m1": 1,
+    "m2": 1,
+    "v1": 2,
+    "v2": 0
+   },
+   "vary": {
+    "e": [
+     1,
+     0.5
+    ]
+   },
+   "measure": "dK",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "どちらも $0$（運動エネルギーはいつも保存する）",
+     "misconception": "MC-KE-ALWAYS-CONSERVED"
+    },
+    {
+     "id": "b",
+     "tex": "負になる（運動エネルギーが減る）"
+    },
+    {
+     "id": "c",
+     "tex": "正になる（運動エネルギーが増える）"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "down"
+   },
+   "explain": {
+    "tex": "衝突で保存するのは運動量．運動エネルギーが保存するのは $e=1$（弾性衝突）のときだけで，$e<1$ では失われる．失われる量は $\\dfrac12\\cdot\\dfrac{m_1m_2}{m_1+m_2}(1-e^2)v^2$（ここでは $0.75\\ \\mathrm J$）で，熱や音・変形になる．",
+    "laws": [
+     "momentum-conservation",
+     "restitution"
+    ]
+   }
+  },
+  {
+   "id": "EXP-STW-001",
+   "sim": "wave.standing",
+   "title": "弦の定常波の腹の数と振動数",
+   "concepts": [
+    "string-resonance"
+   ],
+   "prompt": "両端を固定した弦（長さ・波の速さは同じ）で，腹が1個の定常波から腹が3個の定常波にすると，振動数は何倍になると思う？",
+   "base": {
+    "L": 1,
+    "v": 10
+   },
+   "vary": {
+    "n": [
+     1,
+     3
+    ]
+   },
+   "measure": "f",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "$3$ 倍"
+    },
+    {
+     "id": "b",
+     "tex": "$9$ 倍"
+    },
+    {
+     "id": "c",
+     "tex": "$\\sqrt3$ 倍"
+    },
+    {
+     "id": "d",
+     "tex": "変わらない（弦が同じなので）"
+    }
+   ],
+   "answer": "a",
+   "expect": {
+    "rel": "up",
+    "ratio": 3,
+    "tol": 1e-06
+   },
+   "explain": {
+    "tex": "腹が $n$ 個のとき波長は $\\lambda=\\dfrac{2L}{n}$．波の速さ $v$ は弦（張力と線密度）で決まり変わらないので，$f=\\dfrac{v}{\\lambda}=\\dfrac{nv}{2L}$ は $n$ に比例して3倍．",
+    "laws": [
+     "string-modes"
+    ]
+   }
+  },
+  {
+   "id": "EXP-DOP-001",
+   "sim": "wave.doppler",
+   "title": "近づく音源の音の高さ",
+   "concepts": [
+    "doppler"
+   ],
+   "prompt": "振動数 $f$ の音源が，止まっている人に向かって一定の速さ $40\\ \\mathrm{m/s}$ で近づいてくる．音源が止まっているときと比べて，聞こえる音の高さはどうなると思う？",
+   "base": {
+    "f": 2,
+    "vo": 0,
+    "V": 340
+   },
+   "vary": {
+    "vs": [
+     0,
+     40
+    ]
+   },
+   "measure": "fo",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "一定の高い音になる"
+    },
+    {
+     "id": "b",
+     "tex": "近づくにつれて，だんだん高くなっていく",
+     "misconception": "MC-DOPPLER-DISTANCE"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない（音速は変わらないので）"
+    },
+    {
+     "id": "d",
+     "tex": "低くなる"
+    }
+   ],
+   "answer": "a",
+   "expect": {
+    "rel": "up",
+    "ratio": 1.1333,
+    "tol": 0.001
+   },
+   "explain": {
+    "tex": "音源が近づくと前方の波長が $\\dfrac{V-v_s}{f}$ に縮み，聞こえる振動数は $f\\prime=\\dfrac{V}{V-v_s}f$（ここでは約 $1.13$ 倍）．この値は速度で決まり，距離にはよらない．一定の速さで近づく間はずっと同じ高さで，通り過ぎた瞬間に低い音に変わる．",
+    "laws": [
+     "doppler"
+    ]
+   }
+  },
+  {
+   "id": "EXP-REF-001",
+   "sim": "optics.refraction",
+   "title": "屈折率と屈折角",
+   "concepts": [
+    "refraction-light"
+   ],
+   "prompt": "空気から入射角 $45^\\circ$ で光を当てる．入る物質を水（屈折率 $1.33$）からガラス（屈折率 $1.50$）に変えると，屈折角はどうなると思う？",
+   "base": {
+    "n1": 1.0,
+    "theta1": 45
+   },
+   "vary": {
+    "n2": [
+     1.33,
+     1.5
+    ]
+   },
+   "measure": "th2",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "大きくなる"
+    },
+    {
+     "id": "b",
+     "tex": "小さくなる（より法線の側に曲がる）"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない（入射角が同じなので）"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "down"
+   },
+   "explain": {
+    "tex": "屈折の法則 $n_1\\sin\\theta_1=n_2\\sin\\theta_2$ より $\\sin\\theta_2=\\dfrac{n_1\\sin\\theta_1}{n_2}$．$n_2$ が大きいほど $\\theta_2$ は小さく，光は法線の側へ強く曲がる（光が遅くなる度合いが大きい）．",
+    "laws": [
+     "refraction-law"
+    ]
+   }
+  },
+  {
+   "id": "EXP-YNG-001",
+   "sim": "optics.double-slit",
+   "title": "光の波長と干渉縞の間隔",
+   "concepts": [
+    "light-interference"
+   ],
+   "prompt": "ヤングの実験で，光を青（$450\\ \\mathrm{nm}$）から赤（$650\\ \\mathrm{nm}$）に変えると，明線の間隔はどうなると思う？",
+   "base": {
+    "d": 0.5,
+    "L": 1
+   },
+   "vary": {
+    "lambda": [
+     450,
+     650
+    ]
+   },
+   "measure": "dx",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "広くなる"
+    },
+    {
+     "id": "b",
+     "tex": "狭くなる"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない（スリットが同じなので）"
+    }
+   ],
+   "answer": "a",
+   "expect": {
+    "rel": "up",
+    "ratio": 1.4444,
+    "tol": 0.001
+   },
+   "explain": {
+    "tex": "明線の間隔は $\\Delta x=\\dfrac{L\\lambda}{d}$．波長に比例するので，$650/450\\fallingdotseq1.44$ 倍に広がる．波長が長いほど，経路差が1波長ずれるのに必要な位置のずれが大きい．",
+    "laws": [
+     "young-fringe"
+    ]
+   }
+  },
+  {
+   "id": "EXP-RCC-001",
+   "sim": "elm.rc",
+   "title": "抵抗とコンデンサーにたまる電気量",
+   "concepts": [
+    "capacitor"
+   ],
+   "prompt": "電池・抵抗・コンデンサーをつないで充電する．抵抗を $10\\ \\mathrm{k\\Omega}$ から $20\\ \\mathrm{k\\Omega}$ にすると，十分に時間がたった後にコンデンサーにたまる電気量はどうなると思う？",
+   "base": {
+    "E": 6,
+    "C": 100,
+    "mode": 1
+   },
+   "vary": {
+    "R": [
+     10,
+     20
+    ]
+   },
+   "measure": "Q",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "小さくなる（抵抗で電流が減るので）"
+    },
+    {
+     "id": "b",
+     "tex": "変わらない"
+    },
+    {
+     "id": "c",
+     "tex": "大きくなる"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "same"
+   },
+   "explain": {
+    "tex": "十分に時間がたつと電流は $0$ になり，抵抗の電圧も $0$．コンデンサーの電圧は電池の起電力 $E$ に等しく，$Q=CE$ は抵抗によらない．抵抗が変えるのは充電の速さ（時定数 $RC$）だけ．",
+    "laws": [
+     "capacitance"
+    ]
+   }
+  },
+  {
+   "id": "EXP-LOR-001",
+   "sim": "elm.lorentz",
+   "title": "磁場中の荷電粒子の速さと周期",
+   "concepts": [
+    "lorentz-force"
+   ],
+   "prompt": "一様な磁場の中で円運動するイオンを，速さだけ2倍にして入射させる．1周にかかる時間（周期）はどうなると思う？",
+   "base": {
+    "A": 1,
+    "Z": 1,
+    "B": 0.2
+   },
+   "vary": {
+    "v": [
+     5,
+     10
+    ]
+   },
+   "measure": "T",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "長くなる（大きな円を回るので）"
+    },
+    {
+     "id": "b",
+     "tex": "短くなる（速いので）"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない"
+    }
+   ],
+   "answer": "c",
+   "expect": {
+    "rel": "same"
+   },
+   "explain": {
+    "tex": "半径は $r=\\dfrac{mv}{qB}$ で速さに比例して大きくなるが，周期 $T=\\dfrac{2\\pi r}{v}=\\dfrac{2\\pi m}{qB}$ には速さが入らない．円周が長くなるのと同じ割合で速くなる（サイクロトロンが一定の周期で加速できる理由）．",
+    "laws": [
+     "cyclotron-motion",
+     "lorentz-force"
+    ]
+   }
+  },
+  {
+   "id": "EXP-IND-001",
+   "sim": "elm.induction",
+   "title": "磁場の強さと導体棒の終端速度",
+   "concepts": [
+    "electromagnetic-induction"
+   ],
+   "prompt": "一定の力で引かれてレールの上を動く導体棒は，やがて一定の速さ（終端速度）になる．磁場を2倍にすると，終端速度は何倍になると思う？",
+   "base": {
+    "F": 1,
+    "v0": 0,
+    "l": 0.5,
+    "R": 2,
+    "m": 0.2
+   },
+   "vary": {
+    "B": [
+     0.5,
+     1.0
+    ]
+   },
+   "measure": "vt",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "$\\dfrac12$ 倍"
+    },
+    {
+     "id": "b",
+     "tex": "$\\dfrac14$ 倍"
+    },
+    {
+     "id": "c",
+     "tex": "$2$ 倍"
+    },
+    {
+     "id": "d",
+     "tex": "変わらない"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "down",
+    "ratio": 0.25,
+    "tol": 1e-06
+   },
+   "explain": {
+    "tex": "速さ $v$ の棒の起電力は $vBl$，電流は $\\dfrac{vBl}{R}$，棒が受ける力は $\\dfrac{vB^2l^2}{R}$．これが引く力 $F$ とつり合う速さが $v_t=\\dfrac{FR}{B^2l^2}$．起電力と力の両方に $B$ が入るので $B^2$ に反比例し，$\\dfrac14$ 倍．",
+    "laws": [
+     "motional-emf",
+     "lorentz-force"
+    ]
+   }
+  },
+  {
+   "id": "EXP-ADI-001",
+   "sim": "thermo.pv",
+   "title": "断熱膨張と温度",
+   "concepts": [
+    "first-law"
+   ],
+   "prompt": "理想気体を断熱容器の中でゆっくり膨張させ，体積を2倍にする．気体の温度はどうなると思う？",
+   "base": {
+    "proc": 3
+   },
+   "vary": {
+    "ratio": [
+     1,
+     2
+    ]
+   },
+   "measure": "T2",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "変わらない（熱の出入りがないので）",
+     "misconception": "MC-ADIABATIC-TEMP"
+    },
+    {
+     "id": "b",
+     "tex": "下がる"
+    },
+    {
+     "id": "c",
+     "tex": "上がる"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "down"
+   },
+   "explain": {
+    "tex": "熱力学第一法則 $Q=\\Delta U+W$ で $Q=0$ なので $\\Delta U=-W$．膨張すると気体は外に仕事をする（$W>0$）ので内部エネルギーが減り，温度が下がる（単原子分子なら $TV^{2/3}$ が一定で約 $0.63$ 倍）．熱の出入りがないことと，温度が変わらないことは別．",
+    "laws": [
+     "first-law",
+     "adiabatic"
+    ]
+   }
+  },
+  {
+   "id": "EXP-KIN-001",
+   "sim": "thermo.molecules",
+   "title": "温度と分子の速さ",
+   "concepts": [
+    "kinetic-theory"
+   ],
+   "prompt": "気体の絶対温度を $250\\ \\mathrm K$ から $1000\\ \\mathrm K$（4倍）にすると，分子の2乗平均速度は何倍になると思う？",
+   "base": {
+    "N": 100,
+    "L": 5
+   },
+   "vary": {
+    "T": [
+     250,
+     1000
+    ]
+   },
+   "measure": "vrms",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "$4$ 倍"
+    },
+    {
+     "id": "b",
+     "tex": "$2$ 倍"
+    },
+    {
+     "id": "c",
+     "tex": "$16$ 倍"
+    },
+    {
+     "id": "d",
+     "tex": "変わらない"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "up",
+    "ratio": 2,
+    "tol": 1e-06
+   },
+   "explain": {
+    "tex": "分子の運動エネルギーの平均は $\\dfrac12m\\overline{v^2}=\\dfrac32kT$ で温度に比例する．速さはその平方根なので $\\sqrt{\\overline{v^2}}=\\sqrt{\\dfrac{3kT}{m}}$ は $\\sqrt4=2$ 倍．",
+    "laws": [
+     "kinetic-temperature"
+    ]
+   }
+  },
+  {
+   "id": "EXP-PHO-001",
+   "sim": "atom.photoelectric",
+   "title": "光の振動数と阻止電圧",
+   "concepts": [
+    "photon"
+   ],
+   "prompt": "仕事関数 $2.0\\ \\mathrm{eV}$ の金属に当てる光の振動数を $8\\times10^{14}\\ \\mathrm{Hz}$ から $12\\times10^{14}\\ \\mathrm{Hz}$（1.5倍）にすると，阻止電圧はどうなると思う？",
+   "base": {
+    "W": 2.0,
+    "I": 0.6,
+    "V": 0
+   },
+   "vary": {
+    "f": [
+     8,
+     12
+    ]
+   },
+   "measure": "V0",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "ちょうど $1.5$ 倍になる（振動数に比例する）"
+    },
+    {
+     "id": "b",
+     "tex": "$1.5$ 倍より大きくなる"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない（光の強さが同じなので）",
+     "misconception": "MC-PHOTO-INTENSITY"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "up",
+    "ratio": 2.2638,
+    "tol": 0.01
+   },
+   "explain": {
+    "tex": "$eV_0=h\\nu-W$ なので，阻止電圧は振動数の1次関数だが比例ではない（仕事関数のぶんだけ縦軸の切片がある）．$h\\nu$ が $3.3\\ \\mathrm{eV}$ から $5.0\\ \\mathrm{eV}$ になると，$eV_0$ は $1.3\\ \\mathrm{eV}$ から $3.0\\ \\mathrm{eV}$ になり，約 $2.3$ 倍．",
+    "laws": [
+     "photoelectric-equation",
+     "photon-energy"
+    ]
+   }
+  },
+  {
+   "id": "EXP-GRV-001",
+   "sim": "mech.gravitation",
+   "title": "軌道の半径と人工衛星の速さ",
+   "concepts": [
+    "universal-gravitation",
+    "circular-motion"
+   ],
+   "prompt": "地球のまわりを等速円運動する人工衛星の軌道半径を2倍にすると，速さはどうなると思う？",
+   "base": {
+    "vratio": 1
+   },
+   "vary": {
+    "r0": [
+     2,
+     4
+    ]
+   },
+   "measure": "vcirc",
+   "choices": [
+    {
+     "id": "a",
+     "tex": "速くなる（大きな円を同じ時間で回るので）"
+    },
+    {
+     "id": "b",
+     "tex": "遅くなる"
+    },
+    {
+     "id": "c",
+     "tex": "変わらない"
+    }
+   ],
+   "answer": "b",
+   "expect": {
+    "rel": "down",
+    "ratio": 0.70711,
+    "tol": 0.001
+   },
+   "explain": {
+    "tex": "万有引力が向心力になる：$\\dfrac{mv^2}{r}=\\dfrac{GMm}{r^2}$ より $v=\\sqrt{\\dfrac{GM}{r}}$．半径を2倍にすると速さは $\\dfrac1{\\sqrt2}$ 倍．周期は $T\\propto r^{3/2}$ で長くなる（ケプラーの第3法則）．",
+    "laws": [
+     "universal-gravitation",
+     "kepler-3rd"
+    ]
+   }
+  }
+ ]
+}

@@ -31,7 +31,7 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 | `solutions` | ○ | `{id: "main"|"alt1"|"note", kind, blocks}`。別解・補足を足せる |
 | `idea` | | 核となる考え方 `{tex}` |
 | `simulation` | | `{id, preset, locked, show}`。`show` は `before`／`after-attempt`／`solution` |
-| `predict` | | 予測 → 実験 → 説明 `{prompt, choices[{id, tex, misconception?}], answer, experiment{sim, vary, measure}, explain{laws, tex}}` |
+| `predict` | | 予測 → 実験 → 説明 `{prompt, choices[{id, tex, misconception?}], answer, experiment{sim, vary, measure, expect?}, explain{laws, tex}}`。`expect`（`{rel: up|down|same, ratio?, tol?}`）を書くと、テストが物理モデルで実験を走らせて正解と計算結果が一致するかを確かめる（v0.7） |
 | `choices` | | 選択問題の選択肢。誤答の選択肢に `misconception` を付けると、選んだときに誤概念として記録できる（Phase 5） |
 | `concepts` `laws` `misconceptions` | ○ | 概念・法則・誤概念の ID（無ければ `[]`） |
 | `tags` `provenance` `quality` | ○ | `quality.status` は `draft`／`review`／`published`／`hidden`。アプリに出るのは `published` だけ |
@@ -140,7 +140,8 @@ Lemma の書式（`js/answer.js` の先頭）に、次の2つを足した（ま�
 | --- | --- |
 | `concepts.json` | `{id, name, field, requires: [前提の概念], laws: [法則]}`（前提関係の循環は検査でエラー） |
 | `laws.json` | `{id, name, tex, conditions: 適用条件, concepts, origin, basis?, derivation?, simulations?}`。`origin` は `fundamental`（出発点となる法則）／`empirical`（実験から得た法則）／`derived`（導出できる）／`definition`。`derived` は `derivation`（`[{tex}]`、1段ずつ）が必須、`fundamental`・`empirical` は `basis`（根拠・由来）が必須 |
-| `misconceptions.json` | `{id, wrong: 誤った考え, right: 正しい考え, concepts, remedy: [補強問題の ID]}` |
+| `misconceptions.json` | `{id, wrong: 誤った考え, right: 正しい考え, type, concepts, laws?, remedy: [補強問題の ID]}`。`type`（v0.7）は誤概念の種類：`condition` 公式の適用条件／`meaning` 物理量の意味／`direction` ベクトルの向き／`conservation` 保存則／`graph` グラフの読み方／`math` 数学的な処理／`causality` 現象の因果関係／`idealization` 近似・理想化 |
+| `experiments.json`（v0.7） | 予測 → 実験の登録。`{id: EXP-XXX-000, sim, title, concepts, prompt, base{パラメータ: 値}, vary{1つのパラメータ: [値, 値…]}, measure（simulations の measures の名前）, choices[{id, tex, misconception?}], answer, expect{rel, ratio?, tol?}, explain{tex, laws}}`。値は画面の単位で、範囲と刻みの内側（外れると画面で丸められて別の実験になるので検査でエラー）。`expect` はテスト（`tests/experiments.test.mjs`）がモデルで確かめる |
 | `simulations.json` | `{id, name, field, model: "mechanics/projectile", status: planned|ready, static?, params{名前: {label, unit, min, max, step, default}}, observables{量: 単位}, labels{量: 表示名}, measures{名前: {label, unit}}, plots}`。`plots` の各段は `[x, y]` か `{x, y | ys: [..], snap?, mark?, yRange?, label?}`（`ys` で重ね描き、`snap` で時刻ごとの分布、`mark` で目印の縦線）。`ready` なら `js/sim/models/<model>.js` が必要（検査） |
 
 ## アプリ用データ（`data/`、`celestia.data/1`）
@@ -170,3 +171,8 @@ Lemma の書式（`js/answer.js` の先頭）に、次の2つを足した（ま�
 - `index.json` の各問題の `v`（頻出度 1〜3。無ければ 2＝中）と `ch`（1 なら選択肢あり）。どちらも無くてもアプリは動く（`js/catalog.js` の `valueOf`・`getProblem`）
 - 本文の `ch`：入力欄（`in` を `parseSpec` で読んだ欄の並び）と同じ長さの配列。各要素は `[正解, 誤答, …]`（TeX の文字列。先頭が正解、表示の順はアプリが混ぜる）か `null`（その欄は入力で答える）。Lemma v0.28 と同じ形
 - 学習記録（localStorage `celestia.v1`・同期表 `celestia_state`）の形・移行・バックアップ・同期の規則は [data-integrity.md](data-integrity.md)
+
+## アプリが読む項目（v0.7）
+
+- `knowledge.json` の `experiments`（`content/experiments.json` に `html` を付けたもの）と、誤概念の `type`・`laws`
+- 学習記録の `predictions`（予測 → 実験）と `misc`（誤概念の検出と確かめ直し）に書き込む。形と規則は [js/predict.js](../js/predict.js) の先頭のコメントと [data-integrity.md](data-integrity.md) §2

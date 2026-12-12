@@ -7,6 +7,9 @@ import * as M_CAT from './catalog.js';
 import * as M_ANS from './answer.js';
 import * as M_UI from './ui.js';
 import * as M_STORE from './store.js';
+import * as M_PRED from './predict.js';
+import * as M_EXPV from './views/experiment.js';
+import * as M_EXP from './sim/experiment.js';
 import { KEY, freshState, createStore, audit, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, MASCOT_SVG, MASCOT_NAME, mascotMessage } from './ui.js';
@@ -16,7 +19,7 @@ import {
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, loadKnowledge, pickToday, similarTo, valueOf, VALUES,
 } from './catalog.js';
 
-const VERSION = '0.6.0';
+const VERSION = '0.7.0';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -281,7 +284,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  const tabOf = { practice: 'today', search: 'today', concept: 'concepts', law: 'concepts' };
+  const tabOf = { practice: 'today', search: 'today', concept: 'concepts', law: 'concepts', exp: 'sim', misc: 'map' };
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (tabOf[tab] || tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
@@ -289,6 +292,8 @@ function route() {
   window.scrollTo(0, 0);
   $('#mascot')?.classList.remove('talk'); // 画面を移ったら吹き出しは閉じる
   if (tab === 'sim') return renderSimPage(arg);
+  if (tab === 'exp') return renderExperimentPage(arg);
+  if (tab === 'misc') return renderMiscPage();
   if (tab === 'concepts' || tab === 'concept') { if (tab === 'concept') history.replaceState(null, '', '#concepts'); return renderConcepts(); }
   if (tab === 'law') return renderLaw(arg);
   if (tab === 'map') return renderMap();
@@ -346,6 +351,7 @@ function renderToday() {
   const plan = todayPlan(pr, weak);
   const firstRun = !state.log.length && !resume;   // 初めて：説明と「まず8問」を大きく出す
   const planText = planSummary(plan);
+  const miscDue = M_PRED.dueMisconceptions(state).length;   // v0.7：予測で見つかった考え方のくせ（確かめ直す時期のもの）
   view.innerHTML = `
     <div class="fade-in">
       <div class="kicker">CELESTIA · 高校物理</div>
@@ -368,6 +374,7 @@ function renderToday() {
         <b>今日の演習を始める</b>
         <span>${planText || '今は出題できる問題がありません'}。単元を混ぜて出すので、どの法則を使うかを見抜く練習になります。</span>
       </button>
+      ${miscDue ? `<a class="misc-due" href="#misc"><b>確かめ直したい考え方 ${miscDue}件</b><span>前に外れた予測を，別の問いでもう一度予測して確かめます ›</span></a>` : ''}
       ${weak ? `<p class="weak-note">苦手な単元：<b>${esc(weak.f.name)}</b>（得意度 ${Math.round(weak.score * 100)}・${weak.n}問の結果${weak.n < 10 ? '・暫定' : ''}）<button class="linkbtn" id="weakgo">この単元だけ演習 ›</button></p>` : ''}
       ${bar.html}
       <div class="btn-row" style="margin-top:0">
@@ -881,6 +888,7 @@ function renderWritten(step, e) {
         <span class="count">${session.i + 1} / ${session.steps.length}</span>
       </div>
       ${whyHTML()}
+      ${b.predict ? '<div id="predslot" class="predslot"></div>' : ''}
       <div class="question qhtml">${bigOps(b.q)}</div>
       <div id="simslot"></div>
 
@@ -895,6 +903,8 @@ function renderWritten(step, e) {
   math($('.question'));
   mountFigures($('.question'), b.figs, { onDone: (box) => math(box), sims: knowledgeCache && knowledgeCache.simulation });
   if (b.sim && b.sim.show === 'before') simButton($('#simslot'), b.sim, '図の現象をシミュレーションで見る');
+  let predCtl = null;
+  if (b.predict) mountProblemPredict($('#predslot'), e, b).then(c => { predCtl = c; if (a.revealed && c) c.unlock(); });
   bindQuit();
   const clock = $('#clock');
   const tick = () => {
@@ -1093,6 +1103,7 @@ function renderWritten(step, e) {
 
   function reveal() {
     a.revealed = true;
+    predCtl && predCtl.unlock();   // 問題の中の予測：答え合わせのあとで実験と考え方を出す
     a.min = Math.max(1, Math.round((Date.now() - t0) / 60000));
     stopTimer();
     $$('#conf button').forEach(x => x.disabled = true);
@@ -1344,6 +1355,56 @@ function simButton(host, simRef, label) {
 }
 const ICON_SIM = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 19c3-10 6-14 9-14s6 4 9 14M3 19h18"/><circle cx="12" cy="5" r="2"/></svg>';
 
+// ---------- 予測 → 実験 → 誤概念（v0.7。画面は js/views/experiment.js、記録の規則は js/predict.js） ----------
+function expCtx(K) {
+  return {
+    get state() { return state; }, save, K, esc, math, toast,
+    // 演習の途中で別の問題に移るときは確かめる（中断した演習の続きを黙って上書きしない）
+    openIds: (ids) => {
+      if (session && session.steps[session.i] && !confirm('解いている演習を中断して、この問題に移りますか？（解いた記録は残ります）')) return;
+      openIds(ids);
+    },
+    stillHere: ((h) => () => location.hash === h)(location.hash),
+    track: (pl) => activeGraphs.push(pl),
+    problemPredicts: async () => {
+      const es = ENTRIES.filter(e => e.pr);
+      await ensureBodies(es.map(e => e.id));
+      return es.map(e => ({ e, body: getBody(e.id) })).filter(x => x.body && x.body.predict);
+    },
+  };
+}
+// 問題の中の予測：解き始める前に，結果を予測してから実験で確かめる（問題を解くのは予測のあとでも，予測を飛ばしても良い）
+//   問題の中では，実験と考え方（予測の正解）は答え合わせのあとで出す（小問の答えを先に見せない）。返す値の unlock() を答え合わせで呼ぶ
+async function mountProblemPredict(host, e, b) {
+  if (!host) return null;
+  let K;
+  try { K = knowledgeCache || await loadKnowledge(); knowledgeCache = K; } catch { host.remove(); return null; }
+  if (!document.body.contains(host)) return null;
+  const item = M_EXPV.itemFromProblem(e, b, esc);
+  const last = M_PRED.lastPrediction(state, e.id);
+  if (last && last.ok != null && Date.now() - last.t < 6 * 3600000) {   // 直前に予測した問題は，予測を開き直せるボタンだけにする
+    host.innerHTML = `<button class="btn ghost block pred-reopen">${ICON_SIM} 解く前の予測をもう一度する</button>`;
+    let ctl = null;
+    host.querySelector('button').addEventListener('click', () => { ctl = M_EXPV.mountChoicePredict(host, item, expCtx(K), { defer: !host.dataset.revealed }); });
+    return { unlock() { host.dataset.revealed = '1'; ctl && ctl.unlock(); } };
+  }
+  return M_EXPV.mountChoicePredict(host, item, expCtx(K), { defer: true });
+}
+async function renderExperimentPage(arg) {
+  view.innerHTML = '<p class="muted" style="padding:40px 4px">読み込んでいます…</p>';
+  let K;
+  try { K = await loadKnowledge(); knowledgeCache = K; } catch (e) { view.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  try { await M_EXPV.renderExperiment(view, expCtx(K), arg); }
+  catch (e) { view.innerHTML = `<p class="muted">実験を読み込めませんでした（${esc(e.message)}）</p><a class="btn" href="#sim">シミュレーションへ</a>`; }
+}
+async function renderMiscPage() {
+  view.innerHTML = '<p class="muted" style="padding:40px 4px">読み込んでいます…</p>';
+  let K;
+  try { K = await loadKnowledge(); knowledgeCache = K; } catch (e) { view.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  try { await M_EXPV.renderMisc(view, expCtx(K)); }
+  catch (e) { view.innerHTML = `<p class="muted">考え方のくせを読み込めませんでした（${esc(e.message)}）</p><a class="btn" href="#map">定着度へ</a>`; }
+}
+
 async function renderSimPage(id) {
   view.innerHTML = '<p class="muted" style="padding:40px 4px">読み込んでいます…</p>';
   let K;
@@ -1359,8 +1420,12 @@ async function renderSimPage(id) {
         <div class="kicker">シミュレーション · ${esc(fieldName(sim.field))}</div>
         <h1>${esc(sim.name)}</h1>
         <div id="player"></div>
+        <div id="simexp"></div>
         ${ps.length ? `<button class="btn primary block" id="sprob" style="margin-top:14px">この現象の問題を解く（${ps.length}問）</button>` : ''}
       </div>`;
+    // v0.7：予測してから実験（登録した実験・予測つきの問題・自由実験）
+    M_EXPV.simExperimentsHTML(sim, expCtx(K)).then(h => { const box = $('#simexp'); if (box) { box.innerHTML = h; math(box); } })
+      .catch(err => { const box = $('#simexp'); if (box) box.innerHTML = `<p class="muted small">予測してから実験する一覧を読み込めませんでした（${esc(err.message)}）</p>`; });
     const M = await import('./sim/ui/player.js');
     const pl = await M.mountPlayer($('#player'), sim, { values: (state.simPrefs || {})[sim.id] || {}, onChange: (v) => { state.simPrefs = { ...(state.simPrefs || {}), [sim.id]: v }; save(); } });
     activeGraphs.push(pl);
@@ -1584,6 +1649,18 @@ document.addEventListener('click', (ev) => {
   if (a.steps && a.steps.length) startSession(a.steps, { size: a.steps.length });
 });
 
+// 予測と実験のまとめ（外れた数ではなく，予測した・確かめた・外れから学んだ数を見せる）
+function predictSummaryHTML() {
+  const S = M_PRED.predictionStats(state);
+  const open = M_PRED.openMisconceptions(state).length;
+  return `<h2>予測と実験</h2>
+    <div class="stat-row">
+      <div class="stat"><b>${S.n}</b><span>予測した</span></div>
+      <div class="stat"><b>${S.ran}</b><span>実験で確かめた</span></div>
+      <div class="stat"><b>${S.cleared}</b><span>外れから学んで確かめた</span></div>
+    </div>
+    <a class="card-row misc-link" href="#misc"><span><span class="nm">考え方のくせ</span><br><span class="muted">${S.found ? `見つかった ${S.found}件・確かめ直し中 ${open}件` : 'シミュレーションや問題で予測すると，外れた考え方がここに記録されます'}</span></span><span class="chip ${open ? 'st-due' : 'st-new'}">${open ? '確かめ直す' : '一覧'}</span></a>`;
+}
 function renderMap() {
   const withConf = state.log.filter(l => l.c);
   NEXT_ACTS = nextActions();
@@ -1600,6 +1677,7 @@ function renderMap() {
       <h1>定着度</h1>
       <p class="sub">単元ごとの進み具合と、最後に解いたときに完答できた割合です。</p>
       ${nextActionsHTML()}
+      ${predictSummaryHTML()}
       ${strengthHTML()}
       <h2>自信と結果のズレ</h2>
       <div class="calib">
@@ -1908,7 +1986,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--celestia-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'js/predict.js': M_PRED.FILE_VERSION, 'js/views/experiment.js': M_EXPV.FILE_VERSION, 'js/sim/experiment.js': M_EXP.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

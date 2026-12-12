@@ -8,7 +8,7 @@
 //   保存キーは CELESTIA だけのもの（同じドメインの Lemma の lemma.v2・ぶつりばの lemma-physics.v1 と混ざらない）。
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.6.0';
+export const FILE_VERSION = '0.7.0';
 export const KEY = 'celestia.v1';                   // 学習記録の本体（v0.1 から同じキー）
 export const SNAP_KEY = 'celestia.snap.v1';         // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'celestia.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
@@ -174,12 +174,14 @@ export function audit(st, ctx = {}) {
   for (const x of st.predictions || []) {
     const key = `${x.p}|${x.t}`;
     if (predSeen.has(key)) predDup.push(`${x.p}@${x.t}`); else predSeen.add(key);
-    if (pids && !pids.has(x.p)) unknownPr.add(x.p);
+    // 実験（EXP-…）・自由実験（free:…）の予測は問題IDではない（v0.7）
+    if (pids && !/^(EXP-|free:)/.test(x.p) && !pids.has(x.p)) unknownPr.add(x.p);
   }
   add(warnings, 'prediction_duplicate', '同じ問題・同じ時刻の予測の記録が重複しています', predDup, 'auto');
   add(warnings, 'prediction_unknown_problem', '今の問題データに無い問題IDの予測の記録があります', [...unknownPr]);
   const badM = [];
-  for (const [k, v] of Object.entries(st.misc || {})) if (!isObj(v) || !(Number.isInteger(v.n) && v.n >= 0) || !fin(v.last)) badM.push(k);
+  for (const [k, v] of Object.entries(st.misc || {})) if (!isObj(v) || !(Number.isInteger(v.n) && v.n >= 0) || !fin(v.last)
+    || ('chk' in v && !Array.isArray(v.chk)) || ('src' in v && !Array.isArray(v.src))) badM.push(k);
   add(errors, 'misc_invalid', '誤概念の記録（n・last）の値が正しくありません', badM);
 
   if ('resetAt' in st && !fin(st.resetAt)) add(errors, 'reset_invalid', '消した印 resetAt が数値ではありません', ['resetAt']);
@@ -635,7 +637,13 @@ export function mergeState(L, R) {
   // 予測 → 実験の記録：両方を足す（同じ問題・同じ時刻は1つ）。v0.6 から切り捨てない（解答の記録と同じ）
   if (L.predictions || R.predictions) {
     const pm = new Map();
-    for (const x of [...(R.predictions || []), ...(L.predictions || [])]) pm.set(`${x.p}|${x.t}`, x);
+    // v0.7：同じ予測に結果を書き足すので、書き足した時刻 u の新しい方を採り、足りない項目を古い方から補う
+    for (const x of [...(R.predictions || []), ...(L.predictions || [])]) {
+      const k = `${x.p}|${x.t}`, y = pm.get(k);
+      if (!y) { pm.set(k, x); continue; }
+      const [nw, od] = (x.u || 0) >= (y.u || 0) ? [x, y] : [y, x];
+      pm.set(k, { ...od, ...nw });
+    }
     out.predictions = [...pm.values()].sort((a, b) => a.t - b.t);
   }
   // 誤概念の検出：誤概念ごとに、回数は多い方・最後の時刻は新しい方・解消などの状態は新しい方
@@ -644,8 +652,12 @@ export function mergeState(L, R) {
     for (const k of new Set([...Object.keys(L.misc || {}), ...Object.keys(R.misc || {})])) {
       const a = (L.misc || {})[k], b = (R.misc || {})[k];
       if (!a || !b) { out.misc[k] = a || b; continue; }
-      const nw = (a.last || 0) >= (b.last || 0) ? a : b;
+      // v0.7：確かめ直し（chk）で状態が変わるので、書き足した時刻 u（無ければ last）の新しい方の状態を採る。履歴は両方を足す
+      const nw = (a.u || a.last || 0) >= (b.u || b.last || 0) ? a : b;
+      const union = (xs, ys, max) => { const m = new Map(); for (const e of [...(xs || []), ...(ys || [])]) m.set(`${e.t}|${e.p}`, e); return [...m.values()].sort((p, q) => p.t - q.t).slice(-max); };
       out.misc[k] = { ...nw, n: Math.max(a.n || 0, b.n || 0), last: Math.max(a.last || 0, b.last || 0) };
+      if (a.src || b.src) out.misc[k].src = union(a.src, b.src, 5);
+      if (a.chk || b.chk) out.misc[k].chk = union(a.chk, b.chk, 10);
     }
   }
   // 連続日数：最後に解いた日が新しい方（同じ日なら長い方）

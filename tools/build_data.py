@@ -95,7 +95,7 @@ def plain(tex):
 def data_version(content, problem_dirs):
     h = hashlib.sha256()
     files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json',
-                                   'simulations.json', 'tags.json', 'choices.json', 'values.json')]
+                                   'simulations.json', 'tags.json', 'choices.json', 'values.json', 'experiments.json')]
     files += sorted((content / 'collections').glob('*.json')) if (content / 'collections').exists() else []
     for d in problem_dirs:
         files += sorted(p for p in d.iterdir() if p.is_file() and not p.name.endswith('.fig.json'))
@@ -104,6 +104,13 @@ def data_version(content, problem_dirs):
             h.update(str(p.relative_to(content)).encode())
             h.update(p.read_bytes())
     return h.hexdigest()[:12]
+
+
+def experiment_html(x, ctx):
+    """予測 → 実験の登録（content/experiments.json）を、問題の predict と同じ形の HTML 付きにする"""
+    return {**x, 'html': render(x['prompt'], ctx),
+            'choices': [{**c, 'html': render(c['tex'], ctx)} for c in x['choices']],
+            'explain': {**x['explain'], 'html': render(x['explain']['tex'], ctx)}}
 
 
 def build(content=CONTENT, out=ROOT / 'data'):
@@ -238,7 +245,8 @@ def build(content=CONTENT, out=ROOT / 'data'):
                  'concepts': K['concepts'],
                  'laws': [law_html(x, unknown) for x in K['laws']],
                  'misconceptions': K['misconceptions'],
-                 'simulations': K['simulations']}
+                 'simulations': K['simulations'],
+                 'experiments': [experiment_html(x, {'id': x['id'], 'unknown': unknown}) for x in K['experiments']]}
     dump(out / 'knowledge.json', knowledge)
     dump(out / 'search.json', {'dataVersion': version, 'items': search})
     ids = {e['id'] for e in index}
