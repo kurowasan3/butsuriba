@@ -2,7 +2,7 @@
 // 対応：+ - * / ^、暗黙の積（2x, x(x+1), xe^x）、sin x のような括弧なし引数、
 //       sin^2 x、|x|、√、π、θ、{ } を括弧として扱う
 
-export const FILE_VERSION = '0.7.0';
+export const FILE_VERSION = '0.7.1';
 const FUNC_NAMES = ['arcsin', 'arccos', 'arctan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh',
   'sin', 'cos', 'tan', 'exp', 'log', 'ln', 'sqrt', 'abs', 'floor', 'ceil', 'sign'];
 const CONST_NAMES = ['pi', 'e'];
@@ -30,8 +30,62 @@ export const FN = {
   floor: Math.floor, ceil: Math.ceil, sign: Math.sign, pow: rpow,
 };
 
+// ---------- 入力の正規化（v0.7.1）
+// LaTeX（\frac{a}{b}・\sqrt{x}・\sqrt[3]{x}・\cdot・\times・\left( \right)・\pi・ギリシャ文字・\mathrm{…}）を、この式の書き方に直す。
+// 全角の数字・記号・μ（マイクロ記号）なども直す。上付きの ² ³ は ^2 ^3 に。
+const GREEK = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'θ',
+  lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
+  Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω', pi: 'π' };
+function braceArg(s, i) {
+  // s[i] が { のとき、対応する } までの中身と次の位置を返す（入れ子に対応）
+  if (s[i] !== '{') return null;
+  let d = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === '{') d++;
+    else if (s[j] === '}' && --d === 0) return { body: s.slice(i + 1, j), end: j + 1 };
+  }
+  throw new Error('{ } が閉じていません');
+}
+export function latexToPlain(src) {
+  let s = String(src);
+  if (!s.includes('\\')) return s;
+  // \frac{a}{b}・\dfrac・\tfrac、\sqrt[n]{x}・\sqrt{x}（入れ子もあるので、内側から何度か置き換える）
+  for (let guard = 0; guard < 50 && /\\(d|t)?frac|\\sqrt/.test(s); guard++) {
+    const m = s.match(/\\(?:d|t)?frac\s*|\\sqrt\s*/);
+    if (!m) break;
+    const at = m.index, after = at + m[0].length;
+    if (m[0].startsWith('\\sqrt')) {
+      let i = after, n = null;
+      if (s[i] === '[') { const k = s.indexOf(']', i); if (k < 0) throw new Error('\\sqrt[ ] が閉じていません'); n = s.slice(i + 1, k); i = k + 1; }
+      const a = braceArg(s, i);
+      if (!a) { s = s.slice(0, at) + ' √' + s.slice(after); continue; }
+      s = s.slice(0, at) + (n ? ` ((${a.body})^(1/(${n})))` : ` sqrt(${a.body})`) + s.slice(a.end);
+    } else {
+      const a = braceArg(s, after); if (!a) throw new Error('\\frac の分子の { } がありません');
+      const b = braceArg(s, a.end); if (!b) throw new Error('\\frac の分母の { } がありません');
+      s = s.slice(0, at) + ` ((${a.body})/(${b.body}))` + s.slice(b.end);
+    }
+  }
+  s = s.replace(/\\(?:mathrm|text|rm|operatorname)\s*\{([^{}]*)\}/g, '$1')
+    .replace(/\\left\s*|\\right\s*/g, '')
+    .replace(/\\(?:cdot|times)/g, '*').replace(/\\div/g, '/')
+    .replace(/\\(?:leqq|leq|le)(?![a-zA-Z])/g, '<=').replace(/\\(?:geqq|geq|ge)(?![a-zA-Z])/g, '>=').replace(/\\(?:neq|ne)(?![a-zA-Z])/g, '≠')
+    .replace(/\\(?:lt)(?![a-zA-Z])/g, '<').replace(/\\(?:gt)(?![a-zA-Z])/g, '>').replace(/\\pm/g, '±')
+    .replace(/\\prime/g, "'")
+    .replace(/\\(sin|cos|tan|log|ln|exp)(?![a-zA-Z])/g, '$1')
+    .replace(/\\([A-Za-z]+)/g, (all, name) => { if (GREEK[name]) return GREEK[name]; throw new Error(`読めない命令「\\${name}」があります`); })
+    .replace(/\\[,;:! ]/g, ' ');
+  return s;
+}
+export function normalizeInput(src) {
+  let s = String(src).replace(/²/g, '^2').replace(/³/g, '^3').replace(/[′’]/g, "'");
+  s = s.normalize('NFKC');                    // 全角の数字・英字・記号、マイクロ記号 µ → μ、オーム記号 Ω → Ω
+  s = latexToPlain(s);
+  return s;
+}
+
 function tokenize(src) {
-  const s = src
+  const s = normalizeInput(src)
     .replace(/[−–]/g, '-').replace(/[×·]/g, '*').replace(/÷/g, '/')
     .replace(/≤/g, '<=').replace(/≥/g, '>=');
   const out = [];
@@ -42,12 +96,20 @@ function tokenize(src) {
     if (/[0-9.]/.test(c)) {
       let j = i;
       while (j < s.length && /[0-9.]/.test(s[j])) j++;
+      // 指数表記：6.6e-34・1.2E3（数字のすぐ後の e/E と、符号つきの整数）。e^x などのネイピア数とは区別する（v0.7.1）
+      const ex = s.slice(j).match(/^[eE][+-]?\d+/);
+      if (ex && !/^[eE][+-]?\d+[.]/.test(s.slice(j))) j += ex[0].length;
       const v = parseFloat(s.slice(i, j));
       if (Number.isNaN(v)) throw new Error('数の書き方が正しくありません');
       out.push({ k: 'num', v });
       i = j; continue;
     }
     if (c === 'π') { out.push({ k: 'const', v: 'pi' }); i++; continue; }
+    if (c === "'") {   // プライム：直前の文字の名前に付ける（μ' ・ v' ・ v_0'）（v0.7.1）
+      const prev = out[out.length - 1];
+      if (!prev || prev.k !== 'var') throw new Error('「′」（プライム）の前に文字がありません');
+      prev.v += '′'; i++; continue;
+    }
     if (c === 'θ') { out.push({ k: 'var', v: 'θ' }); i++; continue; }
     if (/[αβγδεζηλμνξρστφχψωΓΔΘΛΣΦΨΩ]/.test(c)) { out.push({ k: 'var', v: c }); i++; continue; }
     if (c === '√') { out.push({ k: 'func', v: 'sqrt' }); i++; continue; }
@@ -267,9 +329,9 @@ function wrap(s, cond) { return cond ? `\\left(${s}\\right)` : s; }
 
 export function toTeX(ast) {
   switch (ast.t) {
-    case 'num': return String(ast.v);
+    case 'num': { const t = String(ast.v); const m = t.match(/^(-?[\d.]+)e([+-]?\d+)$/); return m ? `${m[1]}\\times10^{${+m[2]}}` : t; }   // 6.6e-34 → 6.6×10^{-34}
     case 'const': return ast.n === 'pi' ? '\\pi' : 'e';
-    case 'var': { const [b, sub] = ast.n.split('_'); const bt = { θ: '\\theta', α: '\\alpha', β: '\\beta', γ: '\\gamma', δ: '\\delta', ε: '\\varepsilon', λ: '\\lambda', μ: '\\mu', ν: '\\nu', ρ: '\\rho', σ: '\\sigma', τ: '\\tau', φ: '\\phi', ω: '\\omega', Δ: '\\Delta', Φ: '\\Phi', Ω: '\\Omega' }[b] || b; return sub ? `${bt}_{${sub.length > 1 && !/^\d+$/.test(sub) ? `\\mathrm{${sub}}` : sub}}` : bt; }
+    case 'var': { const pr = (ast.n.match(/′/g) || []).length; const [b0, sub] = ast.n.replace(/′/g, '').split('_'); const b = b0; const bt = { θ: '\\theta', α: '\\alpha', β: '\\beta', γ: '\\gamma', δ: '\\delta', ε: '\\varepsilon', λ: '\\lambda', μ: '\\mu', ν: '\\nu', ρ: '\\rho', σ: '\\sigma', τ: '\\tau', φ: '\\phi', ω: '\\omega', Δ: '\\Delta', Φ: '\\Phi', Ω: '\\Omega' }[b] || b; const bp = bt + "'".repeat(pr); return sub ? `${bp}_{${sub.length > 1 && !/^\d+$/.test(sub) ? `\\mathrm{${sub}}` : sub}}` : bp; }
     case 'neg': return `-${wrap(toTeX(ast.a), prec(ast.a) <= 2)}`;
     case 'tuple': return `\\left(${ast.items.map(toTeX).join(',\\ ')}\\right)`;
     case 'call': {

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ぶつりば 問題の確認（手元専用）</title>
+<link rel="stylesheet" href="/vendor/katex.min.css">
+<script defer src="/vendor/katex.min.js"></script>
+<script defer src="/vendor/auto-render.min.js"></script>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --ok: #1a7f4b; --ng: #c0392b; --warn: #b7791f; }
+  body { margin: 0; font: 15px/1.7 system-ui, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  header { padding: 10px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  header b { font-size: 16px; } .note { color: #888; font-size: 13px; }
+  main { display: grid; grid-template-columns: 320px 1fr; min-height: calc(100vh - 56px); }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } #list { max-height: 40vh; } }
+  #list { border-right: 1px solid var(--line); overflow: auto; }
+  #list .row { padding: 6px 12px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; gap: 8px; align-items: baseline; }
+  #list .row.on { background: #8882; } #list .row small { color: #888; }
+  .st { font-size: 12px; padding: 0 6px; border-radius: 6px; border: 1px solid var(--line); white-space: nowrap; }
+  .st.human_ok { color: var(--ok); border-color: var(--ok); } .st.needs_fix { color: var(--ng); border-color: var(--ng); } .st.recheck, .st.in_review { color: var(--warn); border-color: var(--warn); }
+  #detail { padding: 12px 20px 60px; overflow: auto; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; margin: 10px 0; }
+  .box h3 { margin: 0 0 6px; font-size: 14px; color: #888; }
+  pre { white-space: pre-wrap; font-size: 13px; margin: 0; }
+  table.chk { border-collapse: collapse; width: 100%; } table.chk td { border-bottom: 1px solid var(--line); padding: 4px 6px; vertical-align: top; }
+  table.chk td:first-child { white-space: nowrap; }
+  label { cursor: pointer; } input[type=text], textarea, select { font: inherit; padding: 4px 6px; }
+  textarea { width: 100%; min-height: 70px; box-sizing: border-box; }
+  button { font: inherit; padding: 6px 14px; cursor: pointer; }
+  .msg.err { color: var(--ng); } .msg.ok { color: var(--ok); }
+  .try { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; } .try input { flex: 1; min-width: 200px; }
+  img, svg { max-width: 100%; }
+</style>
+</head>
+<body>
+<header>
+  <b>問題の確認（手元専用）</b>
+  <label>表示 <select id="filter"><option value="queue">最初に確認する問題</option><option value="all">すべて</option><option value="todo">要修正・再確認待ち</option><option value="hv">人間確認済み</option></select></label>
+  <label>確認者 <input type="text" id="reviewer" size="10"></label>
+  <a href="/api/csv" download="reviews.csv">CSV を書き出す</a>
+  <label>CSV を読み込む <input type="file" id="csvin" accept=".csv,text/csv"></label>
+  <span class="note" id="sum"></span>
+</header>
+<main>
+  <div id="list"></div>
+  <div id="detail"><p class="note">左の一覧から問題を選んでください。自動テストに通ったことは「人間確認済み」ではありません。12項目を自分で確かめたときだけ付けます。</p></div>
+</main>
+<script type="module" src="review.js"></script>
+</body>
+</html>

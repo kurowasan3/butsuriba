@@ -39,6 +39,10 @@ sys.exit(0 if ok else 1)`]],
   ['入力用の答え（読める・正解を入れると正解になる）', 'node', ['tools/check_answers.mjs', 'data']],
   ['すべての数式を KaTeX で描画できる', 'node', ['tools/check_katex.cjs']],
   ['自動採点の回帰テスト', 'node', ['tests/answer.test.mjs']],
+  // v0.7.1：採点エンジン（単位・有効数字・符号・判定不能）・人の確認の台帳
+  ['採点エンジンの単体テスト（期待値は手計算：単位の換算・次元・有効数字・指数表記・LaTeX・プライム・判定不能・誤概念の候補）', 'node', ['tests/grading.test.mjs']],
+  ['採点エンジンを全問で確かめる（自分の答えは正解・選択肢の誤答は正解にも判定不能にもならない）', 'node', ['tools/check_grading.mjs']],
+  ['人の確認の台帳と手元の確認サーバー（12項目・人間確認済みの条件・CSV・書き込みの制限）', 'node', ['tests/review.test.mjs']],
   ['選択式の選択肢（content/choices.json）が入力用の答えから作り直したものと同じ', 'node', ['tools/make_choices.mjs', 'content', '--check']],
   ['選択式の選択肢を採点で確かめる（誤答はすべて不正解・正解は正解・重なりなし・KaTeX）', 'node', ['tools/check_choices.mjs']],
   ['頻出度（content/values.json）が全問・今の問題文に対してそろっている', py, ['tools/values.py']],
@@ -56,7 +60,7 @@ sys.exit(0 if ok else 1)`]],
   ['学習記録の点検ツール（v0.5 の実際の形の記録にエラーが無い）', 'node', ['tools/audit_state.mjs', 'tests/fixtures/state-v0.5.json']],
   ['サーバー側の書き込み制限（supabase/guard.sql を PostgreSQL＝PGlite で。Lemma と共通のプロジェクトでも Lemma 側を変えない）', 'node', ['tests/server_guard.test.mjs']],
 ];
-if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['予測 → 実験 → 比較 → 考え方のくせ → 確かめ直し（スマートフォンの幅で通し操作）', 'node', ['tests/e2e_predict.mjs']]);
+if (process.argv.includes('--e2e')) steps.push(['ブラウザでの通し操作', 'node', ['tests/e2e.mjs']], ['解答の形式（記述式・選択式・自己採点）', 'node', ['tests/e2e_modes.mjs']], ['配信用の dist/ を CSP つきで動かす', 'node', ['tests/e2e_dist.mjs']], ['予測 → 実験 → 比較 → 考え方のくせ → 確かめ直し（スマートフォンの幅で通し操作）', 'node', ['tests/e2e_predict.mjs']], ['数式入力・採点の分類（PC・スマートフォンの幅 × ライト・ダーク）', 'node', ['tests/e2e_grading.mjs']]);
 
 let failed = 0;
 for (const [name, cmd, args] of steps) {

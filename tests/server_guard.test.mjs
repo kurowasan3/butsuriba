@@ -125,6 +125,9 @@ ok(await check(s => { delete s.log[0].sg; }) === 'CE005', '記録から項目を
 ok(await check(s => { Object.assign(s.log[1], { g: 2, sg: 'part', ok: false }); s.pstat.q02 = review(null, 2, s.log[1].t); }) === null, '再採点（g・sg・ok の更新と、前の状態からの復習状態の計算し直し）→ 通す');
 ok(await check(s => { s.log[0].feel = 3; s.log[0].note = 'あとで'; s.log[0].disp = ['x']; }) === null, '手応え・メモ・異議の追記 → 通す');
 ok(await check(s => { s.log.reverse(); }) === null, '並び順だけ違う → 通す');
+// v0.7.1：欄ごとの判定 vd・誤概念の候補 mh つきの記録（サーバー側の規則は変えていない）
+ok(await check(s => { s.log.push(e('q07', NOW, 3, { vd: 'cxu-', mh: [{ mc: 'MC-X', part: '1', cf: 'match', t: NOW }] })); }) === null, 'v0.7.1 の記録（vd・mh つき）の追加 → 通す');
+ok(await check(s => { s.log[0].vd = 'cd'; }) === null, '「判定がおかしい？」で vd を書き換える → 通す');
 // 明示的な全消去・置き換え（resetAt を進める）
 ok(await check(s => { Object.assign(s, { log: [], pstat: {}, problems: {}, bookmarks: {}, explains: {}, predictions: [], misc: {}, resetAt: NOW }); }) === null, '明示的な全消去（resetAt を今に進める）→ 通す');
 ok(await check(s => { Object.assign(s, { log: [e('q50', T0 - 9e8)], pstat: { q50: { S: 1, D: 5, last: T0 - 9e8, reps: 1, lapses: 0 } }, problems: {}, bookmarks: {}, explains: {}, predictions: [], misc: {}, resetAt: NOW }); }) === null, 'バックアップによる置き換え（古いファイルの記録＋resetAt）→ 通す');

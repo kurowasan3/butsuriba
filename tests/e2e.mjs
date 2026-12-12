@@ -179,7 +179,7 @@ try {
     await page.evaluate("__celestia.open(['MEC-INC-001'])"); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.7.0'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.7.1'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('butsuriba-v0.4.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -392,7 +392,7 @@ try {
     ok((await P.locator('.integrity summary').innerText()).includes('記録の点検') && await P.locator('.snap-back').count() === 1, '設定：記録の点検と自動の控え');
     const [exp] = await Promise.all([P.waitForEvent('download'), P.click('#exp')]);
     const bk = JSON.parse(fs.readFileSync(await exp.path(), 'utf8'));
-    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.7.0' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
+    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.7.1' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
     await P.waitForTimeout(400);
     ok((await P.locator('.toast').innerText()).includes('CELESTIA の学習記録のファイルではありません'), '読み込み：別のファイルは断る');

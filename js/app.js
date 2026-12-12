@@ -10,7 +10,10 @@ import * as M_STORE from './store.js';
 import * as M_PRED from './predict.js';
 import * as M_EXPV from './views/experiment.js';
 import * as M_EXP from './sim/experiment.js';
+import * as M_GRADE from './grading.js';
+import * as M_UNITS from './units.js';
 import { KEY, freshState, createStore, audit, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
+import { gradeField, sigHintOf, matchWrong, splitUserUnit, VERDICTS, VERDICT_CODE } from './grading.js';
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
 import { ICON, play, setSound, applyTheme, MASCOT_SVG, MASCOT_NAME, mascotMessage } from './ui.js';
 import { review, retrievability, dayKey } from './scheduler.js';
@@ -19,7 +22,7 @@ import {
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, loadKnowledge, pickToday, similarTo, valueOf, VALUES,
 } from './catalog.js';
 
-const VERSION = '0.7.0';
+const VERSION = '0.7.1';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -611,6 +614,15 @@ function bindQuit() {
 }
 function nextStep() { lastActivity = Date.now(); stopTimer(); session.i++; saveSession(); clearGraphs(); window.scrollTo(0, 0); renderStep(); }
 
+// 入力の書き方（最初の入力欄の下に、たたんで出す）
+const FORMAT_NOTE = `<details class="fmt-note"><summary>答えの書き方</summary><ul>
+  <li>分数 <code>3/4</code>、累乗 <code>v^2</code>、根号 <code>sqrt(2gh)</code> または <code>√(2gh)</code>、π は <code>pi</code> か <code>π</code></li>
+  <li>指数表記 <code>6.6×10^-34</code>・<code>6.6e-34</code>（全角の数字も読めます）</li>
+  <li>関数 <code>sin(θ)</code>・<code>cos</code>・<code>tan</code>・<code>exp(x)</code>・<code>log(x)</code>、添字 <code>v_0</code>、プライム <code>μ'</code></li>
+  <li>LaTeX も読めます：<code>\\frac{mv^2}{r}</code>・<code>\\sqrt{2gh}</code></li>
+  <li>単位は書かなくてかまいません（欄の右の単位とみなします）。書くなら <code>72 km/h</code> や <code>72 [km/h]</code> のように数のあとに。換算して比べます</li>
+  <li>有効数字：答えの桁数に丸めて合っていれば正解。丸めの境目で決められないときは、自己採点で聞きます</li>
+</ul></details>`;
 const CONF = [{ id: 'low', label: '自信なし' }, { id: 'mid', label: 'たぶん' }, { id: 'high', label: '確実' }];
 const FEEL = [
   { k: 1, label: '手が出ない' }, { k: 2, label: '苦戦' }, { k: 3, label: 'ふつう' }, { k: 4, label: 'ほぼ解けた' }, { k: 5, label: '余裕' },
@@ -829,7 +841,7 @@ const SELF = [
   { id: 'full', label: '完答', icon: 'full' },
 ];
 const CONF_ICON = { low: 'low', mid: 'mid', high: 'high' };
-const KEYS = ['^', '_', '(', ')', '/', '√', 'π', 'sin', 'cos', 'tan', 'log', ',', '<', '>', '≦', '≧', '±'];
+const KEYS = ['^', '_', '(', ')', '/', '√', 'π', '×10^', 'sin', 'cos', 'tan', 'exp', 'log', "'", ',', '<', '>', '≦', '≧', '±'];
 
 function labelHTML(label) {
   if (!label) return '';
@@ -876,8 +888,12 @@ function renderWritten(step, e) {
   const typedFields = fields.filter(x => x.f.kind !== 'self' && x.mode !== 'choice');
   const inputNote = mode === 'choice' && spec && !useChoice ? '<p class="muted pen">この問題には選択肢がないので、答えを入力します。</p>' : '';
   const autoFields = fields.filter(x => x.f.kind !== 'self');
-  const selfParts = spec ? [...new Set(fields.filter(x => x.f.kind === 'self').map(x => x.part))] : [];
+  const selfParts0 = spec ? [...new Set(fields.filter(x => x.f.kind === 'self').map(x => x.part))] : [];
+  // 自己採点に回す小問：自己採点の欄＋自動では判定できなかった欄（答えを見たあとで決まる）
+  let selfParts = selfParts0;
+  const sigHint = sigHintOf(String(b.q || '').replace(/<[^>]+>/g, ''));
   let focused = null;
+  const firstTyped = typedFields.length ? fields.indexOf(typedFields[0]) : -1;
 
   view.innerHTML = `
     <div class="fade-in written">
@@ -937,7 +953,7 @@ function renderWritten(step, e) {
   function fieldHTML(k) {
     const x = fields[k], f = x.f;
     const res = a.results && a.results[k];
-    const mark = res ? (res.ok === true ? `<span class="fmark ok">${ICON.ok}</span>` : res.ok === false ? `<span class="fmark ng">${ICON.ng}</span>` : '') : '';
+    const mark = res ? (res.ok === true ? `<span class="fmark ok">${ICON.ok}</span>` : res.ok === false ? `<span class="fmark ng">${ICON.ng}</span>` : res.verdict === 'unknown' ? '<span class="fmark unk" title="自動では判定できない">？</span>' : '') : '';
     const lab = f.label ? `<span class="flabel">${labelHTML(f.label)}</span>` : '';
     if (f.kind === 'self') {
       return `<div class="field self">${lab}<span class="selfnote">${ICON.self} ${esc(f.sub === '証明' ? '証明' : f.sub === '図示' ? '図示' : '記述')}：紙に書いて、答え合わせで自己採点</span></div>`;
@@ -947,7 +963,7 @@ function renderWritten(step, e) {
       const done = !!res || a.revealed;
       // 選択肢に単位が書かれていなければ、欄の横に単位を出す
       const showUnit = unit && !x.opts.some(o => /\\mathrm|\\text/.test(String(o)));
-      return `<div class="field pick ${res ? (res.ok ? 'is-ok' : 'is-ng') : ''}" data-k="${k}">
+      return `<div class="field pick ${fieldCls(res)}" data-k="${k}">
         ${lab || mark || showUnit ? `<div class="frow">${lab}${showUnit ? `<span class="unit">${esc(unit)}</span>` : ''}${mark}</div>` : ''}
         <div class="choices opts">${x.order.map(i => {
           const cls = done ? (i === 0 ? 'right' : i === x.pick ? 'wrong' : '') : (i === x.pick ? 'on' : '');
@@ -958,7 +974,7 @@ function renderWritten(step, e) {
     const canCases = f.kind === 'expr' || f.kind === 'cases';
     const locked = a.revealed || (res && res.ok === true);
     if (x.mode === 'cases') {
-      return `<div class="field cases ${res ? (res.ok ? 'is-ok' : 'is-ng') : ''}" data-k="${k}">
+      return `<div class="field cases ${fieldCls(res)}" data-k="${k}">
         <div class="frow">${lab}<span class="muted">場合分け</span>${mark}${canCases && !locked ? `<button class="mini" data-act="plain" data-k="${k}">場合分けをやめる</button>` : ''}</div>
         ${x.rows.map((r, i) => `<div class="caserow">
           <input class="answer-input cond" data-k="${k}" data-row="${i}" data-part="cond" value="${esc(r.cond)}" placeholder="条件　例：a<0" ${locked ? 'readonly' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false">
@@ -970,7 +986,7 @@ function renderWritten(step, e) {
         ${res && res.error ? `<div class="inline-err">${esc(res.error)}</div>` : ''}
       </div>`;
     }
-    return `<div class="field ${res ? (res.ok ? 'is-ok' : 'is-ng') : ''}" data-k="${k}">
+    return `<div class="field ${fieldCls(res)}" data-k="${k}">
       <div class="answer-row">
         ${lab}
         <input class="answer-input" data-k="${k}" value="${esc(x.text)}" placeholder="${esc(fieldHint(f) || (f.kind === 'expr' ? '答えを入力' : ''))}" ${locked ? 'readonly' : ''} autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" inputmode="text">
@@ -979,18 +995,30 @@ function renderWritten(step, e) {
       </div>
       <div class="preview" data-pv="${k}"></div>
       ${canCases && !locked ? `<button class="mini" data-act="cases" data-k="${k}">${ICON.cases} 場合分けする</button>` : ''}
-      ${res && res.error ? `<div class="inline-err">${esc(res.error)}</div>` : ''}
+      ${res && res.error ? `<div class="inline-err ${res.verdict === 'unknown' ? 'is-unk' : ''}">${verdictTag(res)}${esc(res.error)}</div>` : ''}
+      ${!locked && k === firstTyped ? FORMAT_NOTE : ''}
     </div>`;
+  }
+  function fieldCls(res) {
+    return !res ? '' : res.ok === true ? 'is-ok' : res.ok === false ? 'is-ng' : res.verdict === 'unknown' ? 'is-unk' : '';
+  }
+  function verdictTag(res) {
+    return ['unit', 'sign', 'sigfig', 'unknown'].includes(res.verdict) ? `<b class="vtag">${VERDICTS[res.verdict]}</b>` : '';
   }
   function preview(k) {
     const x = fields[k], pv = $(`[data-pv="${k}"]`);
     if (!pv) return;
     const v = x.text.trim();
-    if (!v || /^-?\d+(\.\d+)?$/.test(v)) { pv.textContent = ''; return; }
+    if (!v || /^-?\d+(\.\d+)?$/.test(v)) { pv.textContent = ''; pv.className = 'preview'; return; }
     try {
-      const t = x.f.kind === 'range' ? condTeX(v) : x.f.kind === 'set' ? v.split(/[,，、]/).map(s => exprTeX(s.trim()) ?? s).join(',\\ ') : (exprTeX(v.replace(/^[^=<>]*=(?!=)/, '')) ?? null);
+      // 数の答えに単位を書いたとき（12 J・72 km/h）は、単位を文字の積にせず単位として見せる
+      const numeric = x.f.kind === 'expr' && x.f.value && M_PARSER.freeVars(x.f.value.ast).size === 0;
+      const su = x.f.kind === 'expr' ? splitUserUnit(v, { allowBare: numeric }) : { unit: null };
+      const unitTeX = su.unit && M_UNITS.parseUnit(su.unit) ? `\\,\\mathrm{${su.unit.replace(/[\\{}]/g, '').replace(/μ/g, '\\mu ').replace(/Ω/g, '\\Omega ').replace(/%/g, '\\%').replace(/°/g, '^{\\circ}')}}` : null;
+      const body = unitTeX ? su.body : v;
+      const t = x.f.kind === 'range' ? condTeX(v) : x.f.kind === 'set' ? v.split(/[,，、]/).map(s => exprTeX(s.trim()) ?? s).join(',\\ ') : (exprTeX(body.replace(/^[^=<>]*=(?!=)/, '')) ?? null);
       if (t == null) throw new Error();
-      tex(pv, t); pv.className = 'preview';
+      tex(pv, unitTeX ? t + unitTeX : t); pv.className = 'preview';
     } catch { pv.textContent = '…'; pv.className = 'preview err'; }
   }
   function bindInputs() {
@@ -1029,7 +1057,7 @@ function renderWritten(step, e) {
       const inp = focused && document.body.contains(focused) ? focused : $('#inputs input:not([readonly])');
       if (!inp || inp.readOnly) return;
       const key = btn.dataset.k;
-      const ins = { 'sin': 'sin(', 'cos': 'cos(', 'tan': 'tan(', 'log': 'log(', '√': 'sqrt(', '≦': '<=', '≧': '>=', 'または': ' または ' }[key] ?? key;
+      const ins = { 'sin': 'sin(', 'cos': 'cos(', 'tan': 'tan(', 'log': 'log(', 'exp': 'exp(', '√': 'sqrt(', '≦': '<=', '≧': '>=', 'または': ' または ' }[key] ?? key;
       const st = inp.selectionStart ?? inp.value.length, en = inp.selectionEnd ?? st;
       inp.value = inp.value.slice(0, st) + ins + inp.value.slice(en);
       inp.focus(); inp.setSelectionRange(st + ins.length, st + ins.length);
@@ -1075,8 +1103,10 @@ function renderWritten(step, e) {
 
   function checkOne(x) {
     if (x.f.kind === 'self') return { ok: null };
-    if (x.mode === 'choice') return { ok: x.pick === 0, choice: true };
-    return checkField(x.f, x.mode === 'cases' ? { mode: 'cases', rows: x.rows } : { mode: 'plain', text: x.text });
+    if (x.mode === 'choice') return { ok: x.pick === 0, choice: true, verdict: x.pick === 0 ? 'correct' : 'wrong' };
+    // 採点は js/grading.js の純粋関数。message は欄の下に出す（単位・符号・有効数字・判定できない理由）
+    const r = gradeField(x.f, x.mode === 'cases' ? { mode: 'cases', rows: x.rows } : { mode: 'plain', text: x.text }, { sigHint });
+    return r.message ? { ...r, error: r.message } : r;
   }
   function judge() {
     const res = fields.map(checkOne);
@@ -1111,6 +1141,9 @@ function renderWritten(step, e) {
       // 判定していない欄は、いま判定する（答えを見る前の最終状態）
       a.results = fields.map((x, k) => (a.results && a.results[k]) || checkOne(x));
       drawInputs();
+      // 判定できなかった欄（書き方の誤りでなく ok: null）の小問も、自己採点で聞く。誤りとは数えない
+      const unk = fields.filter((x, k) => a.results[k] && a.results[k].verdict === 'unknown').map(x => x.part);
+      selfParts = [...new Set([...selfParts0, ...unk])];
     }
     actions();
     const fb = $('#feedback');
@@ -1169,7 +1202,7 @@ function renderWritten(step, e) {
         a.results[k] = { ok: true, disputed: true };
         a.disputes.push(`(${x.part || '-'})${x.f.label ? ' ' + x.f.label : ''}：${x.mode === 'cases' ? x.rows.map(r2 => `${r2.cond}→${r2.val}`).join(' | ') : x.text}`);
         btn.replaceWith(Object.assign(document.createElement('span'), { className: 'muted small', textContent: '正解として記録しました' }));
-        if (a.log) { a.log.disp = a.disputes.slice(); save(); }
+        if (a.log) { a.log.disp = a.disputes.slice(); a.log.vd = vdOf(); if (a.log.mh) a.log.mh = a.log.mh.filter(h => h.part !== (x.part || 'main')); save(); }   // mh は空にしても項目は消さない（サーバー側の規則 CE005）
         el.classList.remove('is-ng'); el.classList.add('is-ok');
         const m = el.querySelector('.fmark'); if (m) { m.className = 'fmark ok'; m.innerHTML = ICON.ok; }
         if (a.sg) regrade();
@@ -1195,7 +1228,10 @@ function renderWritten(step, e) {
   function autoBanner() {
     const autoRes = (a.results || []).filter(r => r && r.ok !== null);
     const autoAll = autoRes.every(r => r.ok);
-    return `<div class="result ${autoAll ? 'ok' : 'ng'} fade-in"><span class="mark">${autoAll ? ICON.ok : ICON.ng}</span><div>${autoAll ? (a.attempts > 1 ? '正解（2回目以降）' : '正解') : `${useChoice ? '答え' : '入力した答え'}：${autoRes.filter(r => r.ok).length} / ${autoRes.length} 正解`}${a.hint ? '<small>ヒントあり</small>' : ''}</div></div>`;
+    // 自動では判定できなかった欄（誤りには数えない）：自己採点で聞くことを、正解の表示と並べて知らせる
+    const nUnk = (a.results || []).filter(r => r && r.verdict === 'unknown').length;
+    const unkNote = nUnk ? `<small>${nUnk}つの欄は自動では判定できなかったので、下で自己採点します</small>` : '';
+    return `<div class="result ${autoAll ? 'ok' : 'ng'} fade-in"><span class="mark">${autoAll ? ICON.ok : ICON.ng}</span><div>${autoAll ? (nUnk ? '自動で判定した欄は正解' : a.attempts > 1 ? '正解（2回目以降）' : '正解') : `${useChoice ? '答え' : '入力した答え'}：${autoRes.filter(r => r.ok).length} / ${autoRes.length} 正解`}${unkNote}${a.hint ? '<small>ヒントあり</small>' : ''}</div></div>`;
   }
   // 「判定がおかしい？」で採点が変わったとき：記録と表示を直す（復習の予定は、この回の前の状態から計算し直す）
   function regrade() {
@@ -1207,12 +1243,37 @@ function renderWritten(step, e) {
     if (v) { v.className = `verdict v-${sg}`; v.innerHTML = `${ICON[sg]}<b>${SELF.find(x => x.id === sg).label}</b>`; }
     if (a.log) {
       a.log.sg = sg; a.log.ok = sg === 'full';
+      if (spec) a.log.vd = vdOf();
       a.log.g = gradeOf(sg);
       state.pstat[e.id] = review(a.prevStat, a.log.g, a.log.t);
       const r = [...session.results].reverse().find(x => x.pid === e.id);
       if (r) r.grade = a.log.g;
       save();
     }
+  }
+  function vdOf() {
+    return spec && a.results ? a.results.map(r => r ? (r.disputed ? 'd' : VERDICT_CODE[r.verdict] || (r.ok === true ? 'c' : r.ok === false ? 'w' : '-')) : '-').join('') : undefined;
+  }
+  function wrongHints() {
+    if (!spec || !a.results || !b.wrong) return [];
+    const out = [];
+    fields.forEach((x, k) => {
+      if (x.mode !== 'plain') return;
+      const r = a.results[k];
+      if (!r || r.disputed) return;
+      const key = x.part || 'main';
+      // 1つの小問に入力欄が1つのときだけ（どの欄の誤答か取り違えないように）
+      if (fields.filter(y => y.part === x.part && y.f.kind !== 'self').length !== 1) return;
+      for (const h of matchWrong(r, { mode: 'plain', text: x.text }, b.wrong[key], { sigHint })) out.push({ mc: h.mc, part: key, cf: h.cf, t: Date.now() });
+    });
+    return out;
+  }
+  function wrongHintHTML(mh) {
+    const K = knowledgeCache;
+    if (!mh || !mh.length || !K) return '';
+    const items = mh.map(h => ({ h, m: K.misconception && K.misconception[h.mc] })).filter(x => x.m);
+    if (!items.length) return '';
+    return `<div class="misc-list hint-mc fade-in"><b class="cb-label">この答えは、次の考え方から出やすい答えと同じです（候補）</b>${items.map(({ h, m }) => `<div class="misc"><span class="muted small">${h.part === 'main' ? '' : `(${esc(h.part)}) `}</span><span class="wrong">✗ ${esc(m.wrong)}</span><span class="right">→ ${esc(m.right)}</span></div>`).join('')}<small class="muted">計算の途中の別の誤りでも同じ値になることがあります。誤概念の記録には入れていません。</small></div>`;
   }
   function gradeOf(sg) {
     // 選択式で正解したときは、思い出して書けたときより定着が弱いとみて「確実」でも 3 まで。
@@ -1228,11 +1289,16 @@ function renderWritten(step, e) {
     a.prevStat = state.pstat[e.id];
     $$('#self button').forEach(x => { x.disabled = true; x.classList.toggle('on', x.dataset.g === selfSg); });
     play(sg === 'full' ? 'full' : sg === 'part' ? 'part' : 'wrong');
-    a.log = recordResult(e.id, gradeOf(sg), { h: a.hint ? 1 : 0, c: a.conf, ok: sg === 'full', sg, min: a.min, in: spec ? 1 : 0, md: useChoice ? 'choice' : spec ? 'input' : 'self', disp: a.disputes.length ? a.disputes.slice() : undefined });
+    // vd：欄ごとの判定（c 正解・w 不正解・u 単位・s 符号・f 有効数字・x 判定不能・- 自己採点。p は書き方）。小問ごとの集計に使う
+    const vd = vdOf();
+    // mh：典型的な誤答（問題データの wrong）と一致した欄の、誤概念の候補。予測からの誤概念の記録（state.misc）とは分けて、記録に残すだけ
+    const mh = wrongHints();
+    a.log = recordResult(e.id, gradeOf(sg), { vd, mh: mh.length ? mh : undefined, h: a.hint ? 1 : 0, c: a.conf, ok: sg === 'full', sg, min: a.min, in: spec ? 1 : 0, md: useChoice ? 'choice' : spec ? 'input' : 'self', disp: a.disputes.length ? a.disputes.slice() : undefined });
     const after = $('#after');
     const sim = similarTo(state, e.id, session.steps.map(st => st.pid));
     after.innerHTML = `
       <div class="verdict v-${sg} fade-in">${ICON[sg]}<b>${SELF.find(x => x.id === sg).label}</b></div>
+      ${wrongHintHTML(mh)}
       ${confNoteHTML(sg, a.conf, $('#solbox') ? '' : b.k)}
       ${$('#solbox') ? '' : solutionHTML()}
       <div class="label">手応え（任意）</div>
@@ -1986,7 +2052,7 @@ loadCatalog().then((meta) => {
 // アップロード漏れの検出：各ファイルの版が app.js と一致するか
 function staleFiles() {
   const cssV = getComputedStyle(document.documentElement).getPropertyValue('--celestia-version').replace(/['"\s]/g, '');
-  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'js/predict.js': M_PRED.FILE_VERSION, 'js/views/experiment.js': M_EXPV.FILE_VERSION, 'js/sim/experiment.js': M_EXP.FILE_VERSION, 'css/style.css': cssV };
+  const list = { 'js/answer.js': M_ANS.FILE_VERSION, 'js/ui.js': M_UI.FILE_VERSION, 'js/store.js': M_STORE.FILE_VERSION, 'js/catalog.js': M_CAT.FILE_VERSION, 'js/scheduler.js': M_SCHED.FILE_VERSION, 'js/parser.js': M_PARSER.FILE_VERSION, 'js/problem/figures.js': M_FIG.FILE_VERSION, 'js/predict.js': M_PRED.FILE_VERSION, 'js/views/experiment.js': M_EXPV.FILE_VERSION, 'js/sim/experiment.js': M_EXP.FILE_VERSION, 'js/grading.js': M_GRADE.FILE_VERSION, 'js/units.js': M_UNITS.FILE_VERSION, 'css/style.css': cssV };
   return Object.entries(list).filter(([, v]) => v !== VERSION).map(([k]) => k);
 }
 // 起動時の記録の読み込みで起きたこと（読めない・一部壊れていた・新しい版の記録）

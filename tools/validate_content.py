@@ -498,6 +498,24 @@ def check_knowledge(K, problem_ids, R):
             R.err('simulations.json', f'{s["id"]} は ready ですが js/sim/models/{s["model"]}.js がありません')
 
 
+def check_reviews(probs, R):
+    """人の確認の台帳（content/reviews.json）：問題があるか・状態と12項目・人間確認済みの条件・確認後に問題が変わっていないか"""
+    import review_lib as RV
+    led = RV.load()
+    byid = {p['id']: p for _, p in probs}
+    for pid, it in led['items'].items():
+        where = f'reviews.json {pid}'
+        if pid not in byid:
+            R.err(where, '台帳の問題IDが問題にありません'); continue
+        for e in RV.problems_of(it, byid[pid]):
+            R.err(where, e)
+        if it.get('state') == 'human_ok' and it.get('hash') != RV.problem_hash(byid[pid]):
+            R.warn(where, '人間確認済みのあとで問題が変わりました（再確認待ちにしてください。アプリでは確認済みに数えません）')
+    for q in led.get('queue', []):
+        if q['id'] not in byid:
+            R.err('reviews.json queue', f'{q["id"]} が問題にありません')
+
+
 def main():
     R = Report()
     K = load_knowledge()
@@ -507,6 +525,7 @@ def main():
         check_problem(d, p, K, R, ids_seen)
     check_knowledge(K, set(ids_seen), R)
     check_experiments(K, R)
+    check_reviews(probs, R)
     ids = sorted(ids_seen)
     if '--write-golden' in sys.argv:
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)

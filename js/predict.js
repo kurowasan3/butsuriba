@@ -18,7 +18,7 @@
 //
 // 方針：予測が外れることは失敗ではなく、学習の行動として記録する（予測した・実験した回数を数え、外れから学んだものを見せる）。
 //       同じ誤概念で2回以上外れたら、同じ問いを繰り返す前に、前提となる概念を確かめるよう案内する。
-export const FILE_VERSION = '0.7.0';
+export const FILE_VERSION = '0.7.1';
 
 const DAY = 86400000;
 export const REASON_MAX = 200;

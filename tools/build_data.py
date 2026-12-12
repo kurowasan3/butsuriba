@@ -34,6 +34,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_lib import CONTENT, ROOT, load_knowledge, load_problems, read, statement_hash  # noqa: E402
 from latex_html import WARN, render  # noqa: E402
 import tags as TG  # noqa: E402
+import review_lib as RV  # noqa: E402
 
 FORMAT = 'celestia.data/1'
 LEVELS = {0: '基礎', 1: '標準', 2: '入試基礎', 3: '入試標準', 4: '入試発展', 5: '物理探究'}
@@ -129,6 +130,7 @@ def build(content=CONTENT, out=ROOT / 'data'):
     unknown = set()
     choices = read(content / 'choices.json') if (content / 'choices.json').exists() else {}
     values = read(content / 'values.json') if (content / 'values.json').exists() else {}
+    reviews = RV.load(content / 'reviews.json')
 
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob('f-*.json'):
@@ -164,6 +166,10 @@ def build(content=CONTENT, out=ROOT / 'data'):
             e['pr'] = 1
         if p['quality'].get('verified'):
             e['ok'] = 1
+        # 人間確認済み（v0.7.1）：content/reviews.json で12項目を確認し、確認後に問題が変わっていないものだけ。
+        # 自動テストに通ったこと（採点できる）とは別に数える
+        if RV.is_human_ok(reviews['items'].get(p['id']), p):
+            e['hv'] = 1
         # 頻出度：problem.json の value、なければ判定済みのもの（問題文が同じときだけ）。2（中）は書かない
         v = p.get('value')
         if not v:

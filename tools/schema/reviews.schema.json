@@ -1,0 +1,33 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "人の確認の台帳（content/reviews.json, v0.7.1）",
+ "type": "object",
+ "required": ["format", "checks", "items", "queue"],
+ "additionalProperties": false,
+ "properties": {
+  "format": {"const": "butsuriba.reviews/1"},
+  "checks": {"type": "array", "minItems": 12, "maxItems": 12, "items": {"type": "object", "required": ["id", "label"], "additionalProperties": false, "properties": {"id": {"type": "string"}, "label": {"type": "string"}}}},
+  "items": {
+   "type": "object",
+   "propertyNames": {"pattern": "^[A-Z]{3}-[A-Z]{3}-\\d{3}$"},
+   "additionalProperties": {
+    "type": "object",
+    "required": ["state"],
+    "additionalProperties": false,
+    "properties": {
+     "state": {"enum": ["unchecked", "in_review", "needs_fix", "fixed", "recheck", "human_ok"]},
+     "checks": {"type": "object", "properties": {"na": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": {"type": ["boolean", "null", "array"]}},
+     "reviewer": {"type": "string", "maxLength": 80},
+     "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+     "notes": {"type": "string", "maxLength": 4000},
+     "hash": {"type": "string", "pattern": "^[0-9a-f]{16}$"},
+     "history": {"type": "array", "items": {"type": "object", "required": ["state", "date"], "additionalProperties": false, "properties": {
+       "state": {"enum": ["unchecked", "in_review", "needs_fix", "fixed", "recheck", "human_ok"]},
+       "reviewer": {"type": "string"}, "date": {"type": "string"}, "note": {"type": "string"}}}}
+    }
+   }
+  },
+  "queue": {"type": "array", "items": {"type": "object", "required": ["id", "tier"], "additionalProperties": false, "properties": {
+    "id": {"type": "string"}, "tier": {"type": "integer", "minimum": 1, "maximum": 6}, "reasons": {"type": "array", "items": {"type": "string"}}}}}
+ }
+}

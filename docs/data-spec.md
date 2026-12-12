@@ -176,3 +176,13 @@ Lemma の書式（`js/answer.js` の先頭）に、次の2つを足した（ま�
 
 - `knowledge.json` の `experiments`（`content/experiments.json` に `html` を付けたもの）と、誤概念の `type`・`laws`
 - 学習記録の `predictions`（予測 → 実験）と `misc`（誤概念の検出と確かめ直し）に書き込む。形と規則は [js/predict.js](../js/predict.js) の先頭のコメントと [data-integrity.md](data-integrity.md) §2
+
+
+## アプリが読む項目（v0.7.1）
+
+- 一覧の `"hv": 1`：人間確認済み。`content/reviews.json` で12項目を確認し、確認後に問題が変わっていないものだけ（[確認の手順](review-guide.md)）。`"in": 1`（自動採点できる）とは別に数える
+- 記録 `log` の1件に追加：
+  - `vd`：欄ごとの判定。1欄1文字（`c w u s f x - p d`）。[採点の仕様](grading-spec.md)
+  - `mh`：典型的な誤答と一致した欄の誤概念の候補 `[{mc, part, cf: 'match', t}]`。予測の誤概念の記録 `misc` とは別
+  - どちらも任意の項目で、v0.7 以前の記録・同期・サーバー側の制限（guard.sql）は変わらない
+- `content/reviews.json`（`butsuriba.reviews/1`、Schema は `tools/schema/reviews.schema.json`）：`{format, checks[12], items: {問題ID: {state, checks, reviewer, date, notes, hash, history}}, queue: [{id, tier, reasons}]}`
