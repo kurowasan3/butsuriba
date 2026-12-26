@@ -14,7 +14,7 @@ import * as M_GRADE from './grading.js';
 import * as M_UNITS from './units.js';
 import { KEY, freshState, createStore, audit, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
 import { gradeField, sigHintOf, matchWrong, splitUserUnit, VERDICTS, VERDICT_CODE } from './grading.js';
-import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX } from './answer.js';
+import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX, splitAnswerHTML } from './answer.js';
 import { ICON, play, setSound, applyTheme, MASCOT_SVG, MASCOT_NAME, mascotMessage } from './ui.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
@@ -1181,7 +1181,9 @@ function renderWritten(step, e) {
   }
 
   function specAnswerHTML() {
-    return `<div class="anskey">${spec.parts.map(p => `<div class="akrow">${p.n ? `<span class="pn">(${esc(p.n)})</span>` : ''}<span>${p.fields.map(f => {
+    const model = splitAnswerHTML(b.a, spec.parts.map(p => p.n || ''));   // 自己採点の小問には、見比べる模範解答をそのまま出す
+    return `<div class="anskey">${spec.parts.map((p, i) => `<div class="akrow">${p.n ? `<span class="pn">(${esc(p.n)})</span>` : ''}<span>${p.fields.map(f => {
+      if (f.kind === 'self' && !f.text && model) return `<span class="akself"><span class="muted">${esc(f.sub)}の解答例：</span>${model[i]}</span>`;
       if (f.kind === 'self') return `<span class="muted">${esc(f.sub)}${f.text ? '：' + esc(f.text) : '（解説を参照）'}</span>`;
       const lab = f.label ? `${labelHTML(f.label)} ＝ ` : '';
       return `<span class="akf">${lab}$\\displaystyle ${esc(fieldTeX(f))}$</span>`;
@@ -1407,12 +1409,14 @@ function simButton(host, simRef, label) {
   const box = document.createElement('div');
   box.className = 'sim-inline';
   box.innerHTML = `<button class="btn ghost block sim-open">${ICON_SIM} ${esc(label)}</button><div class="sim-host"></div>`;
+  const note = simRef.note ? `<p class="sim-note">${esc(simRef.note)}</p>` : '';   // この問題で何を確かめるか（開いてから出す）
   host.appendChild(box);
   box.querySelector('.sim-open').addEventListener('click', async (ev) => {
     ev.target.closest('button').remove();
     const K = knowledgeCache || await loadKnowledge();
     const sim = K.simulation[simRef.id];
     if (!sim) return;
+    if (note) box.insertAdjacentHTML('afterbegin', note);
     const M = await import('./sim/ui/player.js');
     const pl = await M.mountPlayer(box.querySelector('.sim-host'), sim, { values: simRef.preset || {}, locked: simRef.locked || [], maxPlots: 2, compact: true });
     activeGraphs.push(pl);
