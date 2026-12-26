@@ -429,7 +429,7 @@ textarea.explain:focus { outline: none; border-color: var(--accent); }
 .field { min-width: 0; }
 .field .answer-row { flex-wrap: wrap; }
 .field .answer-input { min-width: 8em; }
-.flabel { font-family: "KaTeX_Main", var(--serif); font-size: 17px; white-space: nowrap; }
+.flabel { font-family: "KaTeX_Main", var(--serif); font-size: 17px; flex-shrink: 0; max-width: 55%; line-height: 1.5; }   /* 長いラベルは折り返す（狭い画面で横にはみ出さない） */
 .flabel::after { content: ' ='; color: var(--ink-3); }
 .unit { color: var(--ink-2); }
 .fmark { display: inline-flex; width: 28px; height: 28px; align-items: center; justify-content: center; }
@@ -465,6 +465,8 @@ textarea.explain:focus { outline: none; border-color: var(--accent); }
 .anskey { display: grid; gap: 6px; }
 .akrow { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .akrow .pn { font-weight: 700; color: var(--ink-2); }
+.akrow .pn + span { flex: 1; min-width: 0; }
+.akself { display: block; font-size: 15px; line-height: 1.8; }
 details.orig { margin-top: 10px; font-size: 13px; color: var(--ink-2); }
 details.orig summary { cursor: pointer; }
 .sol { line-height: 2; }
@@ -678,6 +680,7 @@ a.sim-card:active { transform: scale(.99); }
 .timeplot { display: grid; gap: 4px; }
 .timeplot canvas { display: block; width: 100%; background: var(--card); border-radius: 10px; border: 1px solid var(--line); }
 .sim-inline { margin-top: 14px; }
+.sim-note { margin: 0 0 10px; font-size: 14px; line-height: 1.8; }
 .sim-inline .sim-open { display: flex; gap: 6px; align-items: center; justify-content: center; }
 figure.pfig .fig-plot { max-width: 520px; }
 body[data-tab="sim"] #mascot:not(.talk) { opacity: 0; }

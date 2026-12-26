@@ -137,6 +137,23 @@ ok(V('3.6*10^10 [/s]', '3.6e10 /s') === 'correct' && V('3.6*10^10 [/s]', '3.6×1
 ok(V('3.6*10^10 [/s]', '3.6e10 s') === 'unit' && V('3.6*10^10 [/s]', '3.6e10 /min') === 'wrong', 'E4：s（逆の次元）は単位の誤り、/min は換算して不正解');
 ok(V('2.0 [m/s^2]', '2.0 m/s^2') === 'correct' && V('6.0 [/(m·s)]', '6.0 /(m·s)') === 'correct', 'E4：組立単位・括弧つきの分母');
 
+// ---- 空白を詰めた書き方（添字・関数の名前との読み違い）。期待値は式の意味から手で決めた
+{
+  const v = (g, t) => G(g, t).verdict;
+  ok(v('(3/2)k_B T', '(3/2)k_BT') === 'correct', 'k_BT は k_B・T と読める');
+  ok(v('(3/2)k_B T', '(3/2)k_B') === 'wrong', 'T の書き落としは不正解のまま');
+  ok(v('(3/2)k_B T', '(1/2)k_BT') === 'wrong', '係数の誤りは不正解のまま');
+  ok(v('C_A V_on/C_B', 'C_AV_on/C_B') === 'correct', '添字つきの文字が続く');
+  ok(v('sqrt(T_A T_C)', 'sqrt(T_AT_C)') === 'correct', '根号の中');
+  ok(v('sqrt(T_A T_C)', 'sqrt(T_AT_B)') === 'wrong', '別の添字は不正解のまま');
+  ok(v('a cos(ω t)', 'acos(ωt)') === 'correct', 'acos は a・cos と読める');
+  ok(v('a cos(ω t)', 'asin(ωt)') === 'wrong', 'sin と cos の取り違えは不正解のまま');
+  ok(v('arccos(a/b)', 'acos(a/b)') === 'correct', '答えが逆三角関数なら arccos のまま');
+  ok(v('q(ΔB)^2/(2m)', 'qΔB^2/(2m)') === 'correct', 'ΔB^2 は (ΔB)^2');
+  ok(v('q(ΔB)^2/(2m)', 'qΔB/(2m)') === 'wrong', '2乗の付け忘れは不正解のまま');
+  ok(v('v_max', 'v_m') === 'wrong', '違う添字は不正解のまま');
+}
+
 // ---- 誤答から誤概念の候補（採点の結果が wrong のときだけ）
 {
   const W = [{ value: '2倍', misconception: 'MC-A' }, { value: 'λ', misconception: 'MC-B' }];
