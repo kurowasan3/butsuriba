@@ -30,3 +30,4 @@
 - 問題文を変えたら、頻出度のハッシュを `python3 tools/values.py --set ID=値` で付け直す。新しい ID は `python3 tools/validate_content.py --write-golden`。
 - `answer.parts[].wrong` は登録済みの誤概念に結びつく誤答だけに使う（`misconception` が必須）。
 - 検算の一部は numpy が要る（システムの python3 に無いことがある）。
+- 今回変えた問題の検算スクリプト589本を実行し、585本が通った。残り4本は今回変えていないスクリプト側の問題で、まだ直していない：ATM-EMR-101（昔の作業環境の絶対パス。ほかにも計10本に残る。パスを直せば通る）、PHY-RIG-002・PHY-IND-012（同じスクリプトが実行のたびに通ったり落ちたりする）、PHY-IND-028（80秒で終わらない）。
