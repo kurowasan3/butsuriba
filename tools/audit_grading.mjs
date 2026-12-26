@@ -9,7 +9,7 @@ for (const d of dirs) for (const id of fs.readdirSync(`${root}/content/problems/
   const f = `${root}/content/problems/${d}/${id}/problem.json`; if (fs.existsSync(f)) ps.push(JSON.parse(fs.readFileSync(f, 'utf8')));
 }
 const C = (o) => Object.fromEntries(Object.entries(o).sort((a, b) => b[1] - a[1]));
-let parts = 0, graded = 0; const byKind = {}, units = {}, unitParts = { with: 0, without: 0 }, lvl = {}, gradedLvl = {};
+let parts = 0, graded = 0, selfOnly = 0; const byKind = {}, units = {}, unitParts = { with: 0, without: 0 }, lvl = {}, gradedLvl = {};
 const why = {}, whyLv = {}; const examples = {};
 const add = (o, k, n = 1) => { o[k] = (o[k] || 0) + n; };
 let roundedAsk = 0, roundedGraded = 0, sci = 0;
@@ -18,8 +18,10 @@ for (const p of ps) {
     parts++; add(lvl, p.level);
     const tex = a.tex || '';
     if (a.grading) {
-      graded++; add(gradedLvl, p.level);
       let spec; try { spec = parseSpec(`(${a.id}) ` + a.grading); } catch (e) { add(byKind, 'parse-error'); continue; }
+      // 「記述」だけの小問（自己採点で聞く欄）は、自動採点に数えない
+      if (spec.parts[0].fields.every(f => f.kind === 'self')) { selfOnly++; continue; }
+      graded++; add(gradedLvl, p.level);
       for (const f of spec.parts[0].fields) { add(byKind, f.kind); const u = f.kind === 'expr' ? f.value.unit : ''; if (u) { add(units, u); unitParts.with++; } else unitParts.without++; }
       if (/\*10\^/.test(a.grading)) sci++;
       continue;
@@ -45,6 +47,6 @@ for (const p of ps) {
 }
 let sigAsk = 0, sigProblems = 0;
 for (const p of ps) { const s = JSON.stringify(p.statement); if (/有効数字/.test(s)) { sigProblems++; } }
-console.log(JSON.stringify({ problems: ps.length, parts, graded, ratio: (graded / parts * 100).toFixed(1), gradedProblems: ps.filter(p => p.answer.parts.some(a => a.grading)).length,
+console.log(JSON.stringify({ problems: ps.length, parts, graded, selfOnly, ratio: (graded / parts * 100).toFixed(1), gradedProblems: ps.filter(p => p.answer.parts.some(a => a.grading)).length,
   byKind: C(byKind), unitParts, units: C(units), sci, sigProblems, why: C(why), whyLv: C(whyLv), lvl, gradedLvl }, null, 1));
 for (const [k, v] of Object.entries(examples)) console.log(k, '\n  ' + v.join('\n  '));

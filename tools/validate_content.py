@@ -38,7 +38,7 @@ SUM_TOL = 0.04        # 和が 0 になるべきときの許容（最大の矢�
 UNITS = set('''m s kg N J W Pa Hz V A Ω C F T Wb H K mol eV
 m/s m/s^2 m/s² N/m kg·m/s kg*m/s N·s N*s rad rad/s J/K J/(mol·K) J/(kg·K) km km/h cm mm g min h
 mA μA kV kΩ μF pF nm μm Pa·m^3 m^3 L ℃ °C deg ° 倍 回 個
-MeV /s V/m kg/m kg/m^2 C/kg W/K K/s'''.split())
+MeV keV km/s C/m^2 /s V/m kg/m kg/m^2 C/kg W/K K/s'''.split())
 
 
 class Report:

@@ -132,6 +132,13 @@ function gradeExpr(field, raw, ctx) {
     const body = userUnit ? sp.body : raw;
     const r = fromLegacy(checkField(field, { mode: 'plain', text: body }));
     if (r.verdict !== 'wrong') return r;
+    // 空白を詰めた書き方（k_BT・acos(θ)）は、添字や関数の名前と読み違えることがある。答えに出てくる文字で区切り直して、
+    // それで値が一致するときだけ正解にする（一致しなければ、もとの読み方のまま）
+    const again = respace(body, expVars, exp.src);
+    if (again !== null) {
+      const r2 = checkField(field, { mode: 'plain', text: again });
+      if (r2.ok === true) return { verdict: 'correct', ok: true };
+    }
     const neg = checkField(field, { mode: 'plain', text: `-(${stripLabel(body)})` });
     if (neg.ok === true) return { verdict: 'sign', ok: false, message: '符号（向き）が逆です' };
     return r;
@@ -229,6 +236,32 @@ function gradeExpr(field, raw, ctx) {
     }
   }
   return { verdict: 'wrong', ok: false };
+}
+
+// 文字式の入力を、答えに出てくる文字（vars）で区切り直す。変わらなければ null
+//   k_BT → k_B T（答えに k_B があり、k_BT という文字は無いとき）
+//   acos(θ)・asin(θ)・atan(θ) → a cos(θ) など（答えに文字 a があり、逆三角関数を使わないとき）
+//   ΔE^2 → (ΔE)^2（Δ と E の積ではなく、変化量 ΔE の2乗と読む）
+export function respace(text, vars, expSrc = '') {
+  let s;
+  try { s = normalizeInput(text); } catch (e) { return null; }
+  const from = s;
+  const names = [...vars].map(v => v.replace(/′/g, '')).filter(v => v.includes('_')).sort((a, b) => b.length - a.length);
+  s = s.replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z][A-Za-z0-9]*)/g, (all, base, run, at) => {
+    if (names.includes(all)) return all;
+    // V_AV_on のように、続きの最後の1文字が次の文字の頭になる場合も、ここで区切れば次の置き換えに任せられる
+    const hit = names.find(n => n[0] === base && n[1] === '_' && run.startsWith(n.slice(2)));
+    return hit ? `${hit} ${run.slice(hit.length - 2)}` : all;
+  });
+  // 1回の置き換えでは、区切った後ろ側（V_on）がまだ読み直されていないので、もう一度だけ通す
+  s = s.replace(/ ([A-Za-z])_([A-Za-z][A-Za-z0-9]*)/g, (all, base, run) => {
+    if (names.includes(`${base}_${run}`)) return all;
+    const hit = names.find(n => n[0] === base && n[1] === '_' && run.startsWith(n.slice(2)));
+    return hit ? ` ${hit} ${run.slice(hit.length - 2)}` : all;
+  });
+  if (vars.has('a') && !/a(rc)?(sin|cos|tan)/.test(expSrc)) s = s.replace(/a(sin|cos|tan)(?![a-z])/g, 'a $1');
+  if (vars.has('Δ')) s = s.replace(/Δ\s*([A-Za-zα-ω](?:_[A-Za-z0-9]+)?)\s*\^/g, '(Δ$1)^');
+  return s === from ? null : s;
 }
 
 // g（グラム）は重力加速度 g と、h（時間）はプランク定数と紛らわしい。次元が合わないときは誤りと断定しない
