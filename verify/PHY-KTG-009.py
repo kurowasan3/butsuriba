@@ -30,3 +30,16 @@ print('Maxwell beam/gas',sp.simplify(beam/gas))
 # selector: transit time l/v, disk rotates omega*l/v = phi + 2 pi n
 l,w,ph=sp.symbols('l omega phi',positive=True); n=sp.symbols('n',integer=True,nonnegative=True)
 print('v(phi)=',sp.solve(sp.Eq(w*l/v,ph+2*sp.pi*n),v))
+# (1) 0<phi<2pi では u と 2u が同じ phi で通ることはない／両方の設定が存在する条件は l*omega/(2 pi u) が整数でないこと
+def passes(a,phi,tol=1e-9):   # a = 回転角 l*omega/v
+    q=(a-phi)/(2*np.pi); return a-phi>-tol and abs(q-round(q))<tol
+def phis(a):                  # 0<phi<2pi で回転角 a を通す phi（なければ空）
+    p=a%(2*np.pi); return [] if min(p,2*np.pi-p)<1e-9 else [p]
+both=0; mism=0
+for A in np.concatenate([np.linspace(0.013,40,4000),2*np.pi*np.arange(1,13)]):   # A = l*omega/u
+    pu,p2=phis(A),phis(A/2)
+    both+=sum(passes(A/2,p) for p in pu)+sum(passes(A,p) for p in p2)
+    q=A/(2*np.pi); cond=abs(q-round(q))>1e-9
+    mism+=(cond!=(len(pu)>0 and len(p2)>0))
+print('同時に通る回数',both,' 条件の不一致',mism)
+assert both==0 and mism==0

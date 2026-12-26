@@ -21,3 +21,7 @@ r1=(1-1.4)/(1+1.4); r2=(1.4-1.33)/(1.4+1.33)
 L=np.linspace(380,1200,82001); ph=4*np.pi*1.4*float(d)/L
 R=np.abs(r1+r2*np.exp(1j*ph))**2
 pk=L[1:-1][(R[1:-1]>R[:-2])&(R[1:-1]>R[2:])]; print("Fresnel maxima:",pk)
+# (4) d->0：2光線の振幅の差と，油のない水面の振幅がほぼ等しい（暗くならない）
+thin=abs(r1+r2); water=(1.33-1)/(1.33+1); exact=abs((r1+r2)/(1+r1*r2))   # exact：多重反射・透過まで含めた値
+print("thin film amplitude", thin, "exact", exact, "bare water", water)
+assert abs(thin-water)<0.002 and abs(exact-water)<1e-12

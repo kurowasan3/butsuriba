@@ -9,7 +9,8 @@ Efun=lambda K,Mc2:(K+(2*Mc2*K)**0.5)/2
 Ep_=Efun(Kp,mp); EN_=Efun(KN,14*mp); print('E needed (p):',Ep_,' (N):',EN_)
 # predicted N recoil if E=Ep_
 k=sp.symbols('k',positive=True)
-kN=sp.nsolve(k+sp.sqrt(2*14*mp*k)-2*Ep_,k,0.5); print('predicted K_N:',kN)
+kN=sp.nsolve(k+sp.sqrt(2*14*mp*k)-2*Ep_,k,0.5); print('predicted K_N:',kN,' approx (2Ep)^2/(2*14mc^2):',(2*Ep_)**2/(2*14*mp))
+assert f'{float(kN):.2f}'==f'{(2*Ep_)**2/(2*14*mp):.2f}'=='0.45'
 # exact relativistic check for proton (Compton-like backscatter on proton)
 Ekin=lambda E,Mc2: 2*E**2/(Mc2+2*E)   # max KE transfer, relativistic
 Er=sp.nsolve(2*k**2/(mp+2*k)-Kp,k,50); print('relativistic E(p):',Er)

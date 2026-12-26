@@ -4,10 +4,13 @@ import numpy as np
 from scipy.integrate import solve_ivp
 e0,a,V,d,m,g = sp.symbols('epsilon0 a V d m g', positive=True)
 E = V/d
-q = e0*a*E                       # charge on disk lying on B (surface charge density e0*E)
+Ey = -E                          # field points down (A at +V above, B grounded)
+q_signed = e0*Ey*a               # upper surface of P (outward normal = up): sigma = e0*E_n
+assert sp.simplify(q_signed + e0*a*V/d) == 0   # negative charge on B side
+q = sp.Abs(q_signed)             # magnitude |q|
 F_contact = sp.Rational(1,2)*e0*E**2*a   # force on surface charge = (1/2) sigma E
 VL = sp.solve(sp.Eq(F_contact, m*g), V)[0]
-print('q =', q, ' F_contact =', F_contact, ' V_L =', sp.simplify(VL))
+print('q (on B) =', q_signed, ' |q| =', q, ' F_contact =', F_contact, ' V_L =', sp.simplify(VL))
 # (3) V = sqrt2 VL
 Vs = sp.sqrt(2)*VL
 qs = sp.simplify(q.subs(V,Vs)); Fdet = sp.simplify((q*E).subs(V,Vs))
@@ -29,7 +32,7 @@ vals = {e0:8.85e-12, a:1e-4, m:2e-6, g:9.8, d:0.01}
 VLn = float(VL.subs(vals)); Vn = np.sqrt(2)*VLn; dn = vals[d]
 qn = float((q).subs(vals).subs(V,Vn)); En = Vn/dn; mn = vals[m]; gn = vals[g]
 def run(sign):
-    # sign=+1: disk +q flying from B (y=0) up to A (y=d); sign=-1: -q from A down
+    # sign=+1: charge -|q| flying from B (y=0) up to A (y=d); sign=-1: +|q| from A down
     f = lambda t,s: [s[1], (sign*qn*En)/mn - gn]
     ev = (lambda t,s: s[0]-dn) if sign>0 else (lambda t,s: s[0])
     ev.terminal=True

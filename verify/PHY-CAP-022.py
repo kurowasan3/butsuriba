@@ -44,3 +44,7 @@ print("QP(q0)=",sp.expand(QP4))
 U4=sp.Rational(1,2)*(C*(V-s4[x])**2+2*C*s4[x]**2+2*C*(V-s4[y])**2+C*s4[y]**2+C*(s4[y]-s4[x])**2)
 U4i=sp.simplify(U4.subs(q0,q0sol))
 print("U4 final =",U4i)
+
+# plate charges on the P side and the Q side add up to -q0 (facing plates are opposite),
+# so "charge flowing into P" depends on the initial P-side charge; the problem asks for the P-side plate charge.
+assert sp.simplify(QP4 + (-(2*C*s4[x]+C*s4[y])) + q0) == 0

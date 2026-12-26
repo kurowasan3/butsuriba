@@ -1,0 +1,153 @@
+{
+ "id": "ATM-PQE-301",
+ "schema": "celestia.problem/1",
+ "field": "ATM",
+ "unit": "ATM-01",
+ "topic": "振動数を知らずに仕事関数を決める：光の強さをそろえた光電流と阻止電圧のデータ",
+ "course": "物理",
+ "level": 4,
+ "minutes": 20,
+ "format": [
+  "derivation",
+  "experiment",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "光電管の陰極に単色光を当て，陽極の電位を十分高くしたときの電流（飽和電流）$I$ と，電流がちょうど $0$ になるときの陽極の電位の大きさ（阻止電圧）$V_0$ を測る．振動数の異なる3種類の単色光を使い，どの光も，陰極に届く光のエネルギーが毎秒 $P=2.0\\times10^{-3}\\ \\mathrm J$ になるようにそろえた．しかし，光の振動数の記録を失い，次の値だけが残った．\n\n光 a：$V_0=0.50\\ \\mathrm V$，$I=2.4\\ \\mathrm{\\mu A}$\n\n光 b：$V_0=1.00\\ \\mathrm V$，$I=2.0\\ \\mathrm{\\mu A}$\n\n光 c：$V_0=2.00\\ \\mathrm V$，$I=1.5\\ \\mathrm{\\mu A}$\n\n陰極に届いた光子の数に対する，飛び出して陽極に達する電子の数の割合 $\\eta$ は，どの光でも同じであるとする．電気素量を $e$，プランク定数を $h$，真空中の光の速さを $c$，陰極の仕事関数を $W$ とし，陰極と陽極の金属の違いによる電位差は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-tube"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "振動数 $\\nu$ の光を当てたときの飽和電流 $I$ を，$\\eta$，$P$，$e$，$h$，$\\nu$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "仕事関数 $W$ は何 eV か．また，$\\eta$ を求めよ．それぞれ有効数字2桁で答えよ．"
+     },
+     {
+      "id": "3",
+      "tex": "光 c の波長は何 m か．$hc=1.24\\times10^{-6}\\ \\mathrm{eV\\cdot m}$ として，有効数字2桁で求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "光 c のまま，陰極に毎秒届く光のエネルギーだけを半分にした．阻止電圧 $V_0$ と飽和電流 $I$ はそれぞれいくらになるか．"
+     },
+     {
+      "id": "5",
+      "tex": "「振動数の大きい光ほどエネルギーの大きい電子が飛び出すのだから，飽和電流も大きくなるはずだ」という考えは，この実験の結果と合わない．どこが誤っているか説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-tube",
+   "role": "question",
+   "kind": "apparatus",
+   "format": "svg",
+   "src": "q-tube.svg",
+   "alt": "光電管．左の陰極 K に光が当たり，飛び出した電子が右の陽極 A に向かう．K と A は，電圧を変えられる電源と電流計を通してつながれている．"
+  },
+  {
+   "id": "a-line",
+   "role": "answer",
+   "kind": "graph",
+   "format": "svg",
+   "src": "a-line.svg",
+   "alt": "横軸が阻止電圧 V₀，縦軸が飽和電流の逆数 1/I のグラフ．3つの測定点が右上がりの一直線にのり，その直線を左へ延ばすと，V₀ = −2.0 V で横軸と交わる．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$I=\\dfrac{\\eta eP}{h\\nu}$",
+    "grading": "I：η e P/(h ν)"
+   },
+   {
+    "id": "2",
+    "tex": "$W=2.0\\ \\mathrm{eV}$，$\\eta=3.0\\times10^{-3}$",
+    "grading": "W：2.0 [eV] ; η：3.0*10^(-3)"
+   },
+   {
+    "id": "3",
+    "tex": "$3.1\\times10^{-7}\\ \\mathrm m$",
+    "grading": "3.1*10^(-7) [m]"
+   },
+   {
+    "id": "4",
+    "tex": "$V_0=2.0\\ \\mathrm V$（変わらない），$I=0.75\\ \\mathrm{\\mu A}$",
+    "grading": "V_0：2.0 [V] ; I：0.75 [μA]"
+   },
+   {
+    "id": "5",
+    "tex": "電子1個のエネルギーと，毎秒飛び出す電子の数を混同している．飽和電流は電子の数で決まり，電子の数は光子の数に比例する．光子1個のエネルギーは $h\\nu$ なので，光のエネルギーをそろえると，振動数が大きいほど光子の数は少なく，飽和電流は小さくなる．（光子の数をそろえれば，飽和電流は振動数によらず同じになる．）"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　2つの測定量は，別々のことを教えてくれる．阻止電圧は電子\\textbf{1個}の最大のエネルギーを，飽和電流は毎秒飛び出す電子の\\textbf{数}を表す．どちらも $h\\nu$ を含むので，$h\\nu$ を消去すれば，振動数がわからなくても使える関係が残る．\n\n\\textbf{(1)}　光子1個のエネルギーは $h\\nu$ なので，毎秒届く光子の数は $\\dfrac P{h\\nu}$．そのうち割合 $\\eta$ の電子が陽極に達する．電流は毎秒運ばれる電気量だから\n\\[ I=\\boldsymbol{\\frac{\\eta eP}{h\\nu}} \\]\n\n\\textbf{(2)}　飛び出す電子の運動エネルギーの最大値は $h\\nu-W$ で，阻止電圧ではこれがちょうど $eV_0$ に等しい：$h\\nu=eV_0+W$．(1) に代入して $h\\nu$ を消すと\n\\[ I=\\frac{\\eta eP}{eV_0+W}\\quad\\Longrightarrow\\quad I\\left(V_0+\\frac We\\right)=\\eta P\\ (\\text{一定}) \\]\n光 a と光 b の値を使う．$w=\\dfrac We$ とおくと\n\\[ 2.4(0.50+w)=2.0(1.00+w)\\quad\\Longrightarrow\\quad w=2.0\\ \\mathrm V,\\qquad\\boldsymbol{W=2.0\\ \\mathrm{eV}} \\]\n光 c で確かめると，$1.5\\times(2.00+2.0)=6.0$，$2.0\\times(1.00+2.0)=6.0$ で確かに一定である．その値から\n\\[ \\eta P=6.0\\times10^{-6}\\ \\mathrm{A\\cdot V}=6.0\\times10^{-6}\\ \\mathrm{J/s}\\quad\\Longrightarrow\\quad\\eta=\\frac{6.0\\times10^{-6}}{2.0\\times10^{-3}}=\\boldsymbol{3.0\\times10^{-3}} \\]\n2つの未知数に対して測定が3つあるので，3つ目は，仮定（$\\eta$ が共通）が正しいかどうかの検査になっている．\n\nグラフで見るなら，$\\dfrac1I=\\dfrac{V_0+w}{\\eta P}$ なので，$\\dfrac1I$ を $V_0$ に対してかくと直線になり，横軸との交点が $-w$ を与える．"
+    },
+    {
+     "type": "figure",
+     "ref": "a-line"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　光 c の光子のエネルギーは $h\\nu=eV_0+W=2.0+2.0=4.0\\ \\mathrm{eV}$．波長は\n\\[ \\lambda=\\frac{hc}{h\\nu}=\\frac{1.24\\times10^{-6}}{4.0}=\\boldsymbol{3.1\\times10^{-7}\\ \\mathrm m} \\]\n\n\\textbf{(4)}　振動数は同じなので，光子1個のエネルギーも，電子1個の最大のエネルギーも変わらない．$V_0=\\boldsymbol{2.0\\ \\mathrm V}$ のまま．届く光子の数は半分になるので $I=\\boldsymbol{0.75\\ \\mathrm{\\mu A}}$．\n\n\\textbf{(5)}　「電子1個のエネルギー」と「電子の数」を混同しているのが誤り．光のエネルギーをそろえた実験では，振動数を大きくすると1個の光子が大きなエネルギーを持つ分だけ光子の数が減り，飛び出す電子の数も減る．実際，表では $V_0$ が大きい光ほど $I$ が小さい．光子の数の方をそろえた実験なら，$I$ は振動数によらず同じになる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "阻止電圧は電子1個のエネルギー，飽和電流は電子の数を表す．光のエネルギーをそろえると光子の数は $\\dfrac1{h\\nu}$ に比例する．2つの式から $h\\nu$ を消去すれば，振動数を知らなくても仕事関数が求まる．"
+ },
+ "concepts": [
+  "photon"
+ ],
+ "laws": [
+  "photon-energy",
+  "photoelectric-equation"
+ ],
+ "misconceptions": [
+  "MC-PHOTO-INTENSITY"
+ ],
+ "tags": [
+  "光電効果",
+  "阻止電圧",
+  "飽和電流",
+  "光子の数",
+  "データからの推定"
+ ],
+ "provenance": {
+  "created": "2026-12-26"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}
