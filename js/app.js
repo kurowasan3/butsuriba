@@ -1409,12 +1409,14 @@ function simButton(host, simRef, label) {
   const box = document.createElement('div');
   box.className = 'sim-inline';
   box.innerHTML = `<button class="btn ghost block sim-open">${ICON_SIM} ${esc(label)}</button><div class="sim-host"></div>`;
+  const note = simRef.note ? `<p class="sim-note">${esc(simRef.note)}</p>` : '';   // この問題で何を確かめるか（開いてから出す）
   host.appendChild(box);
   box.querySelector('.sim-open').addEventListener('click', async (ev) => {
     ev.target.closest('button').remove();
     const K = knowledgeCache || await loadKnowledge();
     const sim = K.simulation[simRef.id];
     if (!sim) return;
+    if (note) box.insertAdjacentHTML('afterbegin', note);
     const M = await import('./sim/ui/player.js');
     const pl = await M.mountPlayer(box.querySelector('.sim-host'), sim, { values: simRef.preset || {}, locked: simRef.locked || [], maxPlots: 2, compact: true });
     activeGraphs.push(pl);
