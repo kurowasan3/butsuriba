@@ -139,17 +139,22 @@ export const ELM = {
     bounds() { return { xmin: 0, xmax: 1, ymin: 0, ymax: 1 }; },
     draw(ctx, V, s, p, tr, C, model) {
       // 回転するベクトル（フェーザー）：電流の向きを基準に vR・vL・vC と電源電圧 v
-      const W = V.W, H = V.H, cx = W * 0.3, cy = H / 2, { XL, XC, I0 } = model.parts(p);
-      const vmax = Math.max(p.V0, XL * I0, XC * I0, p.R * I0, 1e-9), k = (Math.min(W, H) * 0.36) / vmax, th = s.ph;
+      const W = V.W, H = V.H, cx = W * 0.3, cy = H / 2 + 10, { XL, XC, I0 } = model.parts(p);
+      const vmax = Math.max(p.V0, XL * I0, XC * I0, p.R * I0, 1e-9), k = (Math.min(W, H) * 0.33) / vmax, th = s.ph;
       ctx.beginPath(); ctx.arc(cx, cy, p.V0 * k, 0, 2 * Math.PI); ctx.strokeStyle = C.line; ctx.stroke();
       line(ctx, [[cx - H * 0.45, cy], [cx + H * 0.45, cy]], C.line, { width: 1 });
       const ph = (amp, a, col, lab) => arrow(ctx, cx, cy, cx + amp * k * Math.cos(a), cy - amp * k * Math.sin(a), col, { label: lab, font: '12px sans-serif', width: 2 });
-      ph(p.R * I0, th, C.cur, 'V_R'); ph(XL * I0, th + Math.PI / 2, C.comp, 'V_L'); ph(XC * I0, th - Math.PI / 2, C.vel, 'V_C'); ph(p.V0, th + model.parts(p).phi, C.force, 'V');
+      ph(p.R * I0, th, C.cur, 'V_R'); ph(XL * I0, th + Math.PI / 2, C.comp, 'V_L'); ph(XC * I0, th - Math.PI / 2, C.vel, 'V_C'); 
+      // 電源電圧 V と V_R がほとんど重なるとき（共振の近く）は、V の文字を先のほうへずらす
+      const av = th + model.parts(p).phi, near = Math.abs(p.R * I0 * Math.cos(th) - p.V0 * Math.cos(av)) * k < 16 && Math.abs(p.R * I0 * Math.sin(th) - p.V0 * Math.sin(av)) * k < 16;
+      ph(p.V0, av, C.force, near ? null : 'V');
+      if (near) text(ctx, 'V', cx + (p.V0 * k + 32) * Math.cos(av), cy - (p.V0 * k + 32) * Math.sin(av), C.force, { align: 'center', base: 'middle' });
       text(ctx, '回転ベクトル（縦の成分が瞬間の値）', 10, 18, C.ink2, { font: '11px sans-serif' });
       const m = model.measures(p);
-      const x0 = W * 0.62;
-      [['Z', `${fmt(m.Z)} Ω`], ['I₀', `${fmt(m.I0)} A`], ['位相の遅れ φ', `${fmt(m.phi)}°`], ['共振周波数 f₀', `${fmt(m.f0)} Hz`]].forEach(([a, b2], i) => { text(ctx, a, x0, 50 + i * 24, C.ink2); text(ctx, b2, W - 12, 50 + i * 24, C.ink, { align: 'right' }); });
-      text(ctx, Math.abs(m.phi) < 1 ? '共振：電流が最大' : m.phi > 0 ? 'コイルの性質が強い（電流が遅れる）' : 'コンデンサーの性質が強い（電流が進む）', x0, 50 + 4 * 24 + 6, C.accent, { font: '11px sans-serif' });
+      const x0 = W * 0.62, slim = W < 480;   // 狭い画面では、見出しを短くし、説明を2行に分ける
+      [['Z', `${fmt(m.Z)} Ω`], ['I₀', `${fmt(m.I0)} A`], [slim ? 'φ' : '位相の遅れ φ', `${fmt(m.phi)}°`], [slim ? 'f₀' : '共振周波数 f₀', `${fmt(m.f0)} Hz`]].forEach(([a, b2], i) => { text(ctx, a, x0, 50 + i * 24, C.ink2); text(ctx, b2, W - 12, 50 + i * 24, C.ink, { align: 'right' }); });
+      const [w1, w2] = Math.abs(m.phi) < 1 ? ['共振：電流が最大', ''] : m.phi > 0 ? ['コイルの性質が強い', '（電流が遅れる）'] : [slim ? 'Cの性質が強い' : 'コンデンサーの性質が強い', '（電流が進む）'];
+      (slim ? [w1, w2] : [w1 + w2]).forEach((t, i) => text(ctx, t, x0, 50 + 4 * 24 + 6 + i * 16, C.accent, { font: '11px sans-serif' }));
     },
   },
 };

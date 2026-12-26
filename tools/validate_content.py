@@ -317,6 +317,8 @@ def check_problem(d, p, K, R, ids_seen):
     if p.get('simulation'):
         s = p['simulation']
         check_sim_ref(s['id'], s.get('preset', {}), s.get('locked', []), K, R, where)
+        if '$' in s.get('note', '') or '\\' in s.get('note', ''):
+            R.err(where, 'simulation.note は平文で書いてください（数式は表示できません）')
     if p.get('predict'):
         pr = p['predict']
         if pr['answer'] not in [c['id'] for c in pr['choices']]:
