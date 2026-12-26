@@ -2,13 +2,13 @@
 // （振れ角が大きいと周期が 2π√(l/g) より長くなることを確かめられる）
 // p = { l [m], theta0 [rad], g [m/s²] }。状態 = [θ, ω]
 import { measurePeriod } from '../../core/trace.js';
-export const FILE_VERSION = '0.7.1';
+export const FILE_VERSION = '0.7.2';
 export default {
   id: 'mech.pendulum',
   integrator: 'verlet',
   T0({ l, g }) { return 2 * Math.PI * Math.sqrt(l / g); },
   dt(p) { return this.T0(p) / 4000; },
-  duration(p) { return Math.min(40, 3 * this.T0(p) * (1 + p.theta0 * p.theta0 / 8) + 0.01); },
+  duration(p) { return Math.min(60, 3 * this.T0(p) * (1 + p.theta0 * p.theta0 / 8) + 0.01); },
   init(p) { return [p.theta0, 0]; },
   accel([th], { l, g }) { return [-(g / l) * Math.sin(th)]; },
   state([th, w], { l, g }, t) {

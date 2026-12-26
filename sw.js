@@ -5,7 +5,7 @@
 // キャッシュ名は必ず celestia- で始める。同じドメイン（mythos0217.github.io）の Lemma・ぶつりばと
 // キャッシュ置き場を共有しているので、消すときは自分の接頭辞のものだけを消す。
 const PREFIX = 'celestia-';
-const VERSION = PREFIX + 'v0.7.1';
+const VERSION = PREFIX + 'v0.7.2';
 const FILES = [
   "./",
   "index.html",
