@@ -1,0 +1,150 @@
+{
+ "id": "THM-HET-302",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "電流を流した導線の熱暴走：定電流と定電圧で変わる温度の安定性と，直列抵抗による防止",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "温度が周囲より $\\theta$ だけ高いときの抵抗値が $R=R_0(1+\\alpha\\theta)$（$R_0,\\ \\alpha$ は正の定数）である導線がある．導線から周囲へ単位時間に逃げる熱量は $h\\theta$（$h$ は正の定数）とする．導線の温度は一様で，周囲の温度は変わらないものとし，はじめ $\\theta=0$ であった．(1)〜(4) では，導線が融けることは，(3) の後半を除いて考えない．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "一定の電流 $I$ を流し続ける．温度が $\\theta$ のとき，導線で発生するジュール熱から逃げる熱量を引いた，単位時間あたりの正味の熱量 $q$ を，$I,\\ R_0,\\ \\alpha,\\ h,\\ \\theta$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1) で，$I$ がある値 $I_{\\rm c}$ より小さいと，$\\theta$ は一定の値 $\\theta_1$ に近づく．$I_{\\rm c}$ と $\\theta_1$ を，$I,\\ R_0,\\ \\alpha,\\ h$ のうち必要なもので表せ．また，$I\\ge I_{\\rm c}$ のとき $\\theta$ はどうなるか．理由とともに答えよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\alpha=4.0\\times10^{-3}\\ \\mathrm{/K}$ とする．$I=\\dfrac{I_{\\rm c}}{\\sqrt2}$ のとき，$\\theta_1$ は何 $\\mathrm K$ か．また，この導線が $\\theta=1.0\\times10^3\\ \\mathrm K$ で融けるとすると，融けずに流し続けられる電流の上限は $I_{\\rm c}$ の何倍か．それぞれ有効数字2桁で答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "電流の代わりに，導線の両端の電圧を一定の値 $V$ に保つ．このとき $\\theta$ は，$V$ がどれだけ大きくても一定の値 $\\theta_2$ に近づくことを示し，$\\theta_2$ を $V,\\ R_0,\\ \\alpha,\\ h$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "導線を，温度が上がると抵抗値が下がる半導体の素子に取りかえた．素子の抵抗値は $R=\\dfrac{R_0}{1+\\beta\\theta}$（$\\beta$ は正の定数）で，逃げる熱量は導線と同じ $h\\theta$ である．素子の両端の電圧を一定の値 $V$ に保つと，$V$ がある値 $V_{\\rm c}$ より小さいときに限り，$\\theta$ は一定の値に近づく．$V_{\\rm c}$ を $R_0,\\ \\beta,\\ h$ で表せ．"
+     },
+     {
+      "id": "6",
+      "tex": "(5) の素子に，抵抗値 $r$ の抵抗（温度によって変わらない）を直列につなぎ，全体を起電力 $E$ の電池につないだ．電池の内部抵抗は無視する．素子の消費電力 $P$ を $E,\\ R,\\ r$ で表せ．また，素子の温度が $\\theta=0$ から上がっていくとき，$P$ が増えることが決してないような $r$ の最小値を，$R_0$ を用いて表せ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "a-balance",
+   "role": "answer",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "a-balance.svg",
+   "alt": "横軸を温度差 θ，縦軸を単位時間あたりの熱量とするグラフ．原点を通る直線が逃げる熱量 hθ．一定の電流での発熱は右上がりの直線で，電流が小さいとき hθ と1点で交わり，大きいとき交わらない．一定の電圧での発熱は右下がりの曲線で，hθ と必ず1点で交わる．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$q=I^2R_0(1+\\alpha\\theta)-h\\theta$",
+    "grading": "q：I^2 R_0(1+α θ)-h θ"
+   },
+   {
+    "id": "2",
+    "tex": "$I_{\\rm c}=\\sqrt{\\dfrac h{\\alpha R_0}}$，$\\theta_1=\\dfrac{I^2R_0}{h-\\alpha I^2R_0}$．$I\\ge I_{\\rm c}$ では，$\\theta\\ge0$ のどこでも $q>0$ なので，$\\theta$ は上がり続ける．",
+    "grading": "I_c：sqrt(h/(α R_0)) ; θ_1：I^2 R_0/(h-α I^2 R_0) ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$2.5\\times10^2\\ \\mathrm K$，$0.89$ 倍",
+    "grading": "θ_1：2.5*10^2 [K] ; 電流の上限：0.89倍"
+   },
+   {
+    "id": "4",
+    "tex": "$\\theta_2=\\dfrac{-1+\\sqrt{1+\\dfrac{4\\alpha V^2}{hR_0}}}{2\\alpha}$．発生する熱量 $\\dfrac{V^2}{R_0(1+\\alpha\\theta)}$ は $\\theta$ とともに減り，逃げる熱量 $h\\theta$ は $0$ から限りなく増えるので，$V$ によらず必ず1点でつり合う．",
+    "grading": "θ_2：(-1+sqrt(1+4α V^2/(h R_0)))/(2α) ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$V_{\\rm c}=\\sqrt{\\dfrac{hR_0}\\beta}$",
+    "grading": "V_c：sqrt(h R_0/β)"
+   },
+   {
+    "id": "6",
+    "tex": "$P=\\dfrac{E^2R}{(R+r)^2}$，$r$ の最小値は $R_0$",
+    "grading": "P：E^2 R/(R+r)^2 ; rの最小値：R_0"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　温度の行方は，発生する熱量と逃げる熱量の大小で決まる．横軸を $\\theta$ として2つのグラフを重ねると，つり合う温度があるか，そこへ戻る向きに変化するかが同時に分かる．\n\n\\textbf{(1)}　ジュール熱は $I^2R$ なので $\\boldsymbol{q=I^2R_0(1+\\alpha\\theta)-h\\theta}$．\n\n\\textbf{(2)}　整理すると\n\\[ q=I^2R_0-(h-\\alpha I^2R_0)\\theta \\]\n$h-\\alpha I^2R_0>0$，つまり $I<\\boldsymbol{I_{\\rm c}=\\sqrt{\\dfrac h{\\alpha R_0}}}$ のとき，$q$ は $\\theta$ とともに減り，\n\\[ \\boldsymbol{\\theta_1=\\frac{I^2R_0}{h-\\alpha I^2R_0}} \\]\nで $0$ になる．$\\theta<\\theta_1$ では $q>0$ で温度が上がり，$\\theta>\\theta_1$ では $q<0$ で下がるので，$\\theta$ は $\\theta_1$ に近づく．\n\n$I\\ge I_{\\rm c}$ では $h-\\alpha I^2R_0\\le0$ なので，$\\theta\\ge0$ のどこでも $q\\ge I^2R_0>0$．つり合う温度がなく，\\textbf{温度は上がり続ける}（熱暴走）．温度が上がると抵抗が増え，そのために発熱が増え，さらに温度が上がるからである．\n\n\\textbf{(3)}　$I_{\\rm c}$ の定義から $\\alpha I^2R_0=h\\left(\\dfrac I{I_{\\rm c}}\\right)^2$．$\\theta_1$ の分母と分子に $\\alpha$ をかけて整理すると\n\\[ \\alpha\\theta_1=\\frac{(I/I_{\\rm c})^2}{1-(I/I_{\\rm c})^2} \\]\n$I=\\dfrac{I_{\\rm c}}{\\sqrt2}$ のとき $\\alpha\\theta_1=1$ なので $\\theta_1=\\dfrac1{4.0\\times10^{-3}}=\\boldsymbol{2.5\\times10^2\\ \\mathrm K}$．\n\n$\\theta_1=1.0\\times10^3\\ \\mathrm K$ のとき $\\alpha\\theta_1=4.0$ なので $\\left(\\dfrac I{I_{\\rm c}}\\right)^2=\\dfrac{4.0}{5.0}$，$\\dfrac I{I_{\\rm c}}=\\sqrt{0.80}\\fallingdotseq\\boldsymbol{0.89}$ 倍．実際の導線は，$I_{\\rm c}$ に達する前に融ける．\n\n\\textbf{(4)}　発生する熱量は $\\dfrac{V^2}R=\\dfrac{V^2}{R_0(1+\\alpha\\theta)}$ で，$\\theta$ とともに\\textbf{減る}．一方 $h\\theta$ は $0$ から限りなく増えるので，2つは $V$ によらず必ず1点で交わる．交点より低温では発熱が，高温では逃げる熱が大きいので，$\\theta$ は交点に近づく．交点では\n\\[ \\frac{V^2}{R_0(1+\\alpha\\theta)}=h\\theta\\quad\\text{すなわち}\\quad\\alpha\\theta^2+\\theta-\\frac{V^2}{hR_0}=0 \\]\n正の解をとって\n\\[ \\boldsymbol{\\theta_2=\\frac{-1+\\sqrt{1+\\dfrac{4\\alpha V^2}{hR_0}}}{2\\alpha}} \\]\n\n同じ導線でも，電流を一定にすると温度上昇が自分を強め，電圧を一定にすると自分を抑える．(2) と (4) をグラフにまとめると，次のようになる．"
+    },
+    {
+     "type": "figure",
+     "ref": "a-balance"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　正味の熱量は\n\\[ \\frac{V^2(1+\\beta\\theta)}{R_0}-h\\theta=\\frac{V^2}{R_0}-\\left(h-\\frac{\\beta V^2}{R_0}\\right)\\theta \\]\n(2) と同じ形なので，一定の値に近づく条件は $h>\\dfrac{\\beta V^2}{R_0}$，つまり $V<\\boldsymbol{V_{\\rm c}=\\sqrt{\\dfrac{hR_0}\\beta}}$．導線とは逆に，半導体の素子は，電圧を一定に保っても $V\\ge V_{\\rm c}$ なら暴走する．\n\n\\textbf{(6)}　電流は $\\dfrac E{R+r}$ なので\n\\[ \\boldsymbol{P=\\frac{E^2R}{(R+r)^2}}=\\frac{E^2}{R+\\dfrac{r^2}R+2r} \\]\n分母は $\\left(\\sqrt R-\\dfrac r{\\sqrt R}\\right)^2+4r$ と書けるので $R=r$ で最小で，$P$ は $R=r$ で最大になり，$R<r$ の範囲では $R$ が小さいほど $P$ も小さい．\n\n温度が上がると $R$ は $R_0$ から減っていく．$r\\ge R_0$ なら，はじめから $R\\le r$ の範囲にあるので，$P$ は減るだけである．$r<R_0$ なら，$R$ が $R_0$ から $r$ まで減る間は $P$ が増える．よって最小値は $\\boldsymbol{r=R_0}$．\n\nこのとき発熱は $\\theta$ とともに減るので，(4) と同じ理由で，$E$ がどれだけ大きくても温度は一定の値に近づく．$r\\ge R_0$ の抵抗を直列に入れておけば，温度の上昇が自分を強めることは起こらない．（$r<R_0$ でも，$R<r$ になれば発熱は減り始めるので，温度が限りなく上がることはない．ただし，それまでに高温になって素子が壊れることがある．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "温度が上がったとき発熱が増えるか減るかは，素子の性質だけでなく，つないだ回路（電流一定か，電圧一定か）で決まる．"
+ },
+ "concepts": [
+  "electric-power",
+  "ohm-law-use",
+  "heat-temperature"
+ ],
+ "laws": [
+  "joule-heat",
+  "ohm-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱暴走",
+  "抵抗の温度変化",
+  "安定なつり合い",
+  "グラフの利用",
+  "最大電力"
+ ],
+ "provenance": {
+  "created": "2026-12-27"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}
