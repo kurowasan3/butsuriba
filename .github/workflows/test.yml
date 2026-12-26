@@ -30,10 +30,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: 依存（Python・Playwright）
+      - name: 依存（Python・PGlite・Playwright）
         run: |
           pip install jsonschema
-          npm install --no-save --no-package-lock playwright
+          npm install --no-save --no-package-lock @electric-sql/pglite playwright
           npx playwright install --with-deps chromium
       - name: 検査（node tests/run.mjs --e2e）
         run: node tests/run.mjs --e2e
