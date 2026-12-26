@@ -351,6 +351,11 @@ def check_problem(d, p, K, R, ids_seen):
             if u.strip() not in UNITS:
                 R.err(where, f'({x["id"]}) の単位 [{u}] が単位表にありません（tools/validate_content.py の UNITS）')
 
+    # 採点用の答えが一部の小問にしか無いと、残りの小問は画面で聞かれないまま終わる（js/app.js の renderWritten）
+    no = [x['id'] for x in p['answer']['parts'] if not x.get('grading')]
+    if no and len(no) < len(p['answer']['parts']):
+        R.err(where, f'({")(".join(no)}) に grading がありません。画面で聞かれないので、採点用の答えか「記述」を書いてください')
+
     # 公開状態
     q = p['quality']
     if q['status'] == 'published' and any(f.get('format') in ('png', 'webp') for f in p['figures']) and not q['checks'].get('human'):

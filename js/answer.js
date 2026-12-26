@@ -435,3 +435,19 @@ export function fieldToText(f) {
 export function specToText(spec) {
   return spec.parts.map(p => (p.n ? `(${p.n}) ` : '') + p.fields.map(fieldToText).join(' ; ')).join('\n');
 }
+
+// 答えの HTML（tools/build_data.py の answer_html：「(1) …　(2) …」）を小問ごとに分ける。ns は小問の番号（出てくる順）
+//   分けられないとき（番号の並びが合わない）は null
+export function splitAnswerHTML(html, ns) {
+  if (ns.length === 1 && !ns[0]) return [html];
+  const at = [];
+  let from = 0;
+  for (const [i, n] of ns.entries()) {
+    const mark = `${i ? '　' : ''}(${n}) `;
+    const k = html.indexOf(mark, from);
+    if (k < 0 || (i === 0 && k !== 0)) return null;
+    at.push([k, k + mark.length]);
+    from = k + mark.length;
+  }
+  return at.map(([, s], i) => html.slice(s, i + 1 < at.length ? at[i + 1][0] : html.length));
+}

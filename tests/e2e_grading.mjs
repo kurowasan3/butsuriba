@@ -36,7 +36,7 @@ for (const [w, h, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [1280, 900
   await page.locator(`#theme button[data-t="${theme}"]`).click(); await page.waitForTimeout(200);
   ok(await page.evaluate(() => document.documentElement.dataset.theme) === theme, `${tag}：テーマ`);
 
-  // ---- THM-HET-204：(1) 12 mm (2) 2.4 mm
+  // ---- THM-HET-204：(1) 12 mm (2) 2.4 mm (3)(4) 記述（自己採点）
   await page.goto(U + '#ids=THM-HET-204'); await page.waitForTimeout(1800);
   ok(await page.locator('.fmt-note').count() === 1, `${tag}：書き方の説明（最初の入力欄の下に1つ）`);
   await page.locator('.fmt-note summary').click();
@@ -57,10 +57,16 @@ for (const [w, h, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [1280, 900
   await inputs.nth(0).fill('1.2 cm');
   await page.click('#judge'); await page.waitForTimeout(800);
   ok(await page.locator('#inputs .field[data-k="0"].is-ok').count() === 1, `${tag}：1.2 cm → 12 mm に換算して正解`);
+  // 記述の小問は、聞かれないまま終わらず、自己採点で聞く
+  const ask = await page.locator('#feedback').innerText();
+  const key = await page.locator('#feedback .anskey').innerText();
+  ok(key.includes('大きくなる') && !key.includes('解説を参照'), `${tag}：自己採点の小問の答に、解答例をそのまま出す`);
+  ok(await page.locator('#self button').count() >= 2 && ask.includes('自己採点の小問（(3)(4)）'), `${tag}：記述の小問 (3)(4) を自己採点で聞く`);
+  await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
   ok(await page.locator('.verdict').count() === 1 && (await page.locator('.verdict').innerText()).length > 0, `${tag}：全問正解で答え合わせへ`);
   let st = await rec();
   const lg = (st.log || []).filter(x => x.p === 'THM-HET-204').pop();
-  ok(lg && lg.vd === 'cc', `${tag}：記録に欄ごとの判定 vd（${lg && lg.vd}）`);
+  ok(lg && lg.vd === 'cc--' && lg.sg === 'full', `${tag}：記録に欄ごとの判定 vd（${lg && lg.vd}）`);
   ok(await noOverflow(), `${tag}：横にはみ出さない（答え合わせ）`);
 
   // ---- 丸めの境目：2.45 は判定できない → 自己採点で聞く（誤りに数えない）
@@ -77,7 +83,7 @@ for (const [w, h, theme] of [[390, 844, 'light'], [390, 844, 'dark'], [1280, 900
     await page.locator('#self button[data-g="full"]').click(); await page.waitForTimeout(400);
     st = await rec();
     const l2 = (st.log || []).filter(x => x.p === 'THM-HET-204').pop();
-    ok(l2.vd === 'cx' && l2.sg === 'full', `判定不能は記録で x・自己採点で正解にできる（${l2.vd} ${l2.sg}）`);
+    ok(l2.vd === 'cx--' && l2.sg === 'full', `判定不能は記録で x・自己採点で正解にできる（${l2.vd} ${l2.sg}）`);
 
     // ---- 典型的な誤答 → 誤概念の候補（misc には入れない）
     await page.goto(U + '#ids=WAV-CON-101'); await page.waitForTimeout(1800);
