@@ -1,0 +1,147 @@
+{
+ "id": "ESY-PEN-301",
+ "schema": "celestia.problem/1",
+ "field": "ESY",
+ "unit": "ESY-01",
+ "topic": "磁場の中の帯電した振り子：周期も振れの角も変わらないのに，帰りだけ糸がたるむ条件",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $m$，電気量 $q\\ (q>0)$ の小球を，長さ $l$ の伸び縮みしない軽い絶縁体の糸で点 O からつるした．図のように，紙面に垂直で，表から裏に向かう磁束密度の大きさ $B$ の一様な磁場がある．糸がたるまないように，小球を O の右側で糸が鉛直と角 $\\alpha\\left(0<\\alpha\\le\\dfrac\\pi2\\right)$ をなす点 A まで持ち上げ，静かに放すと，小球は紙面内で運動した．糸が鉛直となす角を $\\theta$ とし，左に動くときを「行き」，左の端で折り返して右に動くときを「帰り」とよぶ．重力加速度の大きさを $g$ とし，空気の抵抗と，小球が出す電磁波は無視する．張力が $0$ になっただけでは，糸はたるまないとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-pendulum"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "糸がたるまない間，角 $\\theta$ の位置での小球の速さ $v$ を求めよ．また，糸がたるまずに往復するとき，磁場がない場合と比べて，左の端での角と，往復の周期はどうなるか．理由とともに答えよ．"
+     },
+     {
+      "id": "2",
+      "tex": "角 $\\theta$ の位置での糸の張力の大きさを，行きは $T_1$，帰りは $T_2$ とする．$T_1,\\ T_2$ を $m,\\ g,\\ l,\\ q,\\ B,\\ \\alpha,\\ \\theta$ のうち必要なもので表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "最下点での張力の大きさは，行きが帰りより $\\varDelta T$ だけ大きかった．磁束密度の大きさ $B$ を $\\varDelta T,\\ q,\\ g,\\ l,\\ \\alpha$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$s=\\sqrt{\\cos\\theta-\\cos\\alpha}$ とおき，$T_2$ を $s$ の2次式で表せ．また，$\\alpha=\\dfrac\\pi2$ のときは，磁場がどれだけ弱くても，帰りの途中で糸が必ずたるむことを示せ．"
+     },
+     {
+      "id": "5",
+      "tex": "$\\alpha=60^\\circ$ とする．糸がたるまずに往復するための $B$ の最大値 $B_1$ を $m,\\ q,\\ g,\\ l$ で表せ．また，$B$ が $B_1$ をわずかに超えたとき，糸は，左の端を出てから最下点に達するまでの途中でたるみ始める．その位置の $\\cos\\theta$ を，$B$ が $B_1$ に限りなく近いとして求めよ．"
+     },
+     {
+      "id": "6",
+      "tex": "$\\cos\\alpha$ がある値 $c_0$ より大きい（振れの角が小さい）ときは，$B$ を大きくしていくと，糸は最下点で最初にたるむ．$c_0$ を求めよ．また，このとき糸がたるまずに往復するための $B$ の最大値 $B_2$ を $m,\\ q,\\ g,\\ l,\\ \\alpha$ で表せ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-pendulum",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-pendulum.svg",
+   "alt": "点 O から長さ l の糸でつるした小球．右側の点 A では糸が鉛直と角 α をなす．途中の位置では糸が鉛直と角 θ をなす．磁場 B は紙面の表から裏に向かう（×印）．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v=\\sqrt{2gl(\\cos\\theta-\\cos\\alpha)}$．左の端での角は $\\alpha$ で，周期とともに磁場がない場合と同じ．ローレンツ力は速度に垂直，つまり糸の方向に働くので，仕事をせず，円の接線方向の運動を変えないから．",
+    "grading": "v：sqrt(2g l(cos(θ)-cos(α))) ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$T_1=mg(3\\cos\\theta-2\\cos\\alpha)+qB\\sqrt{2gl(\\cos\\theta-\\cos\\alpha)}$，$T_2=mg(3\\cos\\theta-2\\cos\\alpha)-qB\\sqrt{2gl(\\cos\\theta-\\cos\\alpha)}$",
+    "grading": "T_1：m g(3cos(θ)-2cos(α))+q B sqrt(2g l(cos(θ)-cos(α))) ; T_2：m g(3cos(θ)-2cos(α))-q B sqrt(2g l(cos(θ)-cos(α)))"
+   },
+   {
+    "id": "3",
+    "tex": "$B=\\dfrac{\\varDelta T}{2q\\sqrt{2gl(1-\\cos\\alpha)}}$",
+    "grading": "B：ΔT/(2q sqrt(2g l(1-cos(α))))"
+   },
+   {
+    "id": "4",
+    "tex": "$T_2=3mgs^2-qB\\sqrt{2gl}\\,s+mg\\cos\\alpha$．$\\alpha=\\dfrac\\pi2$ では $T_2=s\\,(3mgs-qB\\sqrt{2gl})$ となり，$0<s<\\dfrac{qB\\sqrt{2gl}}{3mg}$ で負になる．左の端を出た直後の小球は，$s=0$ からこの範囲に入るので，必ずたるむ．",
+    "grading": "T_2：3m g s^2-q B sqrt(2g l) s+m g cos(α) ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$B_1=\\dfrac mq\\sqrt{\\dfrac{3g}l}$，$\\cos\\theta=\\dfrac23$",
+    "grading": "B_1：(m/q)sqrt(3g/l) ; cosθ：2/3"
+   },
+   {
+    "id": "6",
+    "tex": "$c_0=\\dfrac34$，$B_2=\\dfrac{m(3-2\\cos\\alpha)}q\\sqrt{\\dfrac g{2l(1-\\cos\\alpha)}}$",
+    "grading": "c_0：3/4 ; B_2：m(3-2cos(α))/q sqrt(g/(2l(1-cos(α))))"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ローレンツ力は速度に垂直なので，円運動では糸の方向に働く．接線方向の運動（速さ・周期）は変えず，糸の張力だけを変える．張力が $0$ 以上であることが，糸がたるまない条件になる．\n\n\\textbf{(1)}　ローレンツ力も張力も速度に垂直で仕事をしないので，力学的エネルギーは保存する．\n\\[ \\frac12mv^2=mgl(\\cos\\theta-\\cos\\alpha),\\qquad\\boldsymbol{v=\\sqrt{2gl(\\cos\\theta-\\cos\\alpha)}} \\]\n$v=0$ となるのは $\\cos\\theta=\\cos\\alpha$ のときなので，左の端での角も $\\alpha$ である．また，各位置での速さが磁場によらないので，往復にかかる時間も変わらない．\\textbf{どちらも磁場がない場合と同じ}である．\n\n\\textbf{(2)}　最下点を左に通るとき，正の電荷に働くローレンツ力は下向き（O から遠ざかる向き）である．行きはいつも O から遠ざかる向き，帰りはいつも O に向かう向きに，大きさ $qvB$ で働く．O に向かう向きの運動方程式は\n\\[ \\text{行き}\\ \\ m\\frac{v^2}l=T_1-mg\\cos\\theta-qvB,\\qquad\\text{帰り}\\ \\ m\\frac{v^2}l=T_2-mg\\cos\\theta+qvB \\]\n(1) を代入して\n\\[ \\boldsymbol{T_1=mg(3\\cos\\theta-2\\cos\\alpha)+qB\\sqrt{2gl(\\cos\\theta-\\cos\\alpha)}} \\]\n\\[ \\boldsymbol{T_2=mg(3\\cos\\theta-2\\cos\\alpha)-qB\\sqrt{2gl(\\cos\\theta-\\cos\\alpha)}} \\]\n\n\\textbf{(3)}　$\\varDelta T=T_1-T_2=2qvB$ で，最下点では $v=\\sqrt{2gl(1-\\cos\\alpha)}$．よって\n\\[ \\boldsymbol{B=\\frac{\\varDelta T}{2q\\sqrt{2gl(1-\\cos\\alpha)}}} \\]\n$m$ を測らなくても，磁場の強さが分かる．\n\n\\textbf{(4)}　$\\cos\\theta=s^2+\\cos\\alpha$ を代入すると\n\\[ \\boldsymbol{T_2=3mgs^2-qB\\sqrt{2gl}\\,s+mg\\cos\\alpha} \\]\n$\\alpha=\\dfrac\\pi2$ では $T_2=s\\,(3mgs-qB\\sqrt{2gl})$．$0<s<\\dfrac{qB\\sqrt{2gl}}{3mg}$ のとき，たるまないために必要な張力が負になってしまう．小球は左の端（$s=0$）から動き出し，$s$ が増えていくので，$B$ がどれだけ小さくても必ずこの範囲を通る．よって糸はたるむ．（証明終）\n\n端の近くでは，重力の糸方向の成分も向心力も $s^2$ に比例するのに，ローレンツ力は $s$ に比例する．$s$ が小さいほど，ローレンツ力が勝つ．\n\n\\textbf{(5)}　$s$ の範囲は $0\\le s\\le\\sqrt{1-\\cos\\alpha}$．$T_2$ を平方完成すると\n\\[ T_2=3mg\\left(s-\\frac{qB\\sqrt{2gl}}{6mg}\\right)^2+mg\\cos\\alpha-\\frac{q^2B^2l}{6m} \\]\n頂点が $s$ の範囲にあるなら，たるまない条件は $mg\\cos\\alpha\\ge\\dfrac{q^2B^2l}{6m}$，つまり\n\\[ B\\le\\frac mq\\sqrt{\\frac{6g\\cos\\alpha}l} \\]\n$\\cos\\alpha=\\dfrac12$ なので $\\boldsymbol{B_1=\\dfrac mq\\sqrt{\\dfrac{3g}l}}$．このとき頂点は $s=\\dfrac{qB_1\\sqrt{2gl}}{6mg}=\\dfrac{\\sqrt6}6$，$s^2=\\dfrac16$ で，範囲 $s^2\\le\\dfrac12$ に入っている．たるみ始める位置は\n\\[ \\cos\\theta=\\frac16+\\frac12=\\boldsymbol{\\frac23} \\]\n最も速い最下点ではなく，左の端から最下点へ向かう途中（$\\theta\\fallingdotseq48^\\circ$）でたるむ．\n\n\\textbf{(6)}　$B$ を $0$ から大きくしていくと，頂点の位置 $s=\\dfrac{qB\\sqrt{2gl}}{6mg}$ は右へ動き，頂点での $T_2$ の値は小さくなる．頂点の値が $0$ になるのは $B=\\dfrac mq\\sqrt{\\dfrac{6g\\cos\\alpha}l}$ のときで，頂点は $s^2=\\dfrac{\\cos\\alpha}3$ にある．\n\n・これが最下点の $s^2=1-\\cos\\alpha$ より小さければ，頂点が $s$ の範囲内にある間に $T_2$ が $0$ になり，糸は途中でたるむ．\n\n・大きければ，頂点は，その値がまだ正のうちに $s$ の範囲の外へ出る．その後は，$T_2$ が左の端から最下点まで減り続けるので，$T_2$ は最下点で最小になり，最初にたるむのは最下点である．\n\n境目は\n\\[ \\frac{c_0}3=1-c_0,\\qquad\\boldsymbol{c_0=\\frac34} \\]\n$\\cos\\alpha>\\dfrac34$ のとき，最下点で $T_2\\ge0$ となる条件 $mg(3-2\\cos\\alpha)\\ge qB\\sqrt{2gl(1-\\cos\\alpha)}$ から\n\\[ \\boldsymbol{B_2=\\frac{m(3-2\\cos\\alpha)}q\\sqrt{\\frac g{2l(1-\\cos\\alpha)}}} \\]\n（確認）$\\cos\\alpha=\\dfrac34$ とすると，(5) の式も $B_2$ も $\\dfrac mq\\sqrt{\\dfrac{9g}{2l}}$ になり，つながる．また，$\\alpha\\to0$ で $B_2\\to\\infty$ となる．小さな振れでは速さが小さく，ローレンツ力が重力に勝てない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ローレンツ力は仕事をせず，円運動では糸の方向だけに働く．速さと周期には現れない磁場の影響が，張力にだけ，行きと帰りで逆の符号で現れる．"
+ },
+ "concepts": [
+  "lorentz-force",
+  "circular-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "lorentz-force",
+  "centripetal-acceleration",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ローレンツ力",
+  "振り子",
+  "張力",
+  "糸がたるむ条件",
+  "2次関数の最小"
+ ],
+ "provenance": {
+  "created": "2026-12-27"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}
