@@ -154,6 +154,25 @@ ok(V('2.0 [m/s^2]', '2.0 m/s^2') === 'correct' && V('6.0 [/(m·s)]', '6.0 /(m·s
   ok(v('v_max', 'v_m') === 'wrong', '違う添字は不正解のまま');
 }
 
+// ---- LaTeX の逆三角・絶対値、記号を省いた絶対値、プライムと添字の書き順
+{
+  const v = (g, t) => G(g, t).verdict;
+  ok(v('arctan(a/b)', '\\arctan\\left(\\frac{a}{b}\\right)') === 'correct', '\\arctan');
+  ok(v('arctan(a/b)', '\\arctan\\frac{b}{a}') === 'wrong', '\\arctan：分子と分母が逆なら不正解');
+  ok(v('arccos(a/b)', '\\arcsin\\frac{a}{b}') === 'wrong', '\\arcsin と \\arccos の取り違えは不正解');
+  ok(v('b abs(a-c)/d', '\\frac{b\\left|a-c\\right|}{d}') === 'correct', '\\left| \\right|');
+  ok(v('b abs(a-c)', 'b\\lvert a-c\\rvert') === 'correct', '\\lvert \\rvert');
+  ok(v('abs(a-c) abs(b-d)', '\\left|a-c\\right|\\left|b-d\\right|') === 'correct', '絶対値どうしの積');
+  ok(v('b abs(a-c)', 'b|a-c|') === 'correct', 'b|a-c|（掛け算の記号なし）');
+  ok(v('abs(a-c) abs(b-d)', '|a-c||b-d|') === 'correct', '|a-c||b-d|');
+  ok(v('N I B a b sin(θ)', 'NIBabsinθ') === 'correct', 'absinθ は a・b・sinθ と読む');
+  ok(v('b abs(a-c)', 'b(a-c)') === 'wrong', '絶対値の付け忘れは不正解');
+  ok(v('b abs(a-c)', 'b|a-c') === 'format', '閉じ忘れは書き方の誤り');
+  ok(v("(1+μ'_b/μ_a)l", "(1+\\frac{\\mu_b'}{\\mu_a})l") === 'correct', "μ_b' と μ'_b は同じ文字");
+  ok(v("2f_0'", "2f'_0") === 'correct', "f_0' と f'_0 は同じ文字");
+  ok(v("2f_0'", '2f_0') === 'wrong', 'プライムの付け忘れは不正解');
+}
+
 // ---- 誤答から誤概念の候補（採点の結果が wrong のときだけ）
 {
   const W = [{ value: '2倍', misconception: 'MC-A' }, { value: 'λ', misconception: 'MC-B' }];

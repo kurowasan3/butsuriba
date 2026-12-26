@@ -69,9 +69,13 @@ export function latexToPlain(src) {
   s = s.replace(/\\(?:mathrm|text|rm|operatorname)\s*\{([^{}]*)\}/g, '$1');
   // 残りの命令は、もとの文字列の区切り（\ から英字の終わりまで）で1回だけ読む。
   // 置き換えた結果どうしがつながって別の命令に見えることがない（\omega\sin → ω sin。v0.7.1 では \omegasin になった：E3）
+  s = s.replace(/\\(?:left|bigl|Bigl|biggl|Biggl)\s*\|/g, ' abs(').replace(/\\(?:right|bigr|Bigr|biggr|Biggr)\s*\|/g, ')');   // 開きと閉じが分かる絶対値
   s = s.replace(/\\([A-Za-z]+)|\\([,;:! ])/g, (all, name, space) => {
     if (space) return ' ';
-    if (name === 'left' || name === 'right') return '';
+    if (/^(left|right|[bB]igg?[lr]?)$/.test(name)) return '';
+    if (name === 'lvert') return ' abs(';
+    if (name === 'rvert') return ')';
+    if (name === 'vert') return '|';
     if (name === 'cdot' || name === 'times') return '*';
     if (name === 'div') return '/';
     if (['le', 'leq', 'leqq'].includes(name)) return '<=';
@@ -81,7 +85,7 @@ export function latexToPlain(src) {
     if (name === 'gt') return '>';
     if (name === 'pm') return '±';
     if (name === 'prime') return "'";
-    if (['sin', 'cos', 'tan', 'log', 'ln', 'exp'].includes(name)) return ` ${name}`;
+    if (['sin', 'cos', 'tan', 'log', 'ln', 'exp', 'arcsin', 'arccos', 'arctan', 'sinh', 'cosh', 'tanh'].includes(name)) return ` ${name}`;
     if (GREEK[name]) return GREEK[name];
     throw new Error(`読めない命令「\\${name}」があります`);
   });
@@ -118,7 +122,9 @@ function tokenize(src) {
     if (c === "'") {   // プライム：直前の文字の名前に付ける（μ' ・ v' ・ v_0'）（v0.7.1）
       const prev = out[out.length - 1];
       if (!prev || prev.k !== 'var') throw new Error('「′」（プライム）の前に文字がありません');
-      prev.v += '′'; i++; continue;
+      // v_0' と v'_0 は同じ文字（書き順の違い）。プライムを添字の前にそろえる
+      const u = prev.v.indexOf('_');
+      prev.v = u < 0 ? prev.v + '′' : prev.v.slice(0, u) + '′' + prev.v.slice(u); i++; continue;
     }
     if (c === 'θ') { out.push({ k: 'var', v: 'θ' }); i++; continue; }
     if (/[αβγδεζηλμνξρστφχψωΓΔΘΛΣΦΨΩ]/.test(c)) { out.push({ k: 'var', v: c }); i++; continue; }
@@ -128,7 +134,7 @@ function tokenize(src) {
       while (j < s.length && /[a-zA-Z]/.test(s[j])) j++;
       let run = s.slice(i, j);
       while (run.length) {
-        const name = NAMES.find(n => run.startsWith(n));
+        const name = NAMES.find(n => run.startsWith(n) && !(n === 'abs' && run.startsWith('absin')));   // absinθ は a・b・sinθ
         if (name) {
           if (name === 'theta') out.push({ k: 'var', v: 'θ' });
           else if (CONST_NAMES.includes(name)) out.push({ k: 'const', v: name });
@@ -169,7 +175,7 @@ function tokenize(src) {
 }
 
 class Parser {
-  constructor(tokens) { this.t = tokens; this.i = 0; }
+  constructor(tokens) { this.t = tokens; this.i = 0; this.inAbs = 0; }
   peek() { return this.t[this.i]; }
   next() { return this.t[this.i++]; }
   is(k) { const p = this.peek(); return p && p.k === k; }
@@ -199,7 +205,7 @@ class Parser {
   }
   startsFactor() {
     const p = this.peek();
-    return p && (p.k === 'num' || p.k === 'var' || p.k === 'const' || p.k === 'func' || p.k === '(');
+    return p && (p.k === 'num' || p.k === 'var' || p.k === 'const' || p.k === 'func' || p.k === '(' || (p.k === '|' && !this.inAbs));   // b|x|：絶対値の外なら、| は開きの記号
   }
   parseTerm() {
     let a = this.parseUnary();
@@ -241,8 +247,10 @@ class Parser {
       return e;
     }
     if (tok.k === '|') {
+      this.inAbs++;
       const e = this.parseExpr();
       this.expect('|');
+      this.inAbs--;
       return { t: 'call', f: 'abs', a: e };
     }
     if (tok.k === 'func') {
