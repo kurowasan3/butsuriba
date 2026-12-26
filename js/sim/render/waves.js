@@ -3,7 +3,7 @@ import { arrow, line, text, fmt } from './draw.js';
 import { XMAX } from '../models/waves/traveling.js';
 import { D as DOP_D } from '../models/waves/doppler.js';   // 観測者のはじめの位置
 import { W as IW, H as IH, SCREEN_Y } from '../models/waves/interference.js';
-export const FILE_VERSION = '0.7.1';
+export const FILE_VERSION = '0.7.2';
 
 export const WAVES = {
   'wave.traveling': {
@@ -22,7 +22,7 @@ export const WAVES = {
       text(ctx, 'P', V.X(p.xP) + 8, V.Y(yP) - 8, C.force, { font: 'bold 13px serif' });
       arrow(ctx, V.X(p.xP), V.Y(yP), V.X(p.xP), V.Y(yP) - s.vP / (2 * Math.PI * p.f) * 0.8 * V.sy, C.vel, { width: 2, label: 'v' });
       // 山の1つ（波形が進む速さ fλ で動く）
-      const xc = s.crest;
+      const xc = model.crest(p, t);   // 記録の間の補間を使わない（端で折り返すとき、間の位置に出てしまう）
       ctx.beginPath(); ctx.arc(V.X(xc), V.Y(p.A), 5, 0, 2 * Math.PI); ctx.strokeStyle = C.accent; ctx.lineWidth = 2; ctx.stroke();
       const dir = Math.sign(p.dir || 1);
       arrow(ctx, V.X(xc), V.Y(p.A) - 14, V.X(xc) + dir * 36, V.Y(p.A) - 14, C.accent, { width: 1.8, label: '山が進む', font: '11px sans-serif' });

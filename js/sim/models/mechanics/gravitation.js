@@ -3,7 +3,7 @@
 //   初め：中心から r0 R の点で、動径に垂直に速さ vratio × √(GM / r)（vratio = 1 で円軌道、√2 以上で脱出）
 // p = { r0, vratio }。状態 = [x, y, vx, vy]
 import { measurePeriod } from '../../core/trace.js';
-export const FILE_VERSION = '0.7.1';
+export const FILE_VERSION = '0.7.2';
 export const R = 6.37e6, G0 = 9.8, GM = G0 * R * R;
 export default {
   id: 'mech.gravitation',
@@ -17,8 +17,12 @@ export default {
     const r = p.r0 * R, v = p.vratio * Math.sqrt(GM / r), E = 0.5 * v * v - GM / r;
     if (E >= 0) return 2 * this.Tcirc(p);
     const a = -GM / (2 * E);   // 楕円の長半径
-    return 2 * 2 * Math.PI * Math.sqrt(a ** 3 / GM);
+    const T2 = 2 * 2 * Math.PI * Math.sqrt(a ** 3 / GM), Tc = this.Tcirc(p);
+    // 脱出速度のすぐ下では楕円が極端に細長く、2周に円軌道の数百〜千倍以上の時間がかかる（計算で画面が固まる）。途中までにする
+    return this.tooLong(p) ? 2 * Tc : T2;   // 脱出する場合と同じ長さ（見比べられるように）
   },
+  // 2周の時間が円軌道の周期の 120 倍を超えるか
+  tooLong(p) { const e = 2 - p.vratio ** 2; return e > 0 && 2 / e ** 1.5 > 120; },
   init(p) { const r = p.r0 * R; return [r, 0, 0, p.vratio * Math.sqrt(GM / r)]; },
   accel([x, y]) { const r3 = Math.hypot(x, y) ** 3; return [-GM * x / r3, -GM * y / r3]; },
   event([x, y]) { return Math.hypot(x, y) - R; },
@@ -34,7 +38,8 @@ export default {
   measureTrace(trace) { return { period: measurePeriod(trace, 'x') }; },
   validity(p) {
     const w = [];
-    if (p.vratio >= Math.SQRT2 - 1e-9) w.push('円軌道の速さの √2 倍以上なので、地球の重力を振り切って遠ざかります（第2宇宙速度）');
+    if (p.vratio >= Math.SQRT2 - 1e-9) w.push('円軌道の速さの √2 倍以上なので、地球の重力を振り切って遠ざかります（脱出速度）');
+    else if (this.tooLong(p)) w.push('脱出速度のすぐ下なので、いつかは戻りますが、1周にとても長い時間がかかります（途中まで表示。周期は測りません）');
     return w;
   },
 };

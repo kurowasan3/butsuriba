@@ -72,6 +72,8 @@ for (const s of sims.filter(x => x.status === 'ready')) {
   ok(near(measurePeriod(buildTrace(m, p), 'omega'), T0, 2e-4), '振れ角 2° の周期 ≈ 2π√(l/g)');
   const big = measurePeriod(buildTrace(m, { l: 1, theta0: 90 * D, g: 9.8 }), 'omega');
   ok(near(big / T0, 1.18034, 2e-4), `振れ角 90° の周期の比 ${big / T0}（理論値 1.18034）`);
+  const slow = { l: 5, theta0: 170 * D, g: 1 };   // いちばん周期の長い設定。170° では T/T0 = 2.43936
+  ok(near(measurePeriod(buildTrace(m, slow), 'omega') / m.T0(slow), 2.43936, 1e-4), '周期がいちばん長い設定でも周期を測れる');
   const tr = buildTrace(m, { l: 1, theta0: 60 * D, g: 9.8 }, { tMax: 50 * T0 });
   const E = tr.obs.E, drift = Math.max(...E.map(e => Math.abs(e - E[0]))) / E[0];
   ok(drift < 1e-5, `50周期でエネルギーのずれ ${drift.toExponential(2)} < 1e-5`);
@@ -92,6 +94,11 @@ for (const s of sims.filter(x => x.status === 'ready')) {
   const tr = buildTrace(m, { m1: 1, m2: 2, v1: 2, v2: -1, e: 0.5 });
   ok(tr.obs.p.every(x => near(x, 0, 1e-12)), '軌跡の全時刻で運動量が一定');
   ok(Math.min(...tr.states.map(s => s.x2 - s.x1)) >= 0.4 - 1e-9, '台車どうしがめり込まない');
+  const no = m.measures({ m1: 1, m2: 2, v1: 1, v2: 2, e: 1 });
+  ok(no.v1after === null && no.v2after === null && no.dK === null, '衝突しない設定では「衝突後」の値を出さない');
+  const slow = buildTrace(m, { m1: 1, m2: 2, v1: 0.1, v2: 0, e: 1 });
+  ok(slow.obs.hit[slow.obs.hit.length - 1] === 1, '見える範囲の衝突は、ゆっくりでも衝突の後まで再生する');
+  ok(m.validity({ m1: 1, m2: 2, v1: 10, v2: 9.9, e: 1 }).length === 1, '見える範囲の外の衝突は断りを出す');
 }
 // 等速円運動：加速度の大きさ v²/r、中心向き
 {
@@ -115,6 +122,10 @@ for (const s of sims.filter(x => x.status === 'ready')) {
   ok(dE < 1e-5 && dL < 1e-9, `楕円軌道で E（${dE.toExponential(1)}）と L（${dL.toExponential(1)}）が保存`);
   const tr3 = buildTrace(m, { r0: 1.2, vratio: 0.3 });
   ok(tr3.events.length === 1 && near(tr3.states[tr3.states.length - 1].r, R, 1e-6), '遅すぎると地表に落ちて止まる（時刻はイベント検出）');
+  // 速さの比のすべての刻みで、計算が重くなりすぎない（脱出速度のすぐ下で画面が固まらない）
+  const steps = Array.from({ length: 161 }, (_, i) => ({ r0: 1.1, vratio: i / 100 })).map(q => m.duration(q) / m.dt(q));
+  ok(Math.max(...steps) <= 120 * 20000 * (1 + 1e-9), `積分の回数の上限（最大 ${Math.round(Math.max(...steps))}）`);
+  ok(m.validity({ r0: 1.1, vratio: 1.41 }).length === 1 && m.validity({ r0: 1.1, vratio: 1.2 }).length === 0, '途中までしか表示しないときは断りを出す');
 }
 
 // ---------------- 波動
@@ -128,6 +139,9 @@ const loadF = async (f) => (await import(`../js/sim/models/${f}.js`)).default;
   const tr = buildTrace(m, p);
   ok(near(measurePeriod(tr, 'yP'), 1 / p.f, 1e-4), '媒質の点 P の振動の周期は 1/f');
   ok(tr.states.every(st => Math.abs(st.yP) <= p.A + 1e-12), '点 P は振幅 A の範囲で上下に動くだけ');
+  const crestOK = [1, -1].every(dir => [0.5, 0.7, 1.5, 2, 3, 3.3, 4].every(lambda => [0, 0.3, 1.1, 3.7, 5, 9.2].every(t => {
+    const q = { ...p, dir, lambda }, x = m.crest(q, t); return x >= 0 && x <= 8 && near(m.y(q, x, t), q.A, 1e-9); })));
+  ok(crestOK, '「山」の印は、どちら向きの波でも、折り返した後も、いつも変位 +A の点にある');
 }
 {
   const m = await loadF('waves/standing'), p = { L: 1.2, n: 3, v: 4, A: 0.04 };
@@ -175,6 +189,7 @@ const loadF = async (f) => (await import(`../js/sim/models/${f}.js`)).default;
   const m = await loadF('optics/lens');
   for (const [f, a] of [[1, 2.5], [1, 0.6], [-1, 2], [0.5, 1]]) { const b = m.image({ f, a }); ok(near(1 / a + 1 / b, 1 / f, 1e-12), `レンズの式 1/a + 1/b = 1/f（f=${f}, a=${a} → b=${b.toFixed(3)}）`); }
   ok(m.image({ f: 1, a: 2 }) === 2 && m.profile({ f: 1, a: 2, h: 0.5 }).state.h2 === -0.5, '焦点距離の2倍の位置では同じ大きさの倒立の実像');
+  ok(m.measures({ f: 0, a: 2, h: 0.5 }).b === null && m.validity({ f: 0, a: 2, h: 0.5 }).length === 1, '焦点距離 0 では像の値を出さず、断りを出す');
   ok(m.image({ f: 1, a: 0.5 }) < 0 && m.image({ f: -1, a: 3 }) < 0, '焦点の内側の物体・凹レンズは虚像（b < 0）');
 }
 {
