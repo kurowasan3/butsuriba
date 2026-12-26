@@ -2,7 +2,6 @@
 import { arrow, line, text, fmt } from './draw.js';
 export const FILE_VERSION = '0.7.2';
 
-function battery(ctx, x, y, C, label) { line(ctx, [[x - 12, y - 10], [x - 12, y + 10]], C.ink, { width: 1.6 }); line(ctx, [[x - 4, y - 5], [x - 4, y + 5]], C.ink, { width: 3.5 }); if (label) text(ctx, label, x - 8, y - 16, C.ink2, { align: 'center', font: '11px sans-serif' }); }
 function resistor(ctx, x, y, w, C, label) { ctx.strokeStyle = C.ink; ctx.lineWidth = 1.6; ctx.strokeRect(x - w / 2, y - 7, w, 14); if (label) text(ctx, label, x, y - 13, C.ink2, { align: 'center', font: '11px sans-serif' }); }
 
 export const ELM = {
@@ -80,15 +79,21 @@ export const ELM = {
       const W = V.W, H = V.H, l = W * 0.18, r = W * 0.82, tY = H * 0.28, bY = H * 0.78;
       line(ctx, [[l, bY], [l, tY], [r, tY], [r, bY], [l, bY]], C.ink, { width: 1.6 });
       ctx.fillStyle = C.card;
-      if (p.mode >= 0.5) { ctx.fillRect(l - 14, (tY + bY) / 2 - 12, 28, 24); battery(ctx, l + 8, (tY + bY) / 2, C, `E = ${fmt(p.E)} V`); }
-      else text(ctx, '（電池を外して放電）', l + 6, (tY + bY) / 2, C.ink3, { font: '11px sans-serif' });
+      if (p.mode >= 0.5) { ctx.fillRect(l - 14, (tY + bY) / 2 - 12, 28, 24); 
+        // 縦の導線に入れる電池：極板は導線に垂直。電流は上の辺を右へ流れるので、上が正極（長い線）
+        const by = (tY + bY) / 2;
+        line(ctx, [[l, by - 13], [l, by - 5]], C.ink, { width: 1.6 }); line(ctx, [[l, by + 5], [l, by + 13]], C.ink, { width: 1.6 });
+        line(ctx, [[l - 14, by - 5], [l + 14, by - 5]], C.ink, { width: 1.8 }); line(ctx, [[l - 7, by + 5], [l + 7, by + 5]], C.ink, { width: 4 });
+        text(ctx, `E = ${fmt(p.E)} V`, l + 20, by + 4, C.ink2, { font: '11px sans-serif' });
+      }
+      else text(ctx, '（電池を外して放電）', l + 6, bY - 10, C.ink3, { font: '11px sans-serif' });
       ctx.fillRect(W / 2 - 30, tY - 8, 60, 16); resistor(ctx, W / 2, tY, 56, C, `R = ${fmt(p.R)} kΩ`);
       // コンデンサー：極板の電荷の量を記号の数で
       const cx = r, cy = (tY + bY) / 2; ctx.fillRect(cx - 18, cy - 8, 36, 16);
       line(ctx, [[cx - 18, cy - 6], [cx + 18, cy - 6]], C.ink, { width: 2.5 }); line(ctx, [[cx - 18, cy + 6], [cx + 18, cy + 6]], C.ink, { width: 2.5 });
       const frac = s.q / Math.max(p.C * p.E, 1e-12), n = Math.round(6 * frac);
       for (let i = 0; i < n; i++) { text(ctx, '+', cx - 15 + i * 6, cy - 12, '#d7463b', { font: 'bold 11px sans-serif' }); text(ctx, '−', cx - 15 + i * 6, cy + 18, '#3b6fd7', { font: 'bold 11px sans-serif' }); }
-      text(ctx, `C = ${fmt(p.C)} μF`, cx + 24, cy + 4, C.ink2, { font: '11px sans-serif' });
+      text(ctx, `C = ${fmt(p.C)} μF`, cx - 24, cy + 4, C.ink2, { font: '11px sans-serif', align: 'right' });   // 右に書くと狭い画面で切れる
       const Imax = p.E / p.R, k = Math.abs(s.I) / Math.max(Imax, 1e-12);
       if (k > 0.01) arrow(ctx, W / 2 - 30 * Math.sign(s.I), tY - 22, W / 2 - 30 * Math.sign(s.I) + Math.sign(s.I) * (20 + 50 * k), tY - 22, C.cur, { width: 1.5 + 2.5 * k, label: 'I', font: 'italic 13px serif' });
       text(ctx, p.mode >= 0.5 ? '充電' : '放電', 10, 18, C.ink2, { font: 'bold 12px sans-serif' });
