@@ -1,6 +1,6 @@
 # ATM-BHR-101: Bohr model, hydrogen-like ions
 import json, sympy as sp
-P = json.load(open('/home/claude/work-G/content/problems/ATM/ATM-BHR-101/problem.json'))
+P = json.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'content/problems/ATM/ATM-BHR-101/problem.json'))
 A = {x['id']: x.get('grading') for x in P['answer']['parts']}
 m, e, k0, h, Z, r, v = sp.symbols('m e k_0 h Z r v', positive=True)
 n = sp.symbols('n', positive=True, integer=True)

@@ -1,6 +1,6 @@
 # ATM-DBR-101: electron diffraction
 import json, math, sympy as sp
-P = json.load(open('/home/claude/work-G/content/problems/ATM/ATM-DBR-101/problem.json'))
+P = json.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'content/problems/ATM/ATM-DBR-101/problem.json'))
 A = {x['id']: x.get('grading') for x in P['answer']['parts']}
 h, m, e, V, c = sp.symbols('h m e V c', positive=True)
 lam = h/sp.sqrt(2*m*(e*V))   # p = sqrt(2mK)

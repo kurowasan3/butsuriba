@@ -1,7 +1,7 @@
 # ATM-BND-101: binding energy, D-D fusion
 import json
 from fractions import Fraction as F
-P = json.load(open('/home/claude/work-G/content/problems/ATM/ATM-BND-101/problem.json'))
+P = json.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'content/problems/ATM/ATM-BND-101/problem.json'))
 A = {x['id']: x.get('grading') for x in P['answer']['parts']}
 mp, mn, mD, mHe = F('1.0073'), F('1.0087'), F('2.0136'), F('3.0150')
 dm = mp + mn - mD
