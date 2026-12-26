@@ -61,3 +61,7 @@ print('numeric W cycle1 =', W1, ' formula =', float(Wn.subs({n:1,C:1,E:1})))
 print('numeric W after 30 cycles =', Wext, ' formula total =', float(Wtot.subs({C:1,E:1})), '(approaches)')
 U = 0.5*C0n*Vs[-1]**2 - 0.5*C0n*En**2
 print('energy balance: Wext + Wbat =', Wext+Wbat, ' dU_res =', U)
+
+# recursion as written in the answer: V_n = (3/7)E + (6/7)V_{n-1}
+assert sp.simplify((C*E + C0*Vp)/(C/k+C0) - (sp.Rational(3,7)*E + sp.Rational(6,7)*Vp)) == 0
+assert sp.simplify((sp.Rational(3,7)*E + sp.Rational(6,7)*E) - V1) == 0

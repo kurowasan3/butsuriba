@@ -25,3 +25,8 @@ er_v=3; L_v=1.0; h1=L_v/(2*(er_v-1))
 print('H0/h1', (1+(er_v-1)*h1/L_v)**2)
 # stability of constant-Q equilibrium: d/dh(FQ - weight) <0
 print('dF/dh', sp.simplify(sp.diff(FQ-rho*g*w*d*h,h)))
+
+# (4)(5) condition er > 17/8: the constant-voltage height 9 h1/4 stays below L
+h1s=L/(2*(er-1))
+print('9h1/4 = L at er =', sp.solve(sp.Eq(sp.Rational(9,4)*h1s,L),er))
+assert sp.solve(sp.Eq(sp.Rational(9,4)*h1s,L),er)==[sp.Rational(17,8)]

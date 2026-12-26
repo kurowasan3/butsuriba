@@ -12,7 +12,7 @@ gL=sp.simplify(D+sol[da]+sol[db]*L); print('gap at x=L after =',sp.expand(gL))
 bnew=D/L+sol[db]; print('new spacing =',sp.simplify(lam/(2*bnew)))
 # direction rule check numerically: track fringe of order m position as a,b vary linearly in time
 import numpy as np
-Lv,Dv,lv=0.05,2e-5,6e-7; n1,n2=7,3
+Lv,Dv,lv=0.05,3.6e-5,6e-7; n1,n2=7,3
 DA=float(sol[da].subs({N1:n1,N2:n2,lam:lv,L:Lv})); DB=float(sol[db].subs({N1:n1,N2:n2,lam:lv,L:Lv}))
 for xm,name in [(Lv/4,'P1'),(3*Lv/4,'P2')]:
     ts=np.linspace(0,1,200001); g=DA*ts+(Dv/Lv+DB*ts)*xm
@@ -26,3 +26,8 @@ m2=2*(Dv/Lv*3*Lv/4)/lv; print('order m2 at P2 moves from',xm_t(0,m2),'to',xm_t(1
 # numeric example used in problem? (none, symbolic)
 print('gap at O after =', sp.factor(sol[da]))
 # condition gap at L positive: D > (N1+3N2) lam/4 ; slope positive: D>(N1+N2)lam
+# 操作の前後とも、両方の印の位置に暗線がある（2g/λ が整数）
+for xm in (Lv/4, 3*Lv/4):
+    for t in (0, 1):
+        o = 2*(DA*t+(Dv/Lv+DB*t)*xm)/lv
+        print('2g/λ =', o); assert abs(o-round(o)) < 1e-9

@@ -46,3 +46,11 @@ for alpha in [0.2, 0.4, 0.5]:
 # slack check: alpha slightly above pi/6 -> tension at start of phase 2 negative
 alpha = np.pi/6 + 0.05
 print('alpha>pi/6: initial tension/m in phase 2 =', 9.8/np.cos(alpha)*np.cos(3*alpha))
+
+# 支点の位置：右端 4*alpha が 90 度を超えると P は O より高くなる．天井から棒で O を下ろす必要な長さ（l=1）
+for alpha in [0.3,0.4,0.5,np.pi/6-1e-6]:
+    y0, th, T = run(alpha, 'extreme')
+    h = (-np.cos(th)).max()   # O から測った P の最大の高さ
+    assert abs(th.max()-4*alpha) < 1e-5 and T.min() > -1e-4
+    assert abs(h-(-np.cos(4*alpha))) < 1e-5 and h <= 0.5+1e-5
+    print(f'alpha={alpha:.4f}: P の最大の高さ（O 基準） {h:.4f} l')

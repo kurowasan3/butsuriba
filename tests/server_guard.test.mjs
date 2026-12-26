@@ -408,6 +408,8 @@ ok(tidy.log.length === S0().log.length && await upd(tidy, 8) === null, '前か�
 
   // バックアップで置き換え（restoreState replace）→ 同期で通り、サーバーの古い記録は持ち込まない
   const file = { ...ST.freshState(), log: [L('q30', now - 99 * 86400000)], pstat: { q30: review(null, 3, now - 99 * 86400000) } };
+  // 直前の記録 q08 と置き換えの時刻が同じミリ秒だと、q08 は「消した印より前」にならず残る（仕様どおり）。時刻を必ず進めてから置き換える
+  { const t = Date.now(); while (Date.now() <= t) await new Promise(r => setTimeout(r, 1)); }
   oldDev.set(ST.restoreState(oldDev.get(), file, 'replace', Date.now()));
   await oldDev.sync.syncNow();
   const rs = (await srv(uid)).state;

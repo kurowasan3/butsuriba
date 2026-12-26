@@ -1,0 +1,148 @@
+{
+ "id": "WAV-DPI-301",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-02",
+ "topic": "聞こえた振動数だけから，動いているのは音源か観測者かを見分ける（ドップラー効果と波の数）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 20,
+ "format": [
+  "derivation",
+  "concept",
+  "experiment"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "一直線上で，音源と観測者が一定の速さで近づき，すれ違って遠ざかっていく．観測者が聞いた音の振動数は，近づいている間は $f_1=1100\\ \\mathrm{Hz}$，遠ざかっている間は $f_2=900\\ \\mathrm{Hz}$ であった．風はなく，音の速さは $c=350\\ \\mathrm{m/s}$ である．音源が出す音の振動数 $f_0$ は一定で，動くものの速さは $c$ より小さい．すれ違うときの音源と観測者の距離は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-setup"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "音源だけが速さ $v$ で動いている場合（A）と，観測者だけが速さ $v$ で動いている場合（B）のそれぞれについて，$f_1$，$f_2$ を $f_0$，$v$，$c$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "動いているのが音源と観測者のどちらか一方であるとき，どちらが動いているかを知らなくても速さ $v$ は求められる．$v$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$f_0$ は，（A）の場合と（B）の場合でそれぞれ何 Hz か．"
+     },
+     {
+      "id": "4",
+      "tex": "あとで音源を静止させて調べると，$f_0=990\\ \\mathrm{Hz}$ であった．動いていたのは音源と観測者のどちらか．また，$f_0$ が $f_1$ と $f_2$ の平均 $1000\\ \\mathrm{Hz}$ に一致しない理由を考える．（A）で，音源が観測者から距離 $L$ の点から近づき，すれ違って，反対側の距離 $L$ の点に達するまでに出した音に注目する．この音を，観測者が振動数 $f_1$ で聞く時間 $t_1$ と振動数 $f_2$ で聞く時間 $t_2$ の比 $\\dfrac{t_1}{t_2}$ を求め，それを用いて理由を説明せよ．"
+     },
+     {
+      "id": "5",
+      "tex": "別の日に，音源も観測者も動いていて，どちらも相手に向かう向きに，音源は速さ $u$，観測者は速さ $w$ で進み，すれ違った．聞こえた振動数は同じ $f_1$，$f_2$ であったが，静止させて調べた振動数は $f_0=\\sqrt{f_1f_2}$ であった．$u$ と $w$ の関係を求めよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-setup",
+   "role": "question",
+   "kind": "apparatus",
+   "format": "svg",
+   "src": "q-setup.svg",
+   "alt": "一直線上で，音源 S と観測者 O が向かい合い，互いに近づいていく．どちらが動いているかは示されていない．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "（A）$f_1=\\dfrac c{c-v}f_0$，$f_2=\\dfrac c{c+v}f_0$　（B）$f_1=\\dfrac{c+v}cf_0$，$f_2=\\dfrac{c-v}cf_0$",
+    "grading": "（A）f_1：c f_0/(c-v) ; （A）f_2：c f_0/(c+v) ; （B）f_1：(c+v)f_0/c ; （B）f_2：(c-v)f_0/c"
+   },
+   {
+    "id": "2",
+    "tex": "$v=\\dfrac{f_1-f_2}{f_1+f_2}c=35\\ \\mathrm{m/s}$",
+    "grading": "v：35 [m/s]"
+   },
+   {
+    "id": "3",
+    "tex": "（A）$990\\ \\mathrm{Hz}$，（B）$1000\\ \\mathrm{Hz}$",
+    "grading": "（A）：990 [Hz] ; （B）：1000 [Hz]"
+   },
+   {
+    "id": "4",
+    "tex": "音源．$\\dfrac{t_1}{t_2}=\\dfrac{c-v}{c+v}=\\dfrac9{11}$．音源が出した波の数と観測者が受け取る波の数は等しいので，$f_0$ は $f_1$ と $f_2$ を聞こえた時間で重みをつけて平均したものになる．低い音を聞く時間の方が長いので，単純な平均 $1000\\ \\mathrm{Hz}$ より低くなる．",
+    "grading": "記述"
+   },
+   {
+    "id": "5",
+    "tex": "$u=w$（音源と観測者の速さは等しい）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ドップラー効果の式は，音源が動く場合と観測者が動く場合で形が違う．違いの原因は，音源の運動が\\textbf{波長}を変えるのに対し，観測者の運動は波長を変えずに\\textbf{1秒間に受け取る波の数}を変えることにある．\n\n\\textbf{(1)}　（A）音源が観測者に向かって動くと，1秒間に出した $f_0$ 個の波が長さ $c-v$ の中に並ぶので，波長は $\\dfrac{c-v}{f_0}$ に縮む．観測者には音が速さ $c$ で届くから\n\\[ \\boldsymbol{f_1=\\frac c{c-v}f_0},\\qquad\\text{遠ざかるときは}\\ \\boldsymbol{f_2=\\frac c{c+v}f_0} \\]\n（B）波長は $\\dfrac c{f_0}$ のまま変わらず，観測者から見た音の速さが $c\\pm v$ になる：\n\\[ \\boldsymbol{f_1=\\frac{c+v}cf_0},\\qquad\\boldsymbol{f_2=\\frac{c-v}cf_0} \\]\n\n\\textbf{(2)}　（A）でも（B）でも $\\dfrac{f_1}{f_2}=\\dfrac{c+v}{c-v}$ となり，同じ式になる．これを解いて\n\\[ v=\\frac{f_1-f_2}{f_1+f_2}c=\\frac{200}{2000}\\times350=\\boldsymbol{35\\ \\mathrm{m/s}} \\]\n振動数の\\textbf{比}だけでは，どちらが動いているかは区別できない．\n\n\\textbf{(3)}　$\\dfrac vc=0.10$ なので\n（A）$f_0=f_1\\left(1-\\dfrac vc\\right)=1100\\times0.90=\\boldsymbol{990\\ \\mathrm{Hz}}$，（B）$f_0=\\dfrac{f_1}{1+\\frac vc}=\\dfrac{1100}{1.10}=\\boldsymbol{1000\\ \\mathrm{Hz}}$．\n$f_2$ から計算しても $900\\times1.10=990$，$\\dfrac{900}{0.90}=1000$ となり，同じ値が得られる．\n\n\\textbf{(4)}　$f_0=990\\ \\mathrm{Hz}$ は（A）の値なので，動いていたのは\\textbf{音源}である．\n距離 $L$ の点で出た音は $\\dfrac Lc$ だけ遅れて届く．すれ違うとき（遅れ $0$）を時刻 $0$ とすると，音源は時刻 $-\\dfrac Lv$ に近づく側の距離 $L$ の点にいて，その音が届くのは $-\\dfrac Lv+\\dfrac Lc$．遠ざかる側の距離 $L$ の点で出た音が届くのは $\\dfrac Lv+\\dfrac Lc$．よって\n\\[ t_1=\\frac Lv-\\frac Lc,\\qquad t_2=\\frac Lv+\\frac Lc,\\qquad\\frac{t_1}{t_2}=\\frac{c-v}{c+v}=\\boldsymbol{\\frac9{11}} \\]\n音源がこの間に出した波の数は $f_0\\cdot\\dfrac{2L}v$ で，$t_1+t_2=\\dfrac{2L}v$ だから，出した波の数と受け取る波の数が等しいことから\n\\[ f_0(t_1+t_2)=f_1t_1+f_2t_2 \\]\nつまり $f_0$ は，$f_1$ と $f_2$ を\\textbf{聞こえた時間で重みをつけて平均した値}である．低い音を聞く時間の方が長いので，単純な平均より低くなる．実際，$\\dfrac{1100\\times9+900\\times11}{20}=990$ となる．\n（B）で観測者が同じ距離だけ動く場合は，高い音を聞く時間と低い音を聞く時間が等しいので，単純な平均 $1000\\ \\mathrm{Hz}$ になる．\n\n\\textbf{(5)}　両方が動くときは，音源の運動が波長を，観測者の運動が受け取る波の数を変えるので\n\\[ f_1=\\frac{c+w}{c-u}f_0,\\qquad f_2=\\frac{c-w}{c+u}f_0\\quad\\Longrightarrow\\quad\\frac{f_1f_2}{f_0^{\\,2}}=\\frac{c^2-w^2}{c^2-u^2} \\]\n$f_0^{\\,2}=f_1f_2$ なら右辺が $1$ なので $\\boldsymbol{u=w}$．\n確認：$w=0$ なら $f_1f_2>f_0^{\\,2}$，$u=0$ なら $f_1f_2<f_0^{\\,2}$ となり，(3) の $1100\\times900=9.9\\times10^5$ と $990^2\\fallingdotseq9.8\\times10^5$，$1000^2=1.0\\times10^6$ の大小に合う．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "音源の運動は波長を変え，観測者の運動は1秒間に受け取る波の数を変える．振動数の比だけでは区別できないが，もとの振動数を知れば区別できる．出した波の数と受け取る波の数は必ず等しい．"
+ },
+ "concepts": [
+  "doppler",
+  "wave-basics"
+ ],
+ "laws": [
+  "doppler",
+  "wave-speed"
+ ],
+ "misconceptions": [
+  "MC-DOPPLER-DISTANCE"
+ ],
+ "tags": [
+  "ドップラー効果",
+  "波の数の保存",
+  "データからの推定",
+  "平均"
+ ],
+ "provenance": {
+  "created": "2026-12-26"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ },
+ "simulation": {
+  "id": "wave.doppler",
+  "preset": {
+   "f": 2,
+   "vs": 35,
+   "vo": 0,
+   "V": 350
+  },
+  "show": "after-attempt"
+ }
+}

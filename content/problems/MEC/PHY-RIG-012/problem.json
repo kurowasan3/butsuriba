@@ -55,7 +55,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "問題図：加速・減速するトラックの運転台の壁に立てかけた棒（壁から離れるか滑るかの判定と，止まっていると立てない棒が減速中に立つ条件）",
+   "alt": "右向きを前とするトラック．荷台のあらい床の上の点Aに棒の下端があり，棒は右上へ傾いて，上端Bが運転台の後ろのなめらかな鉛直の壁に接している．棒の長さはL，質量はMで，棒と壁のなす角はθである．",
    "caption": ""
   },
   {
@@ -64,7 +64,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "a-fig.svg",
-   "alt": "解答図：加速・減速するトラックの運転台の壁に立てかけた棒（壁から離れるか滑るかの判定と，止まっていると立てない棒が減速中に立つ条件）",
+   "alt": "横軸tanθ，縦軸は前向きを正とする加速度÷g．原点から傾き1で上がる直線がBの離れる境，(0,2μ)から傾き−1で下がる直線がAの後ろへ滑る境，(0,−2μ)から傾き−1で下がる直線がAの前へ滑る境で，囲まれた部分で静止できる．上の2直線はtanθ=μで交わる．",
    "caption": "解答図"
   }
  ],
@@ -72,23 +72,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\tan\\theta\\leqq2\\mu$"
+    "tex": "$\\tan\\theta\\leqq2\\mu$",
+    "grading": "記述"
    },
    {
     "id": "2",
-    "tex": "$N_{\\rm B}=\\dfrac{M}{2}(g\\tan\\theta-a)$，$F_{\\rm A}=\\dfrac{M}{2}(g\\tan\\theta+a)$（前向き）"
+    "tex": "$N_{\\rm B}=\\dfrac{M}{2}(g\\tan\\theta-a)$，$F_{\\rm A}=\\dfrac{M}{2}(g\\tan\\theta+a)$（前向き）",
+    "grading": "N_B：(M/2)(g tan(θ)-a) ; F_A：(M/2)(g tan(θ)+a) ; 記述"
    },
    {
     "id": "3",
-    "tex": "$\\tan\\theta<\\mu$ ならBが先に離れる（$a=g\\tan\\theta$），$\\tan\\theta>\\mu$ ならAが先に後ろへ滑る（$a=g(2\\mu-\\tan\\theta)$）"
+    "tex": "$\\tan\\theta<\\mu$ ならBが先に離れる（$a=g\\tan\\theta$），$\\tan\\theta>\\mu$ ならAが先に後ろへ滑る（$a=g(2\\mu-\\tan\\theta)$）",
+    "grading": "Bが先に離れる場合のa：g tan(θ) ; Aが先に滑る場合のa：g(2μ-tan(θ)) ; 記述"
    },
    {
     "id": "4",
-    "tex": "$F_{\\rm A}=\\dfrac M2(g\\tan\\theta-b)$（前向きを正．$b>g\\tan\\theta$ で後ろ向き），$0<b\\leqq g(\\tan\\theta+2\\mu)$"
+    "tex": "$F_{\\rm A}=\\dfrac M2(g\\tan\\theta-b)$（前向きを正．$b>g\\tan\\theta$ で後ろ向き），$0<b\\leqq g(\\tan\\theta+2\\mu)$",
+    "grading": "記述"
    },
    {
     "id": "5",
-    "tex": "$g(\\tan\\theta-2\\mu)\\leqq b\\leqq g(\\tan\\theta+2\\mu)$"
+    "tex": "$g(\\tan\\theta-2\\mu)\\leqq b\\leqq g(\\tan\\theta+2\\mu)$",
+    "grading": "記述"
    }
   ]
  },
@@ -103,7 +108,7 @@
     },
     {
      "type": "text",
-     "tex": "\\textbf{見かけの重力の考え方}\n\nトラックとともに動く座標系で考え，前向きを正とするトラックの加速度を $\\alpha$ とすると，棒には重力 $Mg$（下向き）のほかに慣性力 $M\\alpha$（後ろ向き）が重心にはたらく．棒にはたらく力は，Bでの垂直抗力 $N_{\\rm B}$（壁は前にあるので後ろ向き），Aでの垂直抗力 $N_{\\rm A}$（上向き），摩擦力 $F_{\\rm A}$（前向きを正）である．\n\\[ \\text{水平：}\\ F_{\\rm A}-N_{\\rm B}-M\\alpha=0,\\qquad \\text{鉛直：}\\ N_{\\rm A}=Mg \\]\nAのまわりのモーメントのつり合い（反時計回り・時計回りを図に合わせて書く）：$N_{\\rm B}$ の腕は $L\\cos\\theta$，重力の腕は $\\frac L2\\sin\\theta$，慣性力の腕は $\\frac L2\\cos\\theta$ で，重力は棒を壁に押しつける向き，慣性力（後ろ向き）は壁から引きはがす向きにはたらくので\n\\[ N_{\\rm B}L\\cos\\theta=Mg\\cdot\\frac L2\\sin\\theta-M\\alpha\\cdot\\frac L2\\cos\\theta \\]\n\\[ N_{\\rm B}=\\frac M2(g\\tan\\theta-\\alpha),\\qquad F_{\\rm A}=N_{\\rm B}+M\\alpha=\\frac M2(g\\tan\\theta+\\alpha) \\]\n未知数3つに式が3つなので，力はつり合いだけで決まる．静止の条件は $N_{\\rm B}\\geqq0$ と $|F_{\\rm A}|\\leqq\\mu N_{\\rm A}=\\mu Mg$ である．\n\n\\textbf{(1)} $\\alpha=0$ で $F_{\\rm A}=\\frac M2g\\tan\\theta\\leqq\\mu Mg$ より $\\boldsymbol{\\tan\\theta\\leqq2\\mu}$．\n\n\\textbf{(2)} $\\alpha=a$ として\n\\[ \\boldsymbol{N_{\\rm B}=\\frac M2(g\\tan\\theta-a)},\\qquad \\boldsymbol{F_{\\rm A}=\\frac M2(g\\tan\\theta+a)}\\ \\text{（前向き）} \\]\n前向きに加速すると慣性力が棒を壁から引きはがす向きにはたらくので $N_{\\rm B}$ は減り，その分も含めて床の摩擦力が棒を前に引っぱらなければならない．\n\n\\textbf{(3) どちらが先か}\n\nBが離れるのは $N_{\\rm B}=0$，すなわち $a=g\\tan\\theta$．Aが滑るのは $F_{\\rm A}=\\mu Mg$，すなわち $a=g(2\\mu-\\tan\\theta)$（Aは後ろ向きに滑る）．小さい方が先に起こるので\n\\begin{itemize}\n\\item $\\tan\\theta<\\mu$ のとき：$g\\tan\\theta<g(2\\mu-\\tan\\theta)$ なので，\\textbf{Bが先に壁から離れる}（$a=g\\tan\\theta$）．\n\\item $\\tan\\theta>\\mu$ のとき：\\textbf{Aが先に後ろへ滑り出す}（$a=g(2\\mu-\\tan\\theta)$）．\n\\end{itemize}\n境目 $\\tan\\theta=\\mu$ では両方が同時に起こる（解答図の赤と青の直線の交点）．\n\n\\textbf{(4) 減速中}\n\n$\\alpha=-b$ とすると\n\\[ N_{\\rm B}=\\frac M2(g\\tan\\theta+b)>0,\\qquad F_{\\rm A}=\\boldsymbol{\\frac M2(g\\tan\\theta-b)} \\]\n$N_{\\rm B}$ は常に正で，Bが離れることはない．$F_{\\rm A}$ は $b<g\\tan\\theta$ では前向き，$b>g\\tan\\theta$ では後ろ向きになり，$b=g\\tan\\theta$ で摩擦力が $0$ になる（このとき重力と慣性力の合力，つまり見かけの重力が棒に平行になり，Aでの抗力だけで支えられる）．静止の条件 $|F_{\\rm A}|\\leqq\\mu Mg$ より\n\\[ g(\\tan\\theta-2\\mu)\\leqq b\\leqq g(\\tan\\theta+2\\mu) \\]\n(1)の条件 $\\tan\\theta\\leqq2\\mu$ のもとでは左側は自動的に満たされるので，$\\boldsymbol{0<b\\leqq g(\\tan\\theta+2\\mu)}$．これを超えるとAは前へ滑る．\n\n\\textbf{(5) 止まっていると立てない棒}\n\n$\\tan\\theta>2\\mu$ のときも(4)の不等式はそのまま使え，左側が正になるので\n\\[ \\boldsymbol{g(\\tan\\theta-2\\mu)\\leqq b\\leqq g(\\tan\\theta+2\\mu)} \\]\nの減速中だけ棒は静止できる．減速の慣性力が棒を壁に押しつけ，床が棒を前に押す必要が減るためである．トラックが停止して $b=0$ に戻った瞬間に，棒は後ろへ滑り出す．\n\\hfill$\\square$"
+     "tex": "\\textbf{見かけの重力の考え方}\n\nトラックとともに動く座標系で考え，前向きを正とするトラックの加速度を $\\alpha$ とすると，棒には重力 $Mg$（下向き）のほかに慣性力 $M\\alpha$（後ろ向き）が重心にはたらく．棒にはたらく力は，Bでの垂直抗力 $N_{\\rm B}$（壁は前にあるので後ろ向き），Aでの垂直抗力 $N_{\\rm A}$（上向き），摩擦力 $F_{\\rm A}$（前向きを正）である．\n\\[ \\text{水平：}\\ F_{\\rm A}-N_{\\rm B}-M\\alpha=0,\\qquad \\text{鉛直：}\\ N_{\\rm A}=Mg \\]\n次に，Aのまわりのモーメントのつり合い（棒を壁に押しつける向きのモーメントと，壁から引きはがす向きのモーメントが等しい）を考える．$N_{\\rm B}$ の腕は $L\\cos\\theta$，重力の腕は $\\frac L2\\sin\\theta$，慣性力の腕は $\\frac L2\\cos\\theta$ である．重力は棒を壁に押しつける向き，$N_{\\rm B}$ と慣性力（後ろ向き）は壁から引きはがす向きにはたらくので\n\\[ N_{\\rm B}L\\cos\\theta=Mg\\cdot\\frac L2\\sin\\theta-M\\alpha\\cdot\\frac L2\\cos\\theta \\]\n\\[ N_{\\rm B}=\\frac M2(g\\tan\\theta-\\alpha),\\qquad F_{\\rm A}=N_{\\rm B}+M\\alpha=\\frac M2(g\\tan\\theta+\\alpha) \\]\n未知数3つに式が3つなので，力はつり合いだけで決まる．静止の条件は $N_{\\rm B}\\geqq0$ と $|F_{\\rm A}|\\leqq\\mu N_{\\rm A}=\\mu Mg$ である．\n\n\\textbf{(1)} $\\alpha=0$ で $F_{\\rm A}=\\frac M2g\\tan\\theta\\leqq\\mu Mg$ より $\\boldsymbol{\\tan\\theta\\leqq2\\mu}$．\n\n\\textbf{(2)} $\\alpha=a$ として\n\\[ \\boldsymbol{N_{\\rm B}=\\frac M2(g\\tan\\theta-a)},\\qquad \\boldsymbol{F_{\\rm A}=\\frac M2(g\\tan\\theta+a)}\\ \\text{（前向き）} \\]\n前向きに加速すると慣性力が棒を壁から引きはがす向きにはたらくので $N_{\\rm B}$ は減り，その分も含めて床の摩擦力が棒を前に引っぱらなければならない．\n\n\\textbf{(3) どちらが先か}\n\nBが離れるのは $N_{\\rm B}=0$，すなわち $a=g\\tan\\theta$．Aが滑るのは $F_{\\rm A}=\\mu Mg$，すなわち $a=g(2\\mu-\\tan\\theta)$（Aは後ろ向きに滑る）．小さい方が先に起こるので\n\\begin{itemize}\n\\item $\\tan\\theta<\\mu$ のとき：$g\\tan\\theta<g(2\\mu-\\tan\\theta)$ なので，\\textbf{Bが先に壁から離れる}（$a=g\\tan\\theta$）．\n\\item $\\tan\\theta>\\mu$ のとき：\\textbf{Aが先に後ろへ滑り出す}（$a=g(2\\mu-\\tan\\theta)$）．\n\\end{itemize}\n境目 $\\tan\\theta=\\mu$ では両方が同時に起こる（解答図の赤と青の直線の交点）．\n\n\\textbf{(4) 減速中}\n\n$\\alpha=-b$ とすると\n\\[ N_{\\rm B}=\\frac M2(g\\tan\\theta+b)>0,\\qquad F_{\\rm A}=\\boldsymbol{\\frac M2(g\\tan\\theta-b)} \\]\n$N_{\\rm B}$ は常に正で，Bが離れることはない．$F_{\\rm A}$ は $b<g\\tan\\theta$ では前向き，$b>g\\tan\\theta$ では後ろ向きになり，$b=g\\tan\\theta$ で摩擦力が $0$ になる（このとき重力と慣性力の合力，つまり見かけの重力が棒に平行になり，Aでの抗力だけで支えられる）．静止の条件 $|F_{\\rm A}|\\leqq\\mu Mg$ より\n\\[ g(\\tan\\theta-2\\mu)\\leqq b\\leqq g(\\tan\\theta+2\\mu) \\]\n(1)の条件 $\\tan\\theta\\leqq2\\mu$ のもとでは左側は自動的に満たされるので，$\\boldsymbol{0<b\\leqq g(\\tan\\theta+2\\mu)}$．これを超えるとAは前へ滑る．\n\n\\textbf{(5) 止まっていると立てない棒}\n\n$\\tan\\theta>2\\mu$ のときも(4)の不等式はそのまま使え，左側が正になるので\n\\[ \\boldsymbol{g(\\tan\\theta-2\\mu)\\leqq b\\leqq g(\\tan\\theta+2\\mu)} \\]\nの減速中だけ棒は静止できる．減速の慣性力が棒を壁に押しつけ，床が棒を前に押す必要が減るためである．トラックが停止して $b=0$ に戻った瞬間に，棒は後ろへ滑り出す．\n\\hfill$\\square$"
     }
    ]
   }

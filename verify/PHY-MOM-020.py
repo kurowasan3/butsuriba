@@ -1,46 +1,57 @@
+# ロープをたぐってのぼる人：握った後にロープがたるみ，再び張る（ロープは引くことしかできない）
 import sympy as sp, numpy as np
-from scipy.integrate import solve_ivp
 m,M,al,tau,g=sp.symbols('m M alpha tau g',positive=True)
-# phase1: unknowns T,b,aP ; aP = alpha - b (relative accel), m aP = T - m g, M b = T - M g
 T,b,aP=sp.symbols('T b aP')
 s=sp.solve([sp.Eq(m*aP,T-m*g),sp.Eq(M*b,T-M*g),sp.Eq(aP,al-b)],[T,b,aP],dict=True)[0]
-print('T',sp.factor(s[T]),' b',sp.factor(s[b]),' aP',sp.factor(s[aP]))
-vP=s[aP]*tau; vB=s[b]*tau; yP=s[aP]*tau**2/2; yB=s[b]*tau**2/2
-dE=sp.Rational(1,2)*m*vP**2+m*g*yP+sp.Rational(1,2)*M*vB**2+M*g*yB
-ell=al*tau**2/2
-print('dE - T*ell =',sp.simplify(dE-s[T]*ell))
-print('dE =',sp.factor(dE))
-# grip: rope coordinate s (B up +)
-w=sp.simplify((M*vB-m*vP)/(M+m)); print('w after grip',sp.factor(w))
-loss=sp.Rational(1,2)*m*vP**2+sp.Rational(1,2)*M*vB**2-sp.Rational(1,2)*(m+M)*w**2
-print('loss',sp.factor(loss), sp.simplify(loss-m*M*al**2*tau**2/(2*(M+m))))
-gam=(M-m)*g/(M+m)
-V2=w**2+2*gam*yB; print('V^2',sp.factor(V2))
-Vans=tau*sp.sqrt((M-m)*m*g*al)/(M+m); print('V check',sp.simplify(V2-Vans**2))
-Hmax=yP+yB+V2/(2*g); print('Hmax',sp.factor(Hmax))
-Hans=al*tau**2/2*(1+m*(M-m)/(M+m)**2); print('H check',sp.simplify(Hmax-Hans))
-# numeric simulation with independent formulation: person position yP, block yB, rope constraint with relative accel
-mv,Mv,alv,tauv,gv=60.,80.,6.,1.0,9.8
-assert mv*alv>(Mv-mv)*gv
-# phase 1 ODE in terms of B: integrate Newton with tension solved each step from constraint (rope: yP_rel_rope accel)
-def f1(t,y):
-    # y=[yP,vP,yB,vB]; constraint aP + aB = alpha (rope on P side moves down by yB)
-    Tt=mv*Mv*(2*gv+alv)/(mv+Mv)
-    # independently: solve linear system
-    A=np.array([[mv,0,-1],[0,Mv,-1],[1,1,0]]); rhs=np.array([-mv*gv,-Mv*gv,alv])
-    aPn,aBn,Tn=np.linalg.solve(A,rhs)
-    return [y[1],aPn,y[3],aBn]
-r1=solve_ivp(f1,[0,tauv],[0,0,0,0],rtol=1e-11,atol=1e-12)
-yP1,vP1,yB1,vB1=r1.y[:,-1]
-# grip: impulse J along rope; P: m(vP'-vP)=J, B: M(vB'-vB)=J, vP'+vB'=0
-J=(-(vP1+vB1))/(1/mv+1/Mv); vP2=vP1+J/mv; vB2=vB1+J/Mv
-print('numeric vB after grip',vB2,' formula',-(Mv-mv)*gv*tauv/(Mv+mv))
-def f3(t,y):
-    A=np.array([[mv,0,-1],[0,Mv,-1],[1,1,0]]); rhs=np.array([-mv*gv,-Mv*gv,0])
-    aPn,aBn,Tn=np.linalg.solve(A,rhs); return [y[1],aPn,y[3],aBn]
-ev=lambda t,y:y[2]; ev.terminal=True; ev.direction=-1
-r3=solve_ivp(f3,[0,50],[yP1,vP2,yB1,vB2],events=ev,rtol=1e-11,atol=1e-12)
-yPl,vPl,yBl,vBl=r3.y_events[0][0]
-print('numeric V',-vBl,' formula',tauv*np.sqrt((Mv-mv)*mv*gv*alv)/(Mv+mv))
-print('numeric Hmax',yPl+vPl**2/(2*gv),' formula',alv*tauv**2/2*(1+mv*(Mv-mv)/(Mv+mv)**2))
-print('tension phase3 >0:',2*mv*Mv*gv/(mv+Mv))
+T,b,aP=s[T],s[b],s[aP]
+assert sp.simplify(T-M*m*(2*g+al)/(M+m))==0
+vP,vB=aP*tau,b*tau; yP,yB=aP*tau**2/2,b*tau**2/2
+dE=m*vP**2/2+m*g*yP+M*vB**2/2+M*g*yB
+assert sp.simplify(dE-T*al*tau**2/2)==0
+# 握った後：余り = al*tau*s-g*s^2，s=al*tau/g で再び張る
+s1=al*tau/g
+yB2=yB+vB*s1-g*s1**2/2; yP2=yP+vP*s1-g*s1**2/2; vB2=vB-g*s1; vP2=vP-g*s1
+assert sp.simplify(yP2+yB2-al*tau**2/2)==0
+assert sp.simplify(yB2-(m*al*g-(M-m)*(g+al)**2)*tau**2/(2*(M+m)*g))==0
+w=(M*vB2-m*vP2)/(M+m)
+assert sp.simplify(w+(M-m)*(g+al)*tau/(M+m))==0
+loss=m*vP2**2/2+M*vB2**2/2-(m+M)*w**2/2
+assert sp.simplify(loss-m*M*al**2*tau**2/(2*(M+m)))==0
+V2=w**2+2*(M-m)*g/(M+m)*yB2
+assert sp.simplify(V2-tau**2*(M-m)*m*g*al/(M+m)**2)==0
+H=al*tau**2/2+V2/(2*g)
+assert sp.simplify(H-M*(M+3*m)*al*tau**2/(2*(M+m)**2))==0
+print('symbolic OK')
+# 片側拘束の時間発展（張力>=0，ロープが張る瞬間は完全非弾性）で確かめる
+def sim(m,M,al,tau=1.0,g=9.8,dt=2e-6):
+    assert m*al*g>(M-m)*(g+al)**2 and m*al>(M-m)*g
+    mu=1/m+1/M
+    yP=yB=vP=vB=0.0; L=0.0; t=0.0; ev={}; slack=False; landed=False
+    while True:
+        rate=al*t if t<tau else 0.0          # ロープに対する P の速さ
+        acc=al if t<tau else 0.0
+        # 張っているときの張力：aP+aB=acc
+        if not slack:
+            if t>=tau and 'grip' not in ev:
+                ev['grip']=(vP,vB);
+                if vP+vB>rate+1e-9: slack=True      # 縮む向き：張力では止められない
+            if not slack:
+                Tn=(acc+2*g)/mu
+                aPn,aBn=Tn/m-g,Tn/M-g
+        if slack: aPn=aBn=-g
+        yP+=vP*dt+aPn*dt*dt/2; yB+=vB*dt+aBn*dt*dt/2; vP+=aPn*dt; vB+=aBn*dt; t+=dt
+        if t<=tau: L=al*t*t/2
+        if slack and yP+yB<=al*tau**2/2:     # 余りが 0：再び張る
+            J=-(vP+vB)/mu; assert J>0        # 引く向きの撃力
+            K0=m*vP**2/2+M*vB**2/2; vP+=J/m; vB+=J/M
+            ev['t1']=t; ev['vB']=vB; ev['loss']=K0-m*vP**2/2-M*vB**2/2; slack=False
+        if yB<0 and t>tau:
+            assert 't1' in ev
+            ev['V']=-vB; ev['H']=yP+vP**2/(2*g); return ev
+for mv,Mv,av in [(60.,62.,6.),(1.,1.1,4.9),(1.,1.2,9.8),(1.,1.05,15.)]:
+    e=sim(mv,Mv,av); G=9.8
+    th=dict(t1=1+av/G,vB=-(Mv-mv)*(G+av)/(Mv+mv),loss=mv*Mv*av**2/(2*(Mv+mv)),
+            V=np.sqrt(mv*(Mv-mv)*G*av)/(Mv+mv),H=Mv*(Mv+3*mv)*av/(2*(Mv+mv)**2))
+    print({k:(round(e[k],4),round(th[k],4)) for k in th})
+    for k in th: assert abs(e[k]-th[k])<2e-3*max(1,abs(th[k])),k
+print('OK')

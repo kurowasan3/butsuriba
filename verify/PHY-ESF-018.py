@@ -37,3 +37,6 @@ ball=np.array([lv*np.sin(th),-lv*np.cos(th)]); src=np.array([0,-lv])
 u=(ball-src)/np.linalg.norm(ball-src); towardO=-ball/lv
 T=1*np.cos(th) - F*np.dot(u,towardO)
 print('tension final (mg units):',T)
+
+# (3) triangle OCA exists only if r=(kQql/mg)^(1/3) < 2l, i.e. kQq < 8 m g l^2
+print('r = 2l at kQq/(mg l^2) =', sp.solve(sp.Eq((K*l)**sp.Rational(1,3),2*l),K))

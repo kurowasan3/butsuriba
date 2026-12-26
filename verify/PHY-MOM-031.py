@@ -44,6 +44,15 @@ def sim(Mv,mv=1.0,Fv=1.0,dv=1.0,N=400,T=150.0):
         front=max(j for j in range(N) if abs(v[j])>1e-9 or j==0)
     return hist,x,v
 import numpy as np
+# A が，はじいたビーズに d 先より手前で追いつかない条件 M>m/7（1回目が最も厳しい）
+def first_ok(Mv):
+    # 1回目の衝突の後，A の変位 = d となる時刻と，ビーズが d 進む時刻の比較（m=F=d=1）
+    V1=np.sqrt(2/Mv); ee=(Mv-1)/(Mv+1); tb=1/((1+ee)*V1)
+    return ee*V1*tb+0.5/Mv*tb*tb<1
+assert first_ok(1/7+1e-6) and not first_ok(1/7-1e-6)
+h,_,_=sim(0.15); pos=[q[1] for q in h]
+assert np.allclose(np.diff(pos),1.0,atol=1e-6),'衝突位置の間隔は d'
+h,_,_=sim(0.10); assert abs(h[1][1]-h[0][1]-1.0)>1e-2  # 条件外では d の手前で追いつく
 for Mv in [3.0,1.0,0.5]:
     hist,x,v=sim(Mv)
     ts=[h[0] for h in hist]; xs=[h[1] for h in hist]

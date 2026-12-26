@@ -16,6 +16,13 @@ def zeros(a_over_lam):
     ph=np.linspace(0,2*np.pi,400001)[:-1]
     g=np.cos(ka*np.sin(ph))-np.cos(ka*np.cos(ph))
     return int(np.sum(np.sign(g)!=np.sign(np.roll(g,-1))))
+# 境界 a=λ/√2 でも新しい向きは生じない（条件は a<=λ/√2）
+def zero_dirs(a_over_lam):  # 音が消える向き [度]（格子点での |g| の極小のうちほぼ 0 のもの）
+    ka=2*np.pi*a_over_lam; d=np.arange(0,360,0.01); ph=np.radians(d)
+    g=np.abs(np.cos(ka*np.sin(ph))-np.cos(ka*np.cos(ph)))
+    return d[(g<=np.roll(g,1))&(g<=np.roll(g,-1))&(g<1e-3)]
+print("a/lambda=1/sqrt2 zero directions:",zero_dirs(1/np.sqrt(2)),"  0.72:",len(zero_dirs(0.72)))
+assert np.allclose(zero_dirs(1/np.sqrt(2)),[45,135,225,315]) and len(zero_dirs(0.72))>4
 for al in [0.3,0.6,0.70,0.72,0.9]:
     print("a/lambda=",al,"zero directions:",zeros(al))
 # (3) small ka

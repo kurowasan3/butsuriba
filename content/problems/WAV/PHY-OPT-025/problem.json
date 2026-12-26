@@ -55,7 +55,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "問題図：多モード平板光導波路のブラッグ格子：モードごとに異なる反射波長から導波路の厚さと格子の周期を決める",
+   "alt": "屈折率 n₁，厚さ D の水平なコアが，上下から屈折率 n₂ のクラッドにはさまれている．軸（z 方向）は右向き．光は左から入り，軸と角 θ をなして上下の境界面で反射しながらジグザグに進む．コアの右側には，軸に垂直な薄い層が周期 a で並ぶブラッグ格子があり，反射光は左向きに戻る．",
    "caption": ""
   },
   {
@@ -64,7 +64,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "a-fig.svg",
-   "alt": "解答図：多モード平板光導波路のブラッグ格子：モードごとに異なる反射波長から導波路の厚さと格子の周期を決める",
+   "alt": "横軸 N²，縦軸 1/λ² のグラフ．N=1（1492.6 nm）と N=2（1470.9 nm）の2点が右上がりの直線上にのり，N²=0 での切片が 1/(2n₁a)²，傾きが 1/(2n₁D)² を表す．N=3 の点（1437 nm）も同じ直線の延長上にあるが，導かれないモードなので白丸で示されている．",
    "caption": "解答図"
   }
  ],
@@ -72,23 +72,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\sin\\theta=\\dfrac{N\\lambda}{2n_1D}$，$\\lambda_z=\\dfrac{\\lambda}{n_1\\cos\\theta}$"
+    "tex": "$\\sin\\theta=\\dfrac{N\\lambda}{2n_1D}$，$\\lambda_z=\\dfrac{\\lambda}{n_1\\cos\\theta}$",
+    "grading": "sin(θ)：Nλ/(2n_1 D) ; λ_z：λ/(n_1 cos(θ))"
    },
    {
     "id": "2",
-    "tex": "$\\lambda_N=\\dfrac{2n_1a}{\\sqrt{1+(Na/D)^2}}$，$\\tan\\theta=\\dfrac{Na}{D}$"
+    "tex": "$\\lambda_N=\\dfrac{2n_1a}{\\sqrt{1+(Na/D)^2}}$，$\\tan\\theta=\\dfrac{Na}{D}$",
+    "grading": "λ_N：2n_1 a/sqrt(1+(N a/D)^2) ; tan(θ)：N a/D ; 記述"
    },
    {
     "id": "3",
-    "tex": "$N<\\dfrac{D}{a}\\cdot\\dfrac{\\sqrt{n_1^{\\,2}-n_2^{\\,2}}}{n_2}$"
+    "tex": "$N<\\dfrac{D}{a}\\cdot\\dfrac{\\sqrt{n_1^{\\,2}-n_2^{\\,2}}}{n_2}$",
+    "grading": "記述"
    },
    {
     "id": "4",
-    "tex": "$a=500$ nm，$D=5.00\\ \\mu$m（$N<2.36$ でモード 1，2 だけが導かれ，モード 3 の 1437 nm が現れないことと一致）"
+    "tex": "$a=500$ nm，$D=5.00\\ \\mu$m（$N<2.36$ でモード 1，2 だけが導かれ，モード 3 の 1437 nm が現れないことと一致）",
+    "grading": "a：500 [nm] ; D：5.00 [μm] ; 記述"
    },
    {
     "id": "5",
-    "tex": "(a) $\\dfrac{\\Delta\\lambda_N}{\\lambda_N}=\\dfrac{\\varepsilon}{1+(Na/D)^2}$．高次のモードほど軸に対して大きく傾いて進み，反射波長は軸方向の周期だけでなく伸びで変わらない厚さ方向の閉じ込め（$D$）にも決められるから．(b) $\\eta$（すべてのモードで同じ）．(c) $\\varepsilon=\\dfrac{(1+k^2)(1+4k^2)}{3k^2}(r_1-r_2)$．モードが1つでは測定値が $r_1$ の1つだけで，未知数 $\\varepsilon,\\ \\eta$ の2つを決められない（$\\varepsilon$ と $\\eta$ の効果を区別できない）から"
+    "tex": "(a) $\\dfrac{\\Delta\\lambda_N}{\\lambda_N}=\\dfrac{\\varepsilon}{1+(Na/D)^2}$．高次のモードほど軸に対して大きく傾いて進み，反射波長は軸方向の周期だけでなく伸びで変わらない厚さ方向の閉じ込め（$D$）にも決められるから．(b) $\\eta$（すべてのモードで同じ）．(c) $\\varepsilon=\\dfrac{(1+k^2)(1+4k^2)}{3k^2}(r_1-r_2)$．モードが1つでは測定値が $r_1$ の1つだけで，未知数 $\\varepsilon,\\ \\eta$ の2つを決められない（$\\varepsilon$ と $\\eta$ の効果を区別できない）から",
+    "grading": "（a）Δλ_N/λ_N：ε/(1+(N a/D)^2) ; （b）Δλ_N/λ_N：η ; （c）ε：(1+k^2)(1+4k^2)(r_1-r_2)/(3k^2) ; 記述"
    }
   ]
  },
@@ -103,7 +108,7 @@
     },
     {
      "type": "text",
-     "tex": "\\textbf{(1) 厚さ方向と軸方向の波面間隔}\nコア中の波長 $\\lambda/n_1$ の波面は進行方向に垂直である．厚さ方向（軸に垂直）に測った波面の間隔は $\\lambda_{\\mathrm R}=\\dfrac{\\lambda/n_1}{\\sin\\theta}$，軸方向に測った間隔は $\\boldsymbol{\\lambda_z=\\dfrac{\\lambda}{n_1\\cos\\theta}}$．モードの条件 $D=\\frac N2\\lambda_{\\mathrm R}$ より\n\\[ \\boldsymbol{\\sin\\theta=\\frac{N\\lambda}{2n_1D}}. \\]\n\n\\textbf{(2) モードごとの反射波長}\n軸方向に進む波面が距離 $a$ 離れた2つの層で散乱され，逆向きに戻るとき，その経路差は軸方向に往復の $2a$ である．軸方向の波面間隔 $\\lambda_z$ を波長とみなすと，強め合う最も長い波長は $2a=\\lambda_z$，すなわち\n\\[ \\lambda=2n_1a\\cos\\theta. \\]\n$\\cos\\theta=\\dfrac{\\lambda}{2n_1a}$ と (1) の $\\sin\\theta=\\dfrac{N\\lambda}{2n_1D}$ を $\\sin^2\\theta+\\cos^2\\theta=1$ に代入すると\n\\[ \\frac{\\lambda_N^{\\,2}}{(2n_1a)^2}+\\frac{N^2\\lambda_N^{\\,2}}{(2n_1D)^2}=1\\iff\\boldsymbol{\\frac{1}{\\lambda_N^{\\,2}}=\\frac{1}{(2n_1a)^2}+\\frac{N^2}{(2n_1D)^2}}, \\]\n\\[ \\boldsymbol{\\lambda_N=\\frac{2n_1a}{\\sqrt{1+(Na/D)^2}}},\\qquad \\boldsymbol{\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}=\\frac{Na}{D}}. \\]\n高次のモードほど軸に対して大きく傾き，軸方向の波面間隔が長くなるので，同じ格子で反射される波長は短くなる．1本の格子でもモードの数だけ反射波長が現れる．\n\n\\textbf{(3) 全反射の条件}\n境界面への入射角は $\\frac{\\pi}{2}-\\theta$ なので，全反射の条件は $\\sin(\\frac\\pi2-\\theta)=\\cos\\theta>\\frac{n_2}{n_1}$，すなわち\n\\[ \\tan\\theta<\\frac{\\sqrt{n_1^{\\,2}-n_2^{\\,2}}}{n_2}\\iff \\boldsymbol{N<\\frac{D}{a}\\cdot\\frac{\\sqrt{n_1^{\\,2}-n_2^{\\,2}}}{n_2}}. \\]\n（$\\tan\\theta_N=Na/D$ は波長によらないので，導かれるモードの数は $a$ と $D$ の比で決まる．）\n\n\\textbf{(4) 測定値から $a$，$D$ を決める}\n$1/\\lambda_N^{\\,2}$ は $N^2$ の1次式なので，2つの波長（長い方が $N=1$，短い方が $N=2$）から\n\\[ \\frac{1}{(2n_1D)^2}=\\frac13\\Bigl(\\frac1{1470.9^2}-\\frac1{1492.6^2}\\Bigr)=\\frac13(4.6221-4.4887)\\times10^{-7}=4.447\\times10^{-9}\\ \\mathrm{nm^{-2}}, \\]\n$2n_1D=1.500\\times10^4$ nm より $\\boldsymbol{D=5.00\\ \\mu\\mathrm m}$．\n\\[ \\frac{1}{(2n_1a)^2}=4.4887\\times10^{-7}-4.447\\times10^{-9}=4.444\\times10^{-7}\\ \\mathrm{nm^{-2}}, \\]\n$2n_1a=1.500\\times10^3$ nm より $\\boldsymbol{a=500\\ \\mathrm{nm}}$．\\\\\n確認：(3) の右辺は $\\dfrac{5.00\\times10^3}{500}\\times\\dfrac{\\sqrt{2.25-2.1316}}{1.46}=10\\times\\dfrac{0.344}{1.46}=2.36$．よって導かれるのは $N=1,2$ だけで，モード 3 の反射波長 $\\lambda_3=\\dfrac{1500}{\\sqrt{1.09}}=1437$ nm は光源の範囲内にあるのに現れない．観測と一致する．\n\n\\textbf{(5) センサーとしての感度}\n(a) (2) の $\\lambda_N=\\dfrac{2n_1a}{\\sqrt{1+(Na/D)^2}}$ の対数をとると\n\\[ \\log\\lambda_N=\\log(2n_1)+\\log a-\\frac12\\log\\left(1+\\frac{N^2a^2}{D^2}\\right) \\]\n$a$ だけを $\\Delta a=\\varepsilon a$ 変えると\n\\[ \\frac{\\Delta\\lambda_N}{\\lambda_N}=\\varepsilon\\left(1-\\frac{N^2a^2/D^2}{1+N^2a^2/D^2}\\right)=\\boldsymbol{\\frac{\\varepsilon}{1+(Na/D)^2}} \\]\n反射波長は $\\lambda_N=2n_1a\\cos\\theta_N$ で決まる．$\\cos\\theta_N=\\dfrac{1}{\\sqrt{1+\\tan^2\\theta_N}}$，$\\tan\\theta_N=\\dfrac{Na}{D}$ なので，引き伸ばすと周期 $a$ が増えるだけでなく，同じモード（厚さ方向の定在波の条件は $D$ で決まり変わらない）の傾き $\\theta_N$ も大きくなり，$\\cos\\theta_N$ が減って伸びの効果の一部を打ち消す．$1/\\lambda_N^{\\,2}=1/(2n_1a)^2+N^2/(2n_1D)^2$ で見れば，伸びで変わるのは第1項だけで，第2項（厚さ方向の閉じ込めの寄与）は変わらない．高次のモードほど軸に対して大きく傾いて進み，第2項の占める割合 $\\dfrac{(Na/D)^2}{1+(Na/D)^2}$ が大きいので，伸びに対する感度が小さくなる．\n\n(b) $\\lambda_N=\\dfrac{2n_1a}{\\sqrt{1+(Na/D)^2}}$ は $n_1$ に比例し，根号の中は $n_1$ を含まないので\n\\[ \\boldsymbol{\\frac{\\Delta\\lambda_N}{\\lambda_N}=\\eta} \\]\nで，すべてのモードで同じである（$\\tan\\theta_N=\\dfrac{Na}{D}$ は $n_1$ によらず，光の傾きは変わらない）．\n\n(c) (a)，(b) を合わせると，$k=\\dfrac aD$ として\n\\[ r_1=\\eta+\\frac{\\varepsilon}{1+k^2},\\qquad r_2=\\eta+\\frac{\\varepsilon}{1+4k^2} \\]\n辺々引くと $\\eta$ が消えて\n\\[ r_1-r_2=\\varepsilon\\left(\\frac{1}{1+k^2}-\\frac{1}{1+4k^2}\\right)=\\frac{3k^2\\varepsilon}{(1+k^2)(1+4k^2)} \\]\n\\[ \\therefore\\ \\boldsymbol{\\varepsilon=\\frac{(1+k^2)(1+4k^2)}{3k^2}(r_1-r_2)},\\qquad \\eta=\\frac{(1+4k^2)r_2-(1+k^2)r_1}{3k^2} \\]\n屈折率の変化はすべてのモードの反射波長を同じ割合でずらすが，伸びはモードごとに異なる割合でずらすので，2つのモードのずれ方の違いから伸びだけを取り出せる．モードが1つしか導かれない導波路では，測定できるのは1つの反射波長のずれ $r_1=\\eta+\\dfrac{\\varepsilon}{1+k^2}$ だけで，未知数が $\\varepsilon$ と $\\eta$ の2つあるため決まらない（伸びによるずれと温度によるずれを区別できない）．ただし $k$ が小さいと $r_1-r_2$ は $\\varepsilon$ の約 $3k^2$ 倍（(4) の導波路では $k=0.1$ で約 $3\\%$）にすぎず，波長のずれを非常に精密に測る必要がある．\\hfill$\\square$"
+     "tex": "\\textbf{(1) 厚さ方向と軸方向の波面間隔}\nコア中の波長 $\\lambda/n_1$ の波面は進行方向に垂直である．厚さ方向（軸に垂直）に測った波面の間隔は $\\lambda_{\\mathrm R}=\\dfrac{\\lambda/n_1}{\\sin\\theta}$，軸方向に測った間隔は $\\boldsymbol{\\lambda_z=\\dfrac{\\lambda}{n_1\\cos\\theta}}$．モードの条件 $D=\\frac N2\\lambda_{\\mathrm R}$ より\n\\[ \\boldsymbol{\\sin\\theta=\\frac{N\\lambda}{2n_1D}}. \\]\n\n\\textbf{(2) モードごとの反射波長}\n軸方向に進む波面が距離 $a$ 離れた2つの層で散乱され，逆向きに戻るとき，その経路差は軸方向に往復の $2a$ である．軸方向の波面間隔 $\\lambda_z$ を波長とみなすと，強め合う最も長い波長は $2a=\\lambda_z$，すなわち\n\\[ \\lambda=2n_1a\\cos\\theta. \\]\n$\\cos\\theta=\\dfrac{\\lambda}{2n_1a}$ と (1) の $\\sin\\theta=\\dfrac{N\\lambda}{2n_1D}$ を $\\sin^2\\theta+\\cos^2\\theta=1$ に代入すると\n\\[ \\frac{\\lambda_N^{\\,2}}{(2n_1a)^2}+\\frac{N^2\\lambda_N^{\\,2}}{(2n_1D)^2}=1\\iff\\boldsymbol{\\frac{1}{\\lambda_N^{\\,2}}=\\frac{1}{(2n_1a)^2}+\\frac{N^2}{(2n_1D)^2}}, \\]\n\\[ \\boldsymbol{\\lambda_N=\\frac{2n_1a}{\\sqrt{1+(Na/D)^2}}},\\qquad \\boldsymbol{\\tan\\theta=\\frac{\\sin\\theta}{\\cos\\theta}=\\frac{Na}{D}}. \\]\n高次のモードほど軸に対して大きく傾き，軸方向の波面間隔が長くなるので，同じ格子で反射される波長は短くなる．1本の格子でもモードの数だけ反射波長が現れる．\n\n\\textbf{(3) 全反射の条件}\n境界面への入射角は $\\frac{\\pi}{2}-\\theta$ なので，全反射の条件は $\\sin(\\frac\\pi2-\\theta)=\\cos\\theta>\\frac{n_2}{n_1}$，すなわち\n\\[ \\tan\\theta<\\frac{\\sqrt{n_1^{\\,2}-n_2^{\\,2}}}{n_2}\\iff \\boldsymbol{N<\\frac{D}{a}\\cdot\\frac{\\sqrt{n_1^{\\,2}-n_2^{\\,2}}}{n_2}}. \\]\n（$\\tan\\theta_N=Na/D$ は波長によらないので，導かれるモードの数は $a$ と $D$ の比で決まる．）\n\n\\textbf{(4) 測定値から $a$，$D$ を決める}\n\\textbf{モードの番号}　まず，2つの波長が $N=1,\\ 2$ のものであることを確かめる．$N$ が小さいほど (3) の条件は満たされやすく，$\\lambda_N$ は長いので，導かれるモードは $N=1$ から順に並び，反射波長は $N$ の順に短くなる．2つの間に別のモードがあれば，その反射光も2つの波長の間に現れるはずなので，2つの番号は連続している．これを $N,\\ N+1$ とし，$N\\ge2$ と仮定すると，$1/\\lambda_N^{\\,2}$ が $N^2$ の1次式であることから\n\\[ \\frac1{\\lambda_{N-1}^{\\,2}}=\\frac1{1492.6^2}-\\frac{2N-1}{2N+1}\\left(\\frac1{1470.9^2}-\\frac1{1492.6^2}\\right)>\\frac1{1492.6^2}-\\left(\\frac1{1470.9^2}-\\frac1{1492.6^2}\\right)=4.355\\times10^{-7}\\ \\mathrm{nm^{-2}} \\]\nより $\\lambda_{N-1}<1516$ nm となり，モード $N-1$ の反射光も光源の範囲内（1492.6 nm より長い側）に現れるはずである．これは反射光が2つだけだったことに反するので，長い方が $N=1$，短い方が $N=2$ である．\n\n\\textbf{$a$，$D$ の計算}　$1/\\lambda_N^{\\,2}$ は $N^2$ の1次式なので，2つの波長から\n\\[ \\frac{1}{(2n_1D)^2}=\\frac13\\Bigl(\\frac1{1470.9^2}-\\frac1{1492.6^2}\\Bigr)=\\frac13(4.6221-4.4887)\\times10^{-7}=4.447\\times10^{-9}\\ \\mathrm{nm^{-2}}, \\]\n$2n_1D=1.500\\times10^4$ nm より $\\boldsymbol{D=5.00\\ \\mu\\mathrm m}$．\n\\[ \\frac{1}{(2n_1a)^2}=4.4887\\times10^{-7}-4.447\\times10^{-9}=4.444\\times10^{-7}\\ \\mathrm{nm^{-2}}, \\]\n$2n_1a=1.500\\times10^3$ nm より $\\boldsymbol{a=500\\ \\mathrm{nm}}$．\\\\\n確認：(3) の右辺は $\\dfrac{5.00\\times10^3}{500}\\times\\dfrac{\\sqrt{2.25-2.1316}}{1.46}=10\\times\\dfrac{0.344}{1.46}=2.36$．よって導かれるのは $N=1,2$ だけで，モード 3 の反射波長 $\\lambda_3=\\dfrac{1500}{\\sqrt{1.09}}=1437$ nm は光源の範囲内にあるのに現れない．観測と一致する．\n\n\\textbf{(5) センサーとしての感度}\n(a) (2) の $\\lambda_N=\\dfrac{2n_1a}{\\sqrt{1+(Na/D)^2}}$ の対数をとると\n\\[ \\log\\lambda_N=\\log(2n_1)+\\log a-\\frac12\\log\\left(1+\\frac{N^2a^2}{D^2}\\right) \\]\n$a$ だけを $\\Delta a=\\varepsilon a$ 変えると\n\\[ \\frac{\\Delta\\lambda_N}{\\lambda_N}=\\varepsilon\\left(1-\\frac{N^2a^2/D^2}{1+N^2a^2/D^2}\\right)=\\boldsymbol{\\frac{\\varepsilon}{1+(Na/D)^2}} \\]\n反射波長は $\\lambda_N=2n_1a\\cos\\theta_N$ で決まる．$\\cos\\theta_N=\\dfrac{1}{\\sqrt{1+\\tan^2\\theta_N}}$，$\\tan\\theta_N=\\dfrac{Na}{D}$ なので，引き伸ばすと周期 $a$ が増えるだけでなく，同じモード（厚さ方向の定在波の条件は $D$ で決まり変わらない）の傾き $\\theta_N$ も大きくなり，$\\cos\\theta_N$ が減って伸びの効果の一部を打ち消す．$1/\\lambda_N^{\\,2}=1/(2n_1a)^2+N^2/(2n_1D)^2$ で見れば，伸びで変わるのは第1項だけで，第2項（厚さ方向の閉じ込めの寄与）は変わらない．高次のモードほど軸に対して大きく傾いて進み，第2項の占める割合 $\\dfrac{(Na/D)^2}{1+(Na/D)^2}$ が大きいので，伸びに対する感度が小さくなる．\n\n(b) $\\lambda_N=\\dfrac{2n_1a}{\\sqrt{1+(Na/D)^2}}$ は $n_1$ に比例し，根号の中は $n_1$ を含まないので\n\\[ \\boldsymbol{\\frac{\\Delta\\lambda_N}{\\lambda_N}=\\eta} \\]\nで，すべてのモードで同じである（$\\tan\\theta_N=\\dfrac{Na}{D}$ は $n_1$ によらず，光の傾きは変わらない）．\n\n(c) (a)，(b) を合わせると，$k=\\dfrac aD$ として\n\\[ r_1=\\eta+\\frac{\\varepsilon}{1+k^2},\\qquad r_2=\\eta+\\frac{\\varepsilon}{1+4k^2} \\]\n辺々引くと $\\eta$ が消えて\n\\[ r_1-r_2=\\varepsilon\\left(\\frac{1}{1+k^2}-\\frac{1}{1+4k^2}\\right)=\\frac{3k^2\\varepsilon}{(1+k^2)(1+4k^2)} \\]\n\\[ \\therefore\\ \\boldsymbol{\\varepsilon=\\frac{(1+k^2)(1+4k^2)}{3k^2}(r_1-r_2)},\\qquad \\eta=\\frac{(1+4k^2)r_2-(1+k^2)r_1}{3k^2} \\]\n屈折率の変化はすべてのモードの反射波長を同じ割合でずらすが，伸びはモードごとに異なる割合でずらすので，2つのモードのずれ方の違いから伸びだけを取り出せる．モードが1つしか導かれない導波路では，測定できるのは1つの反射波長のずれ $r_1=\\eta+\\dfrac{\\varepsilon}{1+k^2}$ だけで，未知数が $\\varepsilon$ と $\\eta$ の2つあるため決まらない（伸びによるずれと温度によるずれを区別できない）．ただし $k$ が小さいと $r_1-r_2$ は $\\varepsilon$ の約 $3k^2$ 倍（(4) の導波路では $k=0.1$ で約 $3\\%$）にすぎず，波長のずれを非常に精密に測る必要がある．\\hfill$\\square$"
     }
    ]
   }

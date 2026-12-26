@@ -51,7 +51,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "問題図：楕円軌道の近地点と遠地点での噴射による脱出（速いときに加速するほど得をする理由とロケット・噴射ガスのエネルギー収支）",
+   "alt": "地球を焦点の1つとする楕円軌道．左端が近地点Pで地球の中心から2R，右端が遠地点Aで6R．宇宙船の速度はPで下向きにv_P，Aで上向きにv_Aと矢印で示され，反時計回りに回る．",
    "caption": ""
   }
  ],
@@ -59,19 +59,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$v_{\\rm P}=\\dfrac{\\sqrt3}{2}\\sqrt{gR}$，$v_{\\rm A}=\\dfrac{\\sqrt3}{6}\\sqrt{gR}$"
+    "tex": "$v_{\\rm P}=\\dfrac{\\sqrt3}{2}\\sqrt{gR}$，$v_{\\rm A}=\\dfrac{\\sqrt3}{6}\\sqrt{gR}$",
+    "grading": "v_P：(sqrt(3)/2)sqrt(g R) ; v_A：(sqrt(3)/6)sqrt(g R)"
    },
    {
     "id": "2",
-    "tex": "P：$\\left(1-\\dfrac{\\sqrt3}{2}\\right)\\sqrt{gR}=1.06\\ \\mathrm{km/s}$，A：$\\dfrac{\\sqrt3}{6}\\sqrt{gR}=2.29\\ \\mathrm{km/s}$"
+    "tex": "P：$\\left(1-\\dfrac{\\sqrt3}{2}\\right)\\sqrt{gR}=1.06\\ \\mathrm{km/s}$，A：$\\dfrac{\\sqrt3}{6}\\sqrt{gR}=2.29\\ \\mathrm{km/s}$",
+    "grading": "P で噴射（式）：(1-sqrt(3)/2)sqrt(g R) ; P で噴射（数値）：1.06 [km/s] ; A で噴射（式）：(sqrt(3)/6)sqrt(g R) ; A で噴射（数値）：2.29 [km/s]"
    },
    {
     "id": "3",
-    "tex": "P：$v_{\\rm P}\\Delta v+\\dfrac12\\Delta v^2$，A：$v_{\\rm A}\\Delta v+\\dfrac12\\Delta v^2$，比は $3$（P がA の3倍）"
+    "tex": "P：$v_{\\rm P}\\Delta v+\\dfrac12\\Delta v^2$，A：$v_{\\rm A}\\Delta v+\\dfrac12\\Delta v^2$，比は $3$（P がA の3倍）",
+    "grading": "増加の比（P÷A）：3 ; 記述"
    },
    {
     "id": "4",
-    "tex": "$\\Delta v=\\dfrac{\\delta m\\,w}{M}$；和の増加 $\\dfrac{\\delta m\\,w^2(M-\\delta m)}{2M}$（$v$ によらない）；宇宙船の増加 $\\fallingdotseq\\delta m\\,vw$．燃料の化学エネルギーは $v$ によらず一定で，速く動いているときほど後ろへ出したガスの運動エネルギーが大きく減り（$\\fallingdotseq-\\delta m\\,vw$），その分が宇宙船に渡るから"
+    "tex": "$\\Delta v=\\dfrac{\\delta m\\,w}{M}$；和の増加 $\\dfrac{\\delta m\\,w^2(M-\\delta m)}{2M}$（$v$ によらない）；宇宙船の増加 $\\fallingdotseq\\delta m\\,vw$．燃料の化学エネルギーは $v$ によらず一定で，速く動いているときほど後ろへ出したガスの運動エネルギーが大きく減り（$\\fallingdotseq-\\delta m\\,vw$），その分が宇宙船に渡るから",
+    "grading": "Δv：δm w/M ; 宇宙船の運動エネルギーの増加（δm の1次まで）：δm v w ; 記述"
    }
   ]
  },
@@ -89,6 +93,15 @@
  ],
  "idea": {
   "tex": "速さを $\\Delta v$ 変えたときの運動エネルギーの増加 $v\\Delta v+\\frac12\\Delta v^2$ は元の速さ $v$ に比例するので，同じ噴射でも速い近地点で行う方が力学的エネルギーを多く得られ，脱出に必要な速さの変化が小さい．燃料の化学エネルギーは速さによらないが，速いときほど噴射ガスの運動エネルギーが大きく奪われ，その分が宇宙船に渡る．"
+ },
+ "simulation": {
+  "id": "mech.gravitation",
+  "preset": {
+   "r0": 2,
+   "vratio": 1.22
+  },
+  "show": "after-attempt",
+  "note": "近地点 P（距離は地球半径の 2 倍）から出る設定です。初速を円軌道の 1.22 倍にすると、遠地点が地球半径の約 6 倍の、この問題の軌道になります。1.42 倍にすると脱出します。遠地点 A は「距離 6・初速 0.71 倍」です。A から脱出するには、P よりずっと大きく速さを増やす必要があることを確かめよう。"
  },
  "concepts": [
   "universal-gravitation",

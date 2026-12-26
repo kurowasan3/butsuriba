@@ -30,7 +30,7 @@ JSON Schema は `tools/schema/`、Schema で見られない関係の検査は `t
 | `answer.parts` | ○ | 小問ごとの答え `{id, tex, grading?, wrong?}`。小問が無い問題は `id: "main"` 1つ。`wrong`（`[{value, misconception?}]`、典型的な誤答を `grading` と同じ書式で）は選択式の選択肢の誤答に優先して使う |
 | `solutions` | ○ | `{id: "main"|"alt1"|"note", kind, blocks}`。別解・補足を足せる |
 | `idea` | | 核となる考え方 `{tex}` |
-| `simulation` | | `{id, preset, locked, show}`。`show` は `before`／`after-attempt`／`solution` |
+| `simulation` | | `{id, preset, locked, show, note?}`。`note` は、この問題で何を確かめるか（開いたときにシミュレーションの上に出す平文。数式は使えない。書いた数値は `tests/sim_links.test.mjs` でモデルを動かして確かめる）。`show` は `before`／`after-attempt`／`solution` |
 | `predict` | | 予測 → 実験 → 説明 `{prompt, choices[{id, tex, misconception?}], answer, experiment{sim, vary, measure, expect?}, explain{laws, tex}}`。`expect`（`{rel: up|down|same, ratio?, tol?}`）を書くと、テストが物理モデルで実験を走らせて正解と計算結果が一致するかを確かめる（v0.7） |
 | `choices` | | 選択問題の選択肢。誤答の選択肢に `misconception` を付けると、選んだときに誤概念として記録できる（Phase 5） |
 | `concepts` `laws` `misconceptions` | ○ | 概念・法則・誤概念の ID（無ければ `[]`） |
@@ -54,7 +54,11 @@ Lemma の書式（`js/answer.js` の先頭）に、次の2つを足した（ま�
 - 添字：`v_0`、`v_{max}`、`m_A`。文字の直後の数字も添字とみなす（`v0` = `v_0`）
 - 単位：末尾の `[ ]`。`6 [Ω]`、`v_0 cos(θ) [m/s]`（今は表示用。単位表は `tools/validate_content.py` の `UNITS`）
 
-証明・説明など自動で採点しない小問は `grading` を書かない（自己採点になる）。
+証明・説明など自動で採点しない小問は、同じ問題のほかの小問に `grading` があれば `記述` と書く（答え合わせのときに自己採点で聞く）。どの小問にも `grading` が無い問題は、問題全体が自己採点になる。
+
+- **一部の小問にだけ `grading` があり、残りに何も書いていないと、残りの小問は画面で聞かれない。** `tools/validate_content.py` がエラーにする。
+- 式と理由の両方を問う小問は `T：2π sqrt(l/g) ; 記述` のように書く。
+- 問題文で文字が指定されておらず、別の文字でも正しく書ける式には付けない（正しい答えが不正解になる）。
 
 ## 選択式の選択肢（`content/choices.json`）
 

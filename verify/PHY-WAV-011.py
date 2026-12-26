@@ -1,7 +1,7 @@
 # T20133-1 : 2層の板を伝わる縦波・横波の先頭波（屈折波）による走時と逆問題
 import numpy as np, sympy as sp
 from scipy.optimize import minimize_scalar
-VA,VB,k,h=3.0,5.0,sp.Rational(4,3),12.0   # mm/us, mm
+VA,VB,k,h=3.0,7.8,sp.Rational(39,25),12.0   # mm/us, mm
 VBs=VB/float(k)
 print('VB/k =',VBs,'> VA')
 # 先頭波: フェルマーの原理で経路 (斜めに下りる→境界を速さcで→斜めに上る) の時間最小を数値で
@@ -16,13 +16,13 @@ for c,name in [(VB,'P'),(VBs,'S')]:
 for c,name in [(VB,'P'),(VBs,'S')]:
     sa=VA/c; tau=2*h*np.sqrt(1/VA**2-1/c**2); xmin=2*h*sa/np.sqrt(1-sa**2)
     print(name,' intercept %.4f us  xmin %.4f mm'%(tau,xmin))
-# 逆問題: 傾き1/5.0, 切片6.4 から h
+# 逆問題: 傾き1/7.8, 切片7.4 から h
 hh=sp.symbols('h',positive=True)
-print('h from data:',sp.solve(sp.Eq(2*hh*sp.sqrt(sp.Rational(1,9)-sp.Rational(1,25)),sp.Rational(32,5)),hh))
+print('h from data:',[sp.N(z) for z in sp.solve(sp.Eq(2*hh*sp.sqrt(sp.Rational(1,9)-sp.Rational(25,1521)),sp.Rational(37,5)),hh)])
 # 初動（最初に届く波）
 xs=np.linspace(0.1,300,30000)
 ta=xs/VA
-tb=np.where(xs>=18,xs/VB+6.4,np.inf); tc=np.where(xs>=32,xs/VBs+4.8,np.inf)
+tb=np.where(xs>=10,xs/VB+2*h*np.sqrt(1/VA**2-1/VB**2),np.inf); tc=np.where(xs>=18,xs/VBs+6.4,np.inf)
 first=np.argmin(np.vstack([ta,tb,tc]),axis=0)
 ch=np.where(np.diff(first)!=0)[0]
 print('first-arrival switches at x=',xs[ch],' kinds',first[ch],first[ch+1],' c ever first?',(first==2).any())

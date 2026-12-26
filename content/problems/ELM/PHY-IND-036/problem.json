@@ -55,7 +55,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "問題図：ソレノイドの直流励磁とコンデンサー放電によるパルス磁場（巻数によらない最大磁場）",
+   "alt": "左に，長さ ℓ，断面積 A の円筒に導線を N 回一様に巻いたソレノイドがあり，左端の端子が a，右端の端子が b である．中央に，起電力 E と内部抵抗 r を直列にした電池があり，上の端子が正極．右に，電気容量 C のコンデンサーが単独で置かれている．3つはまだつながれていない．",
    "caption": ""
   },
   {
@@ -64,7 +64,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "a-fig.svg",
-   "alt": "解答図：ソレノイドの直流励磁とコンデンサー放電によるパルス磁場（巻数によらない最大磁場）",
+   "alt": "N＝N* のときのコイルの電流 I（a→b が正）を ωt に対してかいたグラフ．どちらの曲線も I₁ から始まる．正極板を a につないだ(ア)は増えて ωt＝π/4 で最大値 √2 I₁ となり，その後減る．b につないだ(イ)は減って π/4 で 0 を通り，3π/4 で最小値 −√2 I₁ となる．",
    "caption": "解答図"
   }
  ],
@@ -72,23 +72,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$L=\\dfrac{\\mu_0N^2A}{\\ell}$，$B_1=\\dfrac{\\mu_0NE}{r\\ell}$"
+    "tex": "$L=\\dfrac{\\mu_0N^2A}{\\ell}$，$B_1=\\dfrac{\\mu_0NE}{r\\ell}$",
+    "grading": "L：μ_0 N^2 A/l ; B_1：μ_0 N E/(r l)"
    },
    {
     "id": "2",
-    "tex": "$t_2=\\dfrac{\\pi}{2}\\sqrt{LC}=\\dfrac{\\pi N}{2}\\sqrt{\\dfrac{\\mu_0AC}{\\ell}}$，$B_2=E\\sqrt{\\dfrac{\\mu_0C}{A\\ell}}$（静電エネルギー $\\frac12CE^2$ がすべて体積 $A\\ell$ の磁場のエネルギー $\\frac{B^2}{2\\mu_0}A\\ell$ に移るから）"
+    "tex": "$t_2=\\dfrac{\\pi}{2}\\sqrt{LC}=\\dfrac{\\pi N}{2}\\sqrt{\\dfrac{\\mu_0AC}{\\ell}}$，$B_2=E\\sqrt{\\dfrac{\\mu_0C}{A\\ell}}$（静電エネルギー $\\frac12CE^2$ がすべて体積 $A\\ell$ の磁場のエネルギー $\\frac{B^2}{2\\mu_0}A\\ell$ に移るから）",
+    "grading": "B_2：E sqrt(μ_0 C/(A l)) ; 記述"
    },
    {
     "id": "3",
-    "tex": "$N^*=r\\sqrt{\\dfrac{C\\ell}{\\mu_0A}}$，$r=\\sqrt{\\dfrac{L^*}{C}}$"
+    "tex": "$N^*=r\\sqrt{\\dfrac{C\\ell}{\\mu_0A}}$，$r=\\sqrt{\\dfrac{L^*}{C}}$",
+    "grading": "B_1=B_2となる巻数：r sqrt(C l/(μ_0 A)) ; 記述"
    },
    {
     "id": "4",
-    "tex": "どちらも $B_{\\max}=\\sqrt{B_1^2+B_2^2}$．時刻は（ア）$\\sqrt{LC}\\,\\tan^{-1}\\dfrac{B_2}{B_1}$，（イ）$\\sqrt{LC}\\left(\\pi-\\tan^{-1}\\dfrac{B_2}{B_1}\\right)$．（イ）では磁場は $t=0$ と逆向き"
+    "tex": "どちらも $B_{\\max}=\\sqrt{B_1^2+B_2^2}$．時刻は（ア）$\\sqrt{LC}\\,\\tan^{-1}\\dfrac{B_2}{B_1}$，（イ）$\\sqrt{LC}\\left(\\pi-\\tan^{-1}\\dfrac{B_2}{B_1}\\right)$．（イ）では磁場は $t=0$ と逆向き",
+    "grading": "（ア）のB_max：sqrt(B_1^2+B_2^2) ; （ア）の時刻：sqrt(L C) arctan(B_2/B_1) ; （イ）のB_max：sqrt(B_1^2+B_2^2) ; （イ）の時刻：sqrt(L C)(π-arctan(B_2/B_1)) ; 記述"
    },
    {
     "id": "5",
-    "tex": "$N\\le N^*$ で $\\kappa=\\sqrt{1+\\left(\\dfrac{N}{N^*}\\right)^2}$，$N\\ge N^*$ で $\\kappa=\\sqrt{1+\\left(\\dfrac{N^*}{N}\\right)^2}$．$N=N^*$ で最大値 $\\sqrt2$．電流は $I_1\\cos\\omega t\\pm I_2\\sin\\omega t$ で，直流による部分と放電による部分の位相が $\\dfrac{\\pi}{2}$ ずれており，一方が最大のとき他方は $0$ なので，両者の最大値が同時に足されることはない（足し算になるのはエネルギーで，$B_{\\max}=\\sqrt{B_1^2+B_2^2}<B_1+B_2$）"
+    "tex": "$N\\le N^*$ で $\\kappa=\\sqrt{1+\\left(\\dfrac{N}{N^*}\\right)^2}$，$N\\ge N^*$ で $\\kappa=\\sqrt{1+\\left(\\dfrac{N^*}{N}\\right)^2}$．$N=N^*$ で最大値 $\\sqrt2$．電流は $I_1\\cos\\omega t\\pm I_2\\sin\\omega t$ で，直流による部分と放電による部分の位相が $\\dfrac{\\pi}{2}$ ずれており，一方が最大のとき他方は $0$ なので，両者の最大値が同時に足されることはない（足し算になるのはエネルギーで，$B_{\\max}=\\sqrt{B_1^2+B_2^2}<B_1+B_2$）",
+    "grading": "κの最大値：sqrt(2) ; 記述"
    }
   ]
  },

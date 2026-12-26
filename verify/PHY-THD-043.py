@@ -48,3 +48,14 @@ assert sp.simplify(sp.diff(lift*T,T))==0 and sp.diff(sp.Rational(3,2)*p*V0*rw/si
 assert sp.simplify(sp.diff(Smin/T,T))==0
 print('(3b) lift/壁の重さ は V0 によらない；lift∝1/T，壁の重さは T によらない；S_min∝T')
 print('OK (3)')
+# (1)(2) 数値：外側が真空でも耐える最小の厚さの球殻で，持ち上げる力と壁の重さを直接比べる
+import numpy as np
+Rg_,T_,Ma_,Mh_,pa_,rw_,r_=8.3,300.,29e-3,2e-3,1.0e5,1.6e3,0.5
+Sm_=3*Rg_*T_/(2*(Ma_-Mh_)); V0_=4/3*np.pi*r_**3
+def margin(S_,x_):
+    p_=x_*pa_; t_=p_*r_/(2*S_*rw_); return (Ma_-Mh_)/(Rg_*T_)*(p_-pa_)*V0_-4*np.pi*r_**2*t_*rw_
+for k_ in (0.8,1.0):                       # S<=S_min では有限の圧力で持ち上がらない
+    assert all(margin(k_*Sm_,x_)<0 for x_ in np.logspace(0.01,8,300))
+for k_ in (1.2,2.0,5.0):                   # S>S_min では x=S/(S-S_min) が境目
+    xc=k_/(k_-1); assert margin(k_*Sm_,xc*0.999)<0<margin(k_*Sm_,xc*1.001)
+print('OK (1)(2) 数値')

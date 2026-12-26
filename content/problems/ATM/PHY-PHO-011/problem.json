@@ -51,7 +51,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "問題図：中性子干渉計の重力による位相差と，単色化結晶の2次反射で混じる半波長成分の影響",
+   "alt": "(a) 平面 Σ 内の平行四辺形 ABCD．下の辺 AB は長さ ℓ で水平，上の辺 DC は AB と平行で間隔 s．頂点に薄い結晶板がある．中性子は左の N から A に入り，A→B→C と A→D→C の2つの経路を通って C で重なり，右の検出器 E に入る．(b) AB の方向から見ると，A，B を通る水平線に対して Σ は角 α だけ傾き，D，C が高い側にある．重力 g は下向き．",
    "caption": ""
   },
   {
@@ -60,7 +60,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "a-fig.svg",
-   "alt": "解答図：中性子干渉計の重力による位相差と，単色化結晶の2次反射で混じる半波長成分の影響",
+   "alt": "横軸は位相差 Δφ₁（0 から 4π），縦軸は α=0 の値を 1 とした強度．λ₀ だけの破線は π と 3π で 0，2π で 1 になる．λ₀ と λ₀/2 が等量の実線は 1 から下がり，Δφ₁≒3.65 で最初の極小 7/32，2π で 0.5 の山，その後もう一度同じ深さの極小を経て 4π で 1 に戻る．",
    "caption": "解答図"
   }
  ],
@@ -68,19 +68,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$v_1=\\sqrt{v_0^{\\,2}-2gs\\sin\\alpha}$，$\\lambda_1\\fallingdotseq\\lambda_0\\left(1+\\dfrac{gs\\sin\\alpha}{v_0^{\\,2}}\\right)$"
+    "tex": "$v_1=\\sqrt{v_0^{\\,2}-2gs\\sin\\alpha}$，$\\lambda_1\\fallingdotseq\\lambda_0\\left(1+\\dfrac{gs\\sin\\alpha}{v_0^{\\,2}}\\right)$",
+    "grading": "v_1：sqrt(v_0^2-2g s sin(α)) ; λ_1：λ_0(1+g s sin(α)/v_0^2)"
    },
    {
     "id": "2",
-    "tex": "AD と BC は同じ長さで高さの変化も同じなので，2経路で同じ位相が加わる；$\\Delta\\varphi_1=\\dfrac{2\\pi m^2g\\ell s\\lambda_0\\sin\\alpha}{h^2}$"
+    "tex": "AD と BC は同じ長さで高さの変化も同じなので，2経路で同じ位相が加わる；$\\Delta\\varphi_1=\\dfrac{2\\pi m^2g\\ell s\\lambda_0\\sin\\alpha}{h^2}$",
+    "grading": "Δφ_1：2π m^2 g l s λ_0 sin(α)/h^2 ; 記述"
    },
    {
     "id": "3",
-    "tex": "$2d\\sin\\theta=2\\cdot\\dfrac{\\lambda_0}{2}$ で2次の反射条件を満たすから；$\\Delta\\varphi_2=\\dfrac{\\Delta\\varphi_1}{2}$"
+    "tex": "$2d\\sin\\theta=2\\cdot\\dfrac{\\lambda_0}{2}$ で2次の反射条件を満たすから；$\\Delta\\varphi_2=\\dfrac{\\Delta\\varphi_1}{2}$",
+    "grading": "Δφ_2：Δφ_1/2 ; 記述"
    },
    {
     "id": "4",
-    "tex": "(i) $w<\\dfrac45$．$\\cos\\dfrac{\\varphi^*}{2}=-\\dfrac{w}{4(1-w)}$，比は $\\dfrac12\\left\\{w-\\dfrac{w^2}{8(1-w)}\\right\\}$（$w=\\frac12$ で $\\frac{7}{32}$）．$w\\geqq\\dfrac45$ では初めての極小は $\\Delta\\varphi_1=2\\pi$．　(ii) $\\dfrac{\\lambda'}{\\lambda_0}=\\dfrac{\\pi}{\\varphi^*}$．$\\varphi^*>\\pi$ なので $\\lambda'<\\lambda_0$（小さく見積もる）．$w\\to0$ で $\\varphi^*\\to\\pi$，比は $1$ に近づく．"
+    "tex": "(i) $w<\\dfrac45$．$\\cos\\dfrac{\\varphi^*}{2}=-\\dfrac{w}{4(1-w)}$，比は $\\dfrac12\\left\\{w-\\dfrac{w^2}{8(1-w)}\\right\\}$（$w=\\frac12$ で $\\frac{7}{32}$）．$w\\geqq\\dfrac45$ では初めての極小は $\\Delta\\varphi_1=2\\pi$．　(ii) $\\dfrac{\\lambda'}{\\lambda_0}=\\dfrac{\\pi}{\\varphi^*}$．$\\varphi^*>\\pi$ なので $\\lambda'<\\lambda_0$（小さく見積もる）．$w\\to0$ で $\\varphi^*\\to\\pi$，比は $1$ に近づく．",
+    "grading": "(i) cos(φ*/2)：-w/(4(1-w)) ; (i) 計数の比：(1/2)(w-w^2/(8(1-w))) ; 記述"
    }
   ]
  },
@@ -101,7 +105,7 @@
   }
  ],
  "idea": {
-  "tex": "重力場中の物質波は，振動数が一定のまま高い所で波長が伸びるので，高さの異なる2本の平行な経路を通った波には，（経路の長さ）×（高さの差）すなわち囲む面積に比例し，波長に比例する位相差 $2\\pi m^2g\\lambda A\\sin\\alpha/h^2$ が生じる．ブラッグ反射で単色化したビームには2次反射で波長 $\\lambda/2$ の成分が混じり，その成分は位相差が半分になるので，計数は $\\cos(\\Delta\\varphi/2)$ の2次式となり，最大値に戻る角度が半分に減り，極小の位置もずれて計数が0にならなくなる．"
+  "tex": "重力場中の物質波は，振動数が一定のまま高い所で波長が伸びるので，高さの異なる2本の平行な経路を通った波には，（経路の長さ）×（高さの差）すなわち囲む面積に比例し，波長に比例する位相差 $2\\pi m^2g\\lambda A\\sin\\alpha/h^2$ が生じる．ブラッグ反射で単色化したビームには2次反射で波長 $\\lambda/2$ の成分が混じり，その成分は位相差が半分になるので，計数は $\\cos(\\Delta\\varphi/2)$ の2次式となり，もとの最大値に戻るのに必要な位相差が2倍（$4\\pi$）になり，極小の位置もずれて計数が0にならなくなる．"
  },
  "concepts": [
   "photon",

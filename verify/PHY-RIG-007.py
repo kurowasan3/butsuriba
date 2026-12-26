@@ -55,3 +55,13 @@ for p in [0.0, 0.5, 1.0]:
         d1, d2 = A1 - p, A2 - p
         out.append((d1**2 + 2*d2**2)/abs(d1 + 2*d2))
     print('pivot', p, 'equiv lengths of both solutions', out)
+# (4) 管上で周期が T になる軸をすべて探す（重心より遠い側）：AP=2l（重心からの距離が A と同じ）と AP=lambda の2点だけ
+from scipy.optimize import brentq
+for a1,a2 in ((0.2,0.5),(0.6,0.2),(0.2,0.7)):
+    lc_=(a1+2*a2)/3; lam_=(a1**2+2*a2**2)/(3*lc_)
+    f=lambda p: ((a1-p)**2+2*(a2-p)**2)/(3*abs(p-lc_))-lam_
+    ps=np.linspace(lc_+1e-6,1.0,20001); v=[f(p) for p in ps]
+    roots=[brentq(f,ps[i],ps[i+1]) for i in range(len(ps)-1) if v[i]*v[i+1]<0]
+    ok=[p for p in roots if abs((p-lc_)-lc_)>1e-6]
+    print('l,lambda',lc_,lam_,' 遠い側の軸',roots,' 重心からの距離が A と異なるもの',ok)
+    assert len(ok)==1 and abs(ok[0]-lam_)<1e-9
