@@ -1,7 +1,7 @@
 // 自動採点の対応状況を数える（docs/audit-phase3.md の数字）。node tools/audit_grading.mjs
 // 採点なしの小問の理由は、答えの TeX の文字の並びからの推定（1件ずつ確かめたものではない）
 import fs from 'fs'; import path from 'path';
-const root = new URL('..', import.meta.url).pathname.replace(/\/$/, '');
+const root = decodeURIComponent(new URL('..', import.meta.url).pathname).replace(/\/$/, '');
 const { parseSpec } = await import(root + '/js/answer.js');
 const dirs = fs.readdirSync(root + '/content/problems');
 const ps = [];

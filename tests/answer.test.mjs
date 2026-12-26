@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'url';
 import { parseSpec, checkField, fieldTeX } from '../js/answer.js';
 // 自動採点（answer.js）の回帰テスト
 let passed = 0;
@@ -70,7 +71,7 @@ one('(1) x：v_0 t-g t^2/2', 'v_0t-gt^2', false);
 // 全問の自動採点の答え：正解は正解、半分・0 は不正解（数値の答え）／2倍は不正解（式の答え）
 {
   const fs = await import('fs'); const path = await import('path');
-  const dir = path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'data');
+  const dir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'data');
   let n = 0, bad = 0;
   for (const f of fs.readdirSync(dir).filter(f => f.startsWith('f-'))) {
     for (const [id, b] of Object.entries(JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')))) {
