@@ -105,4 +105,30 @@ one('(1) x：v_0 t-g t^2/2', 'v_0t-gt^2', false);
   }
 }
 if (!fieldTeX(P(7)[0]).includes('cases')) { console.log('FAIL fieldTeX'); process.exitCode = 1; }
+// 答えの HTML を小問ごとに分ける（自己採点の小問の解答例）。採点ありの全問で、正規データの答えと同じ日本語になること
+{
+  const fs = await import('node:fs');
+  const { splitAnswerHTML } = await import('../js/answer.js');
+  const eq = (a, b, m) => { if (JSON.stringify(a) === JSON.stringify(b)) passed++; else { console.log('FAIL', m, a, b); process.exitCode = 1; } };
+  eq(splitAnswerHTML('(1) $a$　(2) 大きい．(1) と同じ', ['1', '2']), ['$a$', '大きい．(1) と同じ'], '小問に分ける');
+  eq(splitAnswerHTML('(1) $a$', ['1', '2']), null, '番号が足りなければ null');
+  eq(splitAnswerHTML('大きい', ['']), ['大きい'], '小問なし');
+  const root = new URL('../', import.meta.url);
+  const ja = t => t.replace(/\$[^$]*\$/g, '').replace(/<[^>]*>/g, '').replace(/[^ぁ-んァ-ヶ一-龠]/g, '');
+  const body = {};
+  for (const f of fs.readdirSync(new URL('data/', root))) if (/^f-.*\.json$/.test(f)) {
+    const walk = o => { if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (v && typeof v === 'object' && 'q' in v && 'a' in v) body[k] = v; else walk(v); } };
+    walk(JSON.parse(fs.readFileSync(new URL('data/' + f, root))));
+  }
+  let n = 0;
+  for (const u of fs.readdirSync(new URL('content/problems/', root))) for (const id of fs.readdirSync(new URL(`content/problems/${u}/`, root))) {
+    const file = new URL(`content/problems/${u}/${id}/problem.json`, root);
+    if (!fs.existsSync(file) || !body[id]) continue;
+    const parts = JSON.parse(fs.readFileSync(file)).answer.parts;
+    if (!parts.some(p => p.grading)) continue;
+    const got = splitAnswerHTML(body[id].a, parts.map(p => p.id === 'main' ? '' : p.id));
+    eq(got && got.map(ja), parts.map(p => ja(p.tex)), id); n++;
+  }
+  eq(n > 800, true, `調べた問題 ${n}`);
+}
 console.log(`answer.test: ${passed} 件 OK${process.exitCode ? '（失敗あり）' : ''}`);

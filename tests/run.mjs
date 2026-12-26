@@ -51,6 +51,7 @@ sys.exit(0 if ok else 1)`]],
   ['同期の単体テスト（記録の合わせ方・にせ Supabase との通信）', 'node', ['tests/sync.test.mjs']],
   ['すべての JS モジュールを読み込める（構文エラーがない）', 'node', ['tests/syntax.test.mjs']],
   ['シミュレーションの物理モデル（解析解・保存則・登録簿・依存の向き）', 'node', ['tests/sim.test.mjs']],
+  ['問題からシミュレーションへの連携（問題の答えとモデルの値の一致）', 'node', ['tests/sim_links.test.mjs']],
   // v0.6：Lemma v0.28 の学習記録の保全・推薦を引き継いだもの
   ['今日の演習の推薦（架空の学習者・境界条件）', 'node', ['tests/recommend.test.mjs']],
   ['予測 → 実験：登録した実験と問題の予測を物理モデルで走らせ、正解と計算結果が一致する（v0.7）', 'node', ['tests/experiments.test.mjs']],

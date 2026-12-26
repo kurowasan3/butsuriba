@@ -1,6 +1,6 @@
 # ATM-XRY-101: X-ray min wavelength, Bragg
 import json, math, sympy as sp
-P = json.load(open('/home/claude/work-G/content/problems/ATM/ATM-XRY-101/problem.json'))
+P = json.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'content/problems/ATM/ATM-XRY-101/problem.json'))
 A = {x['id']: x.get('grading') for x in P['answer']['parts']}
 h, c, e, V, lam = sp.symbols('h c e V lambda', positive=True)
 lmin = sp.solve(sp.Eq(e*V, h*c/lam), lam)[0]

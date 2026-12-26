@@ -38,7 +38,7 @@ SUM_TOL = 0.04        # 和が 0 になるべきときの許容（最大の矢�
 UNITS = set('''m s kg N J W Pa Hz V A Ω C F T Wb H K mol eV
 m/s m/s^2 m/s² N/m kg·m/s kg*m/s N·s N*s rad rad/s J/K J/(mol·K) J/(kg·K) km km/h cm mm g min h
 mA μA kV kΩ μF pF nm μm Pa·m^3 m^3 L ℃ °C deg ° 倍 回 個
-MeV /s V/m kg/m kg/m^2 C/kg W/K K/s'''.split())
+MeV keV km/s C/m^2 /s V/m kg/m kg/m^2 C/kg W/K K/s'''.split())
 
 
 class Report:
@@ -317,6 +317,8 @@ def check_problem(d, p, K, R, ids_seen):
     if p.get('simulation'):
         s = p['simulation']
         check_sim_ref(s['id'], s.get('preset', {}), s.get('locked', []), K, R, where)
+        if '$' in s.get('note', '') or '\\' in s.get('note', ''):
+            R.err(where, 'simulation.note は平文で書いてください（数式は表示できません）')
     if p.get('predict'):
         pr = p['predict']
         if pr['answer'] not in [c['id'] for c in pr['choices']]:
@@ -350,6 +352,11 @@ def check_problem(d, p, K, R, ids_seen):
         for u in re.findall(r'\[([^\[\]]+)\]\s*$', x.get('grading', '')):
             if u.strip() not in UNITS:
                 R.err(where, f'({x["id"]}) の単位 [{u}] が単位表にありません（tools/validate_content.py の UNITS）')
+
+    # 採点用の答えが一部の小問にしか無いと、残りの小問は画面で聞かれないまま終わる（js/app.js の renderWritten）
+    no = [x['id'] for x in p['answer']['parts'] if not x.get('grading')]
+    if no and len(no) < len(p['answer']['parts']):
+        R.err(where, f'({")(".join(no)}) に grading がありません。画面で聞かれないので、採点用の答えか「記述」を書いてください')
 
     # 公開状態
     q = p['quality']

@@ -1,6 +1,6 @@
 # ATM-HLF-101: half-life
 import json, math, random
-P = json.load(open('/home/claude/work-G/content/problems/ATM/ATM-HLF-101/problem.json'))
+P = json.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'content/problems/ATM/ATM-HLF-101/problem.json'))
 A = {x['id']: x.get('grading') for x in P['answer']['parts']}
 # (1) memoryless: P(decay in [T,2T] | survived T) = 1/2 ; Monte Carlo check
 lam = math.log(2); random.seed(1)

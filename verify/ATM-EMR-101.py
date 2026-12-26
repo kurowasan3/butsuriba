@@ -1,6 +1,6 @@
 # ATM-EMR-101: e/m from magnetic deflection
 import json, sympy as sp
-P = json.load(open('/home/claude/work-G/content/problems/ATM/ATM-EMR-101/problem.json'))
+P = json.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'content/problems/ATM/ATM-EMR-101/problem.json'))
 A = {x['id']: x for x in P['answer']['parts']}
 m, e, V, B, r, v = sp.symbols('m e V B r v', positive=True)
 vs = sp.solve(sp.Eq(m*v**2/2, e*V), v)[0]

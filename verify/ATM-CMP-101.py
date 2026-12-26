@@ -1,6 +1,6 @@
 # ATM-CMP-101: Compton. Derive shift (with given approximation) and check exact relativistic too.
 import json, math, sympy as sp
-P = json.load(open('/home/claude/work-G/content/problems/ATM/ATM-CMP-101/problem.json'))
+P = json.load(open(__import__('pathlib').Path(__file__).resolve().parent.parent / 'content/problems/ATM/ATM-CMP-101/problem.json'))
 A = {x['id']: x.get('grading') for x in P['answer']['parts']}
 h, m, c, l, lp, phi, v, al = sp.symbols('h m c lambda lambda_p phi v alpha', positive=True)
 # momentum: (mv)^2 from components
