@@ -165,6 +165,12 @@ ok(V('2.0 [m/s^2]', '2.0 m/s^2') === 'correct' && V('6.0 [/(m·s)]', '6.0 /(m·s
   ok(v('abs(a-c) abs(b-d)', '\\left|a-c\\right|\\left|b-d\\right|') === 'correct', '絶対値どうしの積');
   ok(v('b abs(a-c)', 'b|a-c|') === 'correct', 'b|a-c|（掛け算の記号なし）');
   ok(v('abs(a-c) abs(b-d)', '|a-c||b-d|') === 'correct', '|a-c||b-d|');
+  // 角度：鋭角の範囲で等しければ正解（90° を超えた代入で符号が変わるだけの違いは不正解にしない）
+  ok(v('m g cos(α) sqrt(μ^2-tan(α)^2)', 'mg√(μ^2cos^2α-sin^2α)') === 'correct', '鋭角：cosα を根号の中に入れた形');
+  ok(v('u tan(α)/sqrt(μ^2-tan(α)^2)', 'u/sqrt((μ/tanα)^2-1)') === 'correct', '鋭角：tanα で割った形');
+  ok(v('m g cos(α) sqrt(μ^2-tan(α)^2)', 'mg sinα sqrt(μ^2-tan(α)^2)') === 'wrong', '鋭角：sin と cos の取り違えは不正解');
+  ok(v('m g cos(θ)', '-m g cos(θ)') !== 'correct', '鋭角：符号の違いは正解にしない');
+  ok(v('sin(ω t)', 'sqrt(1-cos(ω t)^2)') === 'wrong', '時間とともに変わる位相 ωt は鋭角に限らない');
   ok(v('N I B a b sin(θ)', 'NIBabsinθ') === 'correct', 'absinθ は a・b・sinθ と読む');
   ok(v('b abs(a-c)', 'b(a-c)') === 'wrong', '絶対値の付け忘れは不正解');
   ok(v('b abs(a-c)', 'b|a-c') === 'format', '閉じ忘れは書き方の誤り');

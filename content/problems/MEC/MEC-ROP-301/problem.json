@@ -1,0 +1,166 @@
+{
+ "id": "MEC-ROP-301",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-02",
+ "topic": "垂れ下がったロープの張力と形：曲線の式を使わずに，張力の差が高さだけで決まることからたるみを求める",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "単位長さあたりの質量が $\\lambda$ の，一様で，曲げるのに力がいらず，伸び縮みしないロープがある．重力加速度の大きさを $g$ とする．(1)〜(4) では，図1のように，長さ $L$ のロープの両端を同じ高さの点 A，B に固定してつるす．ロープの最下点を O とし，A，B でロープの接線が水平となす角を $\\theta\\left(0<\\theta<\\dfrac\\pi2\\right)$，A，B と O の高さの差（たるみ）を $h$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-hang"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "A でのロープの張力の大きさ $T_{\\rm A}$ と，O での張力の大きさ $T_0$ を，$\\lambda,\\ g,\\ L,\\ \\theta$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "ロープの中の短い部分に着目し，ロープに沿った方向の力のつり合いを考える．両端の高さの差が $\\varDelta y$ のとき，張力の大きさは，高い方の端で低い方の端より $\\lambda g\\varDelta y$ だけ大きいことを示せ．ただし，この部分は十分短く，まっすぐとみなしてよい．"
+     },
+     {
+      "id": "3",
+      "tex": "(1) と (2) を用いて，$h$ を $L,\\ \\theta$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "電線を張る場合を考える．(3) の式から $\\tan\\dfrac\\theta2$ を $L,\\ h$ で表し，$T_0$ を $\\lambda,\\ g,\\ L,\\ h$ で表せ．必要なら $\\tan\\theta=\\dfrac{2\\tan\\frac\\theta2}{1-\\tan^2\\frac\\theta2}$ を用いよ．また，$\\lambda=1.0\\ \\mathrm{kg/m}$，$L=50\\ \\mathrm m$，$h=0.40\\ \\mathrm m$，$g=9.8\\ \\mathrm{m/s^2}$ のとき，$T_0$ は電線全体の重さの何倍か．有効数字2桁で答えよ．"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "tex": "次に，図2のように，別の長さの同じ種類のロープを，高さの異なる2本のなめらかで細い水平なくぎ A，B にかけ，両側に鉛直に垂れ下げて，静かにつり合わせた．ロープの下端をそれぞれ P，Q とする．A は B より $D$ だけ高く，A，B の間のロープが水平となす角は，A のところで $60^\\circ$，B のところで $45^\\circ$ であった．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-pegs"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "5",
+      "tex": "P と Q は同じ高さにあることを示せ．また，A，B の間のロープの最下点 O は，P，Q よりも必ず高い位置にあることを示せ．"
+     },
+     {
+      "id": "6",
+      "tex": "O と P の高さの差 $d$ と，ロープ全体の長さ $S$ を，それぞれ $D$ で表せ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-hang",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-hang.svg",
+   "alt": "図1．同じ高さの点 A，B に両端を固定して垂れ下がったロープ．両端で接線が水平となす角は θ，最下点 O と A，B の高さの差は h．"
+  },
+  {
+   "id": "q-pegs",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-pegs.svg",
+   "alt": "図2．高さの異なる2本のくぎ A，B にかけたロープ．A は B より D だけ高い．AB 間のロープは下にたるみ，最下点が O．A では水平と 60°，B では 45° をなす．くぎの外側ではロープが鉛直に垂れ，下端が P，Q．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_{\\rm A}=\\dfrac{\\lambda gL}{2\\sin\\theta}$，$T_0=\\dfrac{\\lambda gL}{2\\tan\\theta}$",
+    "grading": "T_A：λ g L/(2sin(θ)) ; T_0：λ g L/(2tan(θ))"
+   },
+   {
+    "id": "2",
+    "tex": "短い部分の長さを $\\varDelta s$，水平となす角を $\\varphi$ とする．ロープに沿った方向の力のつり合いから，張力の差は重力の成分 $\\lambda\\varDelta s\\,g\\sin\\varphi$ に等しい．$\\varDelta s\\sin\\varphi=\\varDelta y$ なので，差は $\\lambda g\\varDelta y$．",
+    "grading": "記述"
+   },
+   {
+    "id": "3",
+    "tex": "$h=\\dfrac{L(1-\\cos\\theta)}{2\\sin\\theta}=\\dfrac L2\\tan\\dfrac\\theta2$",
+    "grading": "h：(L/2)tan(θ/2)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\tan\\dfrac\\theta2=\\dfrac{2h}L$，$T_0=\\dfrac{\\lambda g(L^2-4h^2)}{8h}$，$16$ 倍",
+    "grading": "tan(θ/2)：2h/L ; T_0：λ g(L^2-4h^2)/(8h) ; 重さとの比：16倍"
+   },
+   {
+    "id": "5",
+    "tex": "P から測った高さを $Y$ とする．AP の部分のつり合いから，A での張力は $\\lambda gY$．(2) から，AB 間のどの点でも張力は $\\lambda gY$ で，B でも同じである．一方，BQ の部分のつり合いから，B での張力は $\\lambda g\\times$（Q から測った B の高さ）なので，P と Q は同じ高さである．O での張力は A での張力の水平成分に等しく，A で接線は鉛直でないので正である．よって O の $Y$ は正で，O は P，Q より高い．",
+    "grading": "記述"
+   },
+   {
+    "id": "6",
+    "tex": "$d=\\dfrac{2+\\sqrt2}2D$，$S=\\dfrac{(2+\\sqrt2)(3+\\sqrt2+\\sqrt3)}2D$",
+    "grading": "d：(2+sqrt(2))/2 D ; S：(2+sqrt(2))(3+sqrt(2)+sqrt(3))/2 D"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ロープ全体や大きな部分のつり合いで，張力の水平成分と鉛直成分を決める．次に，ごく短い部分のつり合いから「張力の差は高さの差だけで決まる」ことを導く．この2つを合わせると，曲線の式を知らなくても，たるみや長さが求められる．\n\n\\textbf{(1)}　ロープ全体の重さ $\\lambda gL$ を，両端の張力の鉛直成分が支える．左右対称なので $2T_{\\rm A}\\sin\\theta=\\lambda gL$．\n\\[ \\boldsymbol{T_{\\rm A}=\\frac{\\lambda gL}{2\\sin\\theta}} \\]\nAO の部分に着目すると，水平方向のつり合いから，O での張力（水平）は $T_{\\rm A}\\cos\\theta$ に等しい．\n\\[ \\boldsymbol{T_0=\\frac{\\lambda gL}{2\\tan\\theta}} \\]\n\n\\textbf{(2)}　長さ $\\varDelta s$ の短い部分が水平と角 $\\varphi$ をなすとする．この部分には，両端の張力と，重力 $\\lambda\\varDelta s\\,g$ がはたらく．この部分をまっすぐとみなすと，張力はどちらもロープに沿った方向にはたらくので，この方向の力のつり合いは\n\\[ (\\text{高い方の張力})-(\\text{低い方の張力})=\\lambda\\varDelta s\\,g\\sin\\varphi \\]\n$\\varDelta s\\sin\\varphi=\\varDelta y$ なので，差は $\\boldsymbol{\\lambda g\\varDelta y}$ である．（証明終）\n\nロープに垂直な方向では，重力の成分を，両端の張力の向きのわずかな違いが支えている．この違いがロープに沿った方向のつり合いに与える影響は，部分を短くすると無視できる．\n\nロープを短い部分に分けて差を足し合わせると，離れた2点でも，張力の差は $\\lambda g\\times$（高さの差）になる．途中の形にはよらない．静止した液体の圧力の差が，深さの差だけで決まるのと似ている．\n\n\\textbf{(3)}　(2) を O と A に使うと $T_{\\rm A}-T_0=\\lambda gh$．(1) を代入して\n\\[ h=\\frac L2\\left(\\frac1{\\sin\\theta}-\\frac1{\\tan\\theta}\\right)=\\frac{L(1-\\cos\\theta)}{2\\sin\\theta}=\\boldsymbol{\\frac L2\\tan\\frac\\theta2} \\]\n（確認）$\\theta\\to\\dfrac\\pi2$ とすると $h\\to\\dfrac L2$．ロープが二つ折りに垂れた形になり，正しい．\n\n\\textbf{(4)}　(3) から $\\boldsymbol{\\tan\\dfrac\\theta2=\\dfrac{2h}L}$．よって $\\tan\\theta=\\dfrac{4hL}{L^2-4h^2}$ となり，(1) に代入して\n\\[ \\boldsymbol{T_0=\\frac{\\lambda g(L^2-4h^2)}{8h}} \\]\n重さ $\\lambda gL$ との比は\n\\[ \\frac{L^2-4h^2}{8hL}=\\frac{2500-0.64}{8\\times0.40\\times50}\\fallingdotseq\\boldsymbol{16}\\ \\text{倍} \\]\nたるみを $0$ に近づけると，$T_0$ は限りなく大きくなる．重さのあるロープを完全にまっすぐ水平に張ることは，どんなに強く引いてもできない．水平な張力には，重さを支える鉛直な成分がないからである．電線をわざとたるませて張るのは，張力を小さくするためである．\n\n\\textbf{(5)}　くぎはなめらかで細いので，その両側でロープの張力の大きさは等しい．垂れた部分 AP の長さを $l_{\\rm A}$ とすると，つり合いから A での張力は $\\lambda gl_{\\rm A}$，つまり $\\lambda g\\times$（P から測った A の高さ）である．\n\n張力の差は高さの差だけで決まるので，AB 間のロープのどの点でも，張力は $\\lambda gY$（$Y$ は P から測った高さ）となる．B でもこの式が成り立ち，P を基準にした B の高さを $Y_{\\rm B}$ として，張力は $\\lambda gY_{\\rm B}$．一方，垂れた部分 BQ のつり合いから，B での張力は $\\lambda g\\times$（Q から測った B の高さ）でもある．2つが等しいので，\\textbf{P と Q は同じ高さ}である．\n\n最下点 O での張力は $\\lambda gd$（$d$ は P から測った O の高さ）．この張力は，AB 間のロープの張力の水平成分に等しい．A では接線が鉛直でないから，水平成分は $0$ でない．よって $d>0$ で，\\textbf{O は P，Q より必ず高い}．（証明終）\n\n\\textbf{(6)}　張力の水平成分は，AB 間のどこでも $\\lambda gd$ なので，接線が水平と角 $\\varphi$ をなす点の張力は $\\dfrac{\\lambda gd}{\\cos\\varphi}$．(5) から，その点の P からの高さは $\\dfrac d{\\cos\\varphi}$ である．A と B の高さは，それぞれ\n\\[ \\frac d{\\cos60^\\circ}=2d,\\qquad\\frac d{\\cos45^\\circ}=\\sqrt2\\,d \\]\n差が $D$ なので\n\\[ d=\\frac D{2-\\sqrt2}=\\boldsymbol{\\frac{2+\\sqrt2}2D} \\]\nAO の部分の重さは，A での張力の鉛直成分 $\\lambda gd\\tan60^\\circ$ に等しいので，AO の長さは $\\sqrt3\\,d$．同じように OB の長さは $d\\tan45^\\circ=d$．垂れた部分の長さ $2d$，$\\sqrt2\\,d$ を加えて\n\\[ S=\\left(2+\\sqrt3+1+\\sqrt2\\right)d=\\boldsymbol{\\frac{(2+\\sqrt2)(3+\\sqrt2+\\sqrt3)}2D} \\]\n（補足）このつり合いは不安定である．全体がわずかに P の側へずれると，AP の部分が長く重くなり，そのまま P の側へ滑り落ちる．実際には，くぎとの間の小さな摩擦が支えている．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ロープに沿った方向のつり合いから，張力の差は高さの差だけで決まる．張力そのものを「ある基準の高さから測った高さ」と読みかえると，形の問題が高さの問題になる．"
+ },
+ "concepts": [
+  "equilibrium",
+  "force-decomposition"
+ ],
+ "laws": [
+  "newton-1st"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "張力",
+  "ロープのつり合い",
+  "たるみ",
+  "微小部分",
+  "三角比"
+ ],
+ "provenance": {
+  "created": "2026-12-27"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}
