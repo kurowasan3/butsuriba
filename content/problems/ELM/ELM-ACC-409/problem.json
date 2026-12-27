@@ -1,0 +1,135 @@
+{
+ "id": "ELM-ACC-409",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "実効値とは何か：平均が 0 の交流でも抵抗は熱くなる（長方形の波で考える）",
+ "course": "物理",
+ "level": 0,
+ "minutes": 8,
+ "format": [
+  "concept",
+  "numeric"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "抵抗値 $3.0\\ \\Omega$ の抵抗に，図のように $6.0\\ \\mathrm V$ と $-6.0\\ \\mathrm V$ が同じ時間ずつ交互に入れかわる電圧をかける．時間とともに変わる電圧の実効値とは，同じ抵抗にかけたとき，時間平均で同じ電力を消費する直流の電圧のことである．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-wave"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "1周期にわたる電圧の平均値は何 $\\mathrm V$ か．"
+     },
+     {
+      "id": "2",
+      "tex": "電圧が $6.0\\ \\mathrm V$ のときと $-6.0\\ \\mathrm V$ のときの，抵抗の消費電力はそれぞれ何 $\\mathrm W$ か．"
+     },
+     {
+      "id": "3",
+      "tex": "図の電圧の実効値は何 $\\mathrm V$ か．"
+     },
+     {
+      "id": "4",
+      "tex": "「電圧の平均が $0$ だから，抵抗で発生する熱も平均すると $0$ になる」という考えの誤りを説明せよ．"
+     },
+     {
+      "id": "5",
+      "tex": "電圧を，$6.0\\ \\mathrm V$ と $0\\ \\mathrm V$ が同じ時間ずつ交互に入れかわるものに変えた．抵抗の消費電力の時間平均は何 $\\mathrm W$ か．また，この電圧の実効値は何 $\\mathrm V$ か（根号を残してよい）．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-wave",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-wave.svg",
+   "alt": "横軸が時刻 t，縦軸が電圧 v のグラフ．v は 6.0 V と −6.0 V を同じ時間ずつ交互にくり返す．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$0\\ \\mathrm V$",
+    "grading": "0 [V]"
+   },
+   {
+    "id": "2",
+    "tex": "どちらも $12\\ \\mathrm W$",
+    "grading": "6.0 Vのとき：12 [W] ; -6.0 Vのとき：12 [W]"
+   },
+   {
+    "id": "3",
+    "tex": "$6.0\\ \\mathrm V$",
+    "grading": "6.0 [V]"
+   },
+   {
+    "id": "4",
+    "tex": "消費電力は電圧の2乗に比例するので，電圧が負のときも正である．正と負の時間の熱が打ち消し合うことはなく，熱は発生し続ける．",
+    "grading": "記述"
+   },
+   {
+    "id": "5",
+    "tex": "$6.0\\ \\mathrm W$，$3\\sqrt2\\ \\mathrm V$（約 $4.2\\ \\mathrm V$）",
+    "grading": "平均の電力：6.0 [W] ; 実効値：3sqrt(2) [V]"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "(1) 正の時間と負の時間が等しいので，平均は $0\\ \\mathrm V$．\n\n(2) $P=\\dfrac{V^2}R$ に代入する．$\\dfrac{6.0^2}{3.0}=12\\ \\mathrm W$，$\\dfrac{(-6.0)^2}{3.0}=12\\ \\mathrm W$．電流の向きが逆になっても，消費電力は同じである．\n\n(3) 消費電力はいつも $12\\ \\mathrm W$．同じ抵抗で $12\\ \\mathrm W$ になる直流の電圧は，$\\dfrac{V_{\\rm e}^2}{3.0}=12$ から $V_{\\rm e}=6.0\\ \\mathrm V$．\n\n(4) 消費電力は，電圧そのものではなく，電圧の2乗に比例する．2乗すると負の時間も正になるので，打ち消し合わない．\n\n(5) $12\\ \\mathrm W$ の時間と $0\\ \\mathrm W$ の時間が半分ずつなので，平均は $6.0\\ \\mathrm W$．$\\dfrac{V_{\\rm e}^2}{3.0}=6.0$ から $V_{\\rm e}=\\sqrt{18}=3\\sqrt2\\fallingdotseq4.2\\ \\mathrm V$．電圧の平均値 $3.0\\ \\mathrm V$ とは違うことに注意する．\n\n実効値は「2乗して，時間平均して，平方根をとった値」である．正弦波では，$\\sin^2$ の平均が $\\dfrac12$ なので，実効値は最大値の $\\dfrac1{\\sqrt2}$ 倍になる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "実効値は，電圧そのものの平均ではなく，「同じだけ熱を出す直流」に置きかえた値．"
+ },
+ "concepts": [
+  "ac-circuit",
+  "electric-power"
+ ],
+ "laws": [
+  "rms-value",
+  "joule-heat"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "実効値",
+  "消費電力",
+  "時間平均",
+  "概念"
+ ],
+ "provenance": {
+  "created": "2026-12-27"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}
