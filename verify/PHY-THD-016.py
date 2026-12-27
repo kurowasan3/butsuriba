@@ -21,3 +21,16 @@ print('area=',sp.simplify((pa-pb)*V0))
 Tas,Tbs=sp.symbols('T_a T_b',positive=True)
 sol=sp.solve([sp.Eq(Ta,Tas),sp.Eq(Tb,Tbs)],[F,p0],dict=True)[0]; print('F=',sp.simplify(sol[F]),' p0S+mg=',sp.simplify(sol[p0]*S+m*g))
 # physical: pb>0 requires F<p0S+mg
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_vals=[{n:.37,R:8.31,S:.0113,h:.23,m:7.3,g:9.81,p0:1.013e5,F:213,Tas:391,Tbs:607}, {n:.081,R:8.31,S:.0047,h:.41,m:3.1,g:9.79,p0:9.6e4,F:97,Tas:413,Tbs:533}]
+assert all(_s[F]<_s[p0]*_s[S]+_s[m]*_s[g] for _s in _vals)
+_up=sp.expand(Wgas-(p0*S*h+m*g*h)); _dn=sp.expand((p0*S*h+m*g*h)-pb*V0)      # 摩擦熱＝気体の仕事 − 大気と重力に対する仕事（上り・下り）
+check(__file__, [('1','T_a',Ta), ('1','Q_1',Q1), ('2','摩擦熱',_up), ('3','T_b',Tb), ('3','放出した熱量',Q3), ('4','正味の熱量',net), ('5','F',sol[F])], vals=_vals)
+_tex=[('2 Q_2',Q2,sp.Rational(5,2)*(p0*S+m*g+F)*h)]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+assert sp.simplify(net-_up-_dn)==0                          # (4) 正味の熱量はすべて摩擦熱

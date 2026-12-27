@@ -1,6 +1,6 @@
 # 問題・解説の品質向上：進捗（再開するときは最初にこれを読む）
 
-最終更新：2026-12-27　PR #1〜#13 は main にマージし、GitHub Pages（https://kurowasan3.github.io/butsuriba/）に公開した。次の作業は main から新しいブランチを切る。PR を積み上げたときは、上の PR から順に下ろしてから、いちばん下を main に入れる。
+最終更新：2026-12-27　PR #1〜#15 は main にマージし、GitHub Pages（https://kurowasan3.github.io/butsuriba/）に公開した。次の作業は main から新しいブランチを切る。PR を積み上げたときは、上の PR から順に下ろしてから、いちばん下を main に入れる。
 
 ## 守ること
 - 人間確認の状態（`content/reviews.json`・`checks.human`・`verified`）を AI が変えない。
@@ -50,6 +50,7 @@
   - （済み、`quality/verify-answers`）共通の道具 `tools/anscheck.py`（採点用の答えを直接読む。比べ忘れた欄があると失敗する）を作り、PHY-MOM・PHY-ENG の35本に照合を足した。登録した答えとの食い違いは0件。採点欄の無い6本（PHY-MOM-009・010・026・030、PHY-ENG-007・009）と記述欄の式は、答えの式・値をスクリプトに書いて比べるので、答えを変えたらスクリプトも直す。
   - （済み、`quality/verify-answers-ind`）PHY-IND の37本に照合を足した。食い違いは0件。採点欄の無い3本（PHY-IND-005・009・039）と記述欄の式は、答えの式・値をスクリプトに書いて比べる。
   - （済み、`quality/verify-answers-osc`）PHY-OSC の35本に照合を足した。答えの誤りを1件見つけて直した：PHY-OSC-032 (5) に μ'=0.41（2区間で止まる場合）が抜けていた（監査では見落としていた）。あわせて PHY-OSC-023 (5) の「移動した距離」を「変位」に直した。採点欄の無い PHY-OSC-043 と記述欄の式は、答えの式・値をスクリプトに書いて比べる。
-  - 次の候補：残り249本（PHY-THD 33・PHY-OPT 28・PHY-NUC 20 の順に多い）。数え方は `grep -LE "assert|sys\.exit|raise |import check" verify/*.py`。多くは scipy・sympy が要る（システムの python3 に scipy は無い）。
+  - （済み、`quality/verify-answers-thd`）PHY-THD の33本に照合を足した。食い違いは0件。「条件・範囲を求めよ」型は、抜けている解が無いかを走査で確かめた。PHY-THD-034 (1) の解説に等号の扱いを足した。採点欄の無い6本（PHY-THD-004・005・020・030・048・049）と記述欄の式は、答えの式・値をスクリプトに書いて比べる。
+  - 次の候補：残り216本（PHY-OPT 28・PHY-NUC 20 の順に多い）。数え方は `grep -LE "assert|sys\.exit|raise |import check" verify/*.py`。多くは scipy・sympy が要る（システムの python3 に scipy は無い）。
 - 正解が3桁以上の数値を足すときは、問題文に桁の指定を書く（採点は、正解より少ない桁の答えを不正解にする）。
 - CI の `server_guard` の検査には PGlite が要る（`.github/workflows/test.yml` で入れている）。

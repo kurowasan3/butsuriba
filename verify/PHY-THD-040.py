@@ -73,3 +73,26 @@ dQ=(Cv/R)*(V*dp+p*dV)+p*dV
 Kexpr=p*V**g
 dK=sp.diff(Kexpr,p)*dp+sp.diff(Kexpr,V)*dV
 print('dQ - Cv*T*dK/K =',sp.simplify(dQ-Cv*(p*V/R)*dK/Kexpr).subs(g,(Cv+R)/Cv).simplify())
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-9
+def _cmp(tab):                           # 名前、計算、答え、値の組
+    for nm,c,w,vs in tab:
+        for s_ in vs: assert _ok(sp.sympify(c).subs(s_),sp.sympify(w).subs(s_)), nm
+_vs=[{g:_z,R:8.31,Cv:8.31/(_z-1),T0:_t,V0:_v} for _z,_t,_v in ((1.37,291.,.013),(1.61,337.,.027))]    # C_V=R/(γ-1)
+_r3=lambda e: float(f'{float((e/(R*T0)).subs(num).subs({R:1,T0:1})):.3g}')          # 有効数字3桁
+check(__file__, [('1','V_B',sol), ('1','T_B',TB1), ('2','経路I',6*vI), ('2','経路II',2*uII), ('3','T_F',TB),
+                 ('5','経路Iの熱量',QA_I), ('5','経路IIの熱量',QA_II), ('5','経路I（RT_0の何倍か）',_r3(QA_I)), ('5','経路II（RT_0の何倍か）',_r3(QA_II))], vals=_vs)
+_cmp([('1 Q_1',QA1,3*(2**g-1)*Cv*T0,_vs), ('3 Q',Q,3*(3**g-1)*Cv*T0,_vs),
+      # (4) 第一法則 dQ=C_V dT+p dV と C_V T dK/K（γ=1+R/C_V）
+      ('4 ΔQ',dQ,Cv*(p*V/R)*dK/Kexpr,[{**_s,p:1.7,V:.6,dp:_a,dV:_b} for _s in _vs for _a,_b in ((.013,.021),(.031,.008))])])
+# 数値計算（単原子分子、p0=V0=T0=1）：第1段階の終わりの体積、加えた熱量
+_pf=3**gam; _KA,_KC=_pf*2**gam,_pf*(2/3)**gam
+assert _ok(state([_KA,1,1])[1][0],6*vI/V0) and _ok(state([1,1,_KC])[1][2],2*uII/V0)
+_VF=state([_KA,1,_KC])[1]; assert _ok(_VF[0]/_VF[1],6) and _ok(_VF[2]/_VF[1],2)
+_n1={R:1,T0:1,V0:1}; _e=lambda x: float(x.subs(num).subs(_n1))
+for _o,_a,_c in (([0,2],QA_I,QC_I),([2,0],QA_II,QC_II)):
+    _q=heat_route(_o)[0]; assert _ok(_q[0],_e(_a),1e-5) and _ok(_q[2],_e(_c),1e-5) and _ok(QA_by_work(_o),_e(_a),1e-5) and _q[0]>0 and _q[2]>0
+assert _e(QA_II)>_e(QA_I) and all(QA_II.subs(_s)>QA_I.subs(_s) for _s in _vs)
