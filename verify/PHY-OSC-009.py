@@ -58,3 +58,25 @@ for vals in [(1.0, 50.0, 9.8, 0.1), (0.3, 20.0, 9.8, 0.05)]:
     lowN, tsN, TN, minX = run(*vals)
     print(vals, f'| low {lowN:.6f}/{float(low.subs(sub)):.6f} slack {tsN:.6f}/{float(tslack.subs(sub)):.6f}'
           f' period {TN:.6f}/{float(T.subs(sub)):.6f} min X stretch {minX:.4f} (>0 ok)')
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_vals=[{m:.83,k:41.0,g:9.8,b:.13}, {m:.37,k:23.0,g:9.8,b:.057}]
+_e,_v=sp.symbols('_e _v',positive=True)
+_sX=sp.solve(sp.Eq(k*_e,m*g+k*b),_e)[0]                      # 静止：X の力 = 重力 + Y の力
+_F2=m*g-k*(_sX+x)+k*(b-x); _F1=m*g-k*(_sX+x)                 # 下向きの合力：両方張る／Y がたるむ
+_w2,_w1=[sp.sqrt(-sp.diff(_f,x)/m) for _f in (_F2,_F1)]; _c2,_c1=[sp.solve(_f,x)[0] for _f in (_F2,_F1)]
+_vb=sp.sqrt(2*sp.integrate(_F2,(x,-A0,b))/m)                 # 仕事 = 運動エネルギー
+_low=[_q for _q in sp.solve(m*_vb**2/2+sp.integrate(_F1,(x,b,xl)),xl)][0]
+_ts=2*sp.acos((b-_c1)/(_low-_c1))/_w1; _tu=2*(sp.pi-sp.acos((b-_c2)/(A0-_c2)))/_w2
+check(__file__, [('1','X の伸び',_sX), ('2','v',_vb), ('3','静止位置からの距離',_low), ('4','時間',_ts), ('5','周期',_ts+_tu)], vals=_vals)
+_mg=sp.solve(sp.Eq((_sX-A0).subs(m,_e/g),0),_e)[0]           # X がちょうど自然長になる mg
+_tex=[('1 mg の下限',_mg,(sp.sqrt(3)-1)*k*b)]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+for _s in _vals:
+    assert (m*g-_mg).subs(_s)>0 and (_sX-A0).subs(_s)>0
+    _r=run(*[_s[_q] for _q in (m,k,g,b)])                    # 数値積分：最下点, たるむ時間, 周期, X の伸びの最小
+    assert _ok(_r[0],_low.subs(_s)) and _ok(_r[1],_ts.subs(_s)) and _ok(_r[2],(_ts+_tu).subs(_s)) and _r[3]>0

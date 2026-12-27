@@ -39,3 +39,32 @@ X0,Y0=sp.sin(thFs),-sp.cos(thFs); VX,VY=vs*sp.cos(thFs),vs*sp.sin(thFs)
 sols=sp.solve(sp.Eq(Y0+VY*T-T**2/2,-1),T)
 for s_ in sols:
     if s_.is_positive: print('exact land x =',sp.nsimplify(sp.simplify(X0+VX*s_)), sp.N(X0+VX*s_))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_m,_g,_r,_V0,_t,_tV,_f,_c=sp.symbols('m g r v_0 theta theta_V _f _c',positive=True)
+_v2=lambda ct,v02: v02-2*_g*_r*(1-ct)                         # エネルギー保存（ct = cosθ）
+_F=lambda ct,v02: sp.solve(sp.Eq(_f_-_m*_g*ct,_m*_v2(ct,v02)/_r),_f_)[0]      # 中心向きの運動方程式
+_f_,_z=sp.symbols('_f_ _z'); _w2=sp.symbols('_w2')
+_V2=lambda ct: sp.solve(sp.Eq(_v2(ct,_w2),0),_w2)[0]          # θ で止まるような v0^2
+_cF=sp.solve(sp.Eq(_F(_z,_V2(sp.cos(_tV))),0),_z)[0]
+# (3) cosθ1=-_c：離れるとき F=0、速度は接線方向 (-_c, sinθ1)、x=0 で y=0
+_s=sp.sqrt(1-_c**2); _u2=sp.solve(sp.Eq(-_m*_g*(-_c),_m*_z/_r),_z)[0]; _u=sp.sqrt(_u2); _T=_r*_s/(_u*_c)
+_c1=[_q for _q in sp.solve(sp.simplify((_r*_c+_u*_s*_T-_g*_T**2/2)*_c/_r),_c) if 0<_q<1]; assert len(_c1)==1; _c1=_c1[0]
+_w=sp.solve(sp.Eq(_v2(-_c1,_w2),_u2.subs(_c,_c1)),_w2)[0]     # v0^2
+_cV=sp.solve(sp.Eq(_v2(_z,_w),0),_z)[0]
+_H1=_r+_r*_c1+((_u*_s)**2/(2*_g)).subs(_c,_c1); _H2=_r*(1-_cV)
+_vals=[{_m:.6,_g:9.8,_r:.83,_V0:5.1,_t:1.9,_tV:2.2}, {_m:1.7,_g:9.8,_r:1.6,_V0:6.7,_t:.7,_tV:2.9}]
+check(__file__, [('1','F',_F(sp.cos(_t),_V0**2)), ('2','cos(θ_F)',_cF), ('3','cos(θ_1)',-_c1), ('3','v_0^2',_w), ('4','θ_V',sp.acos(sp.simplify(_cV))),
+                 ('5','H_1',_H1), ('5','H_2',_H2), ('5','H_2-H_1',_H2-_H1), ('5','O での速さ',sp.sqrt(_v2(0,_w)))], vals=_vals)
+_tex=[('2 v0^2 の下限',_V2(0),2*_g*_r), ('2 v0^2 の上限',_V2(-1),4*_g*_r),                 # θV が π/2 と π のとき
+      ('5 H2-H1 は水平方向の運動エネルギー',_H2-_H1,((_u*_c)**2/(2*_g)).subs(_c,_c1))]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+_n={_g:1,_r:1}                                               # 数値（g=r=1）
+assert _ok(c,_c1) and _ok(hmax,_H1.subs(_n)) and _ok(np.cos(s.y_events[0][0][0]),-_c1) and _ok(np.hypot(vx,vy-x0/(-vx)),sp.sqrt(_v2(0,_w)).subs(_n))
+_e=lambda t,y: y[1]
+_e.terminal=True; _e.direction=-1                            # 内側レールがあるとき、止まる角
+_so=solve_ivp(rhs,[0,20],[0,float(sp.sqrt(_w.subs(_n)))],events=_e,rtol=1e-11,atol=1e-12); assert _ok(_so.y_events[0][0][0],sp.acos(_cV))

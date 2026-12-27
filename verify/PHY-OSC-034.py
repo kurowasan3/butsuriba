@@ -31,3 +31,24 @@ L2=R_*np.sin(phi0)*np.sqrt(4*g_*R_)
 def f2(t,y):
     ph,dph=y; s_=np.sin(ph); psid=L2/(R_**2*s_**2); return [dph, s_*np.cos(ph)*psid**2-g_/R_*s_]
 s2=solve_ivp(f2,[0,3],[phi0,0],rtol=1e-11,atol=1e-12,max_step=1e-3); print('rim case max phi(deg)=',np.degrees(s2.y[0].max()))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_g,_R,_m,_p,_v0,_v,_N,_h=sp.symbols('g R m phi_0 v_0 _v _N _h',positive=True)
+_s1=sp.solve([sp.Eq(_N*sp.cos(_p),_m*_g),sp.Eq(_N*sp.sin(_p),_m*_v**2/(_R*sp.sin(_p)))],[_v,_N],dict=True)[0][_v]      # 水平面内の等速円運動
+_s1=sp.sqrt(_s1**2)                                         # 速さは正
+_L=lambda h,V0: V0*sp.sin(_p)*_R/sp.sqrt(_R**2-h**2)          # 速度が水平になる深さ h での速さ（鉛直軸のまわりの角運動量保存）
+_en=lambda h,V0: V0**2/2-_g*_R*sp.cos(_p)-(_L(h,V0)**2/2-_g*h)      # エネルギー保存
+_s2=sp.sqrt(sp.solve(_en(0,_v0),_v0)[0]**2)
+_sp={_p:sp.pi/3}; _V=sp.sqrt(3*_g*_R); _y=sp.symbols('_y')
+_hs=[_q for _q in sp.solve(sp.numer(sp.together(_en(_y*_R,_V).subs(_sp))),_y) if 0<_q<sp.Rational(1,2)]; assert len(_hs)==1; _h3=_hs[0]*_R
+_N4=_m*_L(_h3,_V).subs(_sp)**2/_R+_m*_g*_h3/_R                # 中心向きの運動方程式
+_vals=[{_g:9.8,_R:.83,_m:.6,_p:.7}, {_g:9.8,_R:1.6,_m:1.7,_p:1.2}]
+check(__file__, [('1','v_0',_s1), ('2','v_0',_s2), ('3','h',_h3), ('4','垂直抗力',_N4)], vals=_vals)
+_n={_g:g_,_R:R_,_m:1,_p:phi0}                                # 数値積分
+assert _ok(cmin,_h3.subs(_n)) and _ok(Nn[np.argmin(np.cos(ph))],_N4.subs(_n),1e-5) and Nn.min()>0
+assert _ok(4*g_*R_,_s2.subs(_n)**2) and _ok(s2.y[0].max(),np.pi/2,1e-5)            # 縁の高さにちょうど届く
+_i=np.argmax(s2.y[0]); assert (np.diff(s2.y[0][_i:_i+100])<0).all() and f2(0,[np.pi/2,0])[1]<0      # そのあと下降する
+L=R_*np.sin(phi0)*float(_s1.subs(_n)); assert abs(f(0,[phi0,0])[1])<1e-9              # (1) の速さでは φ が変わらない

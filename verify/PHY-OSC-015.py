@@ -37,3 +37,33 @@ for tanv in [0.15,0.2,(2-np.sqrt(2))*0.4-1e-3,(2-np.sqrt(2))*0.4+1e-3]:
 T_=sp.symbols('T',positive=True)
 Dl=sp.simplify(D.subs(th,sp.atan(T_))/l); print('D/l =',sp.factor(Dl), ' expected', sp.simplify(Dl-T_**2/(2*mu*(mu-T_))))
 print('(4) boundary roots:',sp.solve(sp.Eq(T_/mu+T_**2/(2*mu*(mu-T_)),1),T_))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_x=sp.Symbol('x',real=True); _k=sp.symbols('_k',positive=True)                    # _k = tanθ
+_vals=[{M:1.7,g:9.8,l:.63,mu:.37,th:.23,_x:-.21}, {M:.6,g:9.8,l:1.4,mu:.58,th:.31,_x:.77}]
+_T=2*sp.pi/sp.sqrt(-sp.diff(F,X)/M)
+check(__file__, [('1','N_1',s[N1].subs(X,_x)), ('1','N_2',s[N2].subs(X,_x)), ('2','x_0',Xe), ('2','T',_T)], vals=_vals)
+_tn=lambda f:sp.simplify(sp.expand(f/(M*g*sp.cos(th))).subs(sp.sin(th),_k*sp.cos(th)))
+_Fk=_tn(F); _Z=sp.symbols('_Z',real=True)                    # Mg cosθ で割った力（tanθ=_k）
+_x0k=sp.solve(_Fk,X)[0]
+_lo=[_z for _z in sp.solve(sp.integrate(_Fk,(X,0,_Z)),_Z) if _z!=0][0]            # (3) 0 から静かに出て折り返す点
+_b3=sp.solve(sp.Eq(_lo,-l),_k)[0]
+_E=sp.integrate(_Fk,(X,0,_x0k)); _xs=_x0k-_E/(mu-_k)         # (4) x0 までの仕事を、一定の合力 μ-tanθ で使い切る
+_b4=[_z for _z in sp.solve(sp.Eq(_xs,-l),_k) if (_z/mu).subs(mu,1)<1][0]
+_tex=[('3 境界',_b3,mu/2), ('4 境界',_b4,(2-sp.sqrt(2))*mu)]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+def _sim(tn,stop):                                           # 落ちるか（x が -l より下に出るか）を数値積分で見る
+    c=np.cos(np.arctan(tn)); _p=-ll*tn/muk
+    def f(t_,y,on): return [y[1], gg*c*((-muk*y[0]/ll if on else muk)-tn)]
+    e1=lambda t_,y,on:y[0]-_p; e1.terminal=True; e1.direction=-1
+    e2=lambda t_,y,on:y[1]; e2.terminal=True; e2.direction=1
+    q=solve_ivp(f,[0,20],[0,0],args=(True,),events=e1 if stop else e2,rtol=1e-11,atol=1e-13)
+    if stop: q=solve_ivp(f,[0,20],q.y[:,-1],args=(False,),events=e2,rtol=1e-11,atol=1e-13)
+    assert q.status==1; return q.y[0,-1]<-ll
+for _st,_bd in ((False,_b3),(True,_b4)):
+    _z=float(_bd.subs(mu,muk)); assert not _sim(.998*_z,_st) and _sim(1.002*_z,_st)    # 境界より小さければ落ちず、大きければ落ちる
+assert _ok(y0[1],-v.subs(sub)) and _ok(xf,(_xs.subs(_k,tanv)).subs(sub)) and xf<-ll

@@ -70,3 +70,27 @@ s2=solve_ivp(rhs,[0,6],[0,0,0.01,0],max_step=1e-3,rtol=1e-10,atol=1e-12,dense_ou
 ff=s2.y[2]; idx=np.where((ff[:-1]>0)&(ff[1:]<=0))[0]
 Tn=s2.t[idx[2]]-s2.t[idx[1]]
 print('period num',Tn,' formula 2pi sqrt(M d/(2(M+m)g))',2*np.pi*np.sqrt(2*1/(2*3*9.8)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-9
+_vals=[{d:.83,g:9.8,m:1.3,M:2.9,phi:.47,phi0:1.1}, {d:2.1,g:9.8,m:.6,M:.75,phi:-.38,phi0:.72}]
+_x,_y,_c,_vv,_w,_V,_n1,_n2=sp.symbols('_x _y _c _vv _w _V _n1 _n2')
+_loc=sp.expand((P1-sp.Matrix([_x,_y])).dot(P2-sp.Matrix([_x,_y])))      # 直角の条件 CP1・CP2=0
+_r=sp.sqrt(-_loc.subs({_x:0,_y:0})); assert sp.expand(_loc-(_x**2+_y**2-_r**2))==0      # O を中心とする円
+_v2=2*g*(C[1].subs(phi,phi0)-C[1])                           # エネルギー保存
+_tan=sp.diff(C,phi)/_r; _at=sp.diff(_v2,phi)/(2*_r)          # 接線方向の加速度 (1/2)d(v^2)/ds
+_Fv=(m*(_at*_tan-_v2/_r*C/_r)+sp.Matrix([0,m*g])).applyfunc(sp.simplify)      # 枠が小球におよぼす力＝m a－重力
+assert sp.simplify(_Fv.dot(_tan))==0                         # 接線成分なし：C から O の向き
+_G=sp.simplify(_Fv.dot(-C/_r))
+_ns=sp.solve(list(_Fv-_n1*u2n-_n2*u1n),[_n1,_n2],dict=True)[0]      # 質量のない枠：P1 の力は腕 CP1 に垂直（CP2 の向き）
+_Vc=sp.solve(sp.Eq((M+m)*_V+m*_r*_w*sp.cos(phi),0),_V)[0]    # 台車の速度（水平方向の運動量 0）
+_kin=M*_Vc**2/2+m*((_Vc+_r*_w*sp.cos(phi))**2+(_r*_w*sp.sin(phi))**2)/2
+_w2=m*g*_r*(sp.cos(phi)-sp.cos(phi0))/sp.simplify(_kin/_w**2); _V2=(_Vc/_w)**2*_w2      # エネルギー保存
+check(__file__, [('1','半径',_r), ('2','v',sp.sqrt(_v2)), ('2','G',_G), ('3','N_1',_ns[_n1]), ('3','N_2',_ns[_n2]), ('4','T',2*sp.pi/sp.sqrt(w2)), ('4','V_max',sp.sqrt(_V2.subs(phi,0)))], vals=_vals)
+for _s in _vals:                         # 力は O の向き，台車の速さは φ=0 で最大
+    assert _G.subs(_s)>0 and np.argmax([float(_V2.subs({**_s,phi:_p})) for _p in np.linspace(-_s[phi0],_s[phi0],101)])==50
+_numc=[('Vmax',Vmax,sp.sqrt(_V2.subs(phi,0)).subs(num).subs(phi0,P0),1e-6), ('T',Tn,(2*sp.pi/sp.sqrt(w2)).subs(num),1e-3)]
+for _n,_c,_f,_tol in _numc: assert _ok(_c,_f,_tol), _n      # 数値積分（名前、数値、式の値、許す相対誤差）
+assert ok and maxdev<1e-9                                    # 台車が動くときも，枠の力は O の向きで，腕は棒から離れない
