@@ -51,3 +51,36 @@ uc=(Mn+mn)*Vn/(2*mn)
 for f in [0.95,1.05]:
     s=solve_ivp(rhs,[0,3],[ln+d0n,0,0,f*uc],args=(False,),events=ev,rtol=1e-10,atol=1e-12,max_step=2e-3)
     print('u/uc',f,'reach V?',len(s.t_events[0])>0,'max vA/V',s.y[2].max()/Vn)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_d,_mu,_q=sp.symbols('_d _mu _q',positive=True)
+_s=sp.solve([sp.Eq(k*_d,m*g*sp.sin(th)),sp.Eq(_mu*M*g*sp.cos(th),M*g*sp.sin(th)+k*_d)],[_d,_mu],dict=True)[0]; _d0,_mp=_s[_d],_s[_mu]      # B と A のつり合い
+_FA=-M*g*sp.sin(th)+_mp*M*g*sp.cos(th)-k*(_d0+_q); _FB=-m*g*sp.sin(th)+k*(_d0+_q)       # 滑っている間の力（_q：つり合いからの伸び）
+assert all(abs(float((_FA+_FB).subs({M:1.3,m:.7,k:21,g:9.8,th:_a,_q:.13})))<1e-9 for _a in (.3,.8))      # 外力の合力 0 → 重心は等速
+_vG=m*u/(M+m); _w=sp.sqrt(sp.simplify(-sp.diff(_FA/M-_FB/m,_q)))                         # 運動量保存、伸びの式 q''=-w^2 q
+_qt=-u/_w*sp.sin(_w*t); _qd=sp.diff(_qt,t)                                              # q(0)=0, q'(0)=-u
+_vA=_vG+m/(M+m)*_qd; _vB=_vG-M/(M+m)*_qd
+_uc=sp.solve(sp.Eq(_vA.subs(t,sp.pi/_w),V),u)[0]                                        # v_A の最大値が V
+_u5={u:(M+m)*V/m}; _t1=sp.acos(sp.simplify(1-V/_vG.subs(_u5)))/_w                         # v_A = v_G(1-cos wt) = V
+_Q=sp.integrate(_mp*M*g*sp.cos(th)*(V-_vA.subs(_u5)),(t,0,_t1))                           # 摩擦力 × 滑った速さ
+_vals=[{M:1.7,m:.6,k:23,g:9.8,th:.37,V:.8,u:1.1,t:.13}, {M:.9,m:1.4,k:51,g:9.8,th:.71,V:.45,u:2.3,t:.29}]
+for _v in _vals: assert _ok(_vA.subs(_u5).subs(t,_t1).subs(_v),V.subs(_v))
+check(__file__, [('1','d_0',_d0), ('1',"μ'",_mp), ('2','v_G',_vG), ('4','u_c',_uc), ('5','t_1',_t1), ('5','B の速度',_vB.subs(_u5).subs(t,_t1))], vals=_vals)
+_q1=_qt.subs(_u5).subs(t,_t1)                                                           # 固着後、B はベルトに対して静止から振幅 |q1| で振動
+_mm=(M*g*sp.sin(th)+k*(_d0-_q1))/(M*g*sp.cos(th))                                       # 必要な静止摩擦力の最大
+_W=sp.sqrt(k*(M+m)/(M*m))
+_tex=[('3 vA',_vA,m*u/(M+m)*(1-sp.cos(_W*t))), ('5 Q',_Q,(M+m)*g*V*sp.sin(th)*sp.sqrt(M*m/(k*(M+m)))),
+      ('6 mu',_mm,(M+m)*sp.tan(th)/M+V/(g*sp.cos(th))*sp.sqrt(k*(M+m)/(M*m)))]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+_num={M:Mn,m:mn,k:kn,g:gn,th:thn,V:Vn}                       # 数値積分
+assert _ok(t1n,_t1.subs(_num),1e-5) and _ok(y1[3],Vn,1e-5) and _ok(mupn*Mn*gn*np.cos(thn)*trapezoid(Vn-s1.y[2],s1.t),_Q.subs(_num),1e-4)
+assert _ok(np.abs(fneed).max()/(Mn*gn*np.cos(thn)),_mm.subs(_num),1e-5)
+for _c,_r in [(.99,False),(1.01,True)]:                      # u_c の前後で V に達するか
+    _fr=mupn*Mn*gn*np.cos(thn)                               # 滑っている間の動摩擦力（一定）
+    _so=solve_ivp(lambda tt,y: [y[2],y[3],(-Mn*gn*np.sin(thn)+_fr-kn*(y[0]-y[1]-ln))/Mn,(-mn*gn*np.sin(thn)+kn*(y[0]-y[1]-ln))/mn],
+                  [0,1],[ln+d0n,0,0,_c*float(_uc.subs(_num))],rtol=1e-9,atol=1e-11,max_step=5e-3)
+    assert (_so.y[2].max()>Vn)==_r

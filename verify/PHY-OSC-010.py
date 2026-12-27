@@ -40,3 +40,26 @@ print('numeric: best (xA=0,vA=0) at t=%.6f (pi*sqrt(m/k)=%.6f) score %.2e; xB=%.
 cand = [(ts[j], s.y[0][j]) for j in range(1, len(ts)-1) if np.sign(s.y[2][j]) != np.sign(s.y[2][j+1])]
 print('vA=0 instants (t, xA):', [(round(a, 5), round(b, 5)) for a, b in cand])
 print('max xB before T1:', s.y[1].max(), ' (9d/16 =', 9*dv/16, ')')
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_vals=[{m:.83,k:3.7,l:1.3,d:.21,t:.67}, {m:1.9,k:11.0,l:.45,d:.083,t:1.9}]
+_lam=lambda vec:sp.simplify((K*sp.Matrix(vec))[0]/vec[0])    # 復元力の行列 K に同じ向き・逆向きの変位を入れる
+_L=sp.solve(sp.Eq(_lam([1,-1]),4*_lam([1,1])),L)[0]; _kc=kc.subs(L,_L)
+_w1,_w2=[sp.sqrt(_lam(_q).subs(L,_L)/m) for _q in ([1,1],[1,-1])]
+_q=sp.symbols('_q',real=True); _W=sp.integrate((k+_kc)*_q,(_q,0,d))              # B を固定：S1 と S2 の力に逆らう仕事
+_xA=d/2*sp.cos(_w1*t)+d/2*sp.cos(_w2*t); _xB=d/2*sp.cos(_w1*t)-d/2*sp.cos(_w2*t)  # 初期条件 (d,0) を2つの振動に分ける
+_h=sp.symbols('_h',positive=True); _sc=lambda f:sp.simplify(sp.simplify(f.subs(t,_h/_w1))/d)      # θ=ω1 t の関数
+_C=sp.symbols('_C',real=True); _pa=sp.expand(sp.expand_trig(_sc(_xA))).subs(sp.cos(_h),_C); _pb=sp.expand(sp.expand_trig(_sc(_xB))).subs(sp.cos(_h),_C)
+_c4=[_r for _r in sp.solve(_pa,_C) if sp.simplify((1-_r**2)*sp.diff(_pa,_C)**2)==0]               # x_A=0 かつ v_A=0 となる cosθ
+assert len(_c4)==1
+_t4=sp.acos(_c4[0])/_w1; _m5=max(_pb.subs(_C,_r) for _r in sp.solve(sp.diff(_pb,_C),_C)+[1,-1])*d
+check(__file__, [('1','L',_L), ('2','仕事',_W), ('3','x_A',_xA), ('3','x_B',_xB), ('4','x_B',_xB.subs(t,_t4)), ('4','B の速度',sp.diff(_xB,t).subs(t,_t4)), ('5','x_B',_m5)], vals=_vals)
+_tex=[('4 時刻',_t4,sp.pi*sp.sqrt(m/k))]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+_n={m:mv,k:kv,d:dv}                                          # 数値積分（刻み ts の分だけずれる）
+assert score[i]<1e-6 and _ok(ts[i],_t4.subs(_n),2e-5) and _ok(s.y[1][i],-dv) and abs(s.y[3][i])<1e-6 and _ok(s.y[1].max(),_m5.subs(_n))
+_fA,_fB=[sp.lambdify(t,_f.subs(_n))(ts) for _f in (_xA,_xB)]; assert np.abs(s.y[0]-_fA).max()<1e-9 and np.abs(s.y[1]-_fB).max()<1e-9

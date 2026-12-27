@@ -46,3 +46,27 @@ def g(t,y):
     return [v,a,c*v*v]
 s2=solve_ivp(g,[0,3000],[0.25+1e-6,0,0],rtol=1e-10,atol=1e-12,max_step=0.5)
 print('num final x',s2.y[0,-1],' dissipated',s2.y[2,-1],' theory',4/3-np.log(3))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-9
+_vals=[{n:.31,R:8.31,T:293.,m:1.7,L:.64,x:.47}, {n:1.2,R:8.31,T:350.,m:.45,L:1.9,x:1.1}]
+_w2=sp.solve(sp.Eq(m*w**2*x,K/(L-x)),w)[0]**2                # 遠心力＝気体が押す力
+_a,_b=2*L/3,5*L/6
+_WC=sp.integrate(sp.simplify(m*_w2*x),(x,_a,_b))
+_WM=m*_a**2*_w2.subs(x,_a)/2+sp.integrate(sp.simplify(m*x**2*sp.diff(_w2,x)/2+2*m*x*_w2),(x,_a,_b))      # 側壁の力のモーメント＝角運動量 m x^2 ω の変化率，仕事率はその ω 倍
+_stf=lambda ww: sp.diff(K/(L-x)-m*ww*x,x)                    # もどす力（内向き）の傾き
+_wj=_w2.subs(x,L/4); _xf=[z for z in sp.solve(sp.Eq(_w2,_wj),x) if _stf(_wj).subs(x,z).subs(_vals[0])>0]; assert len(_xf)==1
+_Ed=sp.integrate(m*_wj*x-K/(L-x),(x,L/4,_xf[0]))             # 遠心力と気体の力がした仕事が，すべて摩擦熱になる
+check(__file__, [('1','ω^2',_w2), ('3','ω_1^2',_w2.subs(x,_a)), ('3','ω_2^2',_w2.subs(x,_b)), ('3','W_C',_WC), ('3','W_M',_WM), ('4','x_f',_xf[0]), ('4','E_d',_Ed)], vals=_vals)
+_y=sp.symbols('_y',positive=True); _st=_stf(_y).subs(_y,_w2)
+_tex=[('2 境目',sp.solve(sp.numer(sp.together(sp.simplify(_st))),x)[0],L/2)]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+for _s in _vals: assert _st.subs(x,.52*L).subs(_s)>0>_st.subs(x,.48*L).subs(_s)      # x>L/2 で安定
+_nv={n:1,R:1,T:1,m:1,L:1}
+assert abs(float((_Ed/K).subs(_nv))-.235)<5e-4               # 約 0.235 nRT
+_numc=[('x',x_end,_b.subs(_nv),1e-3), ('W_C',s.y[3,-1],_WC.subs(_nv),1e-3), ('W_M',s.y[2,-1]+.5*w1**2*(2/3)**2,_WM.subs(_nv),1e-3),      # 数値は ω1 からなので，それまでの m x0^2 ω1^2/2 を足す
+       ('x_f',s2.y[0,-1],_xf[0].subs(_nv),1e-6), ('E_d',s2.y[2,-1],_Ed.subs(_nv),1e-5)]
+for _n,_c,_f,_tol in _numc: assert _ok(_c,_f,_tol), _n      # 数値積分（名前、数値、式の値、許す相対誤差）

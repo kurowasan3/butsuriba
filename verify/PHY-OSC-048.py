@@ -51,3 +51,28 @@ print('phi range in first 20 s:', p.min(), p.max(), ' phi*=',ps)
 sol2 = solve_ivp(eom,[0,20],[0.01,0],rtol=1e-11,atol=1e-13,max_step=1e-3)
 zc = sol2.t[np.where(np.diff(np.sign(sol2.y[0]))!=0)[0]]
 print('numeric period:', 2*np.mean(np.diff(zc)), ' formula:', 2*np.pi*np.sqrt(2*mv*Rv/((2*mv-Mv)*gv)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-9
+_vals=[{m:1.3,M:1.7,g:9.8,R:.41,phi:.8}, {m:.7,M:.93,g:9.8,R:1.6,phi:1.5}]
+_c,_ph,_mu=sp.symbols('_c _ph _mu',positive=True)
+_dc=sp.expand(sp.expand_trig(dU.subs(phi,2*_ph))/sp.sin(_ph)).subs(sp.cos(_ph),_c)      # dU/dφ=sin(φ/2)×(…)
+_cs=sp.solve(sp.simplify(_dc),_c)[0]
+_d0=d2.subs(phi,0); _T=2*sp.pi/sp.sqrt(_d0/(m*R**2))          # P の近くでは B の速さは2次の小ささ
+_yB=sp.Function('_f'); _s1=sp.symbols('_s1'); _tt=sp.symbols('_tt')
+_acc=sp.diff(L_AQ.subs(phi,_yB(_tt)),_tt,2).subs(sp.diff(_yB(_tt),_tt,2),0).subs(sp.diff(_yB(_tt),_tt),_s1).subs(_yB(_tt),0)     # P での B の加速度（φ''の係数 sin(φ/2) は 0）
+_S=M*(g+_acc.subs(_s1,v0/R))
+check(__file__, [('1','φ=0以外の位置の cos(φ/2)',_cs), ('3','周期',_T), ('4','v_P',v0), ('5','S',_S)], vals=_vals)
+for _s in _vals:                         # つり合いと安定・不安定
+    assert abs(dU.subs(phi,0).subs(_s))<1e-12 and abs(dU.subs(phi,phis).subs(_s))<1e-9 and _d0.subs(_s)>0>d2.subs(phi,phis).subs(_s)
+_bd=[float(_z) for _z in sp.solve(sp.simplify(_S.subs(M,_mu*m)/(m*g*_mu)),_mu) if _z<2]
+_tex=[('5 境目',_bd[0],2-sp.sqrt(2))]; assert len(_bd)==1
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+_Sr=lambda z: float(_S.subs({m:1,M:z,g:9.8,R:1})); assert _Sr(.97*_bd[0])<0<_Sr(1.03*_bd[0]) and _Sr(1.99)>0
+_nv={m:mv,M:Mv,g:gv,R:Rv}; _ib=np.argmin(abs(p[:i+2]))
+_numc=[('v',abs(Rv*pd[_ib]),v0.subs(_nv),1e-4), ('S',Mv*(gv-Rv/2*np.cos(p[_ib]/2)*pd[_ib]**2-Rv*np.sin(p[_ib]/2)*eom(0,[p[_ib],pd[_ib]])[1]),_S.subs(_nv),1e-3),
+       ('周期',2*np.mean(np.diff(zc)),_T.subs(_nv),1e-4), ('φ*',ps,2*sp.acos(_cs).subs(_nv),1e-9)]
+for _n,_c,_f,_tol in _numc: assert _ok(_c,_f,_tol), _n      # 数値積分（名前、数値、式の値、許す相対誤差）
