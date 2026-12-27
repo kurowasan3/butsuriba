@@ -47,3 +47,19 @@ th30=sp.pi/6
 print('case M=m th=30: 2T=',sp.simplify((2*Tt).subs({M:m,th:th30})),' Dw=',sp.simplify(Dw.subs({M:m,th:th30})), ' V=',sp.simplify(Vw.subs({M:m,th:th30})))
 print('ball x on OO\' at return:',sp.simplify((v0*sp.cos(al)*2*Tt).subs({M:m,th:th30})))
 print('max height on incline y_max=',sp.simplify((v0**2*sp.sin(al)**2/(2*a)).subs({M:m,th:th30})))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+# 台・小球の加速度（ラグランジュ方程式の解）から等加速度運動で出す
+_ax=sp.simplify(acc[x.diff(t,2)]); _t1=2*v0*sp.sin(al)/(-ay)
+_V=AY*_t1; _D=AY*_t1**2/2; _bY=_V+(v0*sp.sin(al)+ay*_t1)*sp.cos(th); _bX=v0*sp.cos(al)+_ax*_t1
+check(__file__, [('1','a_x',_ax), ('1','a_y',ay), ('1','A',AY), ('2','N',Nf), ('2','F',Nfloor), ('3','t_1',_t1), ('3','D',_D),
+                 ('4','V',_V), ('4','小球の X 成分',_bX), ('4','小球の Y 成分',_bY)],
+      vals=[{M:2.3,m:.7,g:9.8,th:.47,v0:3.1,al:.83}, {M:1.1,m:1.9,g:9.8,th:.91,v0:5.3,al:.39}])
+# (4) 条件 M=m，(2) F<(M+m)g
+assert sp.solve(sp.simplify(_bY),M)==[m]
+assert float(((M+m)*g-Nfloor).subs({M:2.3,m:.7,g:9.8,th:.47}))>0
+# 運動方程式の数値積分とも比べる
+for _a,_b in [(te,_t1),(se[5],_V),(se[2],_D),(se[3],_bX)]: assert abs(_a/float(_b.subs(sub))-1)<1e-7
+assert abs(ballY)<1e-7

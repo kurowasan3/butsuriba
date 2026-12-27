@@ -58,3 +58,17 @@ print('max distance from O during flight <= l:', max(d[:idx+1]) <= 1e-9)
 tang = np.array([-Y, X])/lv  # ccw tangent
 Vt_num = VX*tang[0] + VY*tang[1]
 print('tangential speed after jerk', Vt_num, ' theory', v0v*np.cos(2*av)/2)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+check(__file__, [('1','v_0',v0e), ('1','糸に沿った成分の大きさ',-vB.dot(u_out)), ('2','e',ee), ('3','V',Vt), ('3','最高点の高さ',Hs),
+                 ('4','J_w',sol[Jw].subs(e,ee)), ('4','J_r',sol[Jr].subs(e,ee)), ('5','最高点の高さ',Hr)],
+      vals=[{m:.37,g:9.8,l:1.3,a:.41,e:.63,v0:4.3}, {m:2.3,g:9.8,l:.57,a:.71,e:.87,v0:2.9}])
+# 運動方程式の数値積分とも比べる（B' で張る・張った直後の速さ）
+_d={m:1,g:gv,l:lv,a:av}; _d[v0]=float(v0e.subs(_d))
+assert abs(np.hypot(*[lv*phid*q for q in (np.cos(phi),np.sin(phi))])/_d[v0]-1)<1e-6
+assert abs(ev/float(ee.subs(_d))-1)<1e-9 and abs(X-lv*np.sin(av))<1e-6 and abs(Y+lv*np.cos(av))<1e-6
+assert abs(Vt_num/float(Vt.subs(_d))-1)<1e-6 and max(d[:idx+1])<=1e-9
+assert abs((-lv*np.cos(av)+Vt_num**2/(2*gv))/float(Hs.subs(_d))-1)<1e-6
+assert all(float(diff.subs({a:q,l:1}))>0 for q in (.05,.2,.4,.6,.78))      # 棒のほうが高い

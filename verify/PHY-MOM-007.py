@@ -36,3 +36,16 @@ print('x_rel num',Xl-(X[-1]+xb),' th',2*np.sqrt(ll*HH*(mm+MM)/MM))
 print('ball ground landing x',X[-1]+xb,' (CM check: m*xb+M*X should equal m*l):',mm*(X[-1]+xb)+MM*Xl, mm*ll)
 # alternate: D - v t = 0
 Hs2=sp.solve(sp.Eq(D1-s[v]*sp.sqrt(2*H/g),0),H); print('(4) alt H=',Hs2)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_D=sp.symbols('_D',positive=True); _D1=sp.solve(sp.Eq(M*_D,m*(l-_D)),_D)[0]      # (1) 重心が動かない
+_T=m*g+m*(s[v]+s[V])**2/l       # (2) 最下点では糸が鉛直で箱の加速度は 0．箱から見た円運動
+_H=sp.solve(sp.Eq(_D1+s[V]*sp.sqrt(2*H/g)-xrel,0),H)[0]
+check(__file__, [('1','動いた距離',_D1), ('2','v',s[v]), ('2','V',s[V]), ('2','T',_T), ('3','距離',xrel), ('4','H',_H)],
+      vals=[{m:.53,M:2.1,g:9.8,l:.83,H:.61}, {m:3.7,M:1.9,g:9.8,l:1.7,H:2.3}])
+# 運動方程式の数値積分とも比べる（X は右向き正）
+_d={m:mm,M:MM,g:gg,l:ll,H:HH}; _f=lambda q: float(q.subs(_d))
+for _a,_b in [(X[-1],_D1),(-vb,s[v]),(Xd[-1],s[V]),(T[-1],_T),(Xl-(X[-1]+xb),xrel)]: assert abs(_a/_f(_b)-1)<1e-6
+_t=np.sqrt(2*_f(_H)/gg); assert abs(X[-1]+vb*_t)<1e-6       # (4) の H なら，はじめの O の真下に落ちる

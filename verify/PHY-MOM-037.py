@@ -36,3 +36,18 @@ print('formula L_B:',float(LB.subs({v0:v0v,mu:muv,g:gv})))
 for r in [0.5,2,10,100]:
     print(' const-rate',r,'-> L =',run(lambda t,mm,r=r: r))
 # energy of device for constant-speed strategy numerically
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_D=sp.Symbol('Delta',positive=True)      # 採点器は Δm を Δ×m、Δt を Δ×t と読むので、同じ値になるように渡す
+_d={dm:_D*m,dt:_D*t}
+_dp=sp.expand(m*sol-v*dm)               # p=mv の変化（微小量の積は無視、P の質量の変化は -Δm）
+check(__file__, [('1','Δv',sol.subs(_d)), ('1','Δp',_dp.subs(_d)), ('2','m',mA), ('2','t_1',t1), ('2','L_A',LA), ('3','L_B',LB),
+                 ('4','W_A',WA), ('4','W_B',WB)],
+      vals=[{m0:3.1,v0:4.7,mu:.23,g:9.8,t:.6,m:2.2,v:3.9,_D:.013}, {m0:.9,v0:2.6,mu:.41,g:9.8,t:.35,m:.7,v:1.8,_D:.021}])
+# 数値積分：方法 A の距離と、どの押し出し方でも L_B を超えないこと（速く押し出すほど L_B に近づく）
+_n={v0:v0v,mu:muv,g:gv}; _LB=float(LB.subs(_n))
+assert _ok(LAn,LA.subs(_n),1e-3)
+_r=[run(lambda t,mm,r=r: r) for r in (.5,2,10,100)]; assert _r==sorted(_r) and LAn<_LB and _r[-1]<_LB*(1+1e-6) and _ok(_r[-1],_LB,.01)

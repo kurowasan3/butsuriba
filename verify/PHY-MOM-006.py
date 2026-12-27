@@ -50,3 +50,16 @@ print('average stand speed over 40 s',(X[-1]-X[0])/(r2.t[-1]),' th',mm/(mm+MM)*n
 Xdd=np.array([rhs_free(0,r2.y[:,i])[2] for i in range(0,len(r2.t),50)])
 Nn=mm*(gg*np.cos(ph[::50])+RR*phd[::50]**2-Xdd*np.sin(ph[::50]))  # inward radial eq in stand frame
 print('min N',Nn.min())
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_r=[d for d in s if d[V]!=0][0]     # (3) V=0 の根は，はじめて最下点を通ったときのもの
+check(__file__, [('1','力積の大きさ',m*v0), ('2','h_1',hp), ('3','小球の速度',_r[v]), ('3','台の速度',_r[V]), ('4','平均の速さ',V1)],
+      vals=[{m:1.3,M:3.1,g:9.8,R:.57}, {m:2.9,M:1.7,g:9.8,R:1.9}])
+# 運動方程式の数値積分とも比べる
+_d={m:mm,M:MM,g:gg,R:RR}; _f=lambda q: float(q.subs(_d))
+assert S.min()>-1e-9 and abs(np.trapezoid(S,r1.t)/_f(m*v0)-1)<1e-5      # ストッパーの力の時間積分
+assert abs(h.max()/_f(hp)-1)<1e-5
+assert abs(ballv/_f(_r[v])-1)<1e-3 and abs(Xd[idx]/_f(_r[V])-1)<1e-3
+assert Xd.min()>-1e-6 and abs((X[-1]-X[0])/r2.t[-1]/_f(V1)-1)<1e-2      # 台は左へ動かない．平均は 40 s までなので 1%

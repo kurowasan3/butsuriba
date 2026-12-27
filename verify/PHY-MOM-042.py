@@ -48,3 +48,29 @@ def energy(y):
     x1v,thv,v1v,w=y; x2d=v1v-2*sv*np.sin(thv)*w; Xd=(v1v+x2d)/2; Yd=-sv*np.cos(thv)*w
     return 0.5*Mv*v1v**2+0.5*2*Mv*x2d**2+0.5*Mv*(Xd**2+Yd**2)+Mv*gv*(Lv-sv*np.sin(thv))
 print('energy drift',energy(yf)-energy(r.y[:,0]))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_P,_Q,_h,_w=sp.symbols('V_P V_Q theta _w'); _Tp,_Tq,_A,_z=sp.symbols('_Tp _Tq _A _z')
+# (1) 中点の束縛：x2-x1=2s cosθ を微分して θ' を消す
+_om=sp.solve(sp.Eq(_Q-_P,-2*s*sp.sin(_h)*_w),_w)[0]
+_vx=(_P+_Q)/2; _vy=sp.diff(L-s*sp.sin(_h),_h)*_om
+# (2) 水平方向の運動量保存  (3) 台の運動方程式 M A=T_P cosθ、2M(A_Q)=-T_Q cosθ
+_VQ=sp.solve(sp.Eq(M*_P+2*M*_Q+M*_vx,0),_Q)[0]
+_AQ=_VQ.subs(_P,_A); _tp=M*_A/sp.cos(_h); _tq=-2*M*_AQ/sp.cos(_h)
+# (4) エネルギー保存から V_P(θ)^2  (5) A_P=(1/2)d(V_P^2)/dθ・θ'/V_P
+_KE=(M*_P**2+2*M*_Q**2+M*(_vx**2+_vy**2)).subs(_Q,_VQ)/2
+_V2=sp.simplify(M*g*s*sp.sin(_h)/sp.simplify(_KE/_P**2))
+_Ap=sp.diff(_V2,_h)/2*sp.simplify(_om.subs(_Q,_VQ)/_P)
+_6=sp.pi/6; _Vp6=sp.sqrt(_V2.subs(_h,_6)); _Tp6=sp.simplify((_Ap/sp.cos(_h)*M).subs(_h,_6)); _Vpe=sp.sqrt(sp.limit(_V2,_h,sp.pi/2))
+# (6) 重心の水平位置は不変：初め P 0、R s、Q 2s。最後は全部 _z
+_dx=sp.solve(sp.Eq(M*0+M*s+2*M*2*s,4*M*_z),_z)[0]-s; assert _dx.subs(s,1)>0   # 右向き
+check(__file__, [('1','水平成分',_vx), ('1','鉛直成分',_vy), ('2','V_Q',_VQ), ('3','T_Q/T_P',sp.simplify(_tq/_tp)), ('4','V_P',_Vp6), ('5','T_P',_Tp6),
+                 ('6','V_P',_Vpe), ('6',2,_dx)],
+      vals=[{M:1.7,g:9.8,s:.63,L:1.1,_P:2.3,_Q:-.9,_h:.71}, {M:.45,g:9.8,s:1.9,L:2.6,_P:1.1,_Q:-2.7,_h:1.2}])
+# 数値積分（ラグランジュ方程式）
+_n={M:Mv,g:gv,s:sv}
+assert _ok(VP,_Vp6.subs(_n)) and _ok(VQ/VP,_VQ.subs(_P,1)) and _ok(TP,_Tp6.subs(_n)) and _ok(TQ/TP,sp.simplify(_tq/_tp)) and mn>0
+assert _ok(yf[2],_Vpe.subs(_n),1e-4) and _ok(Xf-X0,_dx.subs(_n),1e-4)

@@ -46,4 +46,31 @@ def run(th0):
     yAdd=-Lr*(np.cos(S[1])*S[3]**2+np.sin(S[1])*acc[:,1]); NB2=2*G+yAdd
     vA_th=np.sqrt(2*G*Lr*c0*(1-c0**2/27))
     print(f'th0={th0:.3f} sep cos/c0={np.cos(ths)/c0:.6f} |vA|={np.hypot(vAx,vAy):.6f} pred={vA_th:.6f} tan={-vAy/vAx:.5f} pred={np.sqrt(27-2*c0**2)/c0:.5f} minNw={Nw[:-1].min():.3g} minNB={min(NB1.min(),NB2.min()):.3f} min xA={xA.min():.2e} vAx>0:{vAx>0}')
+    return np.cos(ths),np.hypot(vAx,vAy),-vAy/vAx,v,Nw.min(),min(NB1.min(),NB2.min())
 for th0 in [0.01,0.3,0.7,1.2]: run(th0)
+
+# 登録した答え（problem.json の tex の式）との照合
+# 壁に接している間：A(0, l cosθ)，B(l sinθ, 0)．エネルギーから ω^2，それを θ で微分して角加速度，水平の運動方程式から N
+_w2=2*g*(c-sp.cos(th))/l
+assert sp.simplify(m*l**2*_w2/2-m*g*l*(c-sp.cos(th)))==0
+_al=sp.diff(_w2,th)/2; _N=m*l*(sp.cos(th)*_al-sp.sin(th)*_w2)
+_vB=l*sp.cos(th)*sp.sqrt(_w2)
+_cs=[q for q in sp.solve(sp.expand(sp.simplify(_N/(m*g*sp.sin(th)))).subs(sp.cos(th),X),X) if q!=0][0]     # N=0
+_u=(l*X*sp.sqrt(2*g*(c-X)/l)).subs(X,_cs)/2                # 離れた後は水平の運動量が保存．着床直前は A と B の水平速度が等しい
+_vA=sp.sqrt(2*(m*g*l*c-m*_u**2/2)/m); _tan=sp.sqrt(_vA**2-_u**2)/_u
+_dK=m*g*l*c-m*_vA**2/2                                      # 壁がなければ水平の運動量は 0 のままで，A の運動エネルギーは mglc
+_ans=[(_vB, sp.cos(th)*sp.sqrt(2*g*l*(c-sp.cos(th)))),
+      (_N, m*g*sp.sin(th)*(3*sp.cos(th)-2*c)),
+      (_cs, 2*c/3),
+      (_u, sp.sqrt(2*g*l*c**3/27)),
+      (_vA, sp.sqrt(2*g*l*c*(1-c**2/27))),
+      (_tan, sp.sqrt(27-2*c**2)/c),
+      (_dK, m*g*l*c**3/27), (m*_u**2/2, m*g*l*c**3/27)]
+for _d in ({g:9.8,l:1.3,m:.7,c:.83,th:.8}, {g:9.8,l:.57,m:2.3,c:.61,th:1.07}):
+    for _i,(_a,_b) in enumerate(_ans): assert abs(float(_a.subs(_d))/float(_b.subs(_d))-1)<1e-9,(_i,_a,_b)
+# 運動方程式の数値積分とも比べる
+for _t0 in (.3,.7,1.2):
+    _d={g:G,l:Lr,m:1,c:float(np.cos(_t0))}; _r=run(_t0)
+    for _a,(_,_b) in zip(_r,(_ans[2],_ans[4],_ans[5],_ans[3])): assert abs(_a/float(_b.subs(_d))-1)<1e-6
+    assert _r[4]>-1e-6 and _r[5]>0
+print('PHY-MOM-009：答えの式と一致')

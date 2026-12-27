@@ -42,3 +42,18 @@ h2=sim(Fv,dv,mv,Mv,lv,cut_after=40000,N=80000)
 pc=h2[39999,0]; vc=h2[39999,1]
 idx=np.argmax(h2[40000:,1]<vc/2)+40000
 print('x_half sim',h2[idx,0]-pc,' theory',float(xhalf.subs({d:dv,m:mv,M:Mv,l:lv})))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_l=sp.Symbol('l',positive=True); _V,_X=sp.symbols('_V _X',positive=True)
+_ke=m*vinf**2/4; _q=sp.simplify(_ke/(F*d))        # 1本あたり：仕事 Fd、ローラーの運動エネルギー (1/4)mv²
+_heat=sp.simplify(m/2*vinf*vinf-_ke)/(F*d)        # 摩擦力の力積 (m/2)v が板にした仕事との差が熱
+# 減速：(M+(ℓ/d)(m/2))dv/dx=-(m/2)v/d を v∞ から v∞/2 まで積分
+_x=sp.integrate(Mp*2*d/(m*_V),(_V,vinf/2,vinf))
+check(__file__, [('1',1,vinf), ('2',1,sp.simplify(_heat)), ('2',2,_q), ('3',1,sp.expand_log(_x,force=True).subs(l,_l))],
+      vals=[{F:2.3,d:.07,m:.31,M:4.7,_l:1.9}, {F:.9,d:.12,m:.052,M:1.6,_l:3.3}])
+# 離散シミュレーション（ローラー1本ごと）
+assert _ok(vavg,vth,2e-3) and _ok(dH/dW,_q,5e-3) and _ok(dS/dW,_q,5e-3)
+assert _ok(h2[idx,0]-pc,_x.subs({F:Fv,d:dv,m:mv,M:Mv,l:lv}),5e-3)

@@ -23,3 +23,15 @@ print('numeric h recovered', sp.pi*Amp*taun/Tpn, 'm recovered', 200*Amp**2/(2*9.
 e=float(estar.subs(num)); w=1.0
 for i in range(60): w=(e**2*w**2+2*9.8*0.05)**0.5
 print('iterated v',w,'formula',float(vs.subs(num)))
+
+# 登録した答え（problem.json の tex の式）との照合
+_s=s2[0]
+_ans=[(estar,(M-m)/(M+m)), (vs,(M+m)*sp.sqrt(g*h/(2*M*m))), (KEplate,m*g*h), (taus,sp.sqrt(2*M*h/(m*g))),
+      (_s[h],sp.pi*A*tau/Tp), (_s[m],k*A*Tp/(2*sp.pi*g*tau))]
+for _d in ({m:.13,M:.47,g:9.8,h:.057,k:210,A:.023,Tp:.31,tau:.53}, {m:1.1,M:1.9,g:9.8,h:.23,k:37,A:.11,Tp:1.7,tau:.29}):
+    for _i,(_a,_b) in enumerate(_ans): assert abs(float(_a.subs(_d))/float(_b.subs(_d))-1)<1e-9,(_i,_a,_b)
+# 数値例：板の振幅・周期・時間間隔から h と m がもどる．反復写像も v に収束する
+_d={A:Amp,Tp:Tpn,tau:taun,k:num[k],g:num[g]}
+assert abs(float(_ans[4][1].subs(_d))/num[h]-1)<1e-9 and abs(float(_ans[5][1].subs(_d))/num[m]-1)<1e-9
+assert abs(w/float(_ans[1][1].subs(num))-1)<1e-9
+print('PHY-MOM-010：答えの式と一致')

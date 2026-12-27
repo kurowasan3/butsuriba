@@ -41,3 +41,30 @@ sub=lambda ex: float(ex.subs(vals))
 print('sim: T=%.5f U1=%.5f U2=%.5f y=%.5f Fmax=%.4f'%(T,U1,U2,Y,Fm))
 print('th : T=%.5f U1=%.5f U2=%.5f y=%.5f'%(sub(t1+t2+t3),sub(V1),sub(V2),sub(s)))
 print('e=',sub(e),' v0* for V2=0:', sp.solve(sp.Eq(V2,0),v0))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+# すべりが終わる（相対速度 0）とき，ばねは力 F で F/k だけ縮んでいる．そのエネルギーが離れた後の相対速度になる
+_w,_a,_b=sp.symbols('_w _a _b',positive=True)
+_wf=sp.solve(sp.Eq(mu*_w**2/2,k*(F/k)**2/2),_w)[0]
+_v=[{m1:2.3,m2:1.1,k:53,F:3.1,v0:2.7}, {m1:.7,m2:1.9,k:210,F:5.3,v0:1.9}]
+_v=[{**d,'v_c':float((F/sp.sqrt(mu*k)).subs(d))} for d in _v]; assert all(d[v0]>d['v_c'] for d in _v)
+check(__file__, [('5','e',_wf/v0)], vals=_v)
+# (1)〜(5) の記述欄の式：エネルギー・運動量・一定の力の運動から出した値と比べる
+_vth=sp.solve(sp.Eq(mu*_w**2/2,k*(F/k)**2/2),_w)[0]                    # すべり始める最小の v0
+_w1=sp.sqrt(v0**2-k*(F/k)**2/mu)                                       # 縮みが F/k のときの相対速度
+_t2=_w1/(F/mu); _s=_w1**2/(2*F/mu)
+_t1=sp.asin((F/k)/(v0/w))/w; _T=_t1+_t2+sp.pi/(2*w)
+_Z=sp.symbols('_Z1 _Z2'); _z=sp.solve([m1*_Z[0]+m2*_Z[1]-m2*v0,_Z[0]-_Z[1]-_wf],_Z)
+_Ql=m2*v0**2/2-m1*_z[_Z[0]]**2/2-m2*_z[_Z[1]]**2/2
+_v0s=sp.solve(_z[_Z[1]],v0)[0]
+_C=sp.Symbol('v_c'); _R=sp.sqrt(v0**2-_C**2)
+for _d in _v:
+    for _i,(_p,_q) in enumerate([(_vth,F/sp.sqrt(mu*k)), (_t1,sp.asin(_C/v0)/sp.sqrt(k/mu)), (_w1,_R), (_t2,mu*_R/F), (_s,mu*_R**2/(2*F)), (_Ql,mu*_R**2/2),
+                   (_z[_Z[0]],m2*(v0+_C)/(m1+m2)), (_z[_Z[1]],(m2*v0-m1*_C)/(m1+m2)),
+                   (_T,(sp.asin(_C/v0)+sp.pi/2)/sp.sqrt(k/mu)+mu*_R/F), (_v0s,m1/m2*_C)]):
+        assert abs(float(_p.subs(_d))/float(_q.subs(_d))-1)<1e-9,(_i,_p,_q)
+# 時間発展の数値計算とも比べる
+for _p,_q in [(T,_T),(U1,_z[_Z[0]]),(U2,_z[_Z[1]]),(Y,_s),((U1-U2)/V0,_wf/v0)]: assert abs(_p/sub(_q)-1)<1e-4
+assert abs(Fm-FF)<1e-9
