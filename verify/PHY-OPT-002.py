@@ -47,3 +47,25 @@ print('    ray-trace b (small angles):',[trace(t) for t in [1e-4,1e-3,5e-3]])
 D=sp.symbols('D',positive=True)
 b1=a*f/(a-f); a2=2*D-b1; b2=a2*f/(a2-f)
 print('factor(b2-a):',sp.factor(sp.together(b2-a)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_b3=sp.simplify(bb3); _mag=sp.Abs(sp.simplify(Mt[0,0]))
+_a1=sp.solve(sp.Eq(bb,a),a); _n=sp.solve(sp.Eq(bb2.subs(a,sp.Rational(5,3)*f),sp.Rational(5,3)*f),n)
+assert len(_a1)==2 and len(_n)==1
+check(__file__, [('1',1,_a1), ('2','n',_n[0]), ('3','レンズからの距離',_b3), ('3','像の大きさ',_mag)], vals=[{f:1.37},{f:.283}])
+def _tr(av,nv,dv,th_,y0=0.):                                   # f=1、鏡まで 3。実光線（スネルの法則）で追い、最後のレンズでの高さと傾き
+    s_=np.tan(th_); y=y0+av*s_; s_=s_-y
+    y=y+s_*(3-dv); q=np.tan(np.arcsin(np.sin(np.arctan(s_))/nv)); y=y+2*q*dv
+    s_=np.tan(np.arcsin(np.sin(np.arctan(q))*nv)); y=y+s_*(3-dv); return y,s_-y
+def _im(av,nv,dv): y,s_=_tr(av,nv,dv,1e-6); return -y/s_
+def _roots(nv,dv):                                             # 像が S に重なる a を総当たりで探す（極は除く）
+    g_=np.linspace(.0123,30.0077,60001); h_=np.array([_im(z,nv,dv)-z for z in g_])
+    return [(g_[i]+g_[i+1])/2 for i in range(len(g_)-1) if h_[i]*h_[i+1]<0 and abs(h_[i])+abs(h_[i+1])<.1]
+assert np.allclose(_roots(1.,2.),[1,1.5],atol=1e-3)
+assert np.allclose(_roots(float(_n[0]),2.),[1,5/3],atol=1e-3)  # a=f は変わらない
+for _nv in (1.2,1.7): assert abs(_im(1.,_nv,2.)-1)<1e-6      # n によらず a=f のまま
+_h=1e-4; _y0,_s0=_tr(1.125,4/3,2.,0.,_h); _y1,_s1=_tr(1.125,4/3,2.,1e-4,_h)
+_bn=-(_y1-_y0)/(_s1-_s0); _yi=_y0+_s0*_bn                      # 軸外の点から出た2光線の交点
+assert _bn>0 and abs(_bn-.8)<1e-5 and abs(abs(_yi/_h)-1.6)<1e-5     # 上方で実際に交わる＝実像、8/5 倍
