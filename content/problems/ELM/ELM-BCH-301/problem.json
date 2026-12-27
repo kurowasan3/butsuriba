@@ -1,0 +1,149 @@
+{
+ "id": "ELM-BCH-301",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "負荷の抵抗を変えても電流が変わらない回路：共振で定電圧の電源を定電流の電源に変えるしくみと，開いたままにできない理由",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，電圧の最大値が $V_0$，角周波数が $\\omega$ の交流電源に，自己インダクタンス $L$ のコイルを直列につなぎ，その先に，電気容量 $C$ のコンデンサーと抵抗値 $R$ の抵抗を並列につなぐ．電源の内部抵抗と，(6) を除いてコイルの抵抗は無視する．スイッチを入れて十分に時間がたち，電流と電圧は，電源と同じ角周波数で振動しているものとする．抵抗にかかる電圧を $V_1\\sin\\omega t$（$V_1>0$）とおく．電流は図の矢印の向きを正とし，コイルの電圧は，$i$ の向きに測った電圧降下 $L\\dfrac{\\varDelta i}{\\varDelta t}$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-circuit"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "時刻 $t$ に，抵抗を流れる電流 $i_1$ とコンデンサーに流れこむ電流 $i_2$ を，それぞれ $V_1,\\ R,\\ C,\\ \\omega,\\ t$ のうち必要なもので表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "電源の電圧は，コイルの電圧と抵抗の電圧の和である．これを用いて，$V_1$ を $V_0,\\ R,\\ L,\\ C,\\ \\omega$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$L$ と $C$ を $\\omega^2LC=1$ となるように選ぶ．このとき，抵抗を流れる電流の最大値 $I_1$ は $R$ によらないことを示し，$I_1$ を $V_0,\\ \\omega,\\ L$ で表せ．また，$R$ によらなくなる理由を，コイルの電圧のうち，コンデンサーの電流 $i_2$ による部分に着目して説明せよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) のとき，$X=\\omega L$ とおく．電源を流れる電流 $i$ の最大値を $V_0,\\ R,\\ X$ で表せ．また，電源が供給する電力の時間平均を $V_0,\\ R,\\ X$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) の回路で，抵抗を流れる電流 $I_1$ を，ある電球の規格の電流（最大値）に合わせておく．抵抗の代わりに，この電球を何個かつなぎ，どれも規格どおりに光らせたい．電球の個数を変えても1個の明るさが変わらないようにするには，電球どうしを直列と並列のどちらにつなげばよいか．また，そのつなぎ方で1個のフィラメントが切れたときに，残りの電球を光らせておくには，どうすればよいか．理由とともに答えよ．"
+     },
+     {
+      "id": "6",
+      "tex": "実効値 $1.0\\times10^2\\ \\mathrm V$，周波数 $50\\ \\mathrm{Hz}$ の電源から，抵抗値によらず実効値 $2.0\\ \\mathrm A$ の電流を，抵抗 $R$ に流したい．コイルの抵抗を無視して，(3) の条件をみたす $L$ と $C$ の値を求めよ．また，実際のコイルには抵抗があり，これを，コイルに直列につながった $1.0\\ \\Omega$ の抵抗とみなす．抵抗 $R$ を取り外して，そこを開いたままにしたとき，コンデンサーにかかる電圧の実効値は何 $\\mathrm V$ になるか．ただし，$L$ と $C$ は (3) の条件を正確にみたしているとする．それぞれ有効数字2桁で答えよ．$\\pi=3.14$ とする．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-circuit",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-circuit.svg",
+   "alt": "交流電源 v に，コイル L が直列につながり，その先にコンデンサー C と抵抗 R が並列につながった回路．コイルを流れる電流が i，抵抗を流れる電流が i₁，コンデンサーに流れこむ電流が i₂．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$i_1=\\dfrac{V_1}R\\sin\\omega t$，$i_2=\\omega CV_1\\cos\\omega t$",
+    "grading": "i_1：V_1/R sin(ω t) ; i_2：ω C V_1 cos(ω t)"
+   },
+   {
+    "id": "2",
+    "tex": "$V_1=\\dfrac{V_0}{\\sqrt{(1-\\omega^2LC)^2+\\left(\\dfrac{\\omega L}R\\right)^2}}$",
+    "grading": "V_1：V_0/sqrt((1-ω^2 L C)^2+(ω L/R)^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$I_1=\\dfrac{V_0}{\\omega L}$．$i_2$ によるコイルの電圧は $-\\omega^2LCV_1\\sin\\omega t=-V_1\\sin\\omega t$ で，抵抗の電圧をいつも打ち消す．残る「$i_1$ によるコイルの電圧」が電源の電圧に等しいので，$i_1$ は電源と $L$ だけで決まる．",
+    "grading": "I_1：V_0/(ω L) ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "電流の最大値 $\\dfrac{V_0\\sqrt{R^2+X^2}}{X^2}$，平均の電力 $\\dfrac{V_0^2R}{2X^2}$",
+    "grading": "最大値：V_0 sqrt(R^2+X^2)/X^2 ; 電力：V_0^2 R/(2X^2)"
+   },
+   {
+    "id": "5",
+    "tex": "直列につなぐ．回路を流れる電流は個数によらず一定なので，どの電球にも同じ電流が流れる．切れた電球は，その両端を導線でつないで（短絡して）電流の通り道をつくればよい．短絡しても残りの電球の電流は変わらない．",
+    "grading": "記述"
+   },
+   {
+    "id": "6",
+    "tex": "$L=0.16\\ \\mathrm H$，$C=6.4\\times10^{-5}\\ \\mathrm F$，$5.0\\times10^3\\ \\mathrm V$",
+    "grading": "L：0.16 [H] ; C：6.4*10^(-5) [F] ; 電圧：5.0*10^3 [V]"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　並列部分にかかる電圧は共通なので，それを基準（$V_1\\sin\\omega t$）にして，電流，コイルの電圧，電源の電圧の順に組み立てる．\n\n\\textbf{(1)}　抵抗の電流は電圧と同位相，コンデンサーの電流は $C\\dfrac{\\varDelta v}{\\varDelta t}$ なので位相が $\\dfrac\\pi2$ 進む．\n\\[ \\boldsymbol{i_1=\\frac{V_1}R\\sin\\omega t,\\qquad i_2=\\omega CV_1\\cos\\omega t} \\]\n\n\\textbf{(2)}　コイルの電流は $i=i_1+i_2$．コイルの電圧は $L\\dfrac{\\varDelta i}{\\varDelta t}$ なので\n\\[ v_L=\\underbrace{\\frac{\\omega L}RV_1\\cos\\omega t}_{i_1\\text{ による部分}}\\ \\underbrace{-\\ \\omega^2LCV_1\\sin\\omega t}_{i_2\\text{ による部分}} \\]\n電源の電圧は，抵抗の電圧を加えて\n\\[ v=(1-\\omega^2LC)V_1\\sin\\omega t+\\frac{\\omega L}RV_1\\cos\\omega t \\]\n最大値が $V_0$ なので\n\\[ \\boldsymbol{V_1=\\frac{V_0}{\\sqrt{(1-\\omega^2LC)^2+\\left(\\dfrac{\\omega L}R\\right)^2}}} \\]\n\n\\textbf{(3)}　$\\omega^2LC=1$ とすると $V_1=\\dfrac{RV_0}{\\omega L}$．よって\n\\[ I_1=\\frac{V_1}R=\\boldsymbol{\\frac{V_0}{\\omega L}} \\]\nとなり，$R$ によらない．\n\n(2) の式で，$i_2$ によるコイルの電圧は $-V_1\\sin\\omega t$ となり，抵抗（コンデンサー）の電圧 $V_1\\sin\\omega t$ を\\textbf{いつも打ち消す}．残るのは $v=L\\dfrac{\\varDelta i_1}{\\varDelta t}$，つまり電源の電圧が，$i_1$ によるコイルの電圧に等しいという式である．ここに $R$ は現れないので，$i_1$ は $R$ が何であっても変わらない．$R$ が大きくなると $V_1$ が比例して大きくなり，電流を保つ．\n\n\\textbf{(4)}　$V_1=\\dfrac{RV_0}X$，$\\omega C=\\dfrac1{\\omega L}=\\dfrac1X$ を (1) に代入すると\n\\[ i=\\frac{V_0}X\\sin\\omega t+\\frac{RV_0}{X^2}\\cos\\omega t \\]\n最大値は\n\\[ \\frac{V_0}X\\sqrt{1+\\frac{R^2}{X^2}}=\\boldsymbol{\\frac{V_0\\sqrt{R^2+X^2}}{X^2}} \\]\n電力を消費するのは抵抗だけなので，平均の電力は\n\\[ \\frac12RI_1^2=\\boldsymbol{\\frac{V_0^2R}{2X^2}} \\]\n（確認）$v=V_0\\cos\\omega t$ なので，$v$ と同位相の電流の成分は $\\dfrac{RV_0}{X^2}\\cos\\omega t$．電源が供給する平均の電力は $\\dfrac12V_0\\cdot\\dfrac{RV_0}{X^2}$ で，一致する．\n\n$R=0$（短絡）でも電流は $\\dfrac{V_0}X$ におさまり，電力は $0$ である．ふつうの電源と違い，抵抗値を大きくするほど，取り出す電力も電源の電流も大きくなる．\n\n\\textbf{(5)}　\\textbf{直列}につなぐ．何個つないでも電流は $I_1$ のままで，どの電球にも同じ電流が流れる．並列にすると，$I_1$ を分け合うので，個数が増えるほど1個の電流が減って暗くなる．\n\n直列では，1個が切れると電流の通り道がなくなり，全部が消える．そこで，切れた電球の\\textbf{両端を導線でつなぐ（短絡する）}．（切れたところには高い電圧がかかるので，実際には，電源を切ってからつなぐか，切れると自動で短絡する部品を各電球に付けておく．）$R$ が減るだけなので，残りの電球の電流は変わらず，同じ明るさで光る．定電圧の電源では並列につないで切れたら開いておくのに対し，直列と並列，開くことと短絡することの役割が入れかわる．\n\n\\textbf{(6)}　$X=\\dfrac{1.0\\times10^2}{2.0}=50\\ \\Omega$ とする．$\\omega=2\\pi\\times50=314\\ \\mathrm{rad/s}$ なので\n\\[ L=\\frac X\\omega=\\frac{50}{314}\\fallingdotseq\\boldsymbol{0.16\\ \\mathrm H},\\qquad C=\\frac1{\\omega X}=\\frac1{314\\times50}\\fallingdotseq\\boldsymbol{6.4\\times10^{-5}\\ \\mathrm F} \\]\n抵抗 $R$ を取り外すと，コイル，コンデンサー，$1.0\\ \\Omega$ の抵抗の直列回路になり，共振している．電流の実効値は $\\dfrac{1.0\\times10^2}{1.0}=1.0\\times10^2\\ \\mathrm A$ なので，コンデンサーの電圧の実効値は\n\\[ 50\\times1.0\\times10^2=\\boldsymbol{5.0\\times10^3\\ \\mathrm V} \\]\n電源の $50$ 倍の電圧になり，たいへん危険である．(3) の式で $R\\to\\infty$ とすると $V_1\\to\\infty$ になることに対応する．定電流の電源は，使わないときに\\textbf{開いてはならず，短絡しておく}．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "共振の条件では，コンデンサーの電流がコイルにつくる電圧が，負荷の電圧をちょうど打ち消す．電源からは負荷が見えなくなり，負荷の電流が電源とコイルだけで決まる．"
+ },
+ "concepts": [
+  "ac-circuit",
+  "electric-power"
+ ],
+ "laws": [
+  "ac-reactance",
+  "resonance-frequency",
+  "rms-value",
+  "joule-heat",
+  "kirchhoff-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "共振",
+  "定電流",
+  "位相",
+  "RLC回路",
+  "直列と並列"
+ ],
+ "provenance": {
+  "created": "2026-12-27"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

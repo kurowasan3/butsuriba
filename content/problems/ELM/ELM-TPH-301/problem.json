@@ -1,0 +1,149 @@
+{
+ "id": "ELM-TPH-301",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "三相交流：3つの交流を重ねると帰りの電線がいらなくなり，その電線が切れたときに別の家の電圧が上がる理由",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，角周波数が等しく，位相が $\\dfrac{2\\pi}3$ ずつずれた3つの交流電源を1点 O でつなぎ，O を接地する．時刻 $t$ における電源の電圧（O に対する，反対側の端子の電位）は\n\\[ v_1=V_0\\sin\\omega t,\\quad v_2=V_0\\sin\\left(\\omega t-\\frac{2\\pi}3\\right),\\quad v_3=V_0\\sin\\left(\\omega t-\\frac{4\\pi}3\\right) \\]\nである．3つの電源から送電線 1，2，3 で電気を送り，それぞれ抵抗値 $R$ の負荷 1，2，3 につなぐ．負荷の反対側は1点 N でつなぎ，N と O を中性線で結ぶ．送電線と中性線の抵抗は，(4) を除いて無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-circuit"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$v_1+v_2+v_3=0$ を示し，中性線を流れる電流が常に $0$ であることを説明せよ．"
+     },
+     {
+      "id": "2",
+      "tex": "3つの負荷で消費される電力の，時刻 $t$ における値の合計 $p$ を求め，$V_0,\\ R$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "2本の送電線 1，2 の間の電圧の実効値は，1つの電源の電圧の実効値の何倍か．"
+     },
+     {
+      "id": "4",
+      "tex": "中性線を取り除き，3本の送電線だけで，抵抗値の等しい3つの負荷に電気を送る（三相3線式）．負荷で消費される電力の合計を $P$ とする．これを，1つの電源から2本の送電線で，1つの負荷に電気を送り，同じ電力 $P$ を消費させる場合（単相2線式）と比べる．どちらも負荷1つにかかる電圧の実効値は等しく，負荷は抵抗とみなす．送電線の長さと材質は同じで，使う金属の量の合計も等しくなるように太さを決める．三相3線式で送電線全体に発生するジュール熱は，単相2線式の何倍か．"
+     },
+     {
+      "id": "5",
+      "tex": "中性線をつないだ図の回路に戻る．負荷 1 を取り外したとき，中性線を流れる電流の最大値を $V_0,\\ R$ で表せ．また，負荷 1 を取り外したまま中性線も切れると，負荷 2 にかかる電圧の実効値は，切れる前の何倍になるか．"
+     },
+     {
+      "id": "6",
+      "tex": "負荷 1 の抵抗値が $\\dfrac R2$，負荷 2，3 の抵抗値が $R$ のときに，中性線が切れた．O に対する N の電位 $v_{\\rm N}$ を，$V_0,\\ \\omega,\\ t$ で表せ．また，負荷 1 と負荷 2 にかかる電圧の実効値は，それぞれ，切れる前の何倍になるか．さらに，この結果から，中性線だけが先に切れるようなヒューズを入れてはいけない理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-circuit",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-circuit.svg",
+   "alt": "3つの交流電源 v₁，v₂，v₃ の左側の端子を点 O でつなぎ接地してある．右側の端子は送電線 1，2，3 でそれぞれ抵抗 R の負荷 1，2，3 につながり，負荷の反対側は点 N でつながる．N と O は中性線で結ばれている．"
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "加法定理から $v_2+v_3=-V_0\\sin\\omega t=-v_1$ なので，和は $0$．中性線があると N の電位は $0$ で，中性線の電流は $\\dfrac{v_1+v_2+v_3}R=0$．",
+    "grading": "記述"
+   },
+   {
+    "id": "2",
+    "tex": "$p=\\dfrac{3V_0^2}{2R}$（時刻によらず一定）",
+    "grading": "p：3V_0^2/(2R)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\sqrt3$ 倍",
+    "grading": "sqrt(3)倍"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac14$ 倍",
+    "grading": "1/4倍"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{V_0}R$，$\\dfrac{\\sqrt3}2$ 倍",
+    "grading": "最大値：V_0/R ; 負荷2：sqrt(3)/2倍"
+   },
+   {
+    "id": "6",
+    "tex": "$v_{\\rm N}=\\dfrac{V_0}4\\sin\\omega t$，負荷 1 は $\\dfrac34$ 倍，負荷 2 は $\\dfrac{\\sqrt{21}}4$ 倍．中性線だけが切れると，抵抗値の大きい（消費電力の小さい）負荷に，正常なときより高い電圧がかかり，器具を壊すおそれがあるから．",
+    "grading": "v_N：V_0/4 sin(ω t) ; 負荷1：3/4倍 ; 負荷2：sqrt(21)/4倍 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　中性線があるときは N の電位が $0$ に固定されるので，3つの回路は独立である．中性線がないときは，N に流れこむ電流の和が $0$ という条件から N の電位を求める．\n\n\\textbf{(1)}　和を積に直すと\n\\[ v_2+v_3=2V_0\\sin(\\omega t-\\pi)\\cos\\frac\\pi3=-V_0\\sin\\omega t=-v_1 \\]\nよって $\\boldsymbol{v_1+v_2+v_3=0}$．中性線があると N の電位は O と同じ $0$ なので，負荷を流れる電流は $\\dfrac{v_1}R,\\ \\dfrac{v_2}R,\\ \\dfrac{v_3}R$．中性線の電流はその和で，$\\dfrac{v_1+v_2+v_3}R=\\boldsymbol0$．中性線がなくても，N に流れこむ電流の和が $0$ という条件から N の電位は $\\dfrac{v_1+v_2+v_3}3=0$ となるので，負荷がそろっていれば，中性線を取り除いても何も変わらない．\n\n\\textbf{(2)}　$\\sin^2x=\\dfrac{1-\\cos2x}2$ を使うと\n\\[ p=\\frac{V_0^2}{2R}\\left[3-\\cos2\\omega t-\\cos\\left(2\\omega t-\\frac{4\\pi}3\\right)-\\cos\\left(2\\omega t-\\frac{8\\pi}3\\right)\\right] \\]\n$\\cos\\left(2\\omega t-\\dfrac{8\\pi}3\\right)=\\cos\\left(2\\omega t-\\dfrac{2\\pi}3\\right)$ なので，3つの余弦は位相が $\\dfrac{2\\pi}3$ ずつずれていて，(1) と同じように和は $0$．\n\\[ \\boldsymbol{p=\\frac{3V_0^2}{2R}} \\]\n1つの交流では電力が $0$ と最大値の間で脈打つが，3つを合わせると\\textbf{一定}になる．\n\n\\textbf{(3)}　和を積に直すと\n\\[ v_1-v_2=2V_0\\cos\\left(\\omega t-\\frac\\pi3\\right)\\sin\\frac\\pi3=\\sqrt3\\,V_0\\cos\\left(\\omega t-\\frac\\pi3\\right) \\]\n振幅が $\\sqrt3$ 倍なので，実効値も $\\boldsymbol{\\sqrt3}$ 倍．（実効値 $100\\ \\mathrm V$ の電源なら，線の間は約 $173\\ \\mathrm V$．）\n\n\\textbf{(4)}　負荷にかかる電圧の実効値を $V$，単相2線式の送電線1本の抵抗を $r$ とする．\n\n単相2線式：電流は $\\dfrac PV$，2本に流れるので，熱は $2r\\left(\\dfrac PV\\right)^2$．\n\n三相3線式：負荷1つの電力は $\\dfrac P3$ なので，電流は $\\dfrac P{3V}$．金属の量が同じなので，3本に分けると1本の断面積は $\\dfrac23$ 倍，抵抗は $\\dfrac32r$．熱は\n\\[ 3\\times\\frac32r\\left(\\frac P{3V}\\right)^2=\\frac r2\\left(\\frac PV\\right)^2 \\]\nよって $\\boldsymbol{\\dfrac14}$ 倍．単相では電流が必ず帰りの電線も通るが，三相では3つの電流が互いの帰り道になり，帰り専用の電線がいらない．\n\n\\textbf{(5)}　負荷 1 がないと，中性線の電流は $\\dfrac{v_2+v_3}R=-\\dfrac{v_1}R$．最大値は $\\boldsymbol{\\dfrac{V_0}R}$．中性線があるので，負荷 2，3 の電圧は変わらない．\n\n中性線も切れると，負荷 2 と負荷 3 が直列になり，送電線 2，3 の間の電圧 $v_2-v_3$（振幅 $\\sqrt3\\,V_0$）を半分ずつ受けもつ．よって $\\boldsymbol{\\dfrac{\\sqrt3}2}$ 倍．\n\n\\textbf{(6)}　N に流れこむ電流の和が $0$ なので\n\\[ \\frac{v_1-v_{\\rm N}}{R/2}+\\frac{v_2-v_{\\rm N}}R+\\frac{v_3-v_{\\rm N}}R=0,\\qquad v_{\\rm N}=\\frac{2v_1+v_2+v_3}4 \\]\n$v_2+v_3=-v_1$ を代入して $\\boldsymbol{v_{\\rm N}=\\dfrac{v_1}4=\\dfrac{V_0}4\\sin\\omega t}$．\n\n負荷 1 の電圧は $v_1-\\dfrac{v_1}4=\\dfrac34v_1$ なので $\\boldsymbol{\\dfrac34}$ 倍．\n\n負荷 2 の電圧は\n\\[ v_2-\\frac{v_1}4=V_0\\left(-\\frac12\\sin\\omega t-\\frac{\\sqrt3}2\\cos\\omega t\\right)-\\frac{V_0}4\\sin\\omega t=-V_0\\left(\\frac34\\sin\\omega t+\\frac{\\sqrt3}2\\cos\\omega t\\right) \\]\n振幅は $V_0\\sqrt{\\dfrac9{16}+\\dfrac34}=\\dfrac{\\sqrt{21}}4V_0$ なので $\\boldsymbol{\\dfrac{\\sqrt{21}}4}$（約 $1.15$）倍．負荷 3 も同じである．\n\n電気を多く使う（抵抗値の小さい）負荷 1 の電圧は下がり，使い方の少ない負荷 2，3 の電圧は，何もしていないのに上がる．負荷の差がもっと大きければ，$\\sqrt3$ 倍近くまで上がる．中性線だけがヒューズで切れると，このような\\textbf{高い電圧が器具にかかって壊すおそれがある}．だから中性線にはヒューズを入れず，電気を切るときは，送電線側を切るか，すべての線を同時に切る．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "中性線は，ふだん電流が流れていなくても，N の電位を $0$ に保つ役目をしている．電流が $0$ であることと，いらないことは違う．"
+ },
+ "concepts": [
+  "ac-circuit",
+  "electric-power",
+  "current-conservation"
+ ],
+ "laws": [
+  "rms-value",
+  "joule-heat",
+  "kirchhoff-1st",
+  "ohm-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "三相交流",
+  "位相",
+  "中性線",
+  "送電",
+  "電位"
+ ],
+ "provenance": {
+  "created": "2026-12-27"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": true,
+   "figures": "auto",
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

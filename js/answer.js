@@ -183,6 +183,23 @@ function sameValue(u, e) {
     const a = e.fn({}), b = u.fn({});
     return { ok: Number.isFinite(a) && Number.isFinite(b) && close(a, b) };
   }
+  const r = compareSamples(u, e, vars, new Set());
+  if (r.ok || r.error) return r;
+  // 角度は 90° を超えると cos・tan の符号が変わり、鋭角なら等しい式（√(μ²cos²α−sin²α) と cosα√(μ²−tan²α)）が食い違う。
+  //   三角関数の中に単独で入る角度の文字があるときは、鋭角の範囲でもう一度だけ比べる
+  const angles = trigAngles(u.ast, trigAngles(e.ast));
+  return angles.size ? compareSamples(u, e, vars, angles) : r;
+}
+
+// 三角関数の中に単独で入っている角度の文字（sinθ の θ。ωt の ω や、波長・密度などの文字は含めない）
+function trigAngles(ast, set = new Set()) {
+  if (!ast || typeof ast !== 'object') return set;
+  if (ast.t === 'call' && /^(sin|cos|tan)$/.test(ast.f) && ast.a.t === 'var' && /^[αβγδθφϕψ]/.test(ast.a.n)) set.add(ast.a.n);
+  for (const x of [ast.a, ast.b, ...(ast.items || [])]) trigAngles(x, set);
+  return set;
+}
+
+function compareSamples(u, e, vars, angles) {
   // 物理量はふつう正なので、まず正の値で比べる（(m/M)√(2Mgh/(M+m)) と m√(2gh/(M(M+m))) は正の範囲で等しい）
   for (const mode of ['pos', 'real', 'int']) {
     const r = rng(7 + mode.length);
@@ -191,7 +208,8 @@ function sameValue(u, e) {
     for (let k = 0; k < 60 && valid < 10; k++) {
       const s = {};
       for (const v of vars) {
-        s[v] = mode === 'int' || INT_VARS.has(v) ? 1 + Math.floor(r() * 12)
+        s[v] = angles.has(v) ? 0.05 + r() * 1.45
+          : mode === 'int' || INT_VARS.has(v) ? 1 + Math.floor(r() * 12)
           : mode === 'pos' ? 0.1 + r() * 4 : -3 + r() * 6;
       }
       const a = e.fn(s), b = u.fn(s);
