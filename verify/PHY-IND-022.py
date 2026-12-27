@@ -27,3 +27,22 @@ def f(t,y):
 uu=float(U.subs(vals)); tauv=float(tau.subs(vals))
 s=solve_ivp(f,[0,40*tauv],[uu,0,0,0],rtol=1e-11,atol=1e-12)
 print('num ds',s.y[2,-1]-s.y[3,-1],' theory',float((U*tau).subs(vals)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_W=sp.simplify(V1-V2); _tau=sp.simplify(-_W/_W.diff(t))      # dw/dt=−w/τ（運動方程式の解から）
+assert sp.simplify(_tau.diff(t))==0
+_vals=[{m:.13,g:9.8,R:.52,B:.83,L:.47,th:.41,t:.9}, {m:.29,g:9.8,R:1.7,B:1.9,L:.71,th:.83,t:.37}]
+for _s in _vals: _s.update({'tau':float(_tau.subs(_s)), u:float(U.subs(_s))})      # 答えは u、τ を使った式
+check(__file__, [('1','u',U), ('2','a_1',sp.simplify(V1.diff(t).subs(t,0))), ('2','a_2',V2.diff(t).subs(t,0)), ('3','τ',_tau),
+                 ('4','v_1',V1), ('4','v_2',V2), ('5',1,ds), ('6',1,Q)], vals=_vals)
+# 記述の欄 (3)
+_desc=[('v_1+2v_2 の増える割合',3*g*sp.sin(th),(V1+2*V2).diff(t))]
+for _nm,_ans,_got in _desc:
+    for _s in _vals: assert _ok(sp.N(sp.sympify(_ans).subs(_s)),sp.N(sp.sympify(_got).subs(_s))), _nm
+# 数値積分と比べる（ジュール熱は力学的エネルギーの減少）
+_y=s.y[:,-1]; _t=s.t[-1]; _n=dict(vals)
+assert _ok(_y[2]-_y[3],ds.subs(_n)) and _ok(_y[0],V1.subs(_n).subs(t,_t)) and _ok(_y[1],V2.subs(_n).subs(t,_t))
+_dE=mm*(uu**2-_y[0]**2)/2-mm*_y[1]**2+mm*gg*np.sin(tt)*(_y[2]+2*_y[3]); assert _ok(_dE,Q.subs(_n),1e-5)

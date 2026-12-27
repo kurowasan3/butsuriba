@@ -31,3 +31,19 @@ J=( (1.5-s1[VX])**2/3 + s1[VX]**2/6 + (1.5-s1[VM])**2/6 + s1[VM]**2/3 + Ir1**2*3
 print('P_F',P_F,'Joule',J,'battery power out',1.5*Ib1,' check P_F + Pbat = J:',P_F+1.5*Ib1, J)
 # speed for zero battery current
 vz=sp.solve(sp.Eq(solve_nodes(1.5,3,6,eps)[2],0),eps); print('eps for Ibat=0',vz,[x/0.1 for x in vz])
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_Rx,_E=rx[0],es[0]                                          # (2) は2つの終端速度のデータから解いた値
+_,_I3,_Ib3=solve_nodes(_E,3,_Rx,sp.Rational(1,10)*19)        # (3) v=19 m/s の節点方程式
+_s3=solve_nodes(_E,3,_Rx,sp.Rational(19,10))[0]
+_J3=(_E-_s3[VX])**2/3+_s3[VX]**2/6+(_E-_s3[VM])**2/_Rx+_s3[VM]**2/3+3*_I3**2
+_ez=sp.solve(sp.Eq(solve_nodes(_E,3,_Rx,eps)[2],0),eps)[0]   # (4) 電池の電流が 0 になる棒の起電力
+_Fz=-solve_nodes(_E,3,_Rx,_ez)[1]*sp.Rational(1,10)          # そのとき棒が受ける左向きの電磁力 = 加える力
+assert solve_nodes(_E,3,_Rx,_ez*1.01)[2]<0<solve_nodes(_E,3,_Rx,_ez*.99)[2]      # それより速いと充電
+assert _ok(_E*_Ib3+0.02*19,_J3)                              # 電池の電力 + 外力の仕事率 = ジュール熱
+check(__file__, [('1','E_0',Eth), ('1','r_0',Rtot-R), ('2','R_x',_Rx), ('2','E',_E), ('3','電池の供給電力',_E*_Ib3), ('3','ジュール熱',_J3),
+                 ('4','力の大きさの境界の値',_Fz), ('4','速さの境界の値',_ez*10)],
+      vals=[{E:1.7,R:2.3,Rx:5.9}, {E:3.1,R:4.7,Rx:3.3}])

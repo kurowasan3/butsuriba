@@ -27,3 +27,19 @@ Hr=np.trapezoid((Bn*ln*vv)**2/rn,ts); HR=np.trapezoid((Bn*ln*vv)**2/Rn,ts)
 U=0.5*kn*xi**2
 print('H_r num',Hr,' pred',U*Rn/(Rn+rn)); print('H_R num',HR,' pred',U*rn/(Rn+rn))
 print('U =',sp.simplify(sp.Rational(1,2)*k*xinf**2), ' = 1/2 L (E/R)^2 ?',sp.simplify(sp.Rational(1,2)*k*xinf**2-L*(E/R)**2/2))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_vals=[{B:1.3,l:.7,k:2.1,R:1.6,r:.9,E:2.7,t:.41}, {B:.8,l:1.9,k:.6,R:.75,r:2.2,E:1.1,t:1.3}]
+_Lq=sp.simplify((E-R*it)/sp.diff(it,t))                      # E = R i + L di/dt となる L
+_xi=sp.limit(xs2,t,sp.oo); _tau=sp.simplify(-(_xi-xs2)/sp.diff(_xi-xs2,t))
+check(__file__, [('1','u_0',sp.diff(xs,t).subs(t,0)), ('1','i',it), ('1','L',_Lq), ('2','i_0',i0), ('2','i_r0',ir0), ('2','x_∞',_xi)], vals=_vals)
+_v=sp.symbols('_v'); _y=sp.symbols('_y',positive=True)       # (3) 電池なし：棒の速度は力のつり合いで決まる
+_vy=sp.solve(sp.Eq(-(B*l)**2*_v*(1/R+1/r),k*_y),_v)[0]
+_Hr,_HR=[sp.simplify(sp.integrate((B*l*_vy)**2/_c/(-_vy),(_y,0,_xi))) for _c in (r,R)]     # 発熱率を x で積分（dt = dx/速度）
+_tex=[('2 tau',_tau,B**2*l**2*(R+r)/(k*R*r)), ('3 Hr',_Hr,B**2*l**2*E**2/(2*k*R*(R+r))), ('3 HR',_HR,B**2*l**2*E**2*r/(2*k*R**2*(R+r)))]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+assert _ok(Hr,_Hr.subs(vals),1e-4) and _ok(HR,_HR.subs(vals),1e-4)      # 数値積分（台形則の刻みの分だけずれる）

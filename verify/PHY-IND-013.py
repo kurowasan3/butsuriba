@@ -26,3 +26,17 @@ print('static net force (uniform B):',sp.simplify(sum(-c*d*(B0) for c in stat)))
 # (5) rung 2 replaced by capacitor C: currents only via rungs 1,3
 U2=(eps[0]/R+eps[2]/R)/(2/R); Vc=sp.simplify(eps[1]-U2); print('cap voltage (emf2 - U) =',Vc,' Q=',sp.simplify(C*Vc))
 I13=sp.simplify((eps[2]-eps[0])/(2*R)); print('I13=',I13,' f=',sp.simplify(b*d*3*a*I13))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_vals=[{b:1.7,d:.43,v:2.6,a:.31,R:1.9,x:.77,C:.052,B0:.9}, {b:.38,d:1.6,v:.71,a:.94,R:.53,x:2.3,C:1.4,B0:2.2}]
+_b=[sp.solve(sp.Eq(c,i),beta)[0] for c,i in zip(stat,I)]; assert all(sp.simplify(q-_b[0])==0 for q in _b)
+_f=sum(i*d*b*p for i,p in zip(I,pos))                       # 各棒が受ける力（N→S の電流が x の負の向きに受ける）とのつり合い
+_I5=[(eps[0]-U2)/R,(eps[2]-U2)/R]                          # 棒2に電流が流れない
+_f5=sum(i*d*b*p for i,p in zip(_I5,(pos[0],pos[2])))
+check(__file__, [('1','棒1の電流の大きさ',sp.Abs(I[0])), ('1','棒2の電流の大きさ',sp.Abs(I[1])), ('1','棒3の電流の大きさ',sp.Abs(I[2])), ('2','f',_f), ('3','β',_b[0]),
+                 ('4','力の大きさ',sp.simplify(sum(c*d*B0 for c in stat))), ('5','電気量',sp.Abs(C*Vc)), ('5',"f'",_f5)], vals=_vals)
+assert not any(i.has(x) for i in I)                        # (1) s によらない
+for _n in _vals: assert I[0].subs(_n)<0 and I[1].subs(_n)<0 and I[2].subs(_n)>0 and Vc.subs(_n)<0      # 向き（N→S が正）、S 側の極板が正
+assert sp.simplify(P-_f*v)==0 and sp.simplify(sum(i**2*R for i in _I5)-_f5*v)==0      # 仕事率 = ジュール熱

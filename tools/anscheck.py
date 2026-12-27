@@ -16,7 +16,7 @@
 import json, math, pathlib, re, subprocess
 
 GREEK = dict(alpha='α', beta='β', gamma='γ', delta='δ', epsilon='ε', eta='η', theta='θ', kappa='κ', lamda='λ', lam='λ', mu='μ', nu='ν',
-             rho='ρ', sigma='σ', tau='τ', phi='φ', psi='ψ', omega='ω', Delta='Δ', Phi='Φ', Omega='Ω')
+             rho='ρ', sigma='σ', tau='τ', phi='φ', psi='ψ', omega='ω', Delta='Δ', Phi='Φ', Omega='Ω', **{'lambda': 'λ'})
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 

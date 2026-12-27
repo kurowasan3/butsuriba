@@ -29,3 +29,18 @@ Iv=(emf_upper+emf_lower)/(R1v+R2v)
 phiA_minus_phiC=Iv*R1v-emf_upper   # electrostatic potential difference
 # voltmeter on diameter: no induced E along diameter, so reads electrostatic difference
 print('E-field method diameter reading',phiA_minus_phiC,' formula',float((eps*(R1-R2)/(2*(R1+R2))).subs({k:kv,b:bv,R1:R1v,R2:R2v})))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*(abs(float(b)) or 1)
+_J1,_J2=[sp.limit(j,r,sp.oo) for j in mesh(r)]            # 直径の抵抗線が無いとき
+assert sp.simplify(_J1-_J2)==0 and _J1.subs({k:1,b:1,R1:3,R2:1})>0      # 1つの電流で、時計回りが正
+_vals=[{k:1.7,b:.43,R1:3.1,R2:1.2,r:.77}, {k:.36,b:1.9,R1:.94,R2:.58,r:4.3}]
+check(__file__, [('1','I',_J1), ('3','電流の大きさ',iAC)], vals=_vals)
+# (2) 答えの文中の式：外を通る配置は、電圧計と半円がつくる回路を貫く磁束が 0
+for _n in _vals:
+    _k,_b,_R1,_R2,_r=[_n[q] for q in (k,b,R1,R2,r)]
+    assert _ok((_J1*R1).subs(_n),np.pi*_b**2*_k*_R1/(_R1+_R2)) and _ok(Vb.subs(_n),np.pi*_b**2*_k*(_R1-_R2)/(2*(_R1+_R2))) and _ok((-_J2*R2).subs(_n),-np.pi*_b**2*_k*_R2/(_R1+_R2))
+    assert iAC.subs(_n)>0 and _ok(sp.limit(iAC*r,r,sp.oo).subs(_n),Vb.subs(_n))      # (3) A→C の向き、r→∞ で (イ) に一致
+assert _ok(phiA_minus_phiC,Vb.subs({k:kv,b:bv,R1:R1v,R2:R2v}))       # 誘導電場の線積分による別計算

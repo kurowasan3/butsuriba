@@ -16,3 +16,12 @@ print('W(0.8-0.9)=',Wdn,'  W total=',Wtot,' Joule total=',sum(quad(lambda t:r*I(
 # symbolic L/M=N1/N2 from solenoid formulas
 mu,n1,n2,SS,ll=sp.symbols('mu0 N1 N2 S l',positive=True)
 print('L/M =',sp.simplify((mu*n1**2*SS/ll)/(mu*n1*n2*SS/ll)))
+
+# 登録した答えとの照合（記述だけの問題なので、答えの文中の式・数値と assert で比べる）
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*(abs(float(b)) or 1)
+assert _ok(r,.30) and _ok(M,4.0e-3) and _ok(L,.10) and _ok(S,9.9e-3,.01)          # S だけ有効数字2桁に丸めてある
+for _t in (.05,.23,.39): assert _ok(V(_t),.50+1.5*_t) and _ok(V(_t),.50+.30*I(_t))
+for _t in (.41,.6,.79): assert _ok(V(_t),.60)
+for _t in (.81,.86,.89): assert _ok(V(_t),-2.0+.30*I(_t))
+assert _ok(V(1e-9),.50) and _ok(V(.4-1e-9),1.1) and _ok(V(.8+1e-9),-1.4) and _ok(V(.9-1e-9),-2.0)
+assert _ok(Wdn,-.16) and _ok(Wtot,.68)
