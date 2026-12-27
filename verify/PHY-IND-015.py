@@ -34,3 +34,18 @@ print('half-ring radial resultant / 2 == T :', sp.simplify((half/2).subs(v, vt[0
 vals = {m: 2.0e-3, g: 9.8, R: 1.0e-3, a: 0.02, C: 5.0, B0: 0.4}
 print('v_t numeric =', sp.N(vt[0].subs(vals)), 'm/s ; z where T=0 :', sp.N((-B0/C).subs(vals)))
 print('T at z=0.10 m:', sp.N(T.subs(vals).subs(z, 0.10)), ' at z=-0.20:', sp.N(T.subs(vals).subs(z, -0.20)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_I=sp.Symbol('I')
+_dF=_I*a*phat.cross(Bvec); _F=[sp.simplify(sp.integrate(q,(ph,0,2*sp.pi))) for q in _dF]       # 電流 I（上から見て反時計回り）の輪が受ける力
+_vals=[{r:.13,z:.21,B0:.47,C:3.1,a:.029,m:.0023,g:9.8,R:.0014,v:.63,_I:5.2}, {r:.52,z:-.66,B0:1.3,C:.88,a:.17,m:.31,g:9.8,R:.27,v:1.9,_I:.74}]
+check(__file__, [('1','B_r',Br_sol), ('2','I',I), ('3','合力の大きさ',_F[2]), ('3','v_f',vt[0]), ('4','T',T)], vals=_vals)
+assert _F[0]==0 and _F[1]==0
+for _n in _vals:
+    assert I.subs(_n)>0 and _F[2].subs(_n)>0               # 反時計回り、鉛直上向き
+    # (5) T<0 となるのは z<-B0/C
+    _z0=float(sp.solve(T,z)[0].subs(_n)); _b=-_n[B0]/_n[C]; assert abs(_z0-_b)<=1e-9*abs(_b)
+    _Tz=lambda zz: float(T.subs(z,zz).subs(_n)); assert _Tz(_b-.01)<0<_Tz(_b+.01)
+assert not emf.has(z) and not vt[0].has(B0)                # 向きは変わらない、v_f は B0 によらない

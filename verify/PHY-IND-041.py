@@ -28,3 +28,24 @@ kv=muv*np.pi*av/(4*Lv); xv=wv*Lv/Rv
 print('num bx/Bh',bx/Bhv,' formula',-kv*xv**2/(1+xv**2),' by/Bh',by/Bhv,' formula',kv*xv/(1+xv**2))
 # P176-original-like numbers for sanity of (1): tan2deg
 print('R for 2deg (orig-like)', muv*np.pi*0.1*(2*np.pi*10)/(4*np.tan(np.radians(2))))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_vals=[{a:.83,R:1.4,L:2.2,w:1.7,Bh:.62,mu:1.9,t:.47,k:.37,x:1.6}, {a:1.6,R:.55,L:.9,w:2.3,Bh:1.3,mu:.8,t:.21,k:.71,x:.45}]
+_av=lambda f: sp.simplify(sp.integrate(sp.expand(f),(t,0,T))/T)
+_Ph=S*(Bh*sp.cos(w*t)+0*sp.sin(w*t))                       # n=(cos ωt, sin ωt)（北, 西）、地磁気=(Bh, 0)
+_I1=-sp.diff(_Ph,t)/R                                       # L=0：R I = -dΦ/dt
+_N1=_av(mu*_I1/(2*a)*sp.cos(w*t)); _W1=_av(mu*_I1/(2*a)*sp.sin(w*t))
+check(__file__, [('1','Φ',_Ph), ('1','I',_I1), ('1','北向き成分',_N1), ('1','西向き成分',_W1), ('1','tanθ',_W1/(Bh+_N1)),
+                 ('2','北向き成分',Bx_k*Bh), ('2','西向き成分',By_k*Bh)], vals=_vals)
+_y=sp.symbols('_y',positive=True); _k01={k:1/(1+_y)}          # 0<k<1 を _y>0 で表して、最大になる x を求める
+_xm=[_s for _s in sp.solve(sp.numer(sp.together(sp.diff(tan.subs(_k01),x))),x)]; assert len(_xm)==1
+_xm=_xm[0].subs(_y,1/k-1)
+_tex=[('tan',tan,k*x/(1+(1-k)*x**2)), ('3 omega',_xm*R/L,R/(L*sp.sqrt(1-k))), ('3 tan',tan.subs(x,_xm),k/(2*sp.sqrt(1-k))),
+      ('4 mag',1+sp.limit(Bx_k,x,sp.oo),1-k), ('4 west',sp.limit(By_k,x,sp.oo),0)]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+for _s in _vals: assert all(float(tan.subs(x,_c*_xm).subs(_s))<float(tan.subs(x,_xm).subs(_s)) for _c in (.9,1.1))
+_n={k:kv,x:xv}; assert _ok(bx/Bhv,Bx_k.subs(_n),2e-5) and _ok(by/Bhv,By_k.subs(_n),2e-5)      # 微分方程式の数値積分

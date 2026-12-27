@@ -39,3 +39,33 @@ for Om in (0.6,0.99,1.01):
 phi,ps,Bs,ls,Ls,Ms,p0=sp.symbols('phi psi B l L M phi0',positive=True)
 tau=Bs**2*ls**4*(sp.cos(phi)-sp.cos(p0))*sp.sin(phi)/Ls
 k=-sp.diff(tau,phi).subs(phi,p0); print('stiffness at phi0:',sp.simplify(k),' -> omega^2=',sp.simplify(k/(Ms*ls**2)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_i,_Om=sp.symbols('i Omega',positive=True)
+_nv=sp.Matrix([sp.cos(phi),sp.sin(phi),0]); _ez=sp.Matrix([0,0,1]); _By=sp.Matrix([0,Bs,0])
+_Ph=ls**2*_By.dot(_nv.cross(_ez))                                           # a→d→c→b の向きに右ねじの面積ベクトル
+_ic=sp.solve(sp.Eq(Ls*_i+_Ph,_Ph.subs(phi,p0)),_i)[0]                       # 抵抗 0 なので全磁束が変わらない（はじめ i=0）
+_Nm=sp.simplify((ls*_nv).cross(_i*ls*_ez.cross(_By)).dot(_ez))              # 辺 dc の力 i l z×B のモーメント（上下の辺の力は z 方向、辺 ab は軸の上）
+_T=2*sp.pi/sp.sqrt(sp.simplify(-sp.diff(_Nm.subs(_i,_ic),phi).subs(phi,p0)/(Ms*ls**2)))
+_vals=[{Bs:.83,ls:.47,Ls:.61,Ms:.37,phi:.72,p0:1.13,_i:.9,_Om:.31}, {Bs:1.7,ls:.29,Ls:.23,Ms:1.9,phi:.41,p0:.58,_i:2.3,_Om:.44}]
+check(__file__, [('1','i',_ic), ('2','力のモーメント',_Nm), ('3','T',_T.subs(p0,sp.pi/2)), ('4','T(φ_0)',_T)], vals=_vals)
+# 運動エネルギー+Li^2/2 の保存：角 φ についての微分が 0
+assert sp.simplify(_Nm.subs(_i,_ic)+sp.diff(Ls*_ic**2/2,phi))==0
+# 記述の欄 (5)：φ0=π/2、ψ=φ−π/2
+_U=sp.simplify((Ls*_ic**2/2).subs(p0,sp.pi/2).subs(phi,sp.pi/2+ps)); _K=Ms*ls**2*_Om**2/2
+_Oc=sp.solve(sp.Eq(_K,_U.subs(ps,sp.pi/2)),_Om)[0]                          # 山（ψ=π/2）をちょうど越える角速度
+_x=sp.Symbol('_x',positive=True); _sm=sp.solve(sp.Eq(_K,sp.expand_trig(_U).subs(sp.sin(ps),_x)),_x)[0]
+_im=sp.solve(sp.Eq(_K,Ls*_i**2/2),_i)[0]
+_desc=[('Ω の境界',Bs*ls/sp.sqrt(Ls*Ms),_Oc), ('sin ψ_max',_Om*sp.sqrt(Ls*Ms)/(Bs*ls),_sm), ('電流の最大値',_Om*sp.sqrt(Ms/Ls)*ls,_im)]
+for _nm,_ans,_got in _desc:
+    for _s in _vals: assert _ok(sp.N(sp.sympify(_ans).subs(_s)),sp.N(sp.sympify(_got).subs(_s))), _nm
+# 数値積分（ローレンツ力と回路の式、すべて 1）と比べる
+_n={Bs:B,ls:l,Ls:L,Ms:M}
+assert np.max(np.abs(i-pred))<1e-9 and E.max()-E.min()<1e-9
+for _p in (np.pi/2,np.pi/3,np.pi/6): assert _ok(period(_p),sp.N(_T.subs(_n).subs(p0,_p)),1e-4)
+for _o in (.6,.99):
+    s=sim(np.pi/2,_o); assert _ok((s.y[0]-np.pi/2).max(),np.arcsin(float(_sm.subs(_n).subs(_Om,_o))),1e-5) and _ok(np.abs(s.y[2]).max(),_im.subs(_n).subs(_Om,_o),1e-5)
+s=sim(np.pi/2,1.01); assert _ok(_Oc.subs(_n),1) and s.y[1].min()>0              # 境界より速いと同じ向きに回り続ける

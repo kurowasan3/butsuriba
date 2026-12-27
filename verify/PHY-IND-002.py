@@ -52,3 +52,25 @@ def steady(scd,sbe,saf):
     return sp.simplify(Isol), sp.simplify(qC)
 for st in [(1,0,0),(1,1,0),(0,1,1),(0,0,1)]:
     print('symbolic',st,' I, q_b/C =',steady(*st))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*(abs(float(b)) or 1)
+_v,_B,_l,_C=sp.symbols('v B l C',positive=True)
+_st=[(1,0,0),(1,1,0),(0,1,1),(0,0,1),(0,0,0)]             # 磁場の中にある縦の辺 (cd, be, af)
+_f=lambda z: z.subs(e,_v*_B*_l)
+_I=[_f(steady(*s)[0]) for s in _st]; _q=[_C*_f(steady(*s)[1]) for s in _st]
+_P=[_v*_B*_l*(s[0]-s[2])*i for s,i in zip(_st,_I)]         # 一定電流のときに外力がする仕事率（cd は c→d、af は a→f に押す）
+# 電荷が Δq 変わる間：be を Δq が通り、左右の回路（どちらも 3R）を半分ずつ戻る
+_dq=[p-o for p,o in zip(_q,[0]+_q[:-1])]
+_Wt=[_v*_B*_l*(s[1]-sp.Rational(s[0]+s[2],2))*D for s,D in zip(_st,_dq)]
+_W=sum(_P)*_l/_v+sum(_Wt)
+check(__file__, [('1','辺cdの電流の大きさ',_I[0]), ('1','q_b',_q[0]), ('2','q_b',_q[1]), ('2','外力の大きさ',_P[1]/_v), ('3','q_b',_q[2]), ('4','W',_W)],
+      vals=[{_v:1.7,_B:.63,_l:.42,Rs:2.9,_C:.37}, {_v:.58,_B:2.1,_l:1.35,Rs:.71,_C:1.9}])
+assert _I[0].is_positive and _I[2].is_negative             # (1) c→d、(3) b→a（正は a→b→c→d の向き）
+# 数値積分（R=C=vBl=1、l/v=T）と比べる
+_n={Rs:R,_C:C,_v:1,_l:T,_B:eps/T}
+for _k in range(4):
+    _y=sol.sol((_k+.9)*T); assert _ok(_y[0],_q[_k].subs(_n)) and _ok(solve_currents(_y[0],(_k+.9)*T)[1]['cd'],_I[_k].subs(_n))
+assert _ok(W,_W.subs(_n)) and _ok(H,_W.subs(_n))

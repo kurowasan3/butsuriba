@@ -29,3 +29,19 @@ def rhs(t,y):
     return [-Kv*I/Jv,I,Rv*I**2]
 s2=solve_ivp(rhs,[0,5],[s1.y[0,-1],0,0],rtol=1e-11,atol=1e-13)
 print('num w_f',s2.y[0,-1],' formula',float(wfs.subs(vals)),' q',s2.y[1,-1],float(qf.subs(vals)),' heat2',s2.y[2,-1],float(H2.subs(vals)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*(abs(float(b)) or 1)
+_wt=sol.rhs; _w1=sp.limit(_wt,t,sp.oo); _tau=sp.simplify(-_wt.diff(t)/_wt.diff(t,2))
+_vals=[{B:.63,a:.27,J:.0031,R:.12,E:1.7,C:.45,w:8.3,t:.9}, {B:1.4,a:.58,J:.047,R:2.3,E:.66,C:3.2,w:2.1,t:1.7}]
+check(__file__, [('1','電位差',sp.integrate(w*B*rr,(rr,0,a))), ('2','ω_1',_w1), ('2','τ',_tau), ('3','何倍か',sp.simplify(Heat/Ws))], vals=_vals)
+# (2) の時間変化と (4) は、答えの文中の式と比べる
+for _n in _vals:
+    _B,_a,_J,_R,_E,_C,_t=[_n[q] for q in (B,a,J,R,E,C,t)]; _D=4*_J+_B**2*_a**4*_C
+    assert _ok(_wt.subs(_n),2*_E/(_B*_a**2)*(1-np.exp(-_t*_B**2*_a**4/(4*_J*_R))))
+    assert _ok(wfs.subs(_n),8*_J*_E/(_B*_a**2*_D)) and _ok(qf.subs(_n),4*_J*_C*_E/_D) and _ok(H2.subs(_n),2*_J*_C*_E**2/_D)
+# 数値積分
+assert _ok(s1.y[0,-1],_w1.subs(vals)) and _ok(s1.y[1,-1],Heat.subs(vals))
+assert _ok(s2.y[0,-1],wfs.subs(vals)) and _ok(s2.y[1,-1],qf.subs(vals)) and _ok(s2.y[2,-1],H2.subs(vals),1e-5)

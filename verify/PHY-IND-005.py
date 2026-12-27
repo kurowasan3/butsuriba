@@ -37,3 +37,22 @@ W=sum(n*f0*l*w*T/4 for n in [1,4,1,0]); print('work per rev',W)
 for k in range(4):
     mid=(k+0.5)*T/4; Ii=np.interp(mid,ts,I)
     print('phase',k+1,'f(power)/f0=',Ii**2*R/(l*w)/f0)
+
+# 登録した答えとの照合（記述だけの問題なので、答えの文中の式・数値と assert で比べる）
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*(abs(float(b)) or 1)
+_q=T/4; _at=lambda k: (k+.5)*_q; _D=lambda F,t: (F(t+1e-4*T)-F(t-1e-4*T))/(2e-4*T)
+_Pa=np.pi*B*l**2/4; _I0=B*l**2*w/(2*R); _f0=B**2*l**3*w/(4*R)
+# (1) 直線的に変わる：区間の端と途中
+for _k,(_s,_e) in enumerate([(0,-_Pa),(-_Pa,_Pa),(_Pa,0),(0,0)]):
+    for _u in (0,.3,.8,1): assert _ok(Phi((_k+_u)*_q),_s+(_e-_s)*_u)
+# (2)
+_I=[-_D(Phi,_at(k))/R for k in range(4)]
+assert all(_ok(i,j) for i,j in zip(_I,[_I0,-2*_I0,_I0,0]))
+# (3) 第4象限も ⊗ 向きの場合は、x>0 にある部分の面積がそのまま磁束になる
+def _Phi2(t): return B*l**2/2*sum(overlap(-np.pi+w*t+s,-np.pi/2+w*t+s,-np.pi/2,np.pi/2) for s in (-2*np.pi,0,2*np.pi))
+_W=sum(i*i*R*_q for i in _I); _W2=sum((_D(_Phi2,_at(k))/R)**2*R*_q for k in range(4))
+assert _ok(_W,3*np.pi*B**2*l**4*w/(4*R)) and _ok(_W/_W2,3)
+assert _ok(Qnum,_W,2e-4)                                   # 折れ目で差分が鈍る分だけ、数値積分は粗い
+# (4) 力のモーメントのつり合いと、仕事率のつり合い
+for _k,_c in enumerate([1,4,1,0]):
+    assert _ok(nedges(_at(_k))*abs(_I[_k])*B*l*(l/2)/l,_c*_f0) and _ok(_I[_k]**2*R/(l*w),_c*_f0)

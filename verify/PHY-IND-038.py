@@ -46,3 +46,23 @@ Wan=31/160*vals['r']*Kn**2*vals['u']**3/vals['d']**5
 print('numeric W=',Wnum,' analytic=',Wan)
 g4n=lambda x: vals['d']/(1-vals['u']*x/vals['d'])
 print('numeric I_B for (4):',[IBnum(x,g4n,1e-5) for x in [0.01,0.03,0.05]], ' vs (3) scale',Kn*vals['u']**2/vals['d']**3)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_vals=[{t:.37,a:1.3,b:.8,d:.45,er:2.6,e0:1.2,mu0:.7,V:1.9,RA:2.3,RB:.6,r:1.4,u:.31,s0:.5,w:1.7},
+       {t:.21,a:.9,b:1.6,d:.72,er:4.1,e0:.6,mu0:1.5,V:.8,RA:1.7,RB:.35,r:.55,u:.83,s0:.3,w:2.9}]
+_amp=IB2.subs(t,sp.pi/(2*w))                                    # sin ωt = 1 のときの値
+_P=sp.integrate(r*IB2**2,(t,0,2*sp.pi/w))*w/(2*sp.pi)            # 1周期で平均する
+_g=1/sol.rhs; _t2=sp.solve(sp.Eq(_g,2*d),t)[0]                  # d^2C/dt^2 = 0 の解
+check(__file__, [('2','I_Bの振幅',_amp), ('2','消費電力の時間平均',_P), ('3','I_B',IB3), ('3','W',W),
+                 ('4','g',_g), ('4','2dになる時刻',_t2), ('4','そのときの速さ',sp.diff(_g,t).subs(t,_t2))], vals=_vals)
+_st=u*t+s0*t**3                                                  # (1) は例の動き s(t) で比べる
+_tex=[('I_A',IA1.subs(s,_st).doit(),e0*(er-1)*b*V/d*sp.diff(_st,t)),
+      ('I_B',IB1.subs(s,_st).doit(),-sp.pi*mu0*e0*(er-1)*b*V*RB**2/(2*RA*d*r)*sp.diff(_st,t,2))]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+_n={a:vals['a'],b:vals['b'],d:vals['d'],u:vals['u'],V:vals['V'],RA:vals['RA'],RB:vals['RB'],r:vals['r'],e0:vals['e0'],mu0:vals['mu0']}
+assert abs(Wnum/float(W.subs(_n))-1)<1e-4 and abs(IBnum(.02,gl)/float(IB3.subs(_n).subs(t,.02))-1)<1e-4
+_g4=sp.lambdify(t,_g.subs(_n)); assert all(abs(IBnum(_x,_g4,1e-5))<1e-6*abs(IBnum(_x,gl)) for _x in (.01,.03,.05))

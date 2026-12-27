@@ -34,3 +34,19 @@ for f in [float(fs.subs(num))]:
 # 和動の共振の数値確認
 wv=2*np.pi*500; print('   Z+ at 500Hz=',1j*wv*(2*Ln+2*Mn)+1/(1j*wv*Cn))
 wv=2*np.pi*1000; print('   Z- at 1000Hz=',1j*wv*(2*Ln-2*Mn)+1/(1j*wv*Cn))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_r2=lambda x: float(f'{float(x):.1e}')      # 有効数字2桁に丸める
+_vals=[{mu:1.3,S:.7,l:2.1,N1:3.2,N2:1.9,C:.6,fp:1.1,fm:2.3}, {mu:.4,S:1.9,l:.8,N1:2.3,N2:5.1,C:1.7,fp:.7,fm:.95}]
+_W=sp.symbols('_W',positive=True)          # (4) ω^2：2つのコイルの回路方程式の行列式 = 0
+_W4=sp.solve(sp.Eq((_W*L1v-1/C)*L1v-_W*Mv**2,0),_W)[0]; _f4=sp.sqrt(_W4)/(2*sp.pi)
+check(__file__, [('1','L_1',L1e), ('1','L_2',L2e), ('1','M',Me), ('3','L_1の数値',_r2(L1v.subs(num))), ('3','Mの数値',_r2(Mv.subs(num))),
+                 ('3','κの数値',_r2(kk.subs(num))), ('4','f_sの数値',_r2(_f4.subs(num)))], vals=_vals)
+_tex=[('L+',Lp,mu*(N1+N2)**2*S/l), ('L-',Lm,mu*(N1-N2)**2*S/l), ('M',Mv,(fm**2-fp**2)/(16*sp.pi**2*C*fp**2*fm**2)),
+      ('kappa',kk,(fm**2-fp**2)/(fm**2+fp**2)), ('fs',_f4,sp.sqrt(fp**2+fm**2))]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+assert abs(Z)<1e-9 and _ok(fs.subs(num),_f4.subs(num))
