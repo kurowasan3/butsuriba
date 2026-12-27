@@ -47,3 +47,21 @@ def stair(hn):
     return t1+t2+r.t_events[0][0]
 for hn in [0.25,0.5,0.75]:
     print(hn,stair(hn),float((sp.sqrt(2*H/g)+L/sp.sqrt(2*g*h)).subs(num).subs(h,hn)))
+
+# 登録した答えとの照合（比べられる欄が無いので、答えの式・数値と assert で比べる）
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_n={L:2.7,H:1.3,g:9.8}; _t=sp.symbols('_t',positive=True); _hv=.7
+# (1) 斜面の加速度 gH/√(L²+H²) で √(L²+H²) を進む時間
+_T0=sp.solve(sp.Eq(g*H/sp.sqrt(L**2+H**2)*_t**2/2,sp.sqrt(L**2+H**2)),_t)[0]
+assert _ok(_T0.subs(_n),(2*(2.7**2+1.3**2)/(9.8*1.3))**.5) and _ok(r.t_events[0][0],_T0.subs(num))
+# (2) T(h) は h について減少するので h=H で最小
+assert _ok(Th.subs(_n).subs(h,_hv),(2*1.3/9.8)**.5+2.7/(2*9.8*_hv)**.5) and sp.simplify(sp.diff(Th,h)).subs(_n).subs(h,_hv)<0
+assert sp.simplify(sp.diff(Th,h)*h**sp.Rational(3,2)*sp.sqrt(g)/L+sp.sqrt(2)/4)==0      # 微分はいつも負
+for hn in (.25,.5,.75): assert _ok(stair(hn),Th.subs(num).subs(h,hn))
+# (3) 境目は L=4H/3 で、L が大きい側で折れ線が速い
+_Tm=Th.subs(h,H); _s=sp.solve(sp.numer(sp.together(sp.expand(_Tm**2-_T0**2))),L); assert _s==[4*H/3]
+assert (_Tm-_T0).subs({H:1,g:9.8,L:1.4}).evalf()<0<(_Tm-_T0).subs({H:1,g:9.8,L:1.3}).evalf()
+# (4) 数値と下限
+_low=float((L/sp.sqrt(2*g*H)).subs(num))
+assert round(float(_T0.subs(num)),1)==1.0 and round(float(_Tm.subs(num)),2)==.90 and round(_low,2)==.45 and _low>.40
+assert min(best,res.fun,phi*np.sqrt(R/gn))>_low

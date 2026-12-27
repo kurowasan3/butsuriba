@@ -39,3 +39,24 @@ def rhs0(t,y): return [y[1], gv-kk*y[0]/mv]
 ev=lambda t,y:y[1]; ev.terminal=True; ev.direction=-1
 s=solve_ivp(rhs0,[0,5],[0,vv],events=ev,rtol=1e-11,atol=1e-12)
 print('no preload Xmax',s.y[0,-1],' formula',vv**2/((nv-1)*gv),' amax/g',(kk*s.y[0,-1]/mv-gv)/gv)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_vf,_V=sp.symbols('v_f _V',positive=True)
+# (4) もどるとき：ばねの仕事と重力の仕事から、押し板がストッパーに当たる瞬間の速さ
+_back=sp.solve(sp.Eq(m*_V**2/2,sp.simplify((F0*l+k*l**2/2-m*g*l).subs(sol))),_V)[0]
+_l=sp.Symbol('l',positive=True); _z={v:_vf,l:_l}
+_n=[{m:2.3,g:9.8,b:3.1,n:11.7}, {m:.74,g:9.8,b:1.3,n:6.2}]
+for q in _n: q[_vf]=q[m]*q[g]/q[b]; q[_l]=.8*q[_vf]**2/((q[n]-1)*q[g]); assert q[_l]>q[_vf]**2/(2*q[n]*q[g])
+check(__file__, [('1','v_f',vf), ('3',1,sol[F0].subs(_z)), ('4','速さ',_back.subs(_z))], vals=_n)
+# (2)(3) の記述の式
+assert len(kmax)==len(kmin)==1
+_e=lambda A,B: sp.simplify(A-B)==0
+assert _e(kmin[0],m*(v**2+2*g*l)/l**2) and _e(kmax[0],(n**2-1)*m*g**2/v**2) and _e(sol[k],m*(2*n*g*l-v**2)/l**2)
+assert _e(kmin[0].subs(l,v**2/((n-1)*g)),kmax[0])          # 存在条件の境目
+assert float((kmax[0]-kmin[0]).subs({m:1,g:1,v:1,n:5,l:.3}))>0>float((kmax[0]-kmin[0]).subs({m:1,g:1,v:1,n:5,l:.2}))
+# 数値積分：縮みが ℓ、加速度が ng、はね返りの速さが v_f（上向き）
+_r=run(mv,gv,vv,nv,lv); assert _ok(_r[2],lv,1e-5) and _ok(_r[3],nv,1e-5) and _ok(_r[4],-vv,1e-5)
+assert _ok(s.y[0,-1],vv**2/((nv-1)*gv)) and _ok((kk*s.y[0,-1]/mv-gv)/gv,nv)

@@ -20,3 +20,19 @@ print('integral of (N-W) during accel:',sp.integrate(N1-W,(t,0,sp.oo)))
 # 数値例
 vals={rho:1.4e3,rhos:7.8e3,V:1e-6,vT:0.01,tau:0.002,W:5.0}
 print('min reading change (N):',float((N1.subs(t,0)-W).subs(vals)))
+
+# 登録した答え（problem.json の tex の式）との照合
+# 液体は容器を満たすので，液体の（質量×重心の高さ）＝一定−ρΣ（物体の体積×高さ）．上向きを正として時間で微分する
+_y1,_y2=[sp.Function(q)(t) for q in ('_y1','_y2')]
+_liq=sp.diff(-rho*(V*_y1+Vb*_y2),t); _tot=_liq+sp.diff(rhos*V*_y1,t)
+_mo=lambda ex,a,b: ex.subs({sp.diff(_y1,t):a,sp.diff(_y2,t):b})                 # 鉄球の速度 a，気泡の速度 b（上向き正）
+_zero=lambda q: sp.simplify(q)==0
+assert _zero(_mo(_liq,-v,0)-rho*V*v) and _zero(P_liq+rho*V*v)                       # (1) 上向きに ρVv
+assert _zero(_mo(_liq,-v,u)-rho*(V*v-Vb*u)) and _zero(-(P_liq+P_liq_b)-rho*(V*v-Vb*u))   # (2)
+assert _zero(sp.solve(_mo(_liq,-v,u),v)[0]*V-Vb*u)
+_N3=W+sp.diff(_mo(_tot,-vt,0),t); _N4=W+sp.diff(_mo(_tot,0,ut),t)                   # N−W＝全運動量の変化率
+_a3=W-(rhos-rho)*V*vT/tau*sp.exp(-t/tau); _a4=W-rho*Vb*uT/tau*sp.exp(-t/tau)
+assert _zero(_N3-_a3) and _zero(N1-_a3) and sp.limit(_a3,t,sp.oo)==W                # (3)
+assert _zero(_N4-_a4) and _zero(N2-_a4) and (W-_N4).simplify().is_positive          # (4) W より小さい
+_N5=W+(0-_mo(_tot,0,uT))/dt; assert _zero(_N5-(W+rho*Vb*uT/dt))                     # (5)
+print('PHY-MOM-026：答えの式と一致')

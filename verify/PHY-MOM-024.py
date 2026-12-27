@@ -38,3 +38,18 @@ for ev in [0.3,0.6,0.9]:
           ' energy check FX=KE+Q:',Fv*X, 0.5*(Mv+mv)*V**2+Qh)
     print('   first gaps',np.diff(coll)[:3],'formula',[float(dt_n.subs(sub).subs(n,j)) for j in (1,2,3)])
     print('   after1st V1,v1',)
+    assert abs(t/float(tinf.subs(sub))-1)<1e-6 and abs(V/float(Vinf.subs(sub))-1)<1e-6 and abs(Qh/float((m*F*D/(M+m)).subs(sub))-1)<1e-6
+    assert np.allclose(np.diff(coll)[:3],[float(dt_n.subs(sub).subs(n,j)) for j in (1,2,3)],rtol=1e-6)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+# 台から見た B の運動（衝突の間は台の加速度 F/M）から．t_1 は (1) の値を入れる
+_t=sp.symbols('_t',positive=True)
+_t1=sp.solve(sp.Eq(F/M*_t**2/2,D),_t)[0]
+_dt=sp.solve(sp.Eq(e**n*(F/M*_t1)*_t-F/M*_t**2/2,0),_t)[0]
+_v=[{M:2.3,m:.7,F:3.1,D:.43,e:.37,n:3}, {M:1.1,m:1.9,F:7.3,D:1.7,e:.81,n:5}]
+_v=[{**d,'t_1':float(_t1.subs(d))} for d in _v]
+_tinf=_t1+_dt.subs(n,1)/(1-e)                 # 公比 e の等比級数
+_Vinf=F*_tinf/(M+m)                            # 全体の運動量＝力積
+check(__file__, [('1','t_1',_t1), ('1','V_1',sol[V1]), ('1','v_1',sol[v1]), ('2','Δt_n',_dt), ('3','t_∞',_tinf), ('3','V_∞',_Vinf), ('4','Q',Q)], vals=_v)

@@ -28,3 +28,10 @@ def sim(v0v,thv,gv,ev,lv,Vv):
 v0v,thv,gv,ev=10,0.7,9.8,0.6
 uu=v0v*math.cos(thv); Vv=uu*(1-ev)/(1+ev); lv=v0v**2*math.sin(2*thv)/(gv*(1+ev))
 print('numeric: tc, t_land, x_land, vx_after, u =',sim(v0v,thv,gv,ev,lv,Vv), ' T/2=',v0v*math.sin(thv)/gv)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+check(__file__, [('2','水平成分',ux_after), ('2','鉛直成分',w-g*t1), ('3','V',Vs)],
+      vals=[{v0:10,th:.7,g:9.8,e:.6,l:3.1,V:1.7,m:.4}, {v0:7.3,th:1.1,g:9.8,e:.35,l:.9,V:2.2,m:1.9}])
+_tc,_tl,_x,_vx,_u=sim(v0v,thv,gv,ev,lv,Vv); assert abs(_x)<1e-9 and abs(-_vx-_u)<1e-9 and abs(_tl-2*_tc)<1e-9

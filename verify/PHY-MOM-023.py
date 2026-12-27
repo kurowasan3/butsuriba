@@ -48,6 +48,28 @@ for (mn,Mn,en,thn) in [(1,2,1.0,np.pi/6),(1,0.3,0.8,np.pi/6),(2,1,0.6,0.9)]:
     va,vb=sim(mn,Mn,3.0,en,thn)
     an_vA=float(vA.subs({m:mn,M:Mn,V0:3,e:en,th:thn})); an_VB=[float(x) for x in VB.subs({m:mn,M:Mn,V0:3,e:en,th:thn})]
     print('sim vA',va,' |vA|',np.linalg.norm(va),' dir',np.degrees(np.arctan2(va[1],va[0])),' analytic',an_vA,np.degrees(thn),' VB sim',vb,' an',an_VB)
+    assert np.allclose(va,an_vA*np.array([np.cos(thn),np.sin(thn)]),atol=3e-3) and np.allclose(vb,an_VB,atol=3e-3)   # V0=3 に対して 0.1%
 # 到達距離の最大値を数値探索
 ths=np.linspace(0.01,1.56,20000); Ls=[float(Lth.subs({m:1,M:2,V0:3,e:1,g:9.8,th:x})) for x in ths[::50]]
 print('numeric argmax theta(deg)=',np.degrees(ths[::50][int(np.argmax(Ls))]))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+# (2) 0<θ<π/2 の停留点のうち値が最大のもの
+_n={m:1,M:2,V0:3,e:.5,g:9.8}
+_best=lambda f,cs: max((q for q in cs if 0<float(q)<float(sp.pi/2)-1e-9),key=lambda q: float(f.subs(th,q).subs(_n)))
+_tL=_best(Lth,c); _tH=_best(Hth,cH)
+# (4) H と L の式を θ と e について解く
+_x=sp.symbols('_x',positive=True)
+_T=sp.solve(sp.Eq(sp.simplify(Hth/Lth/sp.tan(th))*_x,H/L),_x)[0]
+_e=sp.solve(sp.Eq(vA*sp.sin(th),sp.sqrt(2*g*H)),e)[0].subs(th,sp.atan(_T))
+_v=[{m:1.3,M:2.1,V0:3.7,e:.63,th:.41,g:9.8}, {m:2.3,M:.7,V0:8.9,e:.87,th:1.03,g:9.8}]
+_v=[{**d,H:float(Hth.subs(d)),L:float(Lth.subs(d))} for d in _v]
+check(__file__, [('1','v',vA), ('1','B の x 成分',VB[0]), ('1','B の y 成分',VB[1]), ('2','L',Lth), ('2','L が最大の θ',_tL), ('2','L の最大値',Lth.subs(th,_tL)),
+                 ('2','H が最大の θ',_tH), ('2','H の最大値',Hth.subs(th,_tH)), ('4','tan(θ)',_T), ('4','e',_e)], vals=_v)
+for _d in _v: assert abs(float(_T.subs(_d))-np.tan(_d[th]))<1e-9 and abs(float(_e.subs(_d))-_d[e])<1e-9      # もとの θ と e にもどる
+# (3) 記述欄の式：M/m<(3e-1)/4，e>1/3
+_k=sp.symbols('_k'); _r=sp.solve(sp.numer(sp.together(VB[0].subs(th,_tL))).subs(M,_k*m),_k)[0]
+assert sp.simplify(_r-(3*e-1)/4)==0 and sp.solve(_r,e)==[sp.Rational(1,3)]
+assert float(VB[0].subs(th,_tL).subs({m:1,V0:1,e:.8,M:.34}))<0<float(VB[0].subs(th,_tL).subs({m:1,V0:1,e:.8,M:.36}))

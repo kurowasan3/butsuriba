@@ -53,3 +53,24 @@ for phase in range(6):
         climbs+=1; y=[0.0,L-1e-9,VS,vball-VS]; continue
     break
 print('numerical climbs',climbs,' final ball',vball,' final S',VS, ' expected S',-math.sqrt(2*gv*hv/3))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_p,_q,_l=sp.symbols('_p _q _l',positive=True); _P,_Q=sp.symbols('_P _Q')
+_a=sp.solve([sp.Eq(m*_p,M*_q),sp.Eq(m*g*h,m*_p**2/2+M*_q**2/2)],[_p,_q],dict=True)[0]      # (1)
+# (3) M=3m：左向き正で小球 u3，台 w3 から．最高点では一体，下り終えた後は弾性衝突と同じ
+_u3,_w3=[_a[c].subs(M,3*m) for c in (_p,_q)]
+_vc=(m*_u3+3*m*_w3)/(4*m)
+_ls=sp.solve(sp.Eq(m*_u3**2/2+3*m*_w3**2/2,4*m*_vc**2/2+m*g*_l),_l)[0]
+_c=[d for d in sp.solve([sp.Eq(m*_P+3*m*_Q,m*_u3+3*m*_w3),sp.Eq(m*_P**2+3*m*_Q**2,m*_u3**2+3*m*_w3**2)],[_P,_Q],dict=True) if sp.simplify(d[_P]-_u3)!=0][0]
+check(__file__, [('1','u',_a[_p]), ('1','w',_a[_q]), ('3','l',_ls), ('3','小球の速さ',sp.simplify(_c[_P])), ('3','S の速さ',sp.simplify(_c[_Q]))],
+      vals=[{m:.7,M:2.3,g:9.8,h:.57}, {m:1.9,M:3.1,g:9.8,h:1.7}])
+# 斜面の形を与えた数値積分（M=3m）とも比べる
+_f=lambda q: float(q.subs({m:mv,g:gv,h:hv}))
+assert climbs==1 and abs(hmax/_f(_ls)-1)<1e-4 and abs(vball)<1e-5 and abs(-VS/_f(_c[_Q])-1)<1e-5
+# (4) 記述欄の範囲：速度の更新を1回ずつ追った回数が，ちょうど2回になる境界
+assert not bad
+_b1,_b2=3+2*math.sqrt(2),7+4*math.sqrt(3)
+assert [brute(q) for q in (_b1-1e-6,_b1+1e-6,_b2-1e-6,_b2+1e-6)]==[1,2,2,3]
+assert all(brute(q)==2 for q in np.linspace(_b1+1e-6,_b2-1e-6,200))

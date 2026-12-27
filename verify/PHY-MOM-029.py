@@ -30,3 +30,21 @@ print('A speed min/max',sp_A.min(),sp_A.max(),' B',sp_B.min(),sp_B.max())
 print('first max of A at t-t0 =',ts[np.argmax(sp_A[:len(ts)//2+1])],'pred',8*np.pi/3)
 print('first min of A at t-t0 =',ts[np.argmin(sp_A)],'pred',20*np.pi/3)
 r=np.hypot(S[2]-S[0],S[3]-S[1]); print('string length range',r.min(),r.max())
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
+_G=(m*vA+M*vB)/(m+M); _r=vA-_G                       # 重心の速度と、重心から見た A の速度
+_g=sp.simplify(sp.sqrt(_G.dot(_G))); _q=sp.simplify(sp.sqrt(_r.dot(_r)))
+_om=(e[0]*vrel[1]-e[1]*vrel[0])/(2*L)                 # 反時計回りを正とする角速度
+assert _om.subs({V:1,L:1})>0
+_ang=lambda z: sp.atan2(sp.simplify(z[1]/V),sp.simplify(z[0]/V))
+_tm=sp.Mod(_ang(_G)-_ang(_r),2*sp.pi)/_om
+_t=[q for q in sp.solve(sp.Eq(L**2+(V*J)**2,(2*L)**2),J)][0]     # 糸の長さが 2L になる時刻
+check(__file__, [('1','t_0',_t), ('1','B の位置',[L,V*_t]), ('2','A の速度',list(vA)), ('2','B の速度',list(vB)), ('3',1,K0-K1),
+                 ('4','張力',mu*vt**2/(2*L)), ('5','最大値',_g+_q), ('5','最小値',_g-_q), ('5','時間',_tm)],
+      vals=[{m:1.7,V:2.3,L:.6}, {m:.45,V:3.1,L:1.9}])
+_n={m:mv,V:Vv,L:Lv}
+assert _ok(sp_A.max(),(_g+_q).subs(_n),1e-3) and _ok(sp_A.min(),(_g-_q).subs(_n),1e-3)
+assert _ok(ts[np.argmax(sp_A[:len(ts)//2+1])],_tm.subs(_n),5e-3) and abs(r-2*Lv).max()<1e-4

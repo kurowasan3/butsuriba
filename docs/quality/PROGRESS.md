@@ -47,6 +47,7 @@
 - 検算の一部は numpy が要る（システムの python3 に無いことがある）。
 - 検算スクリプト：2026-12-26 に589本を実行し585本が「通った」と書いたのは、エラーなく最後まで動いたという意味で、答えと一致したことの確認ではない。`verify/` には、計算結果を表示するだけで答えと比べないものが356本ある（2026-12-27 に数えた。`grep -LE "assert|sys\.exit|raise " verify/*.py`）。監査のときに人やAIが出力を読んで比べたものはあるが、実行するだけでは誤りに気づけない。
   - （済み、`quality/verify-scripts`）不安定だった PHY-RIG-002・PHY-IND-012 と、終わらなかった PHY-IND-028 を書き直した。3本とも約1秒以内で終わり、答えと `assert` で比べる。わざと誤らせた答え20通りをすべて落とす。scipy・sympy は要らない。
-  - 次の候補：残り356本に、答えとの照合を足す（単元ごとに分ける。答えの式は problem.json の `grading` から読む）。多くのスクリプトは scipy が要る。
+  - （済み、`quality/verify-answers`）共通の道具 `tools/anscheck.py`（採点用の答えを直接読む。比べ忘れた欄があると失敗する）を作り、PHY-MOM・PHY-ENG の35本に照合を足した。登録した答えとの食い違いは0件。採点欄の無い6本（PHY-MOM-009・010・026・030、PHY-ENG-007・009）と記述欄の式は、答えの式・値をスクリプトに書いて比べるので、答えを変えたらスクリプトも直す。
+  - 次の候補：残り321本（PHY-IND・PHY-OSC・PHY-THD などの順に多い）。数え方は `grep -LE "assert|sys\.exit|raise |import check" verify/*.py`。多くは scipy・sympy が要る（システムの python3 に scipy は無い）。
 - 正解が3桁以上の数値を足すときは、問題文に桁の指定を書く（採点は、正解より少ない桁の答えを不正解にする）。
 - CI の `server_guard` の検査には PGlite が要る（`.github/workflows/test.yml` で入れている）。

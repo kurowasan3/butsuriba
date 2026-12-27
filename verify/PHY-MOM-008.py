@@ -27,3 +27,14 @@ while True:
     if yf-yA<=0 and t>1e-3: break
 print('num: T',t,' th',float(T.subs({m:mm,M:MM,g:gg,u:uu})),' dmax',dsep,float(dmax.subs({m:mm,M:MM,g:gg,u:uu})),' yA at landing',yA,' min tension',Tmin)
 vc=(MM*vfn+(2*mm+MM)*vAn)/(2*mm+2*MM); print('common velocity after sticking',vc)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_va=sp.simplify(P/(2*m+2*M))      # 一体になった直後の皿 A の速度
+_loss=sp.simplify(M*vf**2/2+(2*m+M)*vA**2/2-(2*m+2*M)*_va**2/2)
+check(__file__, [('1','V',s[V]), ('1','v',s[v]), ('2','距離',dmax), ('3','時間',T), ('4','皿 A の速度',_va), ('4','失われた力学的エネルギー',_loss)],
+      vals=[{m:.31,M:.23,g:9.8,u:2.1}, {m:.7,M:1.9,g:9.8,u:3.7}])
+assert sp.simplify(xA)==0 and sp.simplify(xf)==0      # はじめと同じ高さ
+_d={m:mm,M:MM,g:gg,u:uu}
+assert abs(t/float(T.subs(_d))-1)<1e-4 and abs(dsep/float(dmax.subs(_d))-1)<1e-4 and abs(yA)<1e-5 and abs(vc)<1e-5 and Tmin>0

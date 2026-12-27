@@ -42,3 +42,31 @@ ss=solve_ivp(sp_rhs,[0,5],[0,float(u.subs(vals))],events=ev2,rtol=1e-11,atol=1e-
 print('spring time',ss.t_events[0][0],' formula',np.pi*np.sqrt(mu/kv),' Xmax',ss.y[0].max(),' formula',np.sqrt(2*mv*gv*hv/kv))
 tt=float(ttot.subs(vals)); print('total t',tt,' Q disp',V0v*tt)
 print('F',float(F.subs(vals)),' N1/N0',float((sol[N]/N0).subs(vals)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+# (1) P が Q に対して静止：上の運動方程式で s2=0（Q には F も加わる）
+_F,_u,_X,_hh=sp.symbols('_F _u _X _hh',positive=True)
+_a=sp.solve([e_.subs(s2,0) for e_ in eqs[:2]],[A,N],dict=True)[0]
+_F1=(M+m)*_a[A]
+# (3) 水平の運動量と力学的エネルギー，(4)(5) 相対運動（換算質量）
+_p,_q=sp.symbols('_p _q')
+_z=sp.solve([sp.Eq(m*_p+M*_q,(M+m)*V0),sp.Eq(_p-_q,_u)],[_p,_q])
+_us=sp.solve(sp.Eq((M+m)*V0**2/2+m*g*h,sp.expand(m*_z[_p]**2/2+M*_z[_q]**2/2)),_u)[0]
+_m=M*m/(M+m)
+_Xs=sp.solve(sp.Eq(k*_X**2/2,_m*_us**2/2),_X)[0]
+_h5=sp.solve(sp.Eq((M+m)*V0**2/2+m*g*h,(M+m)*V0**2/2+m*g*_hh),_hh)[0]      # 相対静止のとき，ともに速度 V0
+_t1=2*sp.sqrt(2*(h/sp.sin(th))/sol[s2])+2*D/_us+sp.pi*sp.sqrt(_m/k)
+_v=[{M:3.1,m:1.3,g:9.8,th:.53,h:.57,k:210,D:.43,V0:1.2}, {M:.9,m:1.7,g:9.8,th:.91,h:1.3,k:57,D:1.1,V0:2.3}]
+check(__file__, [('1','F',_F1), ('1','N_0',_a[N]), ('2','N_1',sol[N]), ('2','N_1/N_0',sol[N]/_a[N]), ('2','Q の加速度（右向き正）',sol[A]),
+                 ('3','u',_us), ('4','X',_Xs), ('5','高さ',_h5), ('5','t_1',_t1)], vals=_v)
+# (3) 記述欄の式
+for _d in _v:
+    assert abs(float((_z[_p].subs(_u,_us)-(V0+M*_us/(M+m))).subs(_d)))<1e-9 and abs(float((_z[_q].subs(_u,_us)-(V0-m*_us/(M+m))).subs(_d)))<1e-9
+# 運動方程式の数値積分とも比べる（斜面・水平面・ばね）
+_f=lambda q: float(q.subs(vals))
+assert abs(np.sqrt(2*Ecm/mu)/_f(_us)-1)<1e-7 and abs(ss.y[0].max()/_f(_Xs)-1)<1e-4
+assert abs((2*tsn+2*Dv/_f(_us)+ss.t_events[0][0])/_f(_t1)-1)<1e-7
+# (5) 移動距離 V0 t1：Q の変位＝V0×時間−m/(M+m)×（P の相対変位）．相対変位は往復で 0 になる
+assert abs(X-(V0v*tsn-mv/(Mv+mv)*L*np.cos(tv)))<1e-7
