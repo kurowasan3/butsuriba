@@ -35,3 +35,30 @@ for bb in [32,243,10]:
 print('limit k->oo:',sp.limit(eta2.subs(b,32),k,sp.oo),' k->0:',sp.simplify(sp.limit(eta2,k,0)-eta))
 # 別解: エンタルピー H=5/2 PV の保存（等圧混合）で Qout 確認
 print('Qout via enthalpy:',sp.simplify(sp.Rational(5,2)*P0*(VC+k*V0)-sp.Rational(5,2)*P0*(1+k)*V0 - Qout))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-9
+def _cmp(tab):                           # 名前、計算、答え、値の組
+    for nm,c,w,vs in tab:
+        for s_ in vs: assert _ok(sp.sympify(c).subs(s_),sp.sympify(w).subs(s_)), nm
+_vs=[{b:sp.Rational(37,10),k:sp.Rational(13,10),P0:1.7,V0:.6,T0:291.,R:8.31},{b:sp.Rational(91,10),k:sp.Rational(3,10),P0:.8,V0:2.3,T0:317.,R:8.31}]
+_s5=b**sp.Rational(3,5); _x=sp.Symbol('x',positive=True)
+_Tmx=sp.solve(sp.Eq(n*b*T0+k*n*T0,(1+k)*n*_x),_x)[0]; _Pm=(1+k)*n*R*_Tmx/((1+k)*V0)       # 混合：内部エネルギーの和が不変、状態方程式
+_Vf=(1+k)*V0*(_Pm/P0)**sp.Rational(3,5); _Tf=P0*_Vf/((1+k)*n*R)                       # 全体の断熱膨張
+_Qo=sp.Rational(3,2)*(1+k)*n*R*(_Tf-T0)+P0*(_Vf-(1+k)*V0); _et=1-_Qo/Qin             # 定圧冷却の放熱＝内部エネルギーの減少＋された仕事
+_W5=sp.Rational(3,2)*(_Pm*(1+k)*V0-P0*_Vf)-P0*(_Vf-(1+k)*V0)                          # 断熱膨張の仕事－冷却中にされた仕事
+_VCn=lambda s: s[V0]*float(s[b])**.6
+check(__file__, [('2','P_D',PD), ('3','Q_in',Qin), ('5',"P_D'",_Pm), ('5',"k→∞ での η'",lambda s: sp.limit(_et.subs({P0:1,V0:1,T0:1,R:1}).subs(b,s[b]),k,sp.oo))], vals=_vs)
+_mv=k*n-P0*k*V0/(R*TDs)                                                              # タンクから出ていった物質量
+_cmp([('1 V_C',VC,_s5*V0,_vs), ('1 T_C',P0*VC/(n*R),_s5*T0,_vs), ('2 T_D',TDs,(_s5+k)/(1+k)*T0,_vs), ('2 移動した量',_mv,k*(_s5-1)/(_s5+k)*n,_vs),
+      ('2 移動した量（シリンダー側）',ncylD-n,k*(_s5-1)/(_s5+k)*n,_vs), ('3 Q_out',Qout,sp.Rational(5,2)*(_s5-1)*P0*V0,_vs),
+      ('3 η',(WBC+WDA)/Qin,1-5*(_s5-1)/(3*(b-1)),_vs), ("5 η'",_et,1-5*(1+k)/(3*(b-1))*(((b+k)/(1+k))**sp.Rational(3,5)-1),_vs),
+      ("5 η'（仕事から）",_W5/Qin,1-5*(1+k)/(3*(b-1))*(((b+k)/(1+k))**sp.Rational(3,5)-1),_vs), ("5 k→0",_et.subs(k,0),1-5*(_s5-1)/(3*(b-1)),_vs)])
+assert all(_mv.subs(_s)>0 for _s in _vs)                                             # 向きはタンク→シリンダー
+from scipy.integrate import quad
+for _s in _vs:                                                                       # 断熱膨張の仕事を数値積分
+    _c={_q:float(_w) for _q,_w in _s.items()}; _w=quad(lambda V:_c[b]*_c[P0]*(_c[V0]/V)**(5/3),_c[V0],float(VC.subs(_s)))[0]
+    assert _ok(_w,WBC.subs(_s)); _e=[float(_et.subs({**_s,k:_q})) for _q in (.01,.3,1,5,50,1000)]
+    assert _e==sorted(_e,reverse=True) and _e[0]<float(eta.subs(_s)) and 0<_e[-1]<.01                # k が大きいほど下がり 0 に近づく

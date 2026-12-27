@@ -26,3 +26,16 @@ xs=sp.symbols('xs',positive=True)
 xpv=xp[0]
 Qcheck=sp.simplify(n*usol*R*(Tof(xpv,False)-T0)+sp.integrate(k*xs/S*S,(xs,x0,xpv)))
 print('Q via 1st law =',Qcheck)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_t0=sp.Symbol('T_0',positive=True)
+_u=lambda q: sp.simplify(sp.sympify(q).subs(k,n*R*_t0/x0**2))      # はじめのつり合い k x0^2=nRT0 で k を消す
+_vals=[{n:.37,R:8.31,_t0:293,x0:.23}, {n:1.9,R:8.31,_t0:331,x0:.71}]
+assert len(xp)==1 and sp.simplify(Qcheck-Qp)==0
+check(__file__, [('1','C_V',usol*R), ('1','T_1',_u(T1)), ('2','W',_u(W)), ('2','T_2',_u(Tof(x0,True))),
+                 ('3','Q',_u(Qcheck)), ('3',"x'",_u(xp[0]))], vals=_vals)
+_dU=_u(n*usol*R*(T1-T0)); _dE=_u(k*(x0/2)**2/2-k*x0**2/2)
+assert all(_dU.subs(_s)>0 for _s in _vals) and sp.simplify(_dU+_dE)==0      # (1)(a) 内部エネルギーは増え、その分だけ弾性エネルギーが減る
+_eq=sp.solve(sp.Eq(E(x0,False).subs(u,usol),E(x1,True).subs(u,usol)),x1); assert _eq==[x0/2]      # つり合いの高さはほかに無い

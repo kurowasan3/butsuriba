@@ -40,3 +40,23 @@ def seg(fh,fc,N=200000):
 segs=[(lambda s:V0n*(1+3*s),lambda s:V0n+0*s),(lambda s:4*V0n+0*s,lambda s:V0n*(1+s)),(lambda s:V0n*(4-3*s),lambda s:2*V0n+0*s),(lambda s:V0n+0*s,lambda s:V0n*(2-s))]
 res=np.array([seg(*f) for f in segs]); QHn,Yn,Zn=res.sum(axis=0)
 print('numeric QH,Y,Z',QHn,Yn,Zn,' eta',(Yn+Zn)/QHn,' formula Y',3*Rn*Tn*np.log(49/40))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-9
+def _cmp(tab):                           # 名前、計算、答え、値の組
+    for nm,c,w,vs in tab:
+        for s_ in vs: assert _ok(sp.sympify(c).subs(s_),sp.sympify(w).subs(s_)), nm
+_vs=[{R:8.31,T:293.,VH:.0031,VC:.0017,V0:.0013},{R:8.31,T:341.,VH:.0009,VC:.0023,V0:.0037}]
+_nC=p*VC/(R*TC); _nCs=[_nC.subs({VH:_h,VC:_c}) for _h,_c in states]
+_QC=-(Z23+Z41-R*TC*sum(_nCs[_i+1]-_nCs[_i] for _i in range(4)))             # C の側で ΔQ=pΔV_C-RTΔn_C を足して符号を変える
+_QH=sum(Qs)
+check(__file__, [('1','p',p), ('2','Y',Y12+Y34), ('2','Z',Z23+Z41), ('3','Q_H',_QH), ('3','Q_C',_QC), ('3','η',(Y12+Y34+Z23+Z41)/_QH), ('4','受け取る熱量',Qs[1])], vals=_vs)
+_g=[{**_s,a:_a,a2:_b,b:_c,b2:_d} for _s,(_a,_b,_c,_d) in zip(_vs,((1.3,2.9,.7,3.1),(.4,5.3,2.2,2.6)))]
+_cmp([('5 Z',Zg,-Yg/3,_g), ('5 η',1+Zg/Yg,sp.Rational(2,3),_g)])
+# 細かく刻んだ数値積分（1サイクルと 2→3）
+_sn={R:Rn,T:Tn,V0:V0n}
+assert _ok(QHn,_QH.subs(_sn),1e-7) and _ok(Yn,(Y12+Y34).subs(_sn),1e-7) and _ok(Zn,(Z23+Z41).subs(_sn),1e-7) and _ok(res[1,0],Qs[1].subs(_sn),1e-7) and res[1,0]>0
+assert _ok((Yn+Zn)/QHn,sp.Rational(2,3))
+_ps=pf(4*V0n,V0n*np.array([1,1.5,2])); assert _ps[0]>_ps[1]>_ps[2] and nHs[2]<nHs[1]     # 2→3：圧力が下がり H から気体が出る

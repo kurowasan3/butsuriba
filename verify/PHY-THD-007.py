@@ -30,3 +30,14 @@ print('Q numeric',Qn[-1],' formula',float(Q.subs({P0:P0n,S:Sn,L:Ln,d:dn,k:kn})))
 T=P*Vv/nRn; i=np.searchsorted(xs,dn)
 sb=(T[i-1]-T[i-50])/(Qn[i-1]-Qn[i-50]); sa=(T[i+50]-T[i+1])/(Qn[i+50]-Qn[i+1])
 print('slope ratio numeric',sa/sb,' formula',float(ratio.subs({P0:P0n,S:Sn,L:Ln,d:dn,k:kn})))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_vals=[{P0:1.013e5,S:.0113,L:.23,d:.047,k:1.9e4,T0:291,n:.11}, {P0:8.9e4,S:.0071,L:.31,d:.083,k:6.7e3,T0:317,n:.08}]
+_Qi=sp.Rational(3,2)*(Px*Vx).subs(x,2*d)-sp.Rational(3,2)*P0*S*L+W_int      # 仕事は圧力の積分、熱量は第一法則
+check(__file__, [('1','T_1',T1), ('2','W',W_int), ('2','Q',_Qi), ('3',1,ratio), ('4','近づく値',sp.limit(ratio,k,sp.oo))], vals=_vals)
+assert all(float(ratio.subs({**_s,k:q}))>1 for _s in _vals for q in (1,1e3,1e5,1e8))      # (3) 1より大きい
+_sn={P0:P0n,S:Sn,L:Ln,d:dn,k:kn}                           # 数値積分
+assert _ok(Qn[-1],_Qi.subs(_sn)) and _ok(Wc[-1],W_int.subs(_sn)) and _ok(sa/sb,ratio.subs(_sn),1e-3)

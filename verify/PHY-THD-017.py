@@ -59,3 +59,20 @@ for k in range(2000):
     xs += dx; Ts.append(Tn); Tn = rv*gv*(2*lv + 2*xs)*Sv*(lv + xs)/(nv*Rv)
 r2 = (Ts[100] - Ts[0])/(100*dt)
 print('numeric r2/r1 =', r2/r1, ' expected 5/6 =', 5/6)
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
+_V,_p=sp.symbols('V _p',positive=True)
+_vals=[{rho:1270,g:9.81,S:.0113,l:.23,T0:293,R:8.31,Cv:23.7,'C_V':23.7,'l':.23,H:.61,_V:.0037}, {rho:870,g:9.79,S:.0047,l:.41,T0:317,R:8.31,Cv:13.1,'C_V':13.1,'l':.41,H:.53,_V:.0029}]
+assert all(_s[H]>_s[l] and _s[S]*_s[l]<_s[_V]<3*_s[S]*_s[l] for _s in _vals)
+_col=lambda y0: sp.integrate(rho*g,(y,y0,y0+l))             # 細管の液柱（B 室の液面から上）が支える圧力。上は真空
+_x=sp.solve(sp.Eq(V,_V),x)[0]                               # 液面の下がり x を体積で表す
+_cv=sp.solve(sp.Eq(Cv/C,sp.Rational(5,6)),Cv); assert len(_cv)==1      # 上昇率の比＝モル比熱の逆比
+check(__file__, [('1','P_1',_col(0)), ('1','T_1',Ta), ('2','P',P.subs(x,_x)), ('2','T',T.subs(x,_x)), ('3','C',C), ('4','C_V',_cv[0]),
+                 ('5','Q',(Q1+Q2).subs(Cv,_cv[0])), ('6','上昇率の比',Cv/Cg)], vals=_vals)
+_tex=[('5 仕事',W,3*rho*g*S*l**2), ('5 位置エネルギー',PE,3*rho*g*S*l**2)]
+for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
+    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
+assert _ok(r2/r1,sp.Rational(5,6),1e-3)                     # 時間を刻んだ計算

@@ -38,3 +38,25 @@ for N in range(1,10):
     if (3/8)**N*(3/4) <= 0.01*(1/4): print('cycles needed for within 1% of T_inf:',N); break
 # V ratios (pV=RT): state0 V0=R TH/pH ; state1 = 8 V0
 print('V1/V0=',sp.simplify((TH/b**2)/(TH)*b**5).subs(sub))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_V=sp.Symbol('V',positive=True)
+_rV=sp.solve(sp.Eq(_V**5/sp.Integer(32)**3,1),_V)[0]; _rT=_rV/32       # (p/32)V^{5/3} が一定 → V^5=32^3，温度は pV に比例
+_step=sp.lambdify((TY,TH),Tprime.subs(b,2)); _wk=sp.lambdify((TY,TH,R),W.subs(b,2))
+def _T(k,th):                       # k 回目のサイクルの後の Y の温度（1回ずつ計算する）
+    t=th
+    for _ in range(int(k)): t=_step(t,th)
+    return t
+_inf=sp.solve(sp.Eq(Tprime.subs(b,2),TY),TY)[0]                         # 温度が変わらなくなるところ
+_N=next(k for k in range(100) if _T(k,1.)-float(_inf.subs(TH,1))<=.01*float(_inf.subs(TH,1)))
+def _Wt(s):                         # 仕事を1サイクルずつ足す
+    t,w=s[TH],0
+    for _ in range(200): w+=_wk(t,s[TH],s[R]); t=_step(t,s[TH])
+    return w
+_qz,_w=sp.simplify((QZ/QY).subs(b,2)),sp.simplify((W/QY).subs(b,2)); assert not _qz.free_symbols|_w.free_symbols     # どのサイクルでも同じ倍率
+check(__file__, [('1','温度',_rT), ('1','体積',_rV), ('2','T_1',lambda s:_T(1,s[TH])), ('3','Q_Z/Q_Y',_qz), ('3','W/Q_Y',_w),
+                 ('4','T_n',lambda s:_T(s[n],s[TH])), ('4','T_∞',_inf), ('4','n',_N), ('5','W_tot',_Wt)],
+      vals=[{TH:317.,n:3,R:8.31},{TH:283.,n:7,R:8.31}])
+assert abs(TYv/(THv/bv**2)-1)<1e-9 and abs(Wsum/float(Wtot.subs({TH:THv,b:bv,R:Rv}))-1)<1e-9
