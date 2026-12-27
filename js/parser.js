@@ -2,6 +2,8 @@
 // 対応：+ - * / ^、暗黙の積（2x, x(x+1), xe^x）、sin x のような括弧なし引数、
 //       sin^2 x、|x|、√、π、θ、{ } を括弧として扱う
 
+import { superToCaret } from './units.js';
+
 export const FILE_VERSION = '0.7.2';
 const FUNC_NAMES = ['arcsin', 'arccos', 'arctan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh',
   'sin', 'cos', 'tan', 'exp', 'log', 'ln', 'sqrt', 'abs', 'floor', 'ceil', 'sign'];
@@ -32,7 +34,7 @@ export const FN = {
 
 // ---------- 入力の正規化（v0.7.1）
 // LaTeX（\frac{a}{b}・\sqrt{x}・\sqrt[3]{x}・\cdot・\times・\left( \right)・\pi・ギリシャ文字・\mathrm{…}）を、この式の書き方に直す。
-// 全角の数字・記号・μ（マイクロ記号）なども直す。上付きの ² ³ は ^2 ^3 に。
+// 全角の数字・記号・μ（マイクロ記号）なども直す。上付きの ³ ⁻⁶ は ^3 ^-6 に。
 const GREEK = { alpha: 'α', beta: 'β', gamma: 'γ', delta: 'δ', epsilon: 'ε', varepsilon: 'ε', zeta: 'ζ', eta: 'η', theta: 'θ', vartheta: 'θ',
   lambda: 'λ', mu: 'μ', nu: 'ν', xi: 'ξ', rho: 'ρ', sigma: 'σ', tau: 'τ', phi: 'φ', varphi: 'φ', chi: 'χ', psi: 'ψ', omega: 'ω',
   Gamma: 'Γ', Delta: 'Δ', Theta: 'Θ', Lambda: 'Λ', Sigma: 'Σ', Phi: 'Φ', Psi: 'Ψ', Omega: 'Ω', pi: 'π' };
@@ -92,7 +94,7 @@ export function latexToPlain(src) {
   return s;
 }
 export function normalizeInput(src) {
-  let s = String(src).replace(/²/g, '^2').replace(/³/g, '^3').replace(/[′’]/g, "'");
+  let s = superToCaret(src).replace(/[′’]/g, "'");
   s = s.normalize('NFKC');                    // 全角の数字・英字・記号、マイクロ記号 µ → μ、オーム記号 Ω → Ω
   s = latexToPlain(s);
   return s;

@@ -18,7 +18,7 @@
 //   - 符号・単位・有効数字の誤りは、物理の誤概念とは結びつけない（js/views と app.js の誤答分析で使わない）
 import { checkField, parseSpec } from './answer.js';
 import { parse, compile, freeVars, normalizeInput } from './parser.js';
-import { parseUnit, convert, sameDim, dimName, isDimensionless } from './units.js';
+import { parseUnit, convert, sameDim, dimName, isDimensionless, superToCaret } from './units.js';
 export const FILE_VERSION = '0.7.2';   // v0.7.1 の範囲の修正（E1〜E4、2026-12-12）は版を上げない
 
 export const VERDICTS = {
@@ -54,7 +54,7 @@ const ulp = (x, k) => 10 ** (Math.floor(Math.log10(Math.abs(x))) - k + 1);   // 
 // "2.0 m/s"・"2.0[m/s]"・"2.0 [m/s]" → { body: "2.0", unit: "m/s" }。単位が読めない文字なら unit は null（式の一部とみなす）
 export function splitUserUnit(text, { allowBare = true } = {}) {
   // 全角（ｍ／ｓ）・LaTeX の単位（2\\,\\mathrm{m}）も読む。読めない LaTeX はそのまま（式の読み取りで知らせる）
-  let t = String(text || '').normalize('NFKC').replace(/／/g, '/').trim();
+  let t = superToCaret(text || '').normalize('NFKC').replace(/／/g, '/').trim();
   try { t = normalizeInput(t).trim(); } catch (e) { /* 式として読むときに書き方の誤りにする */ }
   const br = t.match(/^(.*?)\s*\[([^\[\]]+)\]\s*$/);
   if (br && br[1].trim()) return { body: br[1].trim(), unit: br[2].trim(), bracket: true };

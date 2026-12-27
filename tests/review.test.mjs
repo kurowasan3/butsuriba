@@ -19,7 +19,7 @@ try {
   const r0 = await (await fetch(U + '/api/review')).json();
   ok(r0.ledger.checks.length === 12 && r0.ledger.queue.length === 50, `確認項目12・最初の50問（${r0.ledger.queue.length}）`);
   ok(new Set(r0.ledger.checks.map(c => c.group)).size === 8 && r0.ledger.checks.some(c => c.id === 'physics') && r0.ledger.checks.some(c => c.id === 'rights'), '8分類（物理的妥当性と解答を分ける・権利を含む）');
-  ok(r0.problems.length === 963 && r0.problems.every(p => p.hv === false), '公開963問・人間確認済み0問');
+  ok(r0.problems.length === 972 && r0.problems.every(p => p.hv === false), '公開972問・人間確認済み0問');
   const id = r0.ledger.queue[0].id;
   // 応答の本文はかならず読み切る（読み残すと Node の fetch が次の接続で失敗することがある）
   const post = async (body, headers = {}) => { const res = await fetch(`${U}/api/review/${id}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) }); const t = await res.text(); return { status: res.status, json: async () => JSON.parse(t), text: async () => t }; };

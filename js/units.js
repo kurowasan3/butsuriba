@@ -36,14 +36,19 @@ function symbol(sym) {
   return null;
 }
 
+// 上付きの数字をまとめて指数に直す：10³ → 10^3、10⁻⁶ → 10^-6。NFKC にかけると 10³ が 103 になるので、必ずその前に使う
+const SUP = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+export const superToCaret = (s) => String(s).replace(/([⁺⁻]?)([⁰¹²³⁴⁵⁶⁷⁸⁹]+)/g,
+  (_, sign, ds) => '^' + (sign === '⁻' ? '-' : '') + [...ds].map(d => SUP.indexOf(d)).join(''));
+
 // "kg·m/s^2"・"J/(kg·K)"・"m³"・"N m"・"m s^-1" を読む。読めなければ null
 export function parseUnit(src) {
   if (src == null) return null;
-  let s = String(src).trim().normalize('NFKC');
+  let s = superToCaret(src).trim().normalize('NFKC');
   if (!s) return null;
   if (s.startsWith('/')) s = '1' + s;               // "/s"・"/(m·s)"：分子の 1 を省いた書き方（v0.7.1 では読めなかった：E4）
   if (CELSIUS.test(s.replace(/\s/g, ''))) return { dim: D(0, 0, 0, 0, 1), k: 1, celsius: true, src: s };
-  s = s.replace(/²/g, '^2').replace(/³/g, '^3').replace(/[·•⋅∙*]/g, '·').replace(/\s+/g, '·').replace(/·+/g, '·')
+  s = s.replace(/[·•⋅∙*]/g, '·').replace(/\s+/g, '·').replace(/·+/g, '·')
     .replace(/μ/g, 'μ').replace(/Ω/g, 'Ω');
   // 字句：単位記号・数（指数）・記号
   const toks = [];
