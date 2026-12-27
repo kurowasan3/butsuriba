@@ -1,42 +1,33 @@
-# P71-1 rod on spring, capacitor, field only in x>0, tiny resistance r
-import numpy as np, sympy as sp
-from scipy.integrate import solve_ivp
-# symbolic: impulsive entry
-m,M,v0,k,A=sp.symbols('m M v0 k A',positive=True)  # M=C B^2 l^2
-v1=m*v0/(m+M)
-heat_in=sp.simplify(m*v0**2/2-(m+M)*v1**2/2); print('v1=',v1,' heat at entry=',sp.factor(heat_in))
-xmax=sp.simplify(v1*sp.sqrt((m+M)/k)); print('xmax=',xmax)
-heat_out=sp.simplify(M*v1**2/2); print('heat at exit=',heat_out)
-rho=m/(m+M); print('energy ratio per cycle', sp.simplify((m*v1**2/2)/(m*v0**2/2)))
-# numerics
-mn,kn,Bn,ln,Cn,rn=1.0,1.0,1.0,1.0,1.0,1e-4    # M=C B^2 l^2 = 1 -> rho=1/2
-An=1.0
-def f(t,y):
-    x,v,q=y
-    infield = x>0
-    emf = Bn*ln*v if infield else 0.0
-    i=(emf-q/Cn)/rn
-    F=-kn*x-(Bn*ln*i if infield else 0.0)
-    return [v,F/mn,i]
-def ev(t,y): return y[0]
-ev.direction=0
-sol=solve_ivp(f,[0,25],[-An,0,0],method='LSODA',rtol=1e-9,atol=1e-12,max_step=1e-3,events=ev)
-te=sol.t_events[0]; ye=sol.y_events[0]
-print('crossing times',np.round(te,4))
-w0=np.sqrt(kn/mn); w1=np.sqrt(kn/(mn+Cn*Bn**2*ln**2))
-print('pred: first entry t=',np.pi/2/w0,' half-period in field',np.pi/w1,' outside',np.pi/w0)
-# speeds just after entry: sample shortly after crossings
-for t0 in te[:5]:
-    s=sol.sol if False else None
-# re-integrate with dense output for sampling
-sol=solve_ivp(f,[0,25],[-An,0,0],method='LSODA',rtol=1e-9,atol=1e-12,max_step=1e-3,dense_output=True)
-v0n=An*w0
-for n,t0 in enumerate(te[:6]):
-    vb=sol.sol(t0-2e-3)[1]; va=sol.sol(t0+2e-3)[1]; print('cross %d t=%.4f v_before=%.4f v_after=%.4f'%(n,t0,vb,va))
-print('predicted entry speeds: v0=%.4f -> %.4f ; next entry %.4f -> %.4f'%(v0n,v0n/2,v0n/2,v0n/4))
-# leftmost positions
-xs=sol.sol(np.linspace(0,25,200001))[0]
-mins=[xs[i] for i in range(1,len(xs)-1) if xs[i]<xs[i-1] and xs[i]<=xs[i+1]]
-maxs=[xs[i] for i in range(1,len(xs)-1) if xs[i]>xs[i-1] and xs[i]>=xs[i+1]]
-print('minima',np.round(mins,4),' maxima',np.round(maxs,4))
-print('pred xmax1=',float(xmax.subs({m:1,M:1,k:1,v0:1})),' leftmost after 1 cycle=',An/4)
+# 磁場の境界をまたぐ棒とコンデンサー：小さな抵抗 r を残した回路の式を、磁場の中と外に分けて厳密に（行列の固有値で）解く。
+# 境界での瞬間的な充放電や運動量の式は仮定しない。r を小さくすると答えに近づくことを確かめる
+import numpy as np
+m,k,B,l,C,A=1.3,2.0,0.9,0.8,1.1,0.7;b=B*l;M=C*b*b
+def run(r):
+    mats=[np.array([[0,1,0],[-k/m,0,0],[0,0,-1/(r*C)]]),                                # 外：放電するだけ
+          np.array([[0,1,0],[-k/m,-b*b/(m*r),b/(m*r*C)],[0,b/r,-1/(r*C)]])]             # 中：i=(Blv-q/C)/r、力 -Bli
+    sol=[(w,V,np.linalg.inv(V)) for w,V in map(np.linalg.eig,mats)]
+    y=np.array([-A,0,0.0]);t=0.0;out=[]
+    for n in range(5):                                                                   # 外→中→外→中→外
+        s=n%2;w,V,Vi=sol[s];c=Vi@y;f=lambda u:((V*np.exp(w*u))@c).real
+        side=1 if s else -1;u=1e-3;h=1e-3                                                # 境界を離れてから次に戻るまで
+        while f(u)[0]*side>0: u+=h
+        lo,hi=u-h,u
+        for _ in range(60):
+            q=(lo+hi)/2
+            if f(q)[0]*side>0: lo=q
+            else: hi=q
+        us=np.linspace(0,hi,20001);xs=((V*np.exp(np.outer(us,w))[:,None,:])@c).real[:,0]
+        E0=m*y[1]**2/2+k*y[0]**2/2+y[2]**2/2/C;ye=f(hi);after=f(40*r*C)                  # 充放電が済んだ直後
+        E1=m*after[1]**2/2+k*after[0]**2/2+after[2]**2/2/C
+        out.append(dict(T=hi,before=y[1],after=after[1],heat=E0-E1,ext=xs[np.argmax(abs(xs))]));y=ye;t+=hi
+    return out
+g=m/(m+M);w0=np.sqrt(k/m);J=k*A*A/2;v1=g*A*w0
+def errs(r):
+    o=run(r);u=[abs(o[i]['before']) for i in (1,3)]
+    got=dict(v1=o[1]['after'],J1=o[1]['heat'],x1=o[1]['ext'],T1=o[1]['T'],出た速さ=-o[2]['after'],J2=o[2]['heat'],左端=o[2]['ext'],u1=u[0],u2=u[1],t2=sum(d['T'] for d in o[:3]),u3=abs(o[4]['ext'])*w0)
+    ans=dict(v1=v1,J1=M/(m+M)*J,x1=A*np.sqrt(g),T1=np.pi*np.sqrt((m+M)/k),出た速さ=v1,J2=m*M/(m+M)**2*J,左端=-g*A,u1=A*w0,u2=g*A*w0,t2=1.5*np.pi/w0+np.pi*np.sqrt((m+M)/k),u3=g*g*A*w0)
+    return got,ans
+g1,ans=errs(1e-3);g2,_=errs(1e-4)
+for n in ans:
+    e1,e2=abs(g1[n]-ans[n]),abs(g2[n]-ans[n]);print(f'{n}: 計算 {g2[n]:.6f} 答え {ans[n]:.6f} 差 {e1:.1e} → {e2:.1e}')
+    assert e2<3e-3*abs(ans[n]) and (e2<.2*e1 or e1<1e-9),n

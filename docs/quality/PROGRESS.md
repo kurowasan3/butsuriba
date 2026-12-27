@@ -1,6 +1,6 @@
 # 問題・解説の品質向上：進捗（再開するときは最初にこれを読む）
 
-最終更新：2026-12-27　PR #1〜#10 は main にマージし、GitHub Pages（https://kurowasan3.github.io/butsuriba/）に公開した。次の作業は main から新しいブランチを切る。PR を積み上げたときは、上の PR から順に下ろしてから、いちばん下を main に入れる。
+最終更新：2026-12-27　PR #1〜#11 は main にマージし、GitHub Pages（https://kurowasan3.github.io/butsuriba/）に公開した。次の作業は main から新しいブランチを切る。PR を積み上げたときは、上の PR から順に下ろしてから、いちばん下を main に入れる。
 
 ## 守ること
 - 人間確認の状態（`content/reviews.json`・`checks.human`・`verified`）を AI が変えない。
@@ -45,6 +45,8 @@
 - 問題文を変えたら、頻出度のハッシュを `python3 tools/values.py --set ID=値` で付け直す。新しい ID は `python3 tools/validate_content.py --write-golden`。
 - `answer.parts[].wrong` は登録済みの誤概念に結びつく誤答だけに使う（`misconception` が必須）。
 - 検算の一部は numpy が要る（システムの python3 に無いことがある）。
-- 今回変えた問題の検算スクリプト589本を実行し、585本が通った。ATM-EMR-101 はその後に直した。残り3本はスクリプト側の問題で、まだ直していない：PHY-RIG-002・PHY-IND-012（同じスクリプトが実行のたびに通ったり落ちたりする）、PHY-IND-028（80秒で終わらない）。
+- 検算スクリプト：2026-12-26 に589本を実行し585本が「通った」と書いたのは、エラーなく最後まで動いたという意味で、答えと一致したことの確認ではない。`verify/` には、計算結果を表示するだけで答えと比べないものが356本ある（2026-12-27 に数えた。`grep -LE "assert|sys\.exit|raise " verify/*.py`）。監査のときに人やAIが出力を読んで比べたものはあるが、実行するだけでは誤りに気づけない。
+  - （済み、`quality/verify-scripts`）不安定だった PHY-RIG-002・PHY-IND-012 と、終わらなかった PHY-IND-028 を書き直した。3本とも約1秒以内で終わり、答えと `assert` で比べる。わざと誤らせた答え20通りをすべて落とす。scipy・sympy は要らない。
+  - 次の候補：残り356本に、答えとの照合を足す（単元ごとに分ける。答えの式は problem.json の `grading` から読む）。多くのスクリプトは scipy が要る。
 - 正解が3桁以上の数値を足すときは、問題文に桁の指定を書く（採点は、正解より少ない桁の答えを不正解にする）。
 - CI の `server_guard` の検査には PGlite が要る（`.github/workflows/test.yml` で入れている）。
