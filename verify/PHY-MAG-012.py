@@ -33,3 +33,38 @@ lens=lambda fv: sp.Matrix([[1,0],[-1/fv,1]]); drift=lambda Lv: sp.Matrix([[1,Lv]
 for nm,M in [('y',lens(-F_)*drift(L_)*lens(F_)),('z',lens(F_)*drift(L_)*lens(-F_))]:
     y,th=M*sp.Matrix([1,0]); print(nm,'back focal',sp.simplify(-y/th))
 print('L=f/2:', sp.simplify((F_*(F_+L_)/L_).subs(L_,F_/2)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_q,_v,_b,_d,_m,_y,_z,_f,_L,_y0,_z0=sp.symbols('q v b d m y z f L y0 z0',positive=True)
+_F=lambda g,y,z: _q*sp.Matrix([_v,0,0]).cross(sp.Matrix([0,g*z,g*y]))          # q v×B を成分で
+def _lens(g,y,z,ty,tz,mass):                                                  # 力積 F・d/v を運動量 mass・v で割った角だけ向きが変わる
+    F=_F(g,y,z); return ty+F[1]*_d/_v/(mass*_v), tz+F[2]*_d/_v/(mass*_v)
+_ty,_tz=_lens(_b,_y0,_z0,0,0,_m)
+_ty2,_tz2=_lens(-_b,_y0+_L*_ty,_z0+_L*_tz,_ty,_tz,_m)
+_xy,_xz=-(_y0+_L*_ty)/_ty2, -(_z0+_L*_tz)/_tz2                                # レンズ2の中心から交点まで
+_inf=lambda e: sp.simplify(e.subs(_b,_m*_v/(_q*_d*_f)))                       # b を f で表す
+_L4=sp.solve(sp.Eq(_inf(_xy),_f),_L); assert len(_L4)==1; _L4=_L4[0]
+_vals=[{_q:1.3,_v:2.7,_b:.83,_d:.021,_m:.47,_y:.013,_z:.029,_y0:.017,_z0:.031},{_q:.6,_v:1.9,_b:3.1,_d:.037,_m:2.2,_y:.023,_z:.011,_y0:.041,_z0:.019}]
+for _s,_r in zip(_vals,(.37,.81)): _s[_f]=_s[_m]*_s[_v]/(_s[_q]*_s[_b]*_s[_d]); _s[_L]=_r*_s[_f]
+check(__file__, [('1','F_y',_F(_b,_y,_z)[1]), ('1','F_z',_F(_b,_y,_z)[2]), ('2',1,-_y0/_ty), ('2',2,-_z0/_tz), ('3','xy面',_xy), ('3','xz面',_xz),
+                 ('4','L',_L4), ('4','xz面の距離',_inf(_xz).subs(_L,_L4))], vals=_vals)
+# 記述欄の式：(2) の角、(5) の m' の下限（L=f/2 のまま質量だけ変え、レンズ2の後方で交わる条件を走査で探す）
+_mp=sp.symbols('mp',positive=True)
+_a,_=_lens(_b,_y0,_z0,0,0,_mp); _a2,_=_lens(-_b,_y0+_L*_a,_z0,_a,0,_mp); _g=-(_y0+_L*_a)/_a2
+_tex=[]
+for _s in _vals:
+    _tex+=[('(2) xy面の角',float(_ty.subs(_s)),-_s[_q]*_s[_b]*_s[_d]/(_s[_m]*_s[_v])*_s[_y0]), ('(2) xz面の角',float(_tz.subs(_s)),_s[_q]*_s[_b]*_s[_d]/(_s[_m]*_s[_v])*_s[_z0])]
+    _h=sp.lambdify(_mp,_g.subs({**_s,_L:_s[_f]/2})); _r=np.arange(.0005,20,.001)*_s[_m]; _ok5=_h(_r)>0
+    assert (~_ok5).any() and np.count_nonzero(np.diff(_ok5.astype(int)))==1 and _ok5[-1]      # 境は1つだけで、上側すべてで交わる
+    _lo,_hi=_r[np.argmax(_ok5)-1],_r[np.argmax(_ok5)]
+    for _ in range(60): _c=(_lo+_hi)/2; _lo,_hi=(_lo,_c) if _h(_c)>0 else (_c,_hi)
+    _tex.append(("(5) m' の下限",_hi,_s[_m]/2))
+for _n,_c,_w in _tex: assert abs(_c-_w)<=1e-6*abs(_w), _n
+# 3次元の運動方程式の数値積分（厚さ d=0.02f）とも、d/f 程度のずれの範囲で一致
+for _LL in (.5,.3):
+    _sy=beam(1e-3,0,[(0,b),(_LL,-b)]); _sz=beam(0,1e-3,[(0,b),(_LL,-b)])
+    assert abs(cross_after(_sy,1)-_LL-f*(f-_LL)/_LL)<.03*f*(f-_LL)/_LL and abs(cross_after(_sz,2)-_LL-f*(f+_LL)/_LL)<.03*f*(f+_LL)/_LL
+for _mm in (.2,.35,.47,.53,.7,1.5,4.): assert (cross_after(beam(1e-3,0,[(0,b),(.5,-b)],mass=_mm),1) is not None)==(_mm>.5), _mm
+print('PHY-MAG-012：記述欄の式',len(_tex)//2,'個と一致')
