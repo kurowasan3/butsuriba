@@ -51,3 +51,35 @@ print('    R_vertex hyperbola =',sp.simplify(sp.Abs(1/Rh)) , ' expect (n-1)g ; p
 # intermediate form used in the solution
 lhs=(n+1)*(x-n*f/(n+1))**2+n**2/(n-1)*y**2-n**2*f**2/(n+1)
 print('solution intermediate form check (0 expected):', sp.simplify(lhs*(n-1)-((n**2-1)*x**2-2*n*(n-1)*f*x+n**2*y**2)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_X,_Y=sp.symbols('X Y')
+_E=sp.expand((n*f-x)**2-n**2*((f-x)**2+_Y))               # 等しい光学距離 x+n PF=nf を2乗（Y=y^2）
+_xs=sorted(sp.solve(_E.subs(_Y,0),x,dict=False)+([0] if len(sp.solve(_E.subs(_Y,0),x))<2 else []),key=lambda q_:float(sp.sympify(q_).subs({n:1.5,f:1})))
+assert len(_xs)==2                                      # 光軸との2つの交点
+_yy=sp.solve(_E,_Y)[0]; _xm=sp.solve(sp.diff(_yy,x),x)[0]      # y^2 が最大の所＝中心
+_ax,_ay=(_xs[1]-_xs[0])/2,sp.sqrt(_yy.subs(x,_xm))
+_R1=sp.diff(_yy,x).subs(x,0)/2                            # 頂点で y^2=2Rx
+_path=r+n*(_X-r*sp.cos(th))-(g+n*(_X-g))                   # F→P→平面 x=X の光学距離が、軸上の光と等しい
+_rp=sp.solve(_path,r)[0]
+_cm=sp.solve(sp.denom(sp.together(_rp)).subs(sp.cos(th),_X),_X)[0]      # r→∞ になる cosθ
+_yh=sp.solve(sp.expand((g+n*(x-g))**2-x**2-_Y),_Y)[0]; _R2=sp.diff(_yh,x).subs(x,g)/2      # 双曲面の頂点で y^2=2R'(x-g)
+_v38=[{n:1.53,f:.87,g:1.31,th:.41},{n:1.78,f:2.3,g:.47,th:.77}]
+check(__file__, [('1','中心の x 座標',_xm), ('1','x 方向の半軸',_ax), ('1','y 方向の半軸',_ay), ('2','R',_R1), ('3','r',_rp),
+      ('4','cos(θ_max)',_cm), ('4','θ_max',float('%.2g'%np.degrees(np.arccos(float(_cm.subs(n,1.5)))))), ('5',"R'",_R2)], vals=_v38)
+def _refr(d_,N_,k_):                                      # ベクトルのスネルの法則（k=入射側/透過側の屈折率）
+    N_=N_/np.linalg.norm(N_); N_=-N_ if N_@d_>0 else N_; c_=-d_@N_
+    return k_*d_+(k_*c_-np.sqrt(1-k_**2*(1-c_**2)))*N_
+for _s in _v38:
+    _n,_f,_g=_s[n],_s[f],_s[g]; _c,_a,_b=[float(q_.subs(_s)) for q_ in (_xm,_ax,_ay)]
+    assert abs(_c+np.sqrt(_a**2-_b**2)-_f)<1e-12 and abs(np.sqrt(_a**2-_b**2)/_a-1/_n)<1e-12      # F は楕円の焦点、離心率 1/n
+    for _u in (.05,.4,.8,.97):                             # 楕円面：平行光が F を通る／光学距離は元の式（2乗する前）でも等しい
+        _P=np.array([_c-_a*np.sqrt(1-_u**2),_b*_u]); _t=_refr(np.array([1.,0]),np.array([(_P[0]-_c)/_a**2,_P[1]/_b**2]),1/_n)
+        assert abs(_t[0]*(-_P[1])-_t[1]*(_f-_P[0]))<1e-12 and abs(_n*np.hypot(_f-_P[0],_P[1])-(_n*_f-_P[0]))<1e-12
+    for _u in (.05,.4,.8,.97):                             # 双曲面：F から出た光が x 軸に平行になる
+        _q=_u*np.arccos(1/_n); _r=float(_rp.subs({**_s,th:_q})); _d=np.array([np.cos(_q),np.sin(_q)])
+        assert _r>0 and abs(_refr(_d,_d-np.array([_n,0]),1/_n)[1])<1e-12
+    assert float(_rp.subs({**_s,th:np.arccos(1/_n)+.01}))<0       # θ_max を超えると境界面の点が無い
+assert sp.simplify(n/f-(n-1)/_R1)==0 and sp.simplify(1/g-(n-1)/_R2)==0      # 近軸公式で a→∞ なら b=f、b→∞ なら a=g
