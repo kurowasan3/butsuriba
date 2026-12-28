@@ -35,3 +35,33 @@ print('u=umin -> vA =',sp.simplify(vA.subs(u,umin_s)).T)
 # numeric spot check with arbitrary values
 vals={M:57*1.66e-27,c:3e8,Ea_s:14.4e3*1.6e-19,u:100.0}
 print('numeric vA.vB',float(vA.dot(vB).subs(vals)),' |vA|',float(sp.sqrt(vA.dot(vA)).subs(vals)))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_D,_um=sp.symbols('Δ u_min',positive=True)                 # 採点器は ΔE を Δ×E と読む
+_first=lambda X: sp.series(X.subs(dE,eps*M*c**2),eps,0,3).removeO().subs(eps,dE/(M*c**2))    # 厳密解の1次補正まで
+_dE3=sp.solve(rel,dE)[0]                                   # (3) 運動量・エネルギー保存から
+_cos=cos_res[0].subs(E,Ea_s)                               # (4) E=E_a で静止原子に吸収される条件
+_u0=sp.solve(sp.Eq(_cos,1),u)[0]                           # cosθ=1 となる u
+_nn=sp.Matrix([_cos,sp.sqrt(1-_cos**2)]); _pg=Ea_s/c*_nn    # 光子の運動量
+_wB=_pg/M; _wA=sp.Matrix([u,0])-_pg/M                      # 運動量保存
+_tou=lambda X: sp.simplify(X).subs(Ea_s,sp.solve(sp.Eq(_u0,_um),Ea_s)[0])
+_ab=lambda w: _tou(sp.sqrt(sp.simplify(w.dot(w))))
+_V=[{_D:.013,E:1.7,M:2.3,c:3.1,u:1.9,th:.7,Ea_s:2.9,_um:.83}, {_D:.021,E:.9,M:1.4,c:4.7,u:2.6,th:2.1,Ea_s:5.3,_um:1.37}]
+check(__file__, [('1','E_e',_first(Ee).subs(dE,_D*E)), ('3','ΔE',_dE3), ('4','cosθ',_cos), ('4','u の最小値',_u0),
+                 ('5','v_B の大きさ',_ab(_wB)), ('5','v_A の大きさ',_ab(_wA))], vals=_V)
+_W=[{dE:.031,M:2.3,c:3.1,u:1.9,Ea_s:2.9,_um:.83}, {dE:.17,M:1.4,c:4.7,u:2.6,Ea_s:5.3,_um:1.37}]
+_K=lambda w: M*w.dot(w)/2
+_tex=[('2 E_a',_first(Ea),dE*(1+dE/(2*M*c**2))), ('2 差',_first(Ea)-_first(Ee),dE**2/(M*c**2)),
+      ('5 内積',_tou(_wA.dot(_wB)),0), ('5 運動エネルギー',_tou(_K(_wA)+_K(_wB)),M*u**2/2)]      # 名前、計算、答え
+for _n,_c,_a in _tex:
+    for _s in _W: assert abs(float(sp.sympify(_c-_a).subs(_s)))<1e-9*max(abs(float(sp.sympify(_c).subs(_s))),1e-3), _n
+for _q in (1e-3,1e-2):                                     # 近似しない解との差は ε² の程度
+    for _X,_g in ((Ee,-1),(Ea,1)): assert abs(float(_X.subs({dE:_q,M:1,c:1}))/_q-(1+_g*_q/2))<_q**2
+assert sp.simplify(_wA.subs(u,_u0))==sp.zeros(2,1) and sp.simplify(_wB.subs(u,_u0)-sp.Matrix([_u0,0]))==sp.zeros(2,1)    # u=u_min：速度の交換
+_s0={M:2.3,c:3.1}; _e0=2.9; _de=float(_e0-_e0**2/(2*2.3*3.1**2)); _uc=float(_u0.subs({**_s0,Ea_s:_e0}))
+_fE=sp.lambdify((u,th),_dE3.subs({**_s0,E:_e0})-_de)       # 向きの走査：u<u_min では条件を満たす θ が無い
+_tt=np.linspace(0,np.pi,20001)
+for _r in (.3,.9,.999,1.001,1.1,3): assert (np.min(_fE(_r*_uc,_tt))<0)==(_r>1)
+print('PHY-NUC-003：答えの式',len(_tex),'個と一致')

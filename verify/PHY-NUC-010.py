@@ -34,3 +34,34 @@ E_ps=Es.subs({M:m,Z:1}); E_inf=sp.limit(Es.subs(Z,1),M,sp.oo)
 print('E_Ps/E_H(inf) =',sp.simplify(E_ps/E_inf))
 r_ps=sp.simplify(rv.subs({M:m,Z:1}).subs(n,1)); a_inf=sp.limit(rv.subs({Z:1,n:1}),M,sp.oo)
 print('r_Ps/a_inf =',sp.simplify(r_ps/a_inf),'  electron circle radius / a_inf =',sp.simplify((r1.subs(r,r_ps).subs(M,m))/a_inf))
+
+# 登録した答えとの照合
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-9
+def _cmp(tab):                           # 記述欄の式・数値：名前、計算、答え、値の組
+    for nm,c,w,vs in tab:
+        for s_ in vs: assert _ok(sp.sympify(c).subs(s_),sp.sympify(w).subs(s_)), nm
+_rd=lambda x,k: float(f'{float(x):.{k-1}e}')                                    # 有効数字 k 桁に丸める
+_vs=[{m:1.3,M:7.1,Z:2,e:.83,eps:.37,h:1.9,n:3,sp.Symbol('mu',positive=True):1.3*7.1/8.4}, {m:.71,M:2.6,Z:3,e:1.21,eps:.58,h:.77,n:2,sp.Symbol('mu',positive=True):.71*2.6/3.31}]
+_lam=lambda E_,a,b: 1/(E_.subs(n,a)-E_.subs(n,b))                          # 波長（hc=1）、a→b
+_x=sp.Symbol('x',positive=True)
+_rat=sp.simplify(_lam(Es.subs({Z:1,M:m/_x}),4,2)/_lam(Es.subs({Z:2,M:4*m/_x}),8,4))   # λ_H/λ_He、x=m/m_p
+_xe=sp.nsolve(_rat-486.13/(486.13-.199),_x,5e-4)                           # 近似なし
+_xa=(.199/486.13)/sp.diff(1-1/_rat,_x).subs(_x,0)                          # m≪m_p（x の1次）
+print('m_p/m 近似なし',1/_xe,' 1次の近似',1/_xa)
+assert _rd(1/_xe,3)==_rd(1/_xa,3)
+_lr=sp.simplify(_lam(E_ps,3,2)/_lam(E_inf,3,2)); assert all(sp.simplify(_lam(E_ps,a,b)/_lam(E_inf,a,b)-_lr)==0 for a,b in ((2,1),(4,2),(7,3)))
+_re=sp.simplify(r1.subs(r,r_ps).subs(M,m)/a_inf)
+check(__file__, [('1','r',rv), ('1','E_n',Es), ('3','m_p/m',_rd(1/_xe,3)), ('4','K_N/K_e',KN/Ke), ('4','L_N/L_e',LN/Le), ('4','波長',_lr), ('4','電子の円の半径',_re)], vals=_vs)
+_Eh=lambda z,a: sp.simplify(sp.limit(Es.subs({Z:z,n:a}),M,sp.oo)/-sp.limit(Es.subs({Z:1,n:1}),M,sp.oo))   # 原子核が無限に重いとき（水素の |E_1| 単位）
+_ks=[{k:3},{k:4},{k:11}]
+_tab=[('2 He+ の式',_Eh(2,2*k)-_Eh(2,4),4*(sp.Rational(1,16)-1/(2*k)**2),_ks), ('2 H の式',_Eh(1,k)-_Eh(1,2),sp.Rational(1,4)-1/k**2,_ks), ('2 一致',_Eh(2,2*k)-_Eh(2,4),sp.Rational(1,4)-1/k**2,_ks),
+      ('4 mu(M=m)',mu.subs(M,m)/m,sp.Rational(1,2),[{}]), ('4 |E_n| の比',E_ps/E_inf,sp.Rational(1,2),[{}]), ('4 r/a_inf',r_ps/a_inf,2,[{}]), ('4 半径 r/2',r_ps/2/a_inf,1,[{}])]
+_cmp(_tab)
+assert sp.limit(KN/Ke,M,sp.oo)==0 and sp.limit(LN/Le,M,sp.oo)==0 and sp.limit(mu,M,sp.oo)==m
+# He+ の n→4 のうち、水素のどの系列の線とも重ならないのは n が奇数の線だけ（総当たり）
+from fractions import Fraction as _F
+_H={_F(1,a*a)-_F(1,b*b) for a in range(1,12) for b in range(a+1,200)}
+assert all((4*(_F(1,16)-_F(1,q*q)) in _H)==(q%2==0) for q in range(5,200))
+print('PHY-NUC-010：答えの式',len(_tab),'個と一致')
