@@ -47,3 +47,30 @@ print('lattice ratio V(b=a)/V(b=35) =',v_face/v_far,' theory =',th(aa)/th(35))
 print('lattice V(b=35)*2*pi*a (should ~1 x th(35) for rho=1):',v_far*2*np.pi*aa, th(35))
 # 格子の自由境界は実効的に半格子間隔外側にあるので b_eff = a + 0.5 で比較
 print('theory with b_eff=a+0.5:',th(aa+0.5)/th(35.5))
+
+# 登録した答えとの照合（電場の積分で電位を求めて足し合わせる。側面は境界条件と格子の計算で確かめる）
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_r,_s,_Vm=sp.symbols('r s V',positive=True)
+_ph=sp.integrate(rho*I/(2*sp.pi*_s**2),(_s,_r,sp.oo))       # φ(r)＝∫E dr（E=ρj、無限遠が 0）
+_at=lambda P,S: sum(q*_ph.subs(_r,sp.sqrt(sum((p-w)**2 for p,w in zip(P,Q)))) for Q,q in S)     # 電極ごとの電位の和
+_re=[((0,b,0),1),((3*a,b,0),-1)]; _im=[((0,-b,0),1),((3*a,-b,0),-1)]                            # 実電極と、側面 y=0 の向こうの電極
+_P2,_P3=(a,b,0),(2*a,b,0)
+_V=sp.simplify(_at(_P2,_re)-_at(_P3,_re)); _Vd=_at(_P2,_re+_im)-_at(_P3,_re+_im)
+_rho=sp.solve(sp.Eq(_V,_Vm),rho)[0]; _ratio=_rho.subs(_Vm,_Vd)/rho
+# 解の条件：内部でラプラスの式、側面 y=0 と上面 z=0 で垂直成分 0、P1 のまわりから出る電流が I（これを満たす解は1つ）
+_F=_at((x,y,z),_re+_im); _n={a:1.3,b:.7,rho:1.9,I:.83}; _pt={x:.41,y:.52,z:.63}
+assert abs(float(sum(sp.diff(_F,w,2) for w in (x,y,z)).subs(_n).subs(_pt)))<1e-12
+assert sp.simplify(sp.diff(_F,y).subs(y,0))==0 and sp.simplify(sp.diff(_F,z).subs(z,0))==0
+_gr=sp.lambdify((x,y,z),[sp.diff(_F,w).subs(_n) for w in (x,y,z)],'numpy')
+_c,_wc=np.polynomial.legendre.leggauss(60); _c=(_c+1)/2; _wc=_wc/2; _az=np.arange(120)*2*np.pi/120                # P1 を囲む半球（z≧0）
+_ct,_a2=np.meshgrid(_c,_az,indexing='ij'); _st=np.sqrt(1-_ct**2); _nv=(_st*np.cos(_a2),_st*np.sin(_a2),_ct)
+_e=_gr(*(.3*w+o for w,o in zip(_nv,(0,.7,0)))); _j=-sum(p*q for p,q in zip(_e,_nv))/1.9
+assert abs((_j*_wc[:,None]).sum()*.3**2*2*np.pi/120/.83-1)<1e-9
+# 鏡像を使わない格子の計算（上の sim。境界は節点の半間隔外側）とも、比が 0.5% 以内で合う
+_th=lambda bb: float(_ratio.subs({b:bb,a:aa})); assert abs(v_face/v_far/(_th(aa+.5)/_th(35.5))-1)<5e-3
+assert abs(sp.limit(_ratio.subs(a,1),b,sp.oo)-1)<1e-12      # 側面が遠ければ (2) に戻る
+_ba=float(_ratio.subs(b,a).subs(a,1)); print('b=a の比',_ba)
+_sets=[{a:1.3,b:.7,rho:1.9,I:.83,_r:.37,_Vm:2.3},{a:.47,b:1.6,rho:.31,I:2.9,_r:1.9,_Vm:.71}]
+check(__file__,[('1','φ(r)',_ph),('2','V',_V),('2','ρ',_rho),('3',"V'",_Vd),('4',"ρ'/ρ",_ratio),
+                ('4','b=aのときの比',float(f'{_ba:.2e}')),('4','b→0のときの比',sp.limit(_ratio.subs(a,1),b,0))],vals=_sets)
