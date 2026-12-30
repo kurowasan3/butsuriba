@@ -50,3 +50,38 @@ import scipy.signal as ss
 pk=ss.argrelmax(sep)[0][0]
 print('num max sep',sep[pk],' theory',Ln*(Mn+2*mn)/Mn)
 print('num t',s2.t[pk],' theory',np.pi*(Mn+mn)/Mn*np.sqrt(Ln**3/(Gn*Mn)))
+
+# 登録した答えとの照合（力を成分で足して ω を出し，天体3が消えた後は2天体の運動方程式を数値積分する）
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_nm=np.linalg.norm; _cr=lambda p,q:p[0]*q[1]-p[1]*q[0]
+def _run(G_,M_,m_,L_):
+    ms_=np.array([M_,m_,m_]); p=L_*np.array([[0,np.sqrt(3)/2],[.5,0],[-.5,0]]); p=p-ms_@p/ms_.sum()          # 重心を原点に
+    ac=lambda q,k:np.array([sum(G_*k[j]*(q[j]-q[i])/_nm(q[j]-q[i])**3 for j in range(len(k)) if j!=i) for i in range(len(k))])
+    A=ac(p,ms_); w2_=[-(A[i]@p[i])/(p[i]@p[i]) for i in range(3)]
+    assert max(abs(_cr(A[i],p[i])) for i in range(3))<1e-12*_nm(A[1])*L_ and np.ptp(w2_)<1e-12*w2_[0] and w2_[0]>0   # (1) 合力は重心向き，ω は共通
+    w_=np.sqrt(w2_[0]); v=w_*np.c_[-p[:,1],p[:,0]]; k=ms_[:2]; d=p[1]-p[0]; u=v[1]-v[0]
+    f=lambda t,y:np.r_[y[4:],ac(y[:4].reshape(2,2),k).ravel()]
+    ev=lambda t,y:(y[2:4]-y[:2])@(y[6:]-y[4:6]); far=lambda t,y:ev(t,y); far.direction=-1; near=lambda t,y:ev(t,y); near.direction=1
+    y_=np.r_[p[:2].ravel(),v[:2].ravel()]; end=1e-3/w_
+    s0=solve_ivp(f,[0,end],y_,rtol=1e-11,atol=1e-13)                           # 始めの瞬間（距離の変化 0）を避けて出発
+    far.terminal=2; s=solve_ivp(f,[end,1e5/w_],s0.y[:,-1],events=(far,near),method='DOP853',rtol=1e-11,atol=1e-13)
+    sp_=_nm(s.y[2:4]-s.y[:2],axis=0); y1=s.y_events[0][0]; t_,t2_=s.t_events[0]
+    E=lambda y:k@np.array([y[4:6]@y[4:6],y[6:]@y[6:]])/2-G_*M_*m_/_nm(y[2:4]-y[:2]); J=lambda y:M_*_cr(y[:2],y[4:6])+m_*_cr(y[2:4],y[6:])
+    assert abs(E(s.y[:,-1])/E(y_)-1)<1e-7 and abs(J(s.y[:,-1])/J(y_)-1)<1e-7 and E(y_)-(M_*v[0]+m_*v[1])@(M_*v[0]+m_*v[1])/(2*(M_+m_))<0   # 保存則，束縛
+    r1_=_nm(y1[2:4]-y1[:2]); assert sp_.min()>L_*(1-1e-7) and sp_.max()<r1_*(1+1e-7)      # 消滅の瞬間が最小，初めの極大が最大
+    vc=k@v[:2]/k.sum(); q0=k@p[:2]/k.sum(); q1=k@y1[:4].reshape(2,2)/k.sum()              # 2天体の重心は −m v₃/(M+m) の等速直線運動
+    assert _nm(vc+m_*v[2]/(M_+m_))<1e-12*_nm(v[1]) and _nm(q1-q0-vc*t_)<1e-6*L_ and abs((t2_-t_)/(2*t_)-1)<1e-5   # 距離の周期は 2t₁
+    return dict(w=w_,r1=_nm(p[0]),r2=_nm(p[1]),v2=_nm(v[1]),u=_nm(u),th=np.degrees(np.arccos(u@d/_nm(u)/_nm(d))),Lm=r1_,t1=t_)
+_sets=[dict(G=1.3,M=2.9,m=.71,L=.87),dict(G=.57,M=1.1,m=1.9,L=1.6)]; _res={s['M']:_run(s['G'],s['M'],s['m'],s['L']) for s in _sets}
+_o=lambda n:(lambda s:_res[s['M']][n])
+check(__file__, [('1','ω',_o('w')),('2','ρ_1',_o('r1')),('2','ρ_2',_o('r2')),('3','線分となす角',_o('th')),('4','L_max',_o('Lm')),('4','t_1',_o('t1'))], vals=_sets, tol=1e-6)
+_tex=[]
+for _s in _sets:
+    _G,_M,_m,_L=[_s[k] for k in 'GMmL']; _r=_res[_M]
+    _tex+=[('2 v_2',_r['v2'],np.sqrt(_G*(_M**2+_M*_m+_m**2)/((_M+2*_m)*_L))),('3 相対速度',_r['u'],np.sqrt(_G*(_M+2*_m)/_L))]
+for _q in (.01,.3,8.):                                                          # m/M が小さくても大きくても同じ式（どの比でも束縛）
+    _r=_run(1.,1.,_q,1.); _tex+=[('4 L_max',_r['Lm'],1+2*_q),('4 t_1',_r['t1'],np.pi*(1+_q))]
+for _n,_p,_a in _tex: assert abs(_p-_a)<=1e-6*abs(_a),(_n,_p,_a)
+assert max(abs(_nm(pf[i]-pf[j])-1) for i,j in ((0,1),(1,2),(0,2)))<1e-6 and abs(sep[pk]-5/3)<1e-5 and abs(s2.t[pk]/(4*np.pi/3/np.sqrt(3))-1)<1e-3   # 上の数値積分（M=3,m=1）
+print('PHY-GRV-023：記述の式',len(_tex),'個と一致')
