@@ -212,5 +212,5 @@ python3 tools/build_data.py && python3 tools/validate_content.py --write-golden 
 - 問題文の enumerate が小問、答えの「(1) … (2) …」が小問ごとの答えになる。入力採点はしない（自己採点）。
 - 参考元はアプリに出さないので取り込まない。管理表の作成日・作成方法・検証3項目は provenance と quality に写す。
 - 概念はタグ・テーマ・核の語から自動で付ける（最大3つ）。法則への結びつけはしない。
-- 検証スクリプトは `verify/<ID>.py` に置く（アプリでは使わない）。計算の結果を表示するだけでなく、登録した答えと比べ、食い違えば失敗で終わるようにする。`tools/anscheck.py` の `check` を使うと、`problem.json` の採点用の答えを採点器と同じ読み方で読んで比べる（書き方の見本：`verify/PHY-MOM-001.py`）。比べる値は物理から計算したものにし、答えの式を写さない。まとめて実行するのは `tools/run_verify.py`、照合が誤った答えを落とすかの確認は `tools/mutate_answers.py`、手順は `docs/quality/verify-guide.md`。
+- 検証スクリプトは `verify/<ID>.py` に置く（アプリでは使わない）。計算の結果を表示するだけでなく、登録した答えと比べ、食い違えば失敗で終わるようにする。`tools/anscheck.py` の `check` を使うと、`problem.json` の採点用の答えを採点器と同じ読み方で読んで比べる（書き方の見本：`verify/PHY-MOM-001.py`）。比べる値は物理から計算したものにし、答えの式を写さない。まとめて実行するのは `tools/run_verify.py`、照合が誤った答えを落とすかの確認は `tools/mutate_answers.py`、手順は `docs/quality/verify-guide.md`。検査を並べて速く回すのは `node tools/run_checks.mjs`、公開後の照合は `tools/check_site.py`。
 - 色を直接指定した SVG は、ダークモードでも白い紙の上に表示する。
