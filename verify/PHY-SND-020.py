@@ -60,3 +60,37 @@ print('right KE/E0',KEr/E0,'PE/E0',PEr/E0,' left KE/E0',KEl/E0,'PE/E0',PEl/E0,' 
 w=20
 for xx in [0.2,0.5,0.8]:
     j=int(xx*vn*Tend/d); print('x=',round(pos[j],3),'dp sim(avg)',dpsim[j-w:j+w].mean(),'th(avg)',th[j-w:j+w].mean())
+
+# 登録した答えとの照合（質量の保存・力積・断熱の式から解き直し、上の空気のばね模型の数値とも比べる）
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+_r,_P,_g,_u,_v,_t,_S,_M,_u0,_x,_s=sp.symbols('rho_0 p_0 gamma u v t S M u_0 x s',positive=True); _q=sp.symbols('q')
+_dr=sp.solve(_r*_S*_v*_t-(_r+_q)*_S*(_v-_u)*_t,_q)[0]; _eps=sp.diff(_dr/_r,_u).subs(_u,0)*_u     # 質量の保存、u の1次
+_dpR=sp.solve(_r*_S*_v*_t*_u-((_P+_q)-_P)*_S*_t,_q)[0]                                          # 右の空気：ピストンが右へ、外の空気が左へ押す
+_dpL=sp.solve(_r*_S*_v*_t*_u-(_P-(_P+_q))*_S*_t,_q)[0]                                          # 左の空気：外の空気が右へ、ピストンが左へ押す
+_ad=sp.diff(_P*(1+_q)**_g,_q).subs(_q,0)*_eps                                                   # 断熱変化の1次
+_vs=[z for z in sp.solve(sp.Eq(_dpR,_ad),_v) if z.is_positive][0]
+_k=sp.simplify(_S*(_dpR-_dpL)/_u)                                                               # 左向きの正味の力は k u
+_U=sp.Function('U'); _ut=sp.dsolve(_M*_U(_t).diff(_t)+_k*_U(_t),_U(_t),ics={_U(0):_u0}).rhs     # M du/dt=−ku
+_D=sp.integrate(_ut,(_t,0,sp.oo)); _us=_ut.subs(_t,_s)
+_K=sp.integrate(_r*_S*_us**2/2*_v,(_s,0,sp.oo)); _W=sp.integrate(_dpR.subs(_u,_ut)*_S*_ut,(_t,0,sp.oo))
+_E=sp.integrate(sp.integrate(_g*_P*_q,(_q,0,_us/_v))*_S*_v,(_s,0,sp.oo))                        # 圧縮で蓄えたエネルギー：∫(p−p₀)dε
+_f=lambda z:z.subs(_v,_vs)
+_sets=[{_r:1.3,_P:2.9,_g:1.37,_u:.037,_v:1.71,_S:.63,_M:2.3,_u0:.041},{_r:.77,_P:1.9,_g:1.61,_u:.013,_v:2.3,_S:1.9,_M:.83,_u0:.029}]
+check(__file__, [('1','Δρ/ρ_0',_eps),('1','Δp',_dpR),('1','v',_vs),('3','D',_f(_D)),('5','K',_f(_K)),('5','W',_f(_W))], vals=_sets)
+_dpx=_f(_dpR.subs(_u,_ut.subs(_t,_t-_x/_v)))                                                    # (4) 時刻 t−x/v にピストンを出た波
+_tab=[]
+for _c in _sets:
+    r_,P_,g_,S_,M_,U_,u_,v_=[_c[z] for z in (_r,_P,_g,_S,_M,_u0,_u,_v)]; T_=M_/(2*S_*np.sqrt(g_*P_*r_)); V_=np.sqrt(g_*P_/r_); tt=1.7*T_; xx=.6*V_*tt
+    N_=lambda z,**k: float(z.subs({_t:tt,_x:k.get('x',xx)}).subs(_c))
+    _tab+=[('2 左の圧力の変化',N_(_dpL),-r_*v_*u_),('3 u(t)',N_(_f(_ut)),U_*np.exp(-tt/T_)),('3 τ',N_(_f(_M/_k)),T_),
+           ('4 Δp(x)',N_(_dpx),r_*V_*U_*np.exp(-(tt-xx/V_)/T_)),('4 最大値',N_(_dpx,x=V_*tt),r_*V_*U_),('4 最大値の別の形',N_(_dpx,x=V_*tt),U_*np.sqrt(g_*P_*r_)),
+           ('5 W−K',N_(_f(_W-_K)),M_*U_**2/8),('5 圧縮のエネルギー',N_(_f(_E)),M_*U_**2/8)]
+    assert np.all(np.diff([N_(_dpx,x=z*V_*tt) for z in np.linspace(.001,.999,40)])>0)           # 波面に近いほど大きい
+_tab=[z+(1e-9,) for z in _tab]
+# 上の数値計算（空気を質点とばねに分けた模型）とも比べる
+_D0=Mn*u0n/(2*Sn*np.sqrt(gn*p0n*rho0n))
+_tab+=[('数値 u(τ)',up[8],u0n*np.exp(-1),.005),('数値 移動距離',xp[-1]/(1-np.exp(-5)),_D0,.005),('数値 K',KEr,Mn*u0n**2/8,.005),('数値 圧縮のエネルギー',PEr,Mn*u0n**2/8,.005)]
+_j=int(.8*vn*Tend/d); _tab+=[('数値 Δp（波の山谷をならす）',dpsim[_j-w:_j+w].mean(),(rho0n*vn*u0n*np.exp(-(Tend-pos/vn)/taun))[_j-w:_j+w].mean(),.01)]
+for _n,_p,_a,_e in _tab: assert abs(_p-_a)<=_e*abs(_a), (_n,_p,_a)
+print('PHY-SND-020：記述の式',len(_tab),'個と一致')

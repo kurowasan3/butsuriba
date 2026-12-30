@@ -39,3 +39,35 @@ for p in range(1,12):
         ok&= closed_closed(p,q)==(p%2==1 and q%2==1)
         ok&= closed_open(p,q)==(p%2==0)
 print("parity rules hold:",ok)
+
+# 登録した答えとの照合（採点欄が無いので、答えの数値・条件を表にして比べる）。共鳴は、口（開端）で圧力変化 0、奥で境界条件を満たす波を振動数の走査で探す
+import numpy as np
+def _res(kind,L,fmax):                         # 圧力変化 sin(2πfx/V)。奥が開なら圧力変化 0、閉なら圧力変化の傾き 0
+    g=(lambda f:np.sin(2*np.pi*f*L/V)) if kind=='open' else (lambda f:np.cos(2*np.pi*f*L/V))
+    x=np.arange(.37,fmax,1.); y=g(x); i=np.where(y[:-1]*y[1:]<0)[0]; lo,hi=x[i],x[i+1]
+    for _ in range(50): m=(lo+hi)/2; s=g(lo)*g(m)>0; lo,hi=np.where(s,m,lo),np.where(s,hi,m)
+    return lo
+def _rec(A,B): return [(f,int(np.any(abs(A-f)<1e-6))+int(np.any(abs(B-f)<1e-6))) for f in sorted(set(np.round(np.r_[A,B],6)))][:4]
+_len=lambda kind,f1: F(V,f1)/(4 if kind=='closed' else 2)    # 候補の長さ（下で、最低の共鳴が f1 になることも確かめる）
+_hit=[]
+for kx,ky in product(['closed','open'],repeat=2):            # 両方閉・両方開も含めた総当たり。最低の共鳴は必ず記録にある
+    for fy,_ in obs:
+        _a,_b=_len(kx,125),_len(ky,fy); _X,_Y=_res(kx,float(_a),900),_res(ky,float(_b),900)
+        assert abs(_X[0]-125)<1e-6 and abs(_Y[0]-fy)<1e-6
+        if _rec(_X,_Y)==obs: _hit.append((kx,ky,_a,_b))
+assert len(_hit)==1; _kx,_ky,_a,_b=_hit[0]
+assert (_kx,_ky)==('closed','open')                          # (1) X が閉管、Y が開管
+_X,_Y,_Yc=_res('closed',float(_a),20000),_res('open',float(_b),20000),_res('closed',float(_b),20000)
+_co=np.array([f for f in _X if abs(_Y-f).min()<1e-6])        # (2) 同時に共鳴する振動数（20 kHz まで全部）
+_k=np.arange(1,len(_co)+1); _odd=lambda n: 2*np.arange(1,n+1)-1
+_tex=[('1 a',float(_a),0.68,1e-9),('1 b',float(_b),34/75,1e-9),('1 b の近似',round(float(_b),2),0.45,1e-9),
+      ('2 同時',_co,375*(2*_k-1),1e-9),('3 X',_X,125*_odd(len(_X)),1e-9),('3 Y',_Yc,375/2*_odd(len(_Yc)),1e-9)]
+for _n,_c,_f,_t in _tex: assert np.all(abs(_c-_f)<=_t*abs(_f)),_n        # 名前、計算、答え、ずれの範囲
+assert len(_co)==27 and min(abs(_X-f).min() for f in _Yc)>62             # (3) 一致なし（最も近くても 62.5 Hz 離れる）
+_rule={'closed':lambda p,q:p%2==1 and q%2==1,'open':lambda p,q:q%2==0}   # (4) 答えの条件（ア）（イ）。q/p=L2/L1
+for p,q in product(range(1,16),repeat=2):
+    if math.gcd(p,q)>1: continue
+    _kk=(2*np.arange(1,4*p+1)-1)*np.pi/(2*p)                             # L1=p の閉管の波数（2周期ぶん）
+    for _kind,_g in (('closed',np.cos),('open',np.sin)):
+        assert bool(np.any(abs(_g(_kk*q))<1e-9))==_rule[_kind](p,q),(_kind,p,q)
+print('PHY-SND-001：答えの数値',len(_tex),'個と、(4) の条件（p,q≦15）に一致。b =',float(_b))
