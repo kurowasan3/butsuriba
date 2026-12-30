@@ -38,3 +38,37 @@ for thdeg in [30,10]:
 # missing orders: n^2 K <= V1 -> no V>0 satisfies
 print('K=',K,' orders missing for V1=15:',[k for k in range(1,5) if k**2*K<=15])
 print('min internal normal momentum*2d/h at V->0 (=max missing n):',2*d*np.sqrt(2*m*e*15)/h)
+
+# 登録した答えとの照合（X線は光子のエネルギーと経路差、電子は結晶内の波数ベクトルの成分から解き直す）
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+from scipy.optimize import brentq
+_r2=lambda z: float(f'{z:.1e}')                         # 有効数字2桁に丸める
+_lm=lambda U: h*c/(e*U)                                 # 最短波長（電子のエネルギーがすべて1個の光子に）
+_d=np.mean([k*_lm(k*6.2e3)/(2*np.sin(np.radians(30))) for k in (1,2,3)])      # k 番目の段：k 次の波長＝最短波長
+_ls=lambda D:[2*D*.5/k for k in range(1,200) if 2*D*.5/k>=_lm(20e3)]          # (2) 次数の総当たり
+assert len(_ls(_d))==3 and [_r2(z) for z in _ls(_d)]==[_r2(z) for z in _ls(_r2(_d))]      # d を丸めても丸めなくても同じ
+def _ord(s,U,U1):                                       # 経路差÷結晶内の波長（整数なら強め合う）
+    k0=np.sqrt(2*s['m']*s['e']*U)/s['h']; k1=np.sqrt(2*s['m']*s['e']*(U+U1))/s['h']
+    kx=k0*np.cos(s['theta']); return 2*s['d']*np.sqrt(k1**2-kx**2)                        # 1/λ のベクトル。表面に平行な成分は同じ
+_Vn=lambda s,U1,k=None: brentq(lambda U:_ord(s,U,U1)-(k or s['n']),1e-12,1e7,xtol=1e-12,rtol=1e-14)
+_sh=lambda s: _Vn(s,0)-_Vn(s,s['V_1'])                  # (i) ずれ（正なら低い向き）
+_sets=[dict(h=1.3,m=.7,e=.9,d=.41,n=3,theta=.6,V_1=.5),dict(h=.8,m=1.3,e=.6,d=.77,n=5,theta=1.1,V_1=1.7)]
+for s in _sets:                                         # 低い向き。θ が小さいほど大きく、次数によらない
+    _q=[_sh({**s,'theta':t}) for t in (.2,.5,.9,1.4)]; assert all(np.diff(_q)<0) and _q[-1]>0
+    assert abs(_sh({**s,'n':s['n']+2})/_sh(s)-1)<1e-6
+    assert _ord(s,2.,s['V_1'])>_ord(s,2.,0)             # (ii) 同じ V では、より高い次数に達する
+check(__file__,[('1','d',_r2(_d)),('2','長い方から1番目',_r2(_ls(_d)[0])),('2','2番目',_r2(_ls(_d)[1])),('2','3番目',_r2(_ls(_d)[2])),
+                ('3','V',lambda s:_Vn(s,s['V_1'])),('4','(i) ずれの大きさ',_sh)],vals=_sets)
+_S=np.sqrt; _p0=lambda s:_ord(s,1e-13,s['V_1'])         # V→0 での次数（結晶内の垂直方向の運動量×2d/h）
+_tex=[('1 次数 n の段の電圧での最短波長',lambda s:2*_d*.5/s['n'],lambda s:h*c/(e*s['n']*6.2e3)),
+      ('4(i) V_n',lambda s:_Vn(s,s['V_1']),lambda s:(s['n']**2*s['h']**2/(8*s['m']*s['e']*s['d']**2)-s['V_1'])/np.sin(s['theta'])**2),
+      ('4(iii) V1 の境目',lambda s:brentq(lambda U:_ord(s,1e-13,U)-s['n'],1e-9,1e5),lambda s:s['n']**2*s['h']**2/(8*s['m']*s['e']*s['d']**2)),
+      ('4(iii) n の境目',_p0,lambda s:2*s['d']*_S(2*s['m']*s['e']*s['V_1'])/s['h']),
+      ('4(iii) 垂直方向の運動量',lambda s:_p0(s)*s['h']/(2*s['d']),lambda s:_S(2*s['m']*s['e']*s['V_1']))]
+for _m,_c,_f in _tex:                                   # 名前、計算、答え
+    for s in _sets: assert abs(_f(s)/_c(s)-1)<1e-6,_m
+for _U1 in (15.,40.,90.):                               # (iii) 角と電圧を走査して、現れない次数を数える（結晶は (1) のもの）
+    _o=np.concatenate([_ord(dict(h=h,m=m,e=e,d=d,theta=t),np.geomspace(1e-6,1e5,20001),_U1) for t in np.radians([1,10,30,60,90])])
+    assert [k for k in range(1,15) if not _o.min()<k<_o.max()]==[k for k in range(1,15) if k**2*h**2/(8*m*e*d**2)<=_U1]
+print('丸める前 d, λ1〜3：',_d,_ls(_d)); print('PHY-PHO-004：記述の式',len(_tex),'個と一致')
