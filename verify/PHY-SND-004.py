@@ -29,3 +29,30 @@ t0n=0.500
 L0=t0n*(Vn+un)*(Vn+vn)/(2*Vn); print("l0",L0,"at return",L0-(un+vn)*t0n, t0n*(Vn-un)*(Vn-vn)/(2*Vn))
 # frequency analogue: fB/f0 = 1/r1
 print("fB/f0", sp.simplify(1/r1))
+
+# 登録した答えとの照合（P・Q・パルスの位置を時刻の関数にして、出会う時刻を数値で求める）
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+from scipy.optimize import brentq, fsolve
+def _back(te,l,V_,u_,v_,ts=np.inf):            # te に出たパルスが P に戻る時刻。t=0 の距離 l。Q は ts で急停止
+    P=lambda t:u_*t; Q=lambda t:l-v_*min(t,ts); far=te+9*l/(V_-u_)
+    th=brentq(lambda t:P(te)+V_*(t-te)-Q(t),te,far,xtol=1e-14,rtol=1e-14)       # Q に当たる時刻
+    return brentq(lambda t:Q(th)-V_*(t-th)-P(t),th,th+far,xtol=1e-14,rtol=1e-14)
+_gap=lambda V_,u_,v_,T,ts=np.inf,te=0.,l=None: (lambda L:_back(te+T,L,V_,u_,v_,ts)-_back(te,L,V_,u_,v_,ts))(l or 50*V_*T)   # 続く2つが戻る間隔
+_late=lambda V_,u_,v_,T: _gap(V_,u_,v_,T,ts=2*T,te=9*T)                         # Q が止まった後に出した2つ
+_uv=fsolve(lambda z:[_gap(340.,z[0],z[1],.1)/.0838-1,_late(340.,z[0],z[1],.1)/.0889-1],[30.,30.],xtol=1e-10)   # (4)
+_l=[brentq(lambda l:_back(0,l,340.,a,b)-.5,20,300) for a,b in (_uv,(20.,10.))]  # (5) (4) の丸める前と丸めた値の両方
+_l2=[l-(a+b)*.5 for l,(a,b) in zip(_l,(_uv,(20.,10.)))]                         # 受信した瞬間（.5 s 後）の Q と P の位置の差
+_r2=lambda x: float(f'{x:.1e}')                # 有効数字2桁に丸める
+assert _r2(_l[0])==_r2(_l[1]) and _r2(_l2[0])==_r2(_l2[1])                      # 途中の丸めで答えの桁は変わらない
+_sets=[dict(V=2.9,u=.31,v=.47,l=3.7,tau=.053),dict(V=1.6,u=.43,v=.22,l=2.3,tau=.029)]
+check(__file__, [('1','t_0',lambda s:_back(0,s['l'],s['V'],s['u'],s['v'])),('2','τ_1',lambda s:_gap(s['V'],s['u'],s['v'],s['tau'])),
+                 ('3','τ_2',lambda s:_late(s['V'],s['u'],s['v'],s['tau'])),('4','u',_r2(_uv[0])),('4','v',_r2(_uv[1])),
+                 ('5','発した瞬間の距離',_r2(_l[1])),('5','受信した瞬間の距離',_r2(_l2[1]))], vals=_sets, tol=1e-6)
+_tex=[]
+for _s in _sets:                               # (6) 山を周期 1/f0 で出し、戻る間隔の逆数を振動数とする
+    _V,_u,_v,_f=_s['V'],_s['u'],_s['v'],1/_s['tau']
+    _tex.append(('6 f_B',1/_gap(_V,_u,_v,1/_f),(_V+_u)*(_V+_v)/((_V-_u)*(_V-_v))*_f,1e-6))
+for _n,_p,_a,_e in _tex: assert abs(_p-_a)<=_e*abs(_a),(_n,_p,_a)
+print('丸める前 u,v =',_uv,' 発した瞬間・受信した瞬間 =',_l,_l2,'（それぞれ u,v が丸める前／20,10）')
+print('PHY-SND-004：記述の式',len(_tex),'個と一致')
