@@ -68,7 +68,7 @@ def headers_text():
 """
 
 
-ROBOTS = """# CELESTIA のアプリ本体は検索・収集の対象にしない
+ROBOTS = """# ぶつりば（高校物理）のアプリ本体は検索・収集の対象にしない
 User-agent: *
 Disallow: /
 """

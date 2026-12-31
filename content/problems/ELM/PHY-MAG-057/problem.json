@@ -1,0 +1,139 @@
+{
+ "id": "PHY-MAG-057",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-04",
+ "topic": "パルス磁石の発熱による最大磁場（断熱的な温度上昇とパルスの長さ，時定数 L/R と熱・磁場のエネルギーの比）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "強い磁場を短い時間だけつくるパルス磁石を考える．断面が一辺 $a$ の正方形の銅線を，半径 $r_0$ の円筒のまわりにすき間なく1層に巻いて，長さ $l$ のソレノイドをつくる（図）．$l$ は $r_0$ より十分長く，$r_0$ は $a$ より十分大きいので，内部の磁場は一様で，導線1巻きの長さは $2\\pi r_0$ とみなせる．このソレノイドに大きさ $I$ の一定の電流を時間 $\\tau$ だけ流す．電流の立ち上がりと立ち下がりにかかる時間は (4) までは無視する．銅の抵抗率を $\\rho$，密度を $D$，比熱を $c$ とし，温度によらず一定とする．電流を流す短い時間の間，導線から外へ熱は逃げないものとし，導線の温度上昇は $\\Delta T$ まで許されるとする．真空の透磁率を $\\mu_0$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ソレノイドの内部の磁束密度の大きさ $B$ を $\\mu_0,\\ I,\\ a$ で表せ．また，導線の断面を流れる電流密度（単位面積あたりの電流）$j$ を用いて $B$ を表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "時間 $\\tau$ の間の導線の温度上昇を $j$ を用いて表せ．これを用いて，温度上昇が $\\Delta T$ をこえない範囲でつくれる磁束密度の最大値 $B_{\\max}$ を，$\\mu_0,\\ a,\\ \\rho,\\ D,\\ c,\\ \\Delta T,\\ \\tau$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$a=2.0\\ \\mathrm{mm}$，$\\rho=2.0\\times10^{-8}\\ \\Omega\\cdot\\mathrm m$，$D=9.0\\times10^3\\ \\mathrm{kg/m^3}$，$c=4.0\\times10^2\\ \\mathrm{J/(kg\\cdot K)}$，$\\Delta T=250\\ \\mathrm K$，$\\tau=2.0\\times10^{-2}\\ \\mathrm s$，$\\mu_0=4\\pi\\times10^{-7}\\ \\mathrm{N/A^2}$ とする．$B_{\\max}$ の値と，そのときの電流 $I$ の値を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "実際には，ソレノイドの自己インダクタンス $L$ のために，電流は瞬間的には立ち上がらない．導線の抵抗を $R$ として，時定数 $\\tau_L=\\dfrac LR$ を $\\mu_0,\\ r_0,\\ a,\\ \\rho$ で表せ．また，$r_0=1.0\\times10^{-2}\\ \\mathrm m$ として $\\tau_L$ の値を有効数字2桁で求めよ．（長さ $l$，断面積 $S$，巻数 $N$ のソレノイドの自己インダクタンスは $\\mu_0N^2S/l$ である．）"
+     },
+     {
+      "id": "5",
+      "tex": "時間 $\\tau$ の間に導線で発生するジュール熱 $Q$ と，そのときソレノイドに蓄えられている磁場のエネルギー $U$ の比 $\\dfrac QU$ を $\\tau,\\ \\tau_L$ で表し，(3)(4) の値で求めよ．また，(2) によれば $\\tau$ を短くするほど $B_{\\max}$ は大きくなるが，$\\tau$ を $\\tau_L$ 程度より短くしようとすると何が問題になるかを述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "断面が一辺aの正方形の銅線を，半径r_0の円筒のまわりにすき間なく1層に巻いた長さlのソレノイドの断面図．導線の断面（正方形）が上下に一列に並び，中心軸方向に一様な磁場Bができる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$B=\\dfrac{\\mu_0I}a=\\mu_0ja$",
+    "grading": "B：μ_0 I/a ; jで表したB：μ_0 j a"
+   },
+   {
+    "id": "2",
+    "tex": "温度上昇 $\\dfrac{\\rho j^2\\tau}{Dc}$，$B_{\\max}=\\mu_0a\\sqrt{\\dfrac{Dc\\,\\Delta T}{\\rho\\tau}}$",
+    "grading": "温度上昇：ρ j^2 τ/(D c) ; B_max：μ_0 a sqrt(D c ΔT/(ρ τ))"
+   },
+   {
+    "id": "3",
+    "tex": "$B_{\\max}=3.8\\ \\mathrm T$，$I=6.0\\times10^3\\ \\mathrm A$",
+    "grading": "B_max：3.8 [T] ; I：6.0*10^3 [A]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\tau_L=\\dfrac{\\mu_0r_0a}{2\\rho}$，$6.3\\times10^{-4}\\ \\mathrm s$",
+    "grading": "τ_L：μ_0 r_0 a/(2ρ) ; τ_Lの値：6.3*10^(-4) [s]"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac QU=\\dfrac{2\\tau}{\\tau_L}\\fallingdotseq64$，問題点は解説",
+    "grading": "Q/U：2τ/τ_L ; Q/Uの値：64 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　1層巻きでは単位長さあたりの巻数が $1/a$ なので，磁場は電流密度と導線の太さの積で決まる．断熱的な発熱は単位体積あたり $\\rho j^2$ の割合で起こり，温度上昇の限界が電流密度の上限を決める．\n\n\\textbf{(1)}　単位長さあたりの巻数は $n=\\dfrac1a$ なので\n\\[ B=\\mu_0nI=\\boldsymbol{\\frac{\\mu_0I}a} \\]\n断面積は $a^2$ なので $I=ja^2$ で，$B=\\boldsymbol{\\mu_0ja}$．\n\n\\textbf{(2)}　導線の長さ $\\Lambda$ の部分の抵抗は $\\dfrac{\\rho\\Lambda}{a^2}$ で，時間 $\\tau$ の発熱は $I^2\\dfrac{\\rho\\Lambda}{a^2}\\tau=\\rho j^2\\tau\\cdot a^2\\Lambda$．つまり単位体積あたり $\\rho j^2\\tau$ の熱が出る．単位体積の熱容量は $Dc$ なので，温度上昇は\n\\[ \\boldsymbol{\\frac{\\rho j^2\\tau}{Dc}} \\]\nこれが $\\Delta T$ 以下であることから $j\\leqq\\sqrt{\\dfrac{Dc\\,\\Delta T}{\\rho\\tau}}$ で\n\\[ B_{\\max}=\\boldsymbol{\\mu_0a\\sqrt{\\frac{Dc\\,\\Delta T}{\\rho\\tau}}} \\]\n太い導線ほど，また短いパルスほど強い磁場をつくれる．\n\n\\textbf{(3)}　\n\\[ \\frac{Dc\\,\\Delta T}{\\rho\\tau}=\\frac{9.0\\times10^3\\times4.0\\times10^2\\times250}{2.0\\times10^{-8}\\times2.0\\times10^{-2}}=\\frac{9.0\\times10^8}{4.0\\times10^{-10}}=2.25\\times10^{18} \\]\nより $j_{\\max}=1.5\\times10^9\\ \\mathrm{A/m^2}$．\n\\[ B_{\\max}=4\\pi\\times10^{-7}\\times2.0\\times10^{-3}\\times1.5\\times10^9=1.2\\pi\\fallingdotseq\\boldsymbol{3.8\\ \\mathrm T} \\]\n\\[ I=j_{\\max}a^2=1.5\\times10^9\\times(2.0\\times10^{-3})^2=\\boldsymbol{6.0\\times10^3\\ \\mathrm A} \\]\n\n\\textbf{(4)}　巻数は $N=\\dfrac la$，断面積は $S=\\pi r_0^2$ なので\n\\[ L=\\frac{\\mu_0N^2\\pi r_0^2}{l}=\\frac{\\mu_0\\pi r_0^2l}{a^2} \\]\n導線の全長は $N\\cdot2\\pi r_0=\\dfrac{2\\pi r_0l}a$ なので\n\\[ R=\\rho\\frac{2\\pi r_0l/a}{a^2}=\\frac{2\\pi\\rho r_0l}{a^3} \\]\n\\[ \\tau_L=\\frac LR=\\boldsymbol{\\frac{\\mu_0r_0a}{2\\rho}} \\]\n\\[ \\tau_L=\\frac{4\\pi\\times10^{-7}\\times1.0\\times10^{-2}\\times2.0\\times10^{-3}}{2\\times2.0\\times10^{-8}}=2\\pi\\times10^{-4}\\fallingdotseq\\boldsymbol{6.3\\times10^{-4}\\ \\mathrm s} \\]\n\n\\textbf{(5)}　$Q=I^2R\\tau$，$U=\\dfrac12LI^2$ なので\n\\[ \\frac QU=\\frac{2R\\tau}{L}=\\boldsymbol{\\frac{2\\tau}{\\tau_L}}=\\frac{2\\times2.0\\times10^{-2}}{2\\pi\\times10^{-4}}=\\frac{200}{\\pi}\\fallingdotseq\\boldsymbol{64} \\]\n$\\tau\\gg\\tau_L$ のパルスでは，電源が供給するエネルギーのほとんどは磁場ではなく熱になり，その熱が温度上昇の限界を決めている．$\\tau$ を短くすれば熱は減って $B_{\\max}$ を上げられるが，電流は時定数 $\\tau_L$ 程度の時間をかけないと立ち上がらない．$\\tau$ が $\\tau_L$ 程度以下になると，電流が $I$ に達する前にパルスが終わってしまう．これを避けて短時間で電流を立ち上げるには，自己誘導の起電力 $L\\dfrac{dI}{dt}\\sim\\dfrac{LI}{\\tau}$ に打ち勝つ大きな電圧が必要になる．このとき熱に対して磁場のエネルギーの割合が大きくなり，(2) の「熱だけで決まる限界」は成り立たなくなる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "1層巻きのソレノイドの磁場は $B=\\mu_0ja$ で，断熱的な発熱 $\\rho j^2\\tau$ による温度上昇の限界から $B_{\\max}=\\mu_0a\\sqrt{Dc\\Delta T/(\\rho\\tau)}$ が決まる．パルスを短くすると有利だが，自己インダクタンスの時定数 $\\tau_L=L/R$ より短くはできない．熱と磁場のエネルギーの比は $2\\tau/\\tau_L$．"
+ },
+ "concepts": [
+  "electric-power",
+  "heat-temperature",
+  "electromagnetic-induction"
+ ],
+ "laws": [
+  "joule-heat",
+  "heat-capacity"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ソレノイド",
+  "ジュール熱",
+  "電流密度",
+  "温度上昇",
+  "時定数",
+  "磁場のエネルギー"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPHO 2025 A3 Bitter and Magnetic）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

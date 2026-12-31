@@ -1,0 +1,140 @@
+{
+ "id": "PHY-FEQ-035",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-02",
+ "topic": "水槽の底にちょうつがいでとめた液体より軽い棒（沈んでいる長さが一定になる傾き，ちょうつがいの力，鉛直に立つ条件）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "長さ $l$，質量 $m$ の一様な細い棒 OA がある．棒の密度は液体の密度 $\\rho$ の $k$ 倍（$0<k<1$）である．棒の端 O を広い水槽の水平な底にちょうつがいでとりつけ，棒が O のまわりに鉛直面内でなめらかに回転できるようにする．水槽に深さ $h$ まで液体を入れる．"
+   },
+   {
+    "type": "text",
+    "tex": "棒が液体に一部だけ沈んでいるとき，浮力は棒の沈んでいる部分の中点にはたらくとしてよい．重力加速度の大きさを $g$ とする．はじめ $h$ は小さく，棒は鉛直から角 $\\theta$（$0<\\theta<90^\\circ$）だけ傾き，端 A は液面の上に出て静止している（図）．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "棒の液体中の部分の長さを $s$ とする．O のまわりの力のモーメントのつり合いから，$s$ を $l,\\,k$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\cos\\theta$ を $h,\\,l,\\,k$ で表せ．また，$l=1.0\\,\\mathrm m$，$k=0.64$，$h=0.40\\,\\mathrm m$ のときの $\\theta$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "ちょうつがいが棒に及ぼす力の大きさ $F$ を $m,\\,g,\\,k$ で表し，その向きを答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "液体を少しずつ足して $h$ を大きくしていく．棒が鉛直に立つようになるときの深さ $h_1$ を $l,\\,k$ で表せ．また，(2) の数値の棒で $h=0.90\\,\\mathrm m$ としたとき，ちょうつがいが棒に及ぼす力の大きさは $mg$ の何倍か．有効数字2桁で答えよ．ある人は「液体を深くするほど棒が受ける浮力は大きくなるので，ちょうつがいの力も大きくなり続ける」と考えた．この考えのどこが誤りか．"
+     },
+     {
+      "id": "5",
+      "tex": "$h>h_1$ のとき，鉛直に立った棒をわずかに傾けても，棒は鉛直に戻ることを示せ．また，$h<h_1$ では鉛直に立った状態が安定でないことを，同じ考え方で説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "液体を深さ h まで入れた水槽．底の点 O にちょうつがいでとりつけた細い棒 OA が，鉛直から角 θ だけ傾いて静止している．棒の下の部分は液体に沈み，端 A は液面より上に出ている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$s=\\sqrt k\\,l$",
+    "grading": "s：sqrt(k) l"
+   },
+   {
+    "id": "2",
+    "tex": "$\\cos\\theta=\\dfrac{h}{\\sqrt k\\,l}$，$\\theta=60^\\circ$",
+    "grading": "cosθ：h/(sqrt(k) l) ; θ：60°"
+   },
+   {
+    "id": "3",
+    "tex": "$F=mg\\left(\\dfrac1{\\sqrt k}-1\\right)$，鉛直下向き",
+    "grading": "F：m g (1/sqrt(k)-1) ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$h_1=\\sqrt k\\,l$，$0.41$ 倍．棒が傾いている間は沈んでいる長さが $\\sqrt k\\,l$ のまま変わらず，浮力もちょうつがいの力も一定である．力が大きくなるのは棒が鉛直に立った後（$h_1<h<l$）だけ",
+    "grading": "h_1：sqrt(k) l ; mg の何倍か：0.41 ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "傾き $\\delta$ のとき，O のまわりで浮力のモーメント $\\dfrac12\\rho Sgh^2\\sin\\delta$（戻す向き）が重力のモーメント $\\dfrac12 k\\rho Sgl^2\\sin\\delta$ より大きいのは $h>\\sqrt k\\,l=h_1$ のときなので戻る．$h<h_1$ では重力のモーメントの方が大きく，傾きが大きくなる",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 沈んでいる長さ}\n棒の断面積を $S$ とすると $m=k\\rho Sl$．棒の液体中の部分（長さ $s$）にはたらく浮力は $\\rho Ssg$ で，O から棒に沿って $\\dfrac s2$ の点にはたらく．重力 $mg$ は O から $\\dfrac l2$ の点にはたらく．どちらも鉛直なので，O のまわりの腕の長さはそれぞれ $\\dfrac s2\\sin\\theta$，$\\dfrac l2\\sin\\theta$ で，モーメントのつり合いより\n\\[ \\rho Ssg\\cdot\\frac s2\\sin\\theta=k\\rho Slg\\cdot\\frac l2\\sin\\theta\\quad\\Longrightarrow\\quad s^2=kl^2,\\quad s=\\boldsymbol{\\sqrt k\\,l}. \\]\n（ちょうつがいの力は O にはたらくのでモーメントをもたない．$\\sin\\theta\\neq0$ で割った．）\n\n\\textbf{(2) 傾きの角}\n液体中の部分の鉛直方向の長さが $h$ なので $s\\cos\\theta=h$，\n\\[ \\cos\\theta=\\boldsymbol{\\frac{h}{\\sqrt k\\,l}}. \\]\n数値では $\\sqrt{0.64}=0.80$ より $\\cos\\theta=\\dfrac{0.40}{0.80\\times1.0}=\\dfrac12$，$\\theta=\\boldsymbol{60^\\circ}$．\n\n\\textbf{(3) ちょうつがいの力}\n重力と浮力はどちらも鉛直なので，棒にはたらく力の水平成分のつり合いから，ちょうつがいの力の水平成分は $0$ である．浮力は\n\\[ \\rho Ssg=\\rho S\\sqrt k\\,lg=\\frac{mg}{\\sqrt k} \\]\nで重力 $mg$ より大きい（$k<1$）．鉛直方向のつり合いから，ちょうつがいは棒を\n\\[ F=\\boldsymbol{mg\\left(\\frac1{\\sqrt k}-1\\right)} \\]\nの大きさで\\textbf{鉛直下向き}に引いている．\n\n\\textbf{(4) 液体を深くしたとき}\n(2) の $\\cos\\theta=\\dfrac{h}{\\sqrt k\\,l}$ は，$h$ が大きくなるほど $1$ に近づき，$\\theta$ は小さくなる．$\\cos\\theta=1$ となる\n\\[ h_1=\\boldsymbol{\\sqrt k\\,l} \\]\nで棒は鉛直に立つ．$h_1<h<l$ では棒は鉛直のまま，沈んでいる長さが $h$ になるので，浮力 $\\rho Shg=\\dfrac{h}{kl}mg$ で\n\\[ F=mg\\left(\\frac{h}{kl}-1\\right)=mg\\left(\\frac{0.90}{0.64\\times1.0}-1\\right)\\fallingdotseq\\boldsymbol{0.41}\\,mg. \\]\n（$h<h_1$ では $F=mg\\left(\\dfrac1{0.80}-1\\right)=0.25\\,mg$ だった．）\n\n「液体を深くするほど浮力が大きくなり続ける」という考えは，棒が傾いている間（$h<h_1$）について誤りである．その間は，$h$ が増えても棒が立ち上がって沈んでいる長さは $s=\\sqrt k\\,l$ のまま変わらないので，浮力もちょうつがいの力も一定である．力が増えるのは，棒が鉛直に立ったあと（$h_1<h<l$）だけである．（$h\\geqq l$ で棒全体が沈むと，また一定になる．）\n\n\\textbf{(5) 鉛直な状態の安定性}\n鉛直な棒を小さな角 $\\delta$ だけ傾けると，沈んでいる長さは $\\dfrac{h}{\\cos\\delta}\\fallingdotseq h$ で，O のまわりのモーメントは\n\\[ \\text{浮力}：\\rho Shg\\cdot\\frac h2\\sin\\delta=\\frac12\\rho Sgh^2\\sin\\delta\\ (\\text{鉛直に戻す向き}),\\qquad \\text{重力}：k\\rho Slg\\cdot\\frac l2\\sin\\delta=\\frac12k\\rho Sgl^2\\sin\\delta\\ (\\text{傾きを大きくする向き}). \\]\n$h>h_1=\\sqrt k\\,l$ なら $h^2>kl^2$ で浮力のモーメントの方が大きく，棒は\\textbf{鉛直に戻る}．$h<h_1$ では重力のモーメントの方が大きいので，鉛直に立てても少しの傾きが大きくなり，(1)(2) の傾いた状態へ移る．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "棒が傾いている間は，ちょうつがいのまわりの浮力と重力のモーメントのつり合いから，沈んでいる長さが $\\sqrt k\\,l$ に決まり，液体の深さには傾きの角だけが合わせて変わる．そのため浮力とちょうつがいの力は一定で，棒が鉛直に立った後に初めて深さとともに増える．鉛直に立った状態の安定性も同じモーメントの大小で決まる．"
+ },
+ "concepts": [
+  "torque",
+  "equilibrium"
+ ],
+ "laws": [
+  "torque-equilibrium"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "浮力",
+  "力のモーメント",
+  "ちょうつがい",
+  "安定性",
+  "誤概念"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：FIPhO 2021 Warm-up Questions）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

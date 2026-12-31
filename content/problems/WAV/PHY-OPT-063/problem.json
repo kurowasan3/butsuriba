@@ -1,0 +1,129 @@
+{
+ "id": "PHY-OPT-063",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "放物線の溝形の鏡で吸収管に光を集める（太陽の視半径で決まる管の太さと集光の倍率の上限，管をずらす向きと外れる光）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "奥行き方向に長い溝形の鏡で太陽光を集め，鏡の焦線に置いた黒い管（吸収管）を温める．図は奥行き方向に垂直な断面で，鏡の断面は放物線 $y=\\dfrac{x^2}{4f}$（$-\\dfrac W2\\leqq x\\leqq\\dfrac W2$），焦点は $\\mathrm F(0,\\ f)$ である．$y$ 軸に平行に入った光は，鏡で 1 回反射して F を通る．吸収管は半径 $a$ の円筒で，その断面の中心は F にある．\n\n鏡上の点 P について，$\\rho=\\mathrm{FP}$ とし，線分 FP が F から鏡の頂点へ向かう向き（$y$ 軸の負の向き）となす角を $\\psi$ とする．鏡の縁での $\\psi$ を $\\psi_{\\mathrm r}$ とよぶ．鏡は光をすべて反射し，吸収管は当たった光をすべて吸収する．吸収管がつくる影と，吸収管に当たらなかった光が再び鏡で反射することは考えない．必要なら $\\pi=3.14$ を用いてよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "放物線上の点から焦点までの距離は，その点から直線 $y=-f$ までの距離に等しい．これを用いて $\\rho$ を $f,\\ \\psi$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "太陽は点ではなく，視半径 $\\delta$（$\\delta\\ll1$）の円盤に見えるので，鏡の各点には $y$ 軸の向きから最大 $\\delta$ 傾いた光が入る．点 P で反射した光がすべて吸収管に当たるための $a$ の最小値を $\\rho,\\ \\delta$ で表せ．また，鏡全体で反射した光がすべて吸収管に当たるための $a$ の最小値 $a_{\\min}$ を $f,\\ \\delta,\\ \\psi_{\\mathrm r}$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "吸収管の表面が受ける光の平均の強さは，太陽光に垂直な面が受ける強さの $C=\\dfrac{W}{2\\pi a}$ 倍である．$a=a_{\\min}$ のときの $C$ を $\\delta,\\ \\psi_{\\mathrm r}$ で表せ．$C$ が最大になる $\\psi_{\\mathrm r}$ と，$\\delta=4.7\\times10^{-3}\\ \\mathrm{rad}$ のときの $C$ の最大値を求めよ．また，そのとき $f=0.50\\ \\mathrm m$ なら，鏡の幅 $W$ と $a_{\\min}$ はいくらか．"
+     },
+     {
+      "id": "4",
+      "tex": "太陽光を $y$ 軸に平行とみなし，$\\psi_{\\mathrm r}=90^\\circ$ の鏡に半径 $a=4.0\\ \\mathrm{mm}$ の吸収管を置く．管の中心を F から距離 $s=5.0\\ \\mathrm{mm}$ だけずらすとき，鏡に入る光のうち吸収管に当たる割合を，(i) 頂点の向き（$y$ 軸の負の向き）にずらした場合，(ii) $x$ 軸の正の向きにずらした場合のそれぞれについて求めよ．また，「ずらす距離が同じなら，向きによらず外れる光の割合は同じ」という考えの誤りを，どの部分で反射した光が外れるかに注目して説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "断面が放物線の鏡（幅 W）．頂点の真上，焦点 F に小さな円（吸収管）がある．上から y 軸に平行に入った光が鏡上の点で反射して F へ向かう．鏡上の点 P と F を結ぶ線分の長さが ρ で，それが F から頂点へ向かう向きとなす角が ψ．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\rho=\\dfrac{2f}{1+\\cos\\psi}$",
+    "grading": "ρ：2f/(1+cos(ψ))"
+   },
+   {
+    "id": "2",
+    "tex": "$\\rho\\delta$，$a_{\\min}=\\dfrac{2f\\delta}{1+\\cos\\psi_{\\mathrm r}}$",
+    "grading": "最小値：ρ δ ; a_min：2f δ/(1+cos(ψ_r))"
+   },
+   {
+    "id": "3",
+    "tex": "$C=\\dfrac{\\sin\\psi_{\\mathrm r}}{\\pi\\delta}$，$\\psi_{\\mathrm r}=90^\\circ$ で最大 $68$ 倍，$W=2.0\\ \\mathrm m$，$a_{\\min}=4.7\\ \\mathrm{mm}$",
+    "grading": "C：sin(ψ_r)/(π δ) ; ψ_r：90° ; 最大値：68 [倍] ; W：2.0 [m] ; a_min：4.7 [mm]"
+   },
+   {
+    "id": "4",
+    "tex": "(i) $\\dfrac12$，(ii) $\\dfrac23$．(i) では縁の近くで反射した光が，(ii) では頂点の近くで反射した光が外れる",
+    "grading": "頂点の向き：1/2 ; x の向き：2/3 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　焦点を中心に，鏡上の点を距離 $\\rho$ と角 $\\psi$ で表すと，反射光は F を通る直線で，その向きが $\\psi$ で決まる．吸収管に当たるかどうかは，その直線と管の中心との距離で判断する．\n\n\\textbf{(1)}　P は F より $\\rho\\cos\\psi$ だけ下にあるので $y_{\\mathrm P}=f-\\rho\\cos\\psi$．P から直線 $y=-f$ までの距離 $y_{\\mathrm P}+f$ が $\\rho$ に等しいので\n\\[ \\rho=2f-\\rho\\cos\\psi\\quad\\Longrightarrow\\quad \\rho=\\boldsymbol{\\frac{2f}{1+\\cos\\psi}} \\]\n（P の $x$ 座標は $\\rho\\sin\\psi=\\dfrac{2f\\sin\\psi}{1+\\cos\\psi}=2f\\tan\\dfrac\\psi2$ である．）\n\n\\textbf{(2)}　入る光の向きが $\\delta$ 傾くと，反射光の向きも $\\delta$ 傾く．P から距離 $\\rho$ の F の付近では，反射光は F から最大 $\\rho\\delta$ 離れた所を通る．したがって必要な半径の最小値は $\\boldsymbol{\\rho\\delta}$．$\\rho$ は $\\psi$ とともに増えるので，最も遠い縁の点で決まり\n\\[ a_{\\min}=\\boldsymbol{\\frac{2f\\delta}{1+\\cos\\psi_{\\mathrm r}}} \\]\n\n\\textbf{(3)}　$W=2\\rho_{\\mathrm r}\\sin\\psi_{\\mathrm r}$，$a_{\\min}=\\rho_{\\mathrm r}\\delta$（$\\rho_{\\mathrm r}$ は縁での $\\rho$）なので\n\\[ C=\\frac{2\\rho_{\\mathrm r}\\sin\\psi_{\\mathrm r}}{2\\pi\\rho_{\\mathrm r}\\delta}=\\boldsymbol{\\frac{\\sin\\psi_{\\mathrm r}}{\\pi\\delta}} \\]\nこれは $\\psi_{\\mathrm r}=\\boldsymbol{90^\\circ}$ で最大で\n\\[ C_{\\max}=\\frac{1}{\\pi\\delta}=\\frac{1}{3.14\\times4.7\\times10^{-3}}=\\boldsymbol{68\\ \\text{倍}} \\]\n鏡を広げて $\\psi_{\\mathrm r}>90^\\circ$ にすると，集まる光は増えるが，縁が F から遠くなって管を太くしなければならず，かえって $C$ は小さくなる．\n$\\psi_{\\mathrm r}=90^\\circ$ では縁は F と同じ高さで，$\\rho_{\\mathrm r}=2f=1.0\\ \\mathrm m$，$W=2\\rho_{\\mathrm r}=\\boldsymbol{2.0\\ \\mathrm m}$，\n\\[ a_{\\min}=\\rho_{\\mathrm r}\\delta=1.0\\times4.7\\times10^{-3}\\ \\mathrm m=\\boldsymbol{4.7\\ \\mathrm{mm}} \\]\n\n\\textbf{(4)}　点 P で反射した光は F を通り，$y$ 軸と角 $\\psi$ をなす直線である．\n(i) 管の中心を F から $y$ 軸の負の向きに $s$ ずらすと，中心と直線の距離は $s\\sin\\psi$．当たる条件は $s\\sin\\psi\\leqq a$，すなわち $\\sin\\psi\\leqq0.80$．境界の $\\psi_1$ では $\\cos\\psi_1=0.60$ で，P の $x$ 座標は\n\\[ 2f\\tan\\frac{\\psi_1}2=2f\\frac{\\sin\\psi_1}{1+\\cos\\psi_1}=2f\\times\\frac{0.80}{1.60}=f \\]\n鏡の縁の $x$ 座標は $2f\\tan45^\\circ=2f$ で，光は $x$ 方向に一様に入るので，当たる割合は $\\dfrac f{2f}=\\boldsymbol{\\dfrac12}$．\n(ii) $x$ 軸の正の向きに $s$ ずらすと，中心と直線の距離は $s\\cos\\psi$（鏡の左右どちらの点についても同じ）．当たる条件は $\\cos\\psi\\leqq0.80$，境界 $\\psi_2$ では $\\sin\\psi_2=0.60$ で，P の $x$ 座標は $2f\\times\\dfrac{0.60}{1.80}=\\dfrac{2f}{3}$．$|x|\\geqq\\dfrac{2f}3$ の部分の光が当たるので，割合は $1-\\dfrac13=\\boldsymbol{\\dfrac23}$．\n軸に沿ってずらすと，F を横切る向きに近い反射光（縁の近くで反射した光）が外れる．軸に垂直にずらすと，$y$ 軸に近い向きの反射光（頂点の近くで反射した光）が外れる．外れるのは，ずらした向きと反射光の向きが垂直に近い光であり，同じ距離でもずらす向きによって外れる光の部分も割合も異なる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "焦点を中心に鏡上の点を $\\rho=\\frac{2f}{1+\\cos\\psi}$ と $\\psi$ で表す．太陽の視半径 $\\delta$ のため反射光は F から $\\rho\\delta$ まで広がるので，管の半径は縁の $\\rho\\delta$ が必要で，集光の倍率 $C=\\frac{\\sin\\psi_{\\mathrm r}}{\\pi\\delta}$ は $\\psi_{\\mathrm r}=90^\\circ$ で最大になる．管をずらしたときは，ずらした向きと反射光の向きの関係で外れる光が決まる．"
+ },
+ "concepts": [
+  "lens-imaging"
+ ],
+ "laws": [
+  "lens-equation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "反射の法則",
+  "放物面鏡",
+  "焦点",
+  "集光",
+  "太陽の視半径",
+  "最適化"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2026 T2 Part B）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "PHY-ESF-065",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "頂点に点電荷を置いた円錐面の内側を運動する荷電小球（静止したつり合い・円運動・母線方向の振動とその極限）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，頂点Oを下にし，軸を鉛直にして固定した，なめらかな絶縁体の円錐面（じょうご）がある．円錐面の母線と軸のなす角を $\\alpha\\ \\left(0<\\alpha<\\dfrac{\\pi}2\\right)$ とする．頂点Oに電気量 $Q\\,(>0)$ の点電荷を固定し，質量 $m$，電気量 $q\\,(>0)$ の小球を円錐面の内側に置く．小球は円錐面から離れずに運動するものとし，Oから小球までの距離（母線に沿った距離）を $s$ とする．重力加速度の大きさを $g$，クーロンの法則の比例定数を $k$ とする．小球の電荷が円錐面に及ぼす影響は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "小球が円錐面上で静止してつり合うときの $s$ の値 $s_0$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1)のつり合いの位置から，小球を母線に沿ってわずかにずらして静かにはなした．小球は母線に沿って単振動をする．その周期 $T_0$ を $s_0$，$g$，$\\alpha$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "小球が，Oから距離 $s$ の位置で水平面内の等速円運動をする．このような円運動ができる $s$ の範囲を $s_0$ を用いて表せ．また，$s=2s_0$ のときの小球の速さ $v_1$ を $s_0$，$g$，$\\alpha$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "距離 $s$（(3)の範囲）で等速円運動している小球を，母線方向にわずかに乱すと，$s$ は単振動のように変化する．その角振動数 $\\omega(s)$ を $s$，$s_0$，$g$，$\\alpha$ で表せ．ただし，軸のまわりの角運動量 $m\\rho v_\\varphi$（$\\rho$ は軸からの距離，$v_\\varphi$ は速度の水平な円周方向の成分）が保存されることを用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "(4)の $\\omega(s)$ について，$s\\to s_0$ の極限の値を求め，それが(2)の結果と一致する理由を説明せよ．また，$s\\to\\infty$ の極限で $\\omega(s)$ はどのような運動の角振動数に近づくかを答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "頂点Oを下にして軸を鉛直にした円錐面．母線と軸のなす角α．頂点Oに点電荷Qが固定され，円錐面の内側に質量m，電気量qの小球がある．Oから小球まで母線に沿った距離s．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$s_0=\\sqrt{\\dfrac{kQq}{mg\\cos\\alpha}}$",
+    "grading": "s_0：sqrt(k Q q/(m g cos(α)))"
+   },
+   {
+    "id": "2",
+    "tex": "$T_0=2\\pi\\sqrt{\\dfrac{s_0}{2g\\cos\\alpha}}$",
+    "grading": "T_0：2π sqrt(s_0/(2g cos(α)))"
+   },
+   {
+    "id": "3",
+    "tex": "$s>s_0$，$v_1=\\sqrt{\\dfrac32gs_0\\cos\\alpha}$",
+    "grading": "範囲：s>s_0 ; v_1：sqrt(3g s_0 cos(α)/2)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\omega(s)=\\sqrt{\\dfrac{g\\cos\\alpha}{s}\\left(3-\\dfrac{s_0^2}{s^2}\\right)}$",
+    "grading": "ω：sqrt((g cos(α)/s)(3-s_0^2/s^2))"
+   },
+   {
+    "id": "5",
+    "tex": "$\\sqrt{\\dfrac{2g\\cos\\alpha}{s_0}}$（円運動の速さが0になり，静止したつり合いのまわりの振動に一致するため）．$s\\to\\infty$ では電荷のない円錐面での円運動のまわりの振動（$\\omega\\to\\sqrt{3g\\cos\\alpha/s}$）に近づく",
+    "grading": "s→s_0の極限：sqrt(2g cos(α)/s_0) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "母線に沿ってOから遠ざかる向きの単位ベクトルは，水平外向き成分 $\\sin\\alpha$，鉛直上向き成分 $\\cos\\alpha$ をもつ．重力の母線方向の成分は $-mg\\cos\\alpha$（Oに向かう向き），クーロン力は $+\\dfrac{kQq}{s^2}$，垂直抗力は母線に垂直で母線方向の成分をもたない．\n\n\\textbf{(1) 静止したつり合い}\n\n$\\dfrac{kQq}{s_0^2}=mg\\cos\\alpha$ より\n\\[ s_0=\\boldsymbol{\\sqrt{\\frac{kQq}{mg\\cos\\alpha}}} \\]\n\n\\textbf{(2) 母線に沿った単振動}\n\n$s=s_0+x$ とすると，母線方向の力は\n\\[ f=\\frac{kQq}{(s_0+x)^2}-mg\\cos\\alpha\\fallingdotseq-\\frac{2kQq}{s_0^3}x=-\\frac{2mg\\cos\\alpha}{s_0}x \\]\nよって\n\\[ T_0=\\boldsymbol{2\\pi\\sqrt{\\frac{s_0}{2g\\cos\\alpha}}} \\]\n\n\\textbf{(3) 等速円運動}\n\n円の半径は $\\rho=s\\sin\\alpha$，加速度は水平で軸向きに $\\dfrac{v^2}{\\rho}$．その母線方向の成分は $-\\dfrac{v^2}{\\rho}\\sin\\alpha=-\\dfrac{v^2}{s}$ だから，母線方向の運動方程式は\n\\[ -m\\frac{v^2}{s}=\\frac{kQq}{s^2}-mg\\cos\\alpha\\quad\\Longrightarrow\\quad m\\frac{v^2}{s}=mg\\cos\\alpha\\left(1-\\frac{s_0^2}{s^2}\\right) \\]\n$v^2>0$ となるには $\\boldsymbol{s>s_0}$ が必要である（$s<s_0$ では母線方向の合力が外向きになり，円運動に必要な内向きの成分をつくれない）．$s=2s_0$ では\n\\[ v_1^2=2s_0g\\cos\\alpha\\cdot\\frac34\\quad\\Longrightarrow\\quad v_1=\\boldsymbol{\\sqrt{\\frac32gs_0\\cos\\alpha}} \\]\n（垂直抗力は $N=mg\\sin\\alpha+\\dfrac{mv^2\\cos\\alpha}{s\\sin\\alpha}>0$ で，小球は面から離れない．）\n\n\\textbf{(4) 円運動のまわりの振動}\n\n角運動量 $L=m\\rho v_\\varphi=ms\\sin\\alpha\\,v_\\varphi$ が一定なので，$v_\\varphi=\\dfrac{L}{ms\\sin\\alpha}$．力学的エネルギーは\n\\[ \\frac12m\\dot s^2+\\frac{L^2}{2ms^2\\sin^2\\alpha}+mgs\\cos\\alpha+\\frac{kQq}{s} \\]\nと書け，$s$ の運動は実効的な位置エネルギー $V(s)=\\dfrac{L^2}{2ms^2\\sin^2\\alpha}+mgs\\cos\\alpha+\\dfrac{kQq}{s}$ の中の1次元の運動になる．$A=\\dfrac{L^2}{m\\sin^2\\alpha}$ とおくと，円運動の条件 $V'(s)=0$ は\n\\[ \\frac{A}{s^3}=mg\\cos\\alpha-\\frac{kQq}{s^2} \\]\n（(3)の式と同じ）．振動の角振動数は $\\omega^2=\\dfrac{V''(s)}{m}$ で，\n\\[ V''(s)=\\frac{3A}{s^4}+\\frac{2kQq}{s^3}=\\frac3s\\left(mg\\cos\\alpha-\\frac{kQq}{s^2}\\right)+\\frac{2kQq}{s^3}=\\frac{3mg\\cos\\alpha}{s}-\\frac{kQq}{s^3} \\]\n$kQq=mg\\cos\\alpha\\,s_0^2$ を用いて\n\\[ \\omega(s)=\\boldsymbol{\\sqrt{\\frac{g\\cos\\alpha}{s}\\left(3-\\frac{s_0^2}{s^2}\\right)}} \\]\nたとえば $s=2s_0$ では $\\omega=\\sqrt{\\dfrac{11g\\cos\\alpha}{8s_0}}$ である．\n\n\\textbf{(5) 極限の意味}\n\n$s\\to s_0$ では $\\omega\\to\\boldsymbol{\\sqrt{\\dfrac{2g\\cos\\alpha}{s_0}}}=\\dfrac{2\\pi}{T_0}$ で，(2)と一致する．(3)より $s\\to s_0$ で円運動の速さは0に近づき，角運動量の項（遠心的な効果）がなくなるので，静止したつり合いのまわりの振動そのものになるからである．\n\n$s\\to\\infty$ では $\\dfrac{s_0^2}{s^2}\\to0$ で $\\omega\\to\\sqrt{\\dfrac{3g\\cos\\alpha}{s}}$ となる．遠くではクーロン力が重力に比べて無視でき，\\textbf{電荷のない円錐面の内側で円運動する小球の，母線方向の振動}の角振動数に近づく．クーロン力の斥力は円運動に必要な力の一部を打ち消すので，振動を遅くする（$3\\to3-\\frac{s_0^2}{s^2}$）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "母線方向の運動は，角運動量の保存で回転の運動エネルギーを $s$ だけで表すと，重力・クーロン力・遠心的な項からなる実効的な位置エネルギーの中の1次元の運動になる．その極小が円運動で，2階微分が母線方向の振動を決める．$s\\to s_0$ で静止したつり合い，$s\\to\\infty$ で電荷のない円錐の場合につながる．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "circular-motion",
+  "simple-harmonic-motion"
+ ],
+ "laws": [
+  "coulomb-law",
+  "shm-period",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "クーロン力",
+  "円錐面",
+  "等速円運動",
+  "角運動量保存",
+  "単振動",
+  "実効的な位置エネルギー"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：FIPHO 2021 球の内側の荷電小球）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "PHY-MAG-051",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-04",
+ "topic": "回転する帯電円筒の内部の磁場と，回し始めるときの誘導電場の反作用（余分な仕事と磁場のエネルギー）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "真空中に，半径 $a$ の薄い絶縁体の円筒（パイプ）が置かれている．円筒は十分に長く，その表面には単位長さあたり $\\lambda\\ (\\lambda>0)$ の電荷が一様に分布しており，円筒は中心軸のまわりに自由に回転させることができる（図）．真空の透磁率を $\\mu_0$ とする．円筒の表面の電荷が回転すると，円筒はソレノイドと同じように，内部に軸に平行な一様な磁場をつくり，外部には磁場をつくらないとしてよい．重力は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "円筒を一定の角速度 $\\omega$ で回すとき，表面の電荷の運動による電流の，軸方向の長さ $1$ あたりの大きさ $K$ と，円筒の内部の磁束密度の大きさ $B$ を $\\lambda,\\ \\omega,\\ \\mu_0$ のうち必要なもので表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1) の状態で，円筒の内部の中心軸上の点から，質量 $m$，電荷 $-e$ の電子を軸に垂直に速さ $v$ で打ち出す．電子が円筒の面に当たらないような $v$ の最大値 $v_{\\max}$ を求めよ．ただし電子どうしの力や，電子が磁場を乱すことは考えない．"
+     },
+     {
+      "id": "3",
+      "tex": "静止している円筒を，一定の角加速度 $\\beta$ で回し始める（時刻 $t$ での角速度は $\\beta t$）．このとき円筒の内部には磁場の変化による誘導電場が生じ，その電気力線は中心軸を中心とする円になる．中心軸から距離 $r\\ (r<a)$ の点の誘導電場の強さ $E(r)$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の誘導電場は，円筒の表面の電荷にも力を及ぼし，その力のモーメントは回転を妨げる向きになる．円筒を角加速度 $\\beta$ で回すためには，円筒そのものの慣性に必要な分のほかに，軸方向の長さ $1$ あたり大きさ $N$ の力のモーメントを余分に加えなければならない．$N$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) の余分な力のモーメントが，円筒を静止から角速度 $\\omega$ まで回す間にする仕事を，軸方向の長さ $1$ あたり $W$ とする．$W$ を求めよ．また，$W$ が $\\beta$ によらないことに注意して，$W$ が何のエネルギーとして蓄えられたのかを，長さ $l$ の部分を電流 $Kl$ が流れる1巻きのソレノイドとみなして説明せよ．（長さ $l$，断面積 $S$，巻数 $n$ のソレノイドの自己インダクタンスは $\\mu_0n^2S/l$ である．）"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "半径aの長い円筒（パイプ）の斜め図．表面に単位長さあたりλの電荷が一様に分布し，円筒は中心軸のまわりに角速度ωで回る（曲がった矢印）．中心軸は一点鎖線で示す．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$K=\\dfrac{\\lambda\\omega}{2\\pi}$，$B=\\dfrac{\\mu_0\\lambda\\omega}{2\\pi}$",
+    "grading": "K：λ ω/(2π) ; B：μ_0 λ ω/(2π)"
+   },
+   {
+    "id": "2",
+    "tex": "$v_{\\max}=\\dfrac{\\mu_0e\\lambda\\omega a}{4\\pi m}$",
+    "grading": "v_max：μ_0 e λ ω a/(4π m)"
+   },
+   {
+    "id": "3",
+    "tex": "$E(r)=\\dfrac{\\mu_0\\lambda\\beta r}{4\\pi}$",
+    "grading": "E(r)：μ_0 λ β r/(4π)"
+   },
+   {
+    "id": "4",
+    "tex": "$N=\\dfrac{\\mu_0\\lambda^2a^2\\beta}{4\\pi}$",
+    "grading": "N：μ_0 λ^2 a^2 β/(4π)"
+   },
+   {
+    "id": "5",
+    "tex": "$W=\\dfrac{\\mu_0\\lambda^2a^2\\omega^2}{8\\pi}$，内部の磁場のエネルギー（説明は解説）",
+    "grading": "W：μ_0 λ^2 a^2 ω^2/(8π) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　回転する帯電円筒は，表面を周方向に電流が流れる「1巻きのソレノイド」である．回し始めると内部の磁束が増え，誘導電場が表面の電荷を押し戻す．この反作用に逆らう仕事が，内部の磁場のエネルギーになる．\n\n\\textbf{(1)}　周の長さ $2\\pi a$ に沿って並んだ単位長さあたり $\\lambda$ の電荷は，1秒間に $\\dfrac{\\omega}{2\\pi}$ 回まわる．軸方向の長さ $1$ の帯を考えると，その帯の電荷 $\\lambda$ が1秒間に $\\dfrac\\omega{2\\pi}$ 回ある断面を通過するので\n\\[ K=\\boldsymbol{\\frac{\\lambda\\omega}{2\\pi}} \\]\nこれは単位長さあたりの巻数 $n$ と電流 $I$ の積 $nI$ にあたるので，ソレノイドの式 $B=\\mu_0nI$ より\n\\[ B=\\mu_0K=\\boldsymbol{\\frac{\\mu_0\\lambda\\omega}{2\\pi}} \\]\n\n\\textbf{(2)}　電子は軸に垂直な面内で半径 $\\rho=\\dfrac{mv}{eB}$ の等速円運動をする．円は出発点（軸上の点）を通るので，軸から最も離れる点までの距離は直径 $2\\rho$ である．当たらない条件は $2\\rho\\leqq a$ なので（等号は面に接する場合）\n\\[ v_{\\max}=\\frac{eBa}{2m}=\\boldsymbol{\\frac{\\mu_0e\\lambda\\omega a}{4\\pi m}} \\]\n\n\\textbf{(3)}　時刻 $t$ の内部の磁場は $B(t)=\\dfrac{\\mu_0\\lambda\\beta t}{2\\pi}$ で，$\\dfrac{dB}{dt}=\\dfrac{\\mu_0\\lambda\\beta}{2\\pi}$ は一定．半径 $r$ の円を1周する誘導電場の起電力は，円を貫く磁束の変化の割合に等しい（ファラデーの法則）．\n\\[ E(r)\\cdot2\\pi r=\\pi r^2\\frac{dB}{dt}\\quad\\Longrightarrow\\quad E(r)=\\frac r2\\cdot\\frac{\\mu_0\\lambda\\beta}{2\\pi}=\\boldsymbol{\\frac{\\mu_0\\lambda\\beta r}{4\\pi}} \\]\n\n\\textbf{(4)}　円筒の表面（$r=a$）での誘導電場は $E(a)=\\dfrac{\\mu_0\\lambda\\beta a}{4\\pi}$．誘導電場の向きは，磁束の増加を妨げる電流を流そうとする向き，つまり正電荷を回転と逆向きに押す向きである（レンツの法則）．長さ $1$ あたりの電荷 $\\lambda$ が受ける力は周方向に $\\lambda E(a)$ で，腕の長さ $a$ の力のモーメントになる．これにちょうど逆らう余分な力のモーメントは\n\\[ N=\\lambda E(a)\\,a=\\boldsymbol{\\frac{\\mu_0\\lambda^2a^2\\beta}{4\\pi}} \\]\n$N$ は角加速度 $\\beta$ に比例するので，円筒の慣性モーメントが（長さ $1$ あたり）$\\dfrac{\\mu_0\\lambda^2a^2}{4\\pi}$ だけ増えたのと同じはたらきをする．\n\n\\textbf{(5)}　角度 $\\theta$ 回す間の仕事は $N\\theta$ である．静止から角速度 $\\omega$ までに回る角は $\\theta=\\dfrac{\\omega^2}{2\\beta}$ なので\n\\[ W=N\\theta=\\frac{\\mu_0\\lambda^2a^2\\beta}{4\\pi}\\cdot\\frac{\\omega^2}{2\\beta}=\\boldsymbol{\\frac{\\mu_0\\lambda^2a^2\\omega^2}{8\\pi}} \\]\nこれは $\\beta$ によらず，最後の角速度 $\\omega$（つまり最後の電流）だけで決まるので，熱として失われたのではなく何かのエネルギーとして蓄えられている．長さ $l$ の部分を，電流 $I=Kl$ が流れる1巻き（$n=1$）のソレノイドとみると，自己インダクタンスは $L=\\dfrac{\\mu_0\\pi a^2}{l}$ で，蓄えられる磁場のエネルギーは\n\\[ \\frac12LI^2=\\frac12\\cdot\\frac{\\mu_0\\pi a^2}{l}\\left(\\frac{\\lambda\\omega}{2\\pi}l\\right)^2=\\frac{\\mu_0\\lambda^2a^2\\omega^2}{8\\pi}\\,l \\]\n長さ $1$ あたりでは $W$ に等しい．よって $W$ は\\textbf{円筒の内部にできた磁場のエネルギー}として蓄えられている．電荷が回るだけでも，磁場をつくるには仕事が要る．逆に回転を止めるときには，誘導電場が回転を助ける向きにはたらき，このエネルギーが回転の運動エネルギーとして戻ってくる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "回転する帯電円筒は1巻きのソレノイドで，内部に $B=\\mu_0\\lambda\\omega/(2\\pi)$ の磁場をつくる．回し始めると誘導電場が自分の電荷を押し戻し，慣性モーメントが増えたのと同じ効果を生む．これに逆らう仕事は回し方によらず，内部の磁場のエネルギー $\\frac12LI^2$ に等しい．"
+ },
+ "concepts": [
+  "lorentz-force",
+  "electromagnetic-induction",
+  "circular-motion",
+  "torque"
+ ],
+ "laws": [
+  "lorentz-force",
+  "cyclotron-motion",
+  "faraday-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "回転する帯電円筒",
+  "ソレノイド",
+  "誘導電場",
+  "ファラデーの法則",
+  "磁場のエネルギー",
+  "力のモーメント"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPHO 2021 3 Rotating Space Station）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

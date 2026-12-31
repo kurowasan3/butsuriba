@@ -1,0 +1,138 @@
+{
+ "id": "PHY-RIG-040",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-08",
+ "topic": "液体に沈めた，おもり付きの棒を上端の軸で支えたときの傾いた静止位置（沈む長さが角によらない理由と鉛直の位置の安定性）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "長さ $L$，質量 $M$，断面積 $S$ の一様な細い棒 AB の下端 B に，質量 $\\dfrac M4$ の小さなおもりを取り付ける（おもりの体積は無視できる）．棒の上端 A を，密度 $\\rho$ の液体の液面から高さ $h$（$0<h<L$）の位置にある水平な軸に取り付ける．棒は A のまわりに鉛直面内でなめらかに回転でき，下の部分は液体に沈んでいる．液体の密度は $\\rho SL=2M$ を満たし，液体は十分に深く広い．棒が水平となす角を $\\theta$（$0<\\theta\\le\\dfrac\\pi2$）とし，重力加速度の大きさを $g$ とする．浮力は沈んでいる部分の中点にはたらくとしてよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "棒が傾いて（$0<\\theta<\\dfrac\\pi2$）静止しているとき，棒が液体に沈んでいる部分の長さ $x$ を $L$ で表せ．また，$x$ が $\\theta$ によらない理由を説明せよ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1) のとき，軸が棒に及ぼす力の大きさと向きを求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(1) のときの $\\sin\\theta$ を $h,\\ L$ で表し，棒が傾いて静止できる $h$ の範囲を求めよ．また，$h$ がその範囲を越えると棒は鉛直に静止する．$\\dfrac L2\\le h<L$ のとき，軸が棒に及ぼす力の大きさを $M,\\ g,\\ h,\\ L$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$h<\\dfrac L2$ のとき，棒は鉛直の位置で静止できるが，その位置は不安定であることを示せ．また，$h>\\dfrac L2$ のときは鉛直の位置が安定であることを示せ．"
+     },
+     {
+      "id": "5",
+      "tex": "液体を密度の大きいものに替え，$\\rho'SL=3M$ とした（おもりは同じ）．棒が傾いて静止するときの沈んだ部分の長さ $x'$ と，傾いて静止できる $h$ の上限を求めよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "液面から高さ h の位置にある水平な軸 A に，長さ L の棒の上端が取り付けられている．棒は水平と角 θ をなして斜めに液体に入り，下端 B に小さなおもりがある．液体に沈んだ部分の長さが x で示されている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$x=\\dfrac L2$．力のモーメントの腕の長さがすべて $\\cos\\theta$ に比例するため（解説参照）",
+    "grading": "x：L/2 ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "大きさ $\\dfrac14Mg$，鉛直上向き",
+    "grading": "力の大きさ：M g/4 ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$\\sin\\theta=\\dfrac{2h}{L}$，$0<h<\\dfrac L2$．鉛直のときの力 $Mg\\left(\\dfrac{2h}{L}-\\dfrac34\\right)$",
+    "grading": "sinθ：2h/L ; hの上限：L/2 ; 力の大きさ：M g(2h/L-3/4)"
+   },
+   {
+    "id": "4",
+    "tex": "鉛直の位置から少し傾けたとき，$h<\\dfrac L2$ では浮力のモーメントが重力のモーメントより大きく，さらに傾ける向き（不安定），$h>\\dfrac L2$ では重力のモーメントが大きく，もどす向き（安定）になる（解説参照）",
+    "grading": "記述"
+   },
+   {
+    "id": "5",
+    "tex": "$x'=L\\left(1-\\dfrac{1}{\\sqrt2}\\right)$，$h$ の上限 $\\dfrac{L}{\\sqrt2}$",
+    "grading": "x'：L(1-1/sqrt(2)) ; hの上限：L/sqrt(2)"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 沈んだ長さ}\n\n軸 A のまわりの力のモーメントを考える．棒の重力 $Mg$ は A から棒に沿って $\\dfrac L2$ の点に，おもりの重力 $\\dfrac14Mg$ は $L$ の点に，浮力 $\\rho Sxg$ は沈んだ部分の中点（A から $L-\\dfrac x2$）にはたらく．どれも鉛直なので，腕の長さは棒に沿った距離の $\\cos\\theta$ 倍である．つり合いの式は\n\\[ Mg\\cdot\\frac L2\\cos\\theta+\\frac14Mg\\cdot L\\cos\\theta=\\rho Sxg\\left(L-\\frac x2\\right)\\cos\\theta \\]\n$\\cos\\theta\\ne0$ で割ると $\\theta$ が消え，$\\rho S=\\dfrac{2M}{L}$ を代入して\n\\[ \\frac34L^2=2x\\left(L-\\frac x2\\right)\\quad\\Longrightarrow\\quad x^2-2Lx+\\frac34L^2=0\\quad\\Longrightarrow\\quad\\boldsymbol{x=\\frac L2}\\ \\left(x<L\\text{ の解}\\right) \\]\nすべての力が鉛直なので，腕の長さはどれも棒に沿った距離に同じ $\\cos\\theta$ を掛けたものになり，つり合いの式から $\\theta$ が消える．そのため $x$ は $\\theta$（したがって $h$）によらない．\n\n\\textbf{(2) 軸が及ぼす力}\n\n棒にはたらく力は，重力 $Mg+\\dfrac14Mg$，浮力 $\\rho S\\dfrac L2g=Mg$，軸からの力で，どれも鉛直（軸からの力も他の力がすべて鉛直なので鉛直）である．つり合いより軸からの力は\n\\[ \\frac54Mg-Mg=\\boldsymbol{\\frac14Mg}\\quad\\textbf{（鉛直上向き）} \\]\nこれも $\\theta$ によらない．\n\n\\textbf{(3) 傾きと $h$ の条件，鉛直のときの力}\n\nA から液面までの棒に沿った長さは $L-x=\\dfrac L2$ で，その鉛直方向の高さが $h$ だから $\\dfrac L2\\sin\\theta=h$，$\\boldsymbol{\\sin\\theta=\\dfrac{2h}{L}}$．$\\sin\\theta<1$ が必要で $\\boldsymbol{0<h<\\dfrac L2}$．\n\n$h\\ge\\dfrac L2$ では棒は鉛直に静止し，沈んだ長さは $L-h$ である．軸からの力（上向き）は\n\\[ \\frac54Mg-\\rho S(L-h)g=\\frac54Mg-\\frac{2M(L-h)}{L}g=\\boldsymbol{Mg\\left(\\frac{2h}{L}-\\frac34\\right)} \\]\n$h=\\dfrac L2$ で $\\dfrac14Mg$ となり (2) とつながる．\n\n\\textbf{(4) 鉛直の位置の安定性}\n\n鉛直の位置で沈んだ長さを $y=L-h$ とし，わずかに傾けて $\\theta=\\dfrac\\pi2-\\delta$ とする．$\\delta$ が小さければ沈んだ長さはほぼ $y$ のままで，A のまわりの力のモーメントは\n\\[ \\text{重力：}\\left(Mg\\frac L2+\\frac14MgL\\right)\\sin\\delta=\\frac34MgL\\sin\\delta\\ \\ \\text{（鉛直にもどす向き）} \\]\n\\[ \\text{浮力：}\\rho Syg\\left(L-\\frac y2\\right)\\sin\\delta=\\frac{2Mg}{L}y\\left(L-\\frac y2\\right)\\sin\\delta\\ \\ \\text{（さらに傾ける向き）} \\]\n$f(y)=\\dfrac{2}{L}y\\left(L-\\dfrac y2\\right)$ は $0<y<L$ で増加し，$y=\\dfrac L2$ のとき $\\dfrac34L$ で重力の項と等しい．したがって\n\n・$h<\\dfrac L2$（$y>\\dfrac L2$）：浮力のモーメントが大きく，傾きがさらに大きくなる．鉛直の位置は不安定で，棒は (1) の傾いた位置へ移る．\n\n・$h>\\dfrac L2$（$y<\\dfrac L2$）：重力のモーメントが大きく，鉛直にもどる．安定である．\n\n\\textbf{(5) 液体を替えた場合}\n\n$\\rho'S=\\dfrac{3M}{L}$ を (1) の式に代入すると\n\\[ \\frac34L^2=3x'\\left(L-\\frac{x'}2\\right)\\quad\\Longrightarrow\\quad x'^2-2Lx'+\\frac12L^2=0\\quad\\Longrightarrow\\quad\\boldsymbol{x'=L\\left(1-\\frac{1}{\\sqrt2}\\right)} \\]\n傾いて静止するには $(L-x')\\sin\\theta=h$ で $\\sin\\theta<1$ が必要なので，$h<L-x'=\\boldsymbol{\\dfrac{L}{\\sqrt2}}$．密度が大きいほど沈む長さは短くなり，傾いて静止できる $h$ の範囲は広がる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "重力も浮力も鉛直なので，固定した軸のまわりの力のモーメントの腕の長さはすべて $\\cos\\theta$ に比例し，傾いた静止位置では沈む長さ・軸の力が角によらない．軸の高さは傾きだけを決める．鉛直の位置の安定性は，少し傾けたときの浮力と重力のモーメントの大小で決まる．"
+ },
+ "concepts": [
+  "torque",
+  "equilibrium"
+ ],
+ "laws": [
+  "torque-equilibrium",
+  "center-of-mass"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "浮力",
+  "力のモーメント",
+  "剛体のつり合い",
+  "安定性",
+  "傾いた静止位置",
+  "おもり付きの棒"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2002 A4）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,62 +1,35 @@
-# PHY-CAP-024 検証：等温気体を封じた可変コンデンサーの交流ブリッジ圧力計と静電気力による補正
-import sympy as sp
-import numpy as np
+# 差動コンデンサー型の加速度センサー：電荷の条件を連立方程式で解き，静電気力は「極板の電位を一定に保ったときのエネルギーの x 微分」（仮想仕事）で別に求める
+import numpy as np, sympy as sp
 from scipy.integrate import solve_ivp
-eps,S,p0,L0,p,x,R1,R2,E0,w,Cx,Cv=sp.symbols('epsilon S p_0 L_0 p x R_1 R_2 E_0 omega C_x C_v',positive=True)
-# (1)
-x0=p0*L0/p; print('(1) x=',x0,' C_x=',sp.simplify(eps*S/x0))
-# (2) つり合い：R1 I1 = R2 I2, q1/Cx = q2/Cv -> I1/Cx = I2/Cv
-I1,I2=sp.symbols('I1 I2')
-s=sp.solve([sp.Eq(R1*I1,R2*I2),sp.Eq(I1/Cx,I2/Cv)],[Cv,I2],dict=True); print('(2)',s)
-# (3) 交流：V_C 振幅
-VC=E0/sp.sqrt(1+(w*R1*Cx)**2)
-F=eps*S*(VC**2/2)/(2*x**2)  # <Q^2>/(2 eps S) = eps S <V^2>/(2x^2)
-print('(3) F with wR1Cx=1:',sp.simplify(F.subs(Cx,1/(w*R1))))
-# (4) p = p0 L0/x - F/S
-ptrue=p0*L0/x-sp.simplify(F.subs(Cx,1/(w*R1)))/S; print('(4) p=',ptrue)
-vals={eps:8.85e-12,S:1.00e-2,p0:1.00e2,L0:1.00e-3,E0:4.00e2}
-xv=8.85e-12*1e-2/1.77e-10; print('x=',xv)
-pn=float((p0*L0/x).subs(vals).subs(x,xv)); pt=float(ptrue.subs(vals).subs(x,xv))
-print('(old numeric example, consistent with (4)) naive',pn,' true',pt,' dp',pn-pt,' rel',(pn-pt)/pt)
-# 数値：交流ブリッジの回路をそのまま積分してつり合いと <V^2> を確認
-Cxv=1.77e-10; R1v=R2v=1.0e5; wv=1/(R1v*Cxv); E0v=400.0; Cvv=Cxv*R1v/R2v
-def rhs(t,y):
-    q1,q2=y; E=E0v*np.sin(wv*t)
-    return [(E-q1/Cxv)/R1v,(E-q2/Cvv)/R2v]
-Tp=2*np.pi/wv
-r=solve_ivp(rhs,[0,40*Tp],[0,0],max_step=Tp/400,rtol=1e-10,atol=1e-20,dense_output=True)
-ts=np.linspace(30*Tp,40*Tp,20001)
-q1,q2=r.sol(ts)
-V1=E0v*np.sin(wv*ts)-q1/Cxv*0  # 中点電位 = コンデンサー電圧（下端基準）
-print('detector voltage max (V_C1 - V_C2):',np.abs(q1/Cxv-q2/Cvv).max())
-print('<V_C^2> numeric',np.mean((q1/Cxv)**2),' analytic E0^2/4',E0v**2/4)
-# 誤差ずれの方向: 補正を入れた真の圧力のときの x を解いて C_x が大きくなる（読みが高くなる）ことを確認
-xs=sp.symbols('xs',positive=True)
-ptr=199.292
-sol=sp.nsolve(1.00e2*1.00e-3/xs-8.85e-12*E0v**2/(8*xs**2)-ptr,xs,5e-4); print('x solving with true p:',sol)
-
-# ---- (5) rewritten: reading error p'-p for general omega ----
-Fgen=sp.simplify(F.subs(Cx,eps*S/x))
-dp_ans=eps*E0**2/(4*(x**2+(w*R1*eps*S)**2))
-print("(5a) (p'-p) - answer:",sp.simplify(Fgen/S-dp_ans))
-assert sp.simplify(Fgen/S-dp_ans)==0
-print('     reduces to (4) at w R1 eps S = x:',sp.simplify(dp_ans.subs(w,x/(R1*eps*S))))
-assert sp.simplify(dp_ans.subs(w,x/(R1*eps*S))-eps*E0**2/(8*x**2))==0
-lam=sp.symbols('lambda',positive=True)   # lambda = w R1 Cx
-dp_l=sp.simplify(dp_ans.subs(w,lam*x/(R1*eps*S)))
-print('(5b) w R1 Cx -> 0 :',sp.limit(dp_l,lam,0),'   leading for large:',sp.limit(dp_l*lam**2,lam,sp.oo),'/lambda^2')
-assert sp.simplify(sp.limit(dp_l,lam,0)-eps*E0**2/(4*x**2))==0
-assert sp.simplify(sp.limit(dp_l*lam**2,lam,sp.oo)-eps*E0**2/(4*x**2))==0
-# numeric: bridge balance independent of omega, <V_C^2> = E0^2/(2(1+(wR1Cx)^2))
-for fac in [0.1,1.0,10.0]:
-    wv2=fac/(R1v*Cxv); Tp2=2*np.pi/wv2
-    def rhs2(t,y):
-        q1,q2=y; E=E0v*np.sin(wv2*t)
-        return [(E-q1/Cxv)/R1v,(E-q2/Cvv)/R2v]
-    r2=solve_ivp(rhs2,[0,(40 if fac>=1 else 4)*Tp2+60*R1v*Cxv],[0,0],max_step=min(Tp2/400,R1v*Cxv/20),rtol=1e-10,atol=1e-20,dense_output=True)
-    tend=r2.t[-1]; ts2=np.linspace(tend-4*Tp2,tend,40001)
-    a1,a2=r2.sol(ts2)
-    m=np.mean((a1/Cxv)**2); th=E0v**2/(2*(1+fac**2))
-    print(f'   wR1Cx={fac}: detector |dV| max {np.abs(a1/Cxv-a2/Cvv).max():.2e}  <V_C^2> num {m:.1f}  formula {th:.1f}')
-    assert abs(m-th)<2e-3*th
-print('CAP-024 (5) OK')
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+e0, S, d, V, x, phi, k, m, a = sp.symbols('ε_0 S d V x φ k m a', positive=True)
+C1 = e0*S/(d - x); C2 = e0*S/(d + x)                    # x：P1 の向きの変位
+phis = sp.solve(sp.Eq(C1*(phi - V) + C2*(phi + V), 0), phi)[0]
+q1 = sp.simplify(C1*(phis - V)); q2 = sp.simplify(C2*(phis + V))
+# 浮いた M：電池につながった極板の電位一定，M の電気量一定 → 力（P1 の向き）= +∂U/∂x
+U_float = sp.simplify(C1*(V - phis)**2/2 + C2*(phis + V)**2/2)
+F_float = sp.simplify(sp.diff(U_float, x))
+assert F_float == 0
+# 面の電荷から（Q^2/(2ε0 S) の差）も 0
+assert sp.simplify(q1**2 - q2**2) == 0
+# 接地した M
+U_g = C1*V**2/2 + C2*V**2/2
+F_g = sp.diff(U_g, x)
+F_lin = sp.series(F_g, x, 0, 2).removeO()
+# 数値：静止状態でのつり合いの安定性を運動方程式で確かめる（k - 2ε0 S V^2/d^3 の符号で振動か発散か）
+def run(Vv, kk=1.0, mm=1.0, ee=1.0, SS=1.0, dd=1.0):
+    Fn = sp.lambdify(x, F_g.subs({e0: ee, S: SS, V: Vv, d: dd}))
+    f = lambda t, y: [y[1], (-kk*y[0] + Fn(y[0]))/mm]
+    s = solve_ivp(f, (0, 40), [1e-3, 0], rtol=1e-10, atol=1e-13)
+    return np.abs(s.y[0]).max()
+Vc = np.sqrt(1.0*1.0**3/(2*1.0*1.0))
+assert run(0.9*Vc) < 2e-3 and run(1.1*Vc) > 0.1
+# 加速度：慣性力とばね
+xs = sp.solve(sp.Eq(k*x, m*a), x)[0]
+a_phi = sp.solve(sp.Eq(phi, phis.subs(x, xs)), a)[0]
+a_num = float(a_phi.subs({k: 1.0, d: 2.0e-6, phi: 4.9e-3, m: 1.0e-9, V: 1.0}))
+vals = [{e0: 0.7, S: 1.3, d: 2.1, V: 1.6, x: 0.4, phi: 0.3, k: 2.2, m: 0.9, a: 0.5},
+        {e0: 1.9, S: 0.5, d: 1.2, V: 0.8, x: 0.15, phi: 0.6, k: 0.7, m: 1.4, a: 1.1}]
+check(__file__, [('1', 'x', xs), ('2', 'C_1', C1), ('2', 'C_2', C2), ('2', 'φ', phis), ('3', 'a', a_phi), ('3', 'aの値', a_num),
+                 ('4', 'P_1側の面', q1), ('4', 'P_2側の面', q2), ('5', 'F', F_lin)], vals=vals)

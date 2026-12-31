@@ -1,0 +1,262 @@
+{
+ "format": "butsuriba.proposal/1",
+ "id": "THM-CYC-001",
+ "author": "ai",
+ "status": "shown",
+ "created": "2026-12-21",
+ "basis": "a289218b96b9d52a",
+ "note": "Phase 2-4 第2段階：熱力学サイクル（thermo.cycle）の P-V 図3枚。状態・過程から W・Q・ΔU を出し、図は同じデータから。人の確認はまだ",
+ "blocks": [
+  {
+   "type": "diagram",
+   "part": "1",
+   "ref": "ai-cyc-pv",
+   "tex": "符号の約束：$W$ は気体が外部にした仕事，$Q$ は気体が吸収した熱で，各過程で $\\Delta U=Q-W$．サイクルが囲む面積が1サイクルの正味の仕事で，時計回り（A→B→C→D→A）なので正．"
+  },
+  {
+   "type": "diagram",
+   "part": "2",
+   "tex": "各過程の熱（$P_0V_0$ を単位）：A→B $+\\dfrac32$，B→C $+5$，C→D $-3$，D→A $-\\dfrac52$．吸収するのは A→B と B→C で，$Q_{\\text{入}}=\\dfrac{13}2P_0V_0$．放出の和は $-\\dfrac{11}2P_0V_0$ で，1サイクルでは $\\Delta U$ の和が $0$ なので，吸収と放出の和 $\\dfrac{13}2-\\dfrac{11}2=1$ が正味の仕事 $W=P_0V_0$ に等しい．",
+   "ref": "ai-cyc-heat"
+  },
+  {
+   "type": "diagram",
+   "part": "3",
+   "ref": "ai-cyc-rev",
+   "tex": "同じ長方形を逆回り（A→D→C→B→A）にすると，囲む面積は同じでも仕事の符号が反転し（$W=-P_0V_0$：外から仕事をされる），各過程の熱の符号も反転する．なお，この熱機関の効率 $e=\\dfrac2{13}$ は，同じ最高温度（C）と最低温度（A）の間で働くカルノー機関の効率 $1-\\dfrac14=\\dfrac34$ より小さい．"
+  }
+ ],
+ "figures": [
+  {
+   "id": "ai-cyc-pv",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "長方形のサイクルの P-V 図。A(V₀, P₀)→B(V₀, 2P₀)→C(2V₀, 2P₀)→D(2V₀, P₀)→A の時計回りの矢印。囲む面積 W = P₀V₀",
+   "caption": "各過程の向きと，囲む面積（正味の仕事）",
+   "sim": {
+    "id": "thermo.cycle",
+    "preset": {
+     "shape": 0,
+     "PA": 1,
+     "VA": 1,
+     "n": 0.04,
+     "cv": 1.5,
+     "rP": 2,
+     "rV": 2,
+     "dir": 1
+    }
+   },
+   "figure": {
+    "type": "cycle",
+    "heat": false
+   },
+   "example": "P₀・V₀ は文字式なので、軸と熱・仕事は P₀・V₀ を単位にした（図の数値はその倍数）。物質量 n は温度にだけ効く例の値",
+   "matches": [
+    {
+     "param": "shape",
+     "value": 0,
+     "source": "statement",
+     "quote": "A→B→C→D→A と変化させる",
+     "note": "長方形（定積・定圧・定積・定圧）"
+    },
+    {
+     "param": "dir",
+     "value": 1,
+     "source": "statement",
+     "quote": "A→B→C→D→A と変化させる",
+     "numeric": false
+    },
+    {
+     "param": "cv",
+     "value": 1.5,
+     "source": "statement",
+     "quote": "単原子分子理想気体"
+    },
+    {
+     "param": "rP",
+     "value": 2,
+     "source": "figure",
+     "figure": "q-cycle",
+     "quote": "2P₀",
+     "note": "P_B/P_A"
+    },
+    {
+     "param": "rV",
+     "value": 2,
+     "source": "figure",
+     "figure": "q-cycle",
+     "quote": "2V₀",
+     "note": "V_C/V_B"
+    },
+    {
+     "param": "PA",
+     "value": 1,
+     "source": "example"
+    },
+    {
+     "param": "VA",
+     "value": 1,
+     "source": "example"
+    },
+    {
+     "param": "n",
+     "value": 0.04,
+     "source": "example"
+    }
+   ]
+  },
+  {
+   "id": "ai-cyc-heat",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "同じサイクルの熱の出入り。A→B で +3/2、B→C で +5 を吸収、C→D で 3、D→A で 5/2 を放出（P₀V₀ を単位）",
+   "caption": "各過程の熱の出入り（吸収 ＋・放出 −）",
+   "sim": {
+    "id": "thermo.cycle",
+    "preset": {
+     "shape": 0,
+     "PA": 1,
+     "VA": 1,
+     "n": 0.04,
+     "cv": 1.5,
+     "rP": 2,
+     "rV": 2,
+     "dir": 1
+    }
+   },
+   "figure": {
+    "type": "cycle"
+   },
+   "example": "P₀・V₀ は文字式なので、軸と熱・仕事は P₀・V₀ を単位にした（図の数値はその倍数）。物質量 n は温度にだけ効く例の値",
+   "matches": [
+    {
+     "param": "shape",
+     "value": 0,
+     "source": "statement",
+     "quote": "A→B→C→D→A と変化させる",
+     "note": "長方形（定積・定圧・定積・定圧）"
+    },
+    {
+     "param": "dir",
+     "value": 1,
+     "source": "statement",
+     "quote": "A→B→C→D→A と変化させる",
+     "numeric": false
+    },
+    {
+     "param": "cv",
+     "value": 1.5,
+     "source": "statement",
+     "quote": "単原子分子理想気体"
+    },
+    {
+     "param": "rP",
+     "value": 2,
+     "source": "figure",
+     "figure": "q-cycle",
+     "quote": "2P₀",
+     "note": "P_B/P_A"
+    },
+    {
+     "param": "rV",
+     "value": 2,
+     "source": "figure",
+     "figure": "q-cycle",
+     "quote": "2V₀",
+     "note": "V_C/V_B"
+    },
+    {
+     "param": "PA",
+     "value": 1,
+     "source": "example"
+    },
+    {
+     "param": "VA",
+     "value": 1,
+     "source": "example"
+    },
+    {
+     "param": "n",
+     "value": 0.04,
+     "source": "example"
+    }
+   ]
+  },
+  {
+   "id": "ai-cyc-rev",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "同じ長方形を逆回り（A→D→C→B→A）にした P-V 図。囲む面積は負の仕事 W = −P₀V₀。熱の出入りの向きもすべて逆",
+   "caption": "比べるための例：逆回り（反時計回り）",
+   "sim": {
+    "id": "thermo.cycle",
+    "preset": {
+     "shape": 0,
+     "PA": 1,
+     "VA": 1,
+     "n": 0.04,
+     "cv": 1.5,
+     "rP": 2,
+     "rV": 2,
+     "dir": -1
+    }
+   },
+   "figure": {
+    "type": "cycle"
+   },
+   "example": "P₀・V₀ は文字式なので、軸と熱・仕事は P₀・V₀ を単位にした（図の数値はその倍数）。物質量 n は温度にだけ効く例の値。逆回りは問題の条件ではなく、比べるための例",
+   "matches": [
+    {
+     "param": "shape",
+     "value": 0,
+     "source": "statement",
+     "quote": "A→B→C→D→A と変化させる",
+     "note": "長方形（定積・定圧・定積・定圧）"
+    },
+    {
+     "param": "cv",
+     "value": 1.5,
+     "source": "statement",
+     "quote": "単原子分子理想気体"
+    },
+    {
+     "param": "rP",
+     "value": 2,
+     "source": "figure",
+     "figure": "q-cycle",
+     "quote": "2P₀",
+     "note": "P_B/P_A"
+    },
+    {
+     "param": "rV",
+     "value": 2,
+     "source": "figure",
+     "figure": "q-cycle",
+     "quote": "2V₀",
+     "note": "V_C/V_B"
+    },
+    {
+     "param": "PA",
+     "value": 1,
+     "source": "example"
+    },
+    {
+     "param": "VA",
+     "value": 1,
+     "source": "example"
+    },
+    {
+     "param": "n",
+     "value": 0.04,
+     "source": "example"
+    },
+    {
+     "param": "dir",
+     "value": -1,
+     "source": "example",
+     "note": "問題の向きの逆（比べるための例）"
+    }
+   ]
+  }
+ ]
+}

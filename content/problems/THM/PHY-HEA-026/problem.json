@@ -1,0 +1,136 @@
+{
+ "id": "PHY-HEA-026",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "熱の伝わりに温度差が必要な熱機関の最大出力（作業物質の温度の決まり方，最大出力のときの効率 1−√(T_L/T_H)，効率と出力の兼ね合い）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "温度 $T_{\\rm H}$ の高温熱源（燃焼ガスなど）と温度 $T_{\\rm L}$ の低温熱源（冷却水など）の間ではたらく発電用の熱機関を考える．熱機関の作業物質は，高温側では温度 $T_1$，低温側では温度 $T_2$ で熱をやりとりする（$T_{\\rm L}<T_2<T_1<T_{\\rm H}$）．熱は熱交換器の壁を通って伝わるので，熱源と作業物質の間には温度差が必要で，単位時間に\n\\begin{itemize}\n\\item 高温熱源から作業物質へ $Q_1=K(T_{\\rm H}-T_1)$，\n\\item 作業物質から低温熱源へ $Q_2=K(T_2-T_{\\rm L})$\n\\end{itemize}\nの熱が移る（$K$ は正の定数で，両側で等しいとする）．熱機関の内部では損失がなく，温度 $T_1$ と $T_2$ の間ではたらく可逆なカルノー機関と同じく $\\dfrac{Q_1}{T_1}=\\dfrac{Q_2}{T_2}$ が成り立つとする．熱機関は定常に運転され，出力（単位時間にする仕事）は $P=Q_1-Q_2$ である．$T_1$，$T_2$ は運転のしかたで変えられる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\dfrac{T_{\\rm H}}{T_1}+\\dfrac{T_{\\rm L}}{T_2}=2$ が成り立つことを示せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$r=\\dfrac{T_2}{T_1}$ とおく．熱機関の効率 $\\eta=\\dfrac{P}{Q_1}$ を $r$ で表し，出力 $P$ を $K$，$T_{\\rm H}$，$T_{\\rm L}$，$r$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "出力 $P$ を最大にする $r$ と，そのときの効率 $\\eta^*$，出力 $P_{\\max}$ を $K$，$T_{\\rm H}$，$T_{\\rm L}$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$T_{\\rm H}=900\\,$K，$T_{\\rm L}=400\\,$K，$K=2.0\\times10^4\\,$W/K のとき，$\\eta^*$，$P_{\\max}$ と，そのときの $T_1$，$T_2$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある生徒は「出力が最大のときの効率がカルノー効率 $1-\\dfrac{T_{\\rm L}}{T_{\\rm H}}$ より小さいのは，熱機関の内部に損失があるからだ．内部の効率をカルノー効率に近づければ出力も大きくなる」と考えた．この模型をもとに誤りを指摘せよ．$\\eta$ を $1-\\dfrac{T_{\\rm L}}{T_{\\rm H}}$ に近づけたときと $0$ に近づけたときの出力のふるまいにもふれること．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に温度 T_H の高温熱源，右に温度 T_L の低温熱源．中央に熱機関（可逆）があり，高温側の作業物質の温度は T_1，低温側は T_2．高温熱源から熱機関へ Q_1=K(T_H−T_1)，熱機関から低温熱源へ Q_2=K(T_2−T_L) の熱が流れ，熱機関は出力 P を取り出す．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "証明",
+    "grading": "証明"
+   },
+   {
+    "id": "2",
+    "tex": "$\\eta=1-r$，$P=\\dfrac{K}{2}\\left(T_{\\rm H}+T_{\\rm L}-rT_{\\rm H}-\\dfrac{T_{\\rm L}}{r}\\right)$",
+    "grading": "η：1-r ; P：(K/2)(T_H+T_L-r T_H-T_L/r)"
+   },
+   {
+    "id": "3",
+    "tex": "$r=\\sqrt{\\dfrac{T_{\\rm L}}{T_{\\rm H}}}$，$\\eta^*=1-\\sqrt{\\dfrac{T_{\\rm L}}{T_{\\rm H}}}$，$P_{\\max}=\\dfrac K2\\left(\\sqrt{T_{\\rm H}}-\\sqrt{T_{\\rm L}}\\right)^2$",
+    "grading": "r：sqrt(T_L/T_H) ; η^*：1-sqrt(T_L/T_H) ; P_max：(K/2)(sqrt(T_H)-sqrt(T_L))^2"
+   },
+   {
+    "id": "4",
+    "tex": "$\\eta^*=\\dfrac13$，$P_{\\max}=1.0\\times10^6\\,$W，$T_1=750\\,$K，$T_2=500\\,$K",
+    "grading": "η^*：1/3 ; P_max：1.0*10^6 [W] ; T_1：750 [K] ; T_2：500 [K]"
+   },
+   {
+    "id": "5",
+    "tex": "内部は可逆で損失はない．効率が下がるのは熱を伝えるのに熱源との温度差が必要なためである．$\\eta\\to1-T_{\\rm L}/T_{\\rm H}$ では $T_1\\to T_{\\rm H}$，$T_2\\to T_{\\rm L}$ となって熱が流れず $P\\to0$，$\\eta\\to0$ では熱は素通りして仕事にならず $P\\to0$．その間に最大がある．",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} $\\dfrac{Q_1}{T_1}=\\dfrac{Q_2}{T_2}$ に $Q_1$，$Q_2$ を代入すると\n\\[ \\frac{K(T_{\\rm H}-T_1)}{T_1}=\\frac{K(T_2-T_{\\rm L})}{T_2}\\quad\\Longrightarrow\\quad\\frac{T_{\\rm H}}{T_1}-1=1-\\frac{T_{\\rm L}}{T_2} \\]\nよって $\\dfrac{T_{\\rm H}}{T_1}+\\dfrac{T_{\\rm L}}{T_2}=2$ が成り立つ．\\hfill$\\square$\n\n\\textbf{(2)} $\\dfrac{Q_2}{Q_1}=\\dfrac{T_2}{T_1}=r$ なので $\\boldsymbol{\\eta=1-r}$．(1) に $T_2=rT_1$ を入れると $\\dfrac{1}{T_1}\\left(T_{\\rm H}+\\dfrac{T_{\\rm L}}{r}\\right)=2$，すなわち $T_1=\\dfrac12\\left(T_{\\rm H}+\\dfrac{T_{\\rm L}}{r}\\right)$．したがって\n\\[ Q_1=K(T_{\\rm H}-T_1)=\\frac K2\\left(T_{\\rm H}-\\frac{T_{\\rm L}}{r}\\right),\\qquad P=\\eta Q_1=\\frac K2(1-r)\\left(T_{\\rm H}-\\frac{T_{\\rm L}}{r}\\right) \\]\n展開して\n\\[ \\boldsymbol{P=\\frac K2\\left(T_{\\rm H}+T_{\\rm L}-rT_{\\rm H}-\\frac{T_{\\rm L}}{r}\\right)} \\]\n\n\\textbf{(3)} $r>0$ なので相加平均と相乗平均の関係より $rT_{\\rm H}+\\dfrac{T_{\\rm L}}{r}\\geqq2\\sqrt{T_{\\rm H}T_{\\rm L}}$ で，等号は $rT_{\\rm H}=\\dfrac{T_{\\rm L}}{r}$ のとき．よって $P$ は\n\\[ \\boldsymbol{r=\\sqrt{\\frac{T_{\\rm L}}{T_{\\rm H}}}} \\]\nで最大となり，\n\\[ \\boldsymbol{\\eta^*=1-\\sqrt{\\frac{T_{\\rm L}}{T_{\\rm H}}}},\\qquad \\boldsymbol{P_{\\max}=\\frac K2\\left(T_{\\rm H}+T_{\\rm L}-2\\sqrt{T_{\\rm H}T_{\\rm L}}\\right)=\\frac K2\\left(\\sqrt{T_{\\rm H}}-\\sqrt{T_{\\rm L}}\\right)^2} \\]\n$\\eta^*$ は $K$ によらず，熱源の温度だけで決まる．\n\n\\textbf{(4)} $\\sqrt{T_{\\rm L}/T_{\\rm H}}=\\sqrt{4/9}=\\dfrac23$ なので $\\boldsymbol{\\eta^*=\\dfrac13}$（カルノー効率は $\\dfrac59$）．\n\\[ P_{\\max}=\\frac{2.0\\times10^4}{2}(30-20)^2=\\boldsymbol{1.0\\times10^6\\,\\text{W}} \\]\n$T_1=\\dfrac12\\left(900+\\dfrac{400}{2/3}\\right)=\\boldsymbol{750\\,\\text{K}}$，$T_2=\\dfrac23\\times750=\\boldsymbol{500\\,\\text{K}}$．（確かめ：$Q_1=2.0\\times10^4\\times150=3.0\\times10^6\\,$W，$Q_2=2.0\\times10^4\\times100=2.0\\times10^6\\,$W，差は $1.0\\times10^6\\,$W．）\n\n\\textbf{(5)} この模型では熱機関の内部は可逆で，損失はない．効率がカルノー効率より小さいのは，有限の時間に有限の熱を流すために熱源と作業物質の間に温度差 $T_{\\rm H}-T_1$，$T_2-T_{\\rm L}$ が必要で，作業物質が実際にはたらく温度の幅が熱源の温度の幅より狭くなるからである．\n\n内部の効率 $\\eta=1-T_2/T_1$ をカルノー効率 $1-T_{\\rm L}/T_{\\rm H}$ に近づけるには $r\\to T_{\\rm L}/T_{\\rm H}$ とする必要があり，(2) の式で $Q_1=\\dfrac K2\\left(T_{\\rm H}-\\dfrac{T_{\\rm L}}{r}\\right)\\to0$，つまり $T_1\\to T_{\\rm H}$，$T_2\\to T_{\\rm L}$ となって熱がほとんど流れなくなる．効率は高いが出力は $P\\to0$ である．逆に $\\eta\\to0$（$r\\to1$）では熱はたくさん流れるが，ほとんど仕事にならずに素通りするので，やはり $P\\to0$．出力はこの両極端の間の $\\eta^*=1-\\sqrt{T_{\\rm L}/T_{\\rm H}}$ で最大になる．したがって「内部の効率をカルノー効率に近づければ出力も大きくなる」という考えは誤りで，効率と出力は両立しない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "熱を有限の速さで流すには熱源との温度差が必要で，それが作業物質の温度の幅を狭める．$r=T_2/T_1$ を変数にすると出力は $rT_{\\rm H}+T_{\\rm L}/r$ の最小化に帰着し，最大出力の効率 $1-\\sqrt{T_{\\rm L}/T_{\\rm H}}$ は熱の伝わりやすさ $K$ によらない．"
+ },
+ "concepts": [
+  "heat-engine"
+ ],
+ "laws": [
+  "thermal-efficiency"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱効率",
+  "カルノー効率",
+  "最大出力",
+  "熱の移動",
+  "相加相乗平均",
+  "有限時間の熱力学"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPHO 2019 A2 Green Revolution）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

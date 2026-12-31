@@ -1,0 +1,169 @@
+{
+ "id": "PHY-IND-055",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "電磁カタパルトの模型：定電圧で打ち出すときと定電流で打ち出すときのエネルギー効率（効率が 1/2 を越えられるか）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "水平面内に，間隔 $l$，長さ $D$ の2本の平行な導体レールが固定され，鉛直上向きに磁束密度 $B$ の一様な磁場がかけられている．レールの左端には，スイッチ S，抵抗値 $R$ の抵抗，電源が直列につながれている（$R$ は電源の内部抵抗も含めた回路全体の抵抗とする）．荷物をのせた導体棒（荷物を含めた質量 $m$）をレールの左端にレールと垂直に置く．棒はレールの上をなめらかに動き，右端に達するとレールを離れて打ち出される．回路の自己インダクタンス，空気の抵抗は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "はじめ，電源は起電力 $E$ の電池とする．時刻 $t=0$ に S を閉じると，静止していた棒は右向きに動き始めた．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "S を閉じた直後の棒の加速度の大きさ $a_0$ を求めよ．また，レールが十分長いとしたときに棒が近づいていく速さ $v_\\infty$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "棒の速さが $0$ から $v$ になるまでに回路を流れた電気量 $q$ と，その間に電池がした仕事 $W$ を求めよ．また，$W$ のうち棒の運動エネルギーになった割合 $\\eta$ を $v$ を用いて表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "棒は速さ $v_1$ でレールの右端を離れた．S を閉じてから棒が右端を離れるまでの時間 $t_1$ を，$m$，$R$，$B$，$l$，$E$，$D$，$v_1$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "電源を，回路を流れる電流をつねに一定の値 $I_0$ に保つ装置（定電流電源）に取りかえ，棒を再び左端から静かに動かし始める．棒が右端を離れるときの速さ $u$，その直前に定電流電源が出している電圧 $V$，および定電流電源がした仕事のうち棒の運動エネルギーになった割合 $\\eta'$ を求めよ．$\\eta'$ は $m$，$R$，$B$，$l$，$D$，$u$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "(2) の $\\eta$ は打ち出しの速さをどう選んでも $\\dfrac12$ を越えないが，(4) の $\\eta'$ は $\\dfrac12$ を越えることができる．その理由を，どの段階でジュール熱が多く発生するかに注目して説明せよ．また，$\\eta'>\\dfrac12$ となるための $D$ の条件を求めよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から見た図．間隔 l，長さ D の2本の水平なレールの左端に，スイッチ S，抵抗 R，電源が直列につながれている．レールの左端に，荷物をのせた質量 m の導体棒がレールに垂直に置かれている．全体に鉛直上向きの磁束密度 B の一様な磁場（⊙印）がある．棒は右向きに動き，レールの右端から打ち出される．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$a_0=\\dfrac{BlE}{mR}$，$v_\\infty=\\dfrac{E}{Bl}$",
+    "grading": "a_0：B l E/(m R) ; v_∞：E/(B l)"
+   },
+   {
+    "id": "2",
+    "tex": "$q=\\dfrac{mv}{Bl}$，$W=\\dfrac{mEv}{Bl}$，$\\eta=\\dfrac{Blv}{2E}$",
+    "grading": "q：m v/(B l) ; W：m E v/(B l) ; η：B l v/(2E)"
+   },
+   {
+    "id": "3",
+    "tex": "$t_1=\\dfrac{mRv_1+B^2l^2D}{BlE}$",
+    "grading": "t_1：(m R v_1+B^2 l^2 D)/(B l E)"
+   },
+   {
+    "id": "4",
+    "tex": "$u=\\sqrt{\\dfrac{2BI_0lD}{m}}$，$V=RI_0+Blu$，$\\eta'=\\dfrac{B^2l^2D}{B^2l^2D+mRu}$",
+    "grading": "u：sqrt(2B I_0 l D/m) ; V：R I_0+B l u ; η'：B^2 l^2 D/(B^2 l^2 D+m R u)"
+   },
+   {
+    "id": "5",
+    "tex": "定電圧では電流が最も大きいのは棒が遅い初めのうちで，そのとき電池の仕事の大部分がジュール熱になる（$\\eta=v/2v_\\infty<\\frac12$）．定電流では発熱の仕事率が一定で，打ち出しの時間を短くすれば発熱を減らせる．$\\eta'>\\frac12$ の条件は $D>\\dfrac{mRu}{B^2l^2}$",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　棒が受ける力積は，流れた電気量 $q$ を使って $Blq$ と書ける．電流 $I=\\dfrac{E-Blv}{R}$ を時間で積分すると，「時間」と「進んだ距離」が同時に現れるので，微分方程式を解かなくても (3) の時間が求まる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　直後は $v=0$ なので誘導起電力は $0$ で，電流は $\\dfrac{E}{R}$．棒が受ける力は $\\dfrac{BlE}{R}$（右向き）なので\n\\[ a_0=\\boldsymbol{\\frac{BlE}{mR}} \\]\n棒が速さ $v$ のとき，誘導起電力 $Blv$ は電池と逆向きで，電流は $I=\\dfrac{E-Blv}{R}$．電流が $0$ になる速さに近づくので\n\\[ v_\\infty=\\boldsymbol{\\frac{E}{Bl}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　運動量の変化と力積から $mv=Bl\\,q$ なので\n\\[ q=\\boldsymbol{\\frac{mv}{Bl}},\\qquad W=Eq=\\boldsymbol{\\frac{mEv}{Bl}} \\]\n\\[ \\eta=\\frac{\\frac12mv^2}{W}=\\boldsymbol{\\frac{Blv}{2E}} \\]\n$v<v_\\infty=\\dfrac{E}{Bl}$ なので，つねに $\\eta<\\dfrac12$ である．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　電流 $I=\\dfrac{E-Blv}{R}$ を $0$ から $t_1$ まで積分すると，$\\displaystyle\\int_0^{t_1}v\\,dt=D$ なので\n\\[ q=\\frac{Et_1-BlD}{R} \\]\nこれが (2) の $q=\\dfrac{mv_1}{Bl}$ に等しいから\n\\[ t_1=\\boldsymbol{\\frac{mRv_1+B^2l^2D}{BlE}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　棒が受ける力は $BI_0l$ で一定なので，等加速度運動で $\\dfrac12mu^2=BI_0lD$ より\n\\[ u=\\boldsymbol{\\sqrt{\\frac{2BI_0lD}{m}}} \\]\n棒の誘導起電力 $Blu$ に逆らって電流 $I_0$ を流し続けるので，電源の電圧は\n\\[ V=\\boldsymbol{RI_0+Blu} \\]\n打ち出しまでの時間は $t=\\dfrac{mu}{BI_0l}$ で，ジュール熱は $I_0^2Rt=\\dfrac{I_0mRu}{Bl}$．運動エネルギーは $\\dfrac12mu^2=BI_0lD$ だから\n\\[ \\eta'=\\frac{BI_0lD}{BI_0lD+\\dfrac{I_0mRu}{Bl}}=\\boldsymbol{\\frac{B^2l^2D}{B^2l^2D+mRu}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　定電圧で動かすと，電流 $\\dfrac{E-Blv}{R}$ は棒が遅い初めのうちほど大きい．電池の仕事率は $EI$，棒への仕事率は $BlvI$ なので，速さ $v$ のときに電池の仕事が運動エネルギーになる割合は $v/v_\\infty$ で，電流が大きい初めのうちは仕事のほとんどがジュール熱になる．全体では (2) のとおり $\\eta=\\dfrac{v}{2v_\\infty}$ で，$v<v_\\infty$ のため $\\eta<\\dfrac12$ からぬけ出せない．\n\n定電流では，発熱の仕事率 $I_0^2R$ は一定で，発熱の合計は打ち出しにかかる時間に比例する．レールを長くして加速の時間を短く（同じ $u$ なら電流は小さく）すれば発熱を減らせ，$\\eta'$ は $1$ に近づく．\n\\[ \\eta'>\\frac12\\iff B^2l^2D>mRu\\iff \\boldsymbol{D>\\frac{mRu}{B^2l^2}} \\]\n（$\\dfrac{mR}{B^2l^2}$ は定電圧のときの速さの変化の時定数で，$D$ が「$u$ でこの時間に進む距離」より長ければよい．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "棒の運動量は流れた電気量で $mv=Blq$ と書ける．電流の式 $I=(E-Blv)/R$ を時間で積分すると，時間と進んだ距離の関係が微分方程式なしで得られる．定電圧では電池の仕事のうち運動エネルギーになる割合が瞬間ごとに $v/v_\\infty$ なので全体で $\\frac12$ 未満，定電流では発熱の仕事率が一定なので，加速の時間を短くすれば効率は $1$ に近づく．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "lorentz-force",
+  "work-energy"
+ ],
+ "laws": [
+  "motional-emf",
+  "current-force",
+  "impulse-momentum",
+  "joule-heat"
+ ],
+ "misconceptions": [
+  "MC-KE-ALWAYS-CONSERVED"
+ ],
+ "tags": [
+  "電磁カタパルト",
+  "導体棒",
+  "逆起電力",
+  "力積",
+  "定電流電源",
+  "エネルギー効率",
+  "ジュール熱"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：APhO 2002 T2 レールガン）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

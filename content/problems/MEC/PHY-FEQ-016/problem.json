@@ -1,0 +1,143 @@
+{
+ "id": "PHY-FEQ-016",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-02",
+ "topic": "粘り気の大きい液体が毛細管を上る速さと時間（表面張力の仕事の半分が熱になること，上り始めの √t 則と重力による減速）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，内半径 $r$ の細いガラス管を，広い容器に入れた液体の表面に鉛直に立て，下端を液面にわずかに入れる．時刻 $t=0$ に管の中の液面は容器の液面と同じ高さにあり，その後，液体は表面張力によって管の中を上っていく．容器の液面から測った管の中の液面の高さを $h$ とする．\n\n液体の密度を $\\rho$，表面張力を $\\gamma$，重力加速度の大きさを $g$ とする．液体はガラスを完全にぬらし（接触角 $0$），管の中の液面のふくらみ（メニスカス）の部分の体積は無視する．容器は十分広く，その液面の高さは変わらない．\n\nまた，管の中の長さ $h$ の液柱が速さ $v$ で上るとき，管の壁は液柱に下向きに大きさ $8\\pi\\eta hv$ の抵抗力を及ぼす（$\\eta$ は液体の粘性率）．液体の粘り気が大きいので，液柱の質量と加速度の積は，ほかの力に比べて無視できるとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "液面が最後に静止する高さ $H$ を $\\gamma,\\ \\rho,\\ g,\\ r$ で表せ．また，$\\gamma=0.049\\ \\mathrm{N/m}$，$\\rho=1.0\\times10^{3}\\ \\mathrm{kg/m^3}$，$r=0.50\\ \\mathrm{mm}$，$g=9.8\\ \\mathrm{m/s^2}$ のときの値を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "液面が $0$ から $H$ まで上る間に，表面張力が液体にする仕事 $W$ と，その間に熱として失われるエネルギー $Q$ を $\\gamma,\\ \\rho,\\ g$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "高さ $h$ のときの液面の上る速さ $v$ を，$H$ と $k=\\dfrac{\\rho gr^2}{8\\eta}$ を用いて表せ．また，上り始めてすぐの $h\\ll H$ の間は重力が無視できるとして，$h$ を $t$ の関数として $r,\\ \\gamma,\\ \\eta,\\ t$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\dfrac{dh}{dt}=\\dfrac{k(H-h)}{h}$ で $t=0$ に $h=0$ となる解は $t=\\dfrac{1}{k}\\left(H\\log_e\\dfrac{H}{H-h}-h\\right)$ で与えられる．(1) の数値で $\\eta=0.49\\ \\mathrm{Pa\\cdot s}$ のとき，液面が $\\dfrac{H}{2}$ に達する時刻 $t_1$ を求めよ．また，(3) の $h\\ll H$ の式をそのまま使って求めた時刻 $t_0$ を求め，$t_1$ と比べよ．必要なら $\\log_e2=0.693$ を用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "(2) で求めた $\\dfrac{Q}{W}$ は粘性率 $\\eta$ によらない．その理由を説明せよ．また，粘り気の小さい液体では，液面が $H$ を行き過ぎて上下に振動しながら $H$ に落ち着くことがある．このときも $\\dfrac{Q}{W}$ は同じ値になるか．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "広い容器の液体に，内半径 r の細いガラス管が鉛直に立っている．管の中の液面は容器の液面より h だけ高く，速さ v で上っている．最後に液面が静止する高さは H．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$H=\\dfrac{2\\gamma}{\\rho gr}=2.0\\ \\mathrm{cm}$",
+    "grading": "H：2γ/(ρ g r) ; Hの値：2.0 [cm]"
+   },
+   {
+    "id": "2",
+    "tex": "$W=\\dfrac{4\\pi\\gamma^2}{\\rho g}$，$Q=\\dfrac{2\\pi\\gamma^2}{\\rho g}$",
+    "grading": "W：4π γ^2/(ρ g) ; Q：2π γ^2/(ρ g)"
+   },
+   {
+    "id": "3",
+    "tex": "$v=\\dfrac{k(H-h)}{h}$，$h=\\sqrt{\\dfrac{r\\gamma t}{2\\eta}}$",
+    "grading": "v：k(H-h)/h ; h：sqrt(r γ t/(2η))"
+   },
+   {
+    "id": "4",
+    "tex": "$t_1=6.2\\ \\mathrm s$，$t_0=4.0\\ \\mathrm s$（重力で減速するので実際には $t_0$ より長くかかる）",
+    "grading": "t_1：6.2 [s] ; t_0：4.0 [s]"
+   },
+   {
+    "id": "5",
+    "tex": "始めと終わりの状態だけで $W$ と位置エネルギーの増加が決まり，その差が熱になるから．振動しても最後に $H$ で静止すれば $\\dfrac{Q}{W}=\\dfrac12$ は変わらない",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　液面が静止したとき，液柱（体積 $\\pi r^2H$）にはたらく力は，管の内周に沿って上向きにはたらく表面張力 $2\\pi r\\gamma$ と重力である（抵抗力は $v=0$ で $0$）．\n\\[ 2\\pi r\\gamma=\\rho\\pi r^2Hg\\quad\\therefore\\quad \\boldsymbol{H=\\frac{2\\gamma}{\\rho gr}} \\]\n\\[ H=\\frac{2\\times0.049}{1.0\\times10^{3}\\times9.8\\times0.50\\times10^{-3}}=\\frac{0.098}{4.9}=0.020\\ \\mathrm m=\\boldsymbol{2.0\\ \\mathrm{cm}} \\]\n\n\\textbf{(2)}　表面張力 $2\\pi r\\gamma$ は液面とともに $H$ だけ動くので\n\\[ W=2\\pi r\\gamma H=2\\pi r\\gamma\\cdot\\frac{2\\gamma}{\\rho gr}=\\boldsymbol{\\frac{4\\pi\\gamma^2}{\\rho g}} \\]\n液柱の重心は $\\dfrac H2$ にあるので，重力による位置エネルギーの増加は\n\\[ \\Delta U=\\rho\\pi r^2H\\cdot g\\cdot\\frac{H}{2}=\\frac{\\rho g\\pi r^2}{2}\\cdot\\frac{4\\gamma^2}{\\rho^2g^2r^2}=\\frac{2\\pi\\gamma^2}{\\rho g} \\]\n始めも終わりも液体は静止しているので，運動エネルギーの変化は $0$．エネルギーの収支から\n\\[ Q=W-\\Delta U=\\boldsymbol{\\frac{2\\pi\\gamma^2}{\\rho g}}\\qquad\\left(\\frac{Q}{W}=\\frac12\\right) \\]\n表面張力がした仕事のちょうど半分が熱になる．$W$ も $Q$ も管の半径 $r$ によらない．\n\n\\textbf{(3)}　加速度の項を無視すると，液柱にはたらく力はつり合っている．\n\\[ 2\\pi r\\gamma-\\rho\\pi r^2hg-8\\pi\\eta hv=0 \\]\n$2\\pi r\\gamma=\\rho\\pi r^2gH$ を使うと $\\rho\\pi r^2g(H-h)=8\\pi\\eta hv$ なので\n\\[ \\boldsymbol{v=\\frac{\\rho gr^2}{8\\eta}\\cdot\\frac{H-h}{h}=\\frac{k(H-h)}{h}} \\]\n$h\\ll H$ では $v=\\dfrac{dh}{dt}\\fallingdotseq\\dfrac{kH}{h}$，すなわち $h\\dfrac{dh}{dt}=kH$ で，$\\dfrac{d}{dt}\\left(\\dfrac{h^2}{2}\\right)=kH$ より $h^2=2kHt$．ここで $2kH=2\\cdot\\dfrac{\\rho gr^2}{8\\eta}\\cdot\\dfrac{2\\gamma}{\\rho gr}=\\dfrac{r\\gamma}{2\\eta}$ なので\n\\[ \\boldsymbol{h=\\sqrt{\\frac{r\\gamma t}{2\\eta}}} \\]\n液柱が長くなるほど抵抗力が大きくなるので，上る速さは $\\dfrac1h$ に比例して遅くなり，高さは $\\sqrt t$ に比例して増える．\n\n\\textbf{(4)}　$k=\\dfrac{1.0\\times10^{3}\\times9.8\\times(0.50\\times10^{-3})^2}{8\\times0.49}=\\dfrac{2.45\\times10^{-3}}{3.92}=6.25\\times10^{-4}\\ \\mathrm{m/s}$，$\\dfrac Hk=\\dfrac{0.020}{6.25\\times10^{-4}}=32\\ \\mathrm s$．$h=\\dfrac H2$ を与えられた解に代入して\n\\[ t_1=\\frac Hk\\left(\\log_e2-\\frac12\\right)=32\\times0.193\\fallingdotseq\\boldsymbol{6.2\\ \\mathrm s} \\]\n一方，$h\\ll H$ の式 $h^2=2kHt$ で $h=\\dfrac H2$ とすると\n\\[ t_0=\\frac{H}{8k}=\\frac{32}{8}=\\boldsymbol{4.0\\ \\mathrm s} \\]\n実際には液柱が高くなると重力が表面張力の一部を打ち消し，上る速さは $h\\ll H$ の式より遅くなるので，$t_1$ は $t_0$ の約 $1.5$ 倍かかる．なお，$h\\to H$ で $\\log_e\\dfrac{H}{H-h}\\to\\infty$ なので，このモデルでは液面は $H$ に限りなく近づくが，有限の時間では $H$ に達しない．\n\n\\textbf{(5)}　$W$ と $\\Delta U$ は，始め（$h=0$ で静止）と終わり（$h=H$ で静止）の状態だけで決まり，途中の上り方によらない．運動エネルギーは始めも終わりも $0$ なので，\\textbf{エネルギー保存から $Q=W-\\Delta U$ は途中の過程によらない}．粘性率 $\\eta$ は上る速さ（かかる時間）を変えるだけで，失われるエネルギーの量は変えない．\n\n液面が $H$ を行き過ぎて振動する場合も，振動が減衰して最後に $H$ で静止すれば，始めと終わりの状態は同じである．途中で表面張力は行き過ぎた分と戻った分で正負の仕事をするが，正味の仕事は $W=2\\pi r\\gamma H$ のままである．したがって\\textbf{このときも $\\dfrac{Q}{W}=\\dfrac12$} で，振動の間に失われるエネルギーも含めて，ちょうど半分が熱になる（コンデンサーを電池で充電するとき，抵抗の大きさによらず電池がした仕事の半分が熱になるのと同じ構造である）．\\hfill$\\square$"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "表面張力と重力のつり合いで最後の高さ $H=\\dfrac{2\\gamma}{\\rho gr}$ が決まり，表面張力がする仕事 $2\\pi r\\gamma H$ のうち，位置エネルギーになるのは液柱の重心が $\\dfrac H2$ にあることから半分だけで，残りの半分は必ず熱になる．上る途中は表面張力・重力・粘性の抵抗力がつり合い，上り始めは $h\\propto\\sqrt t$，$H$ に近づくと重力の効果で急に遅くなる．"
+ },
+ "concepts": [
+  "equilibrium",
+  "work-energy"
+ ],
+ "laws": [
+  "pressure-def",
+  "work-def",
+  "potential-energy-def"
+ ],
+ "misconceptions": [
+  "MC-KE-ALWAYS-CONSERVED"
+ ],
+ "tags": [
+  "表面張力",
+  "毛管現象",
+  "粘性",
+  "エネルギー収支",
+  "近似",
+  "終端の速さ"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2023 T3 Water and Objects）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

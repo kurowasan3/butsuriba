@@ -43,6 +43,10 @@ def figure_refs(blocks):
         elif b['type'] == 'parts':
             for it in b['items']:
                 out += it.get('figures', [])
+        elif b['type'] in ('diagram', 'plot'):     # v0.7.2：解説の拡張ブロック
+            out.append(b['ref'])
+        elif b['type'] == 'comparison':
+            out += b.get('plots', [])
     return out
 
 

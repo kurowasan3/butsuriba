@@ -1,0 +1,159 @@
+{
+ "id": "PHY-ACC-020",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "同軸ケーブルを伝わる電圧の波の反射：断線・短絡の位置の特定と，終端のコンデンサー・コイルからの反射波の形",
+ "course": "物理",
+ "level": 4,
+ "minutes": 35,
+ "format": [
+  "derivation",
+  "numeric"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "テレビのアンテナ線などに使う同軸ケーブルは，半径 $a$ の中心導体を内半径 $b$ の円筒形の外部導体が同じ軸で囲み，その間を比誘電率 $\\varepsilon_r$ の絶縁体で満たしたものである．ケーブルの長さ $1\\ \\mathrm m$ あたりの電気容量 $C'$ と自己インダクタンス $L'$ は\n\\[ C'=\\frac{2\\pi\\varepsilon_r\\varepsilon_0}{\\ln(b/a)},\\qquad L'=\\frac{\\mu_0}{2\\pi}\\ln\\frac ba \\]\nで与えられる．$\\varepsilon_0$，$\\mu_0$ は真空の誘電率と透磁率で，真空中の光速を $c=\\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}}=3.0\\times10^8\\ \\mathrm{m/s}$ とする．"
+   },
+   {
+    "type": "text",
+    "tex": "このケーブルに沿って，電圧と電流の変化は速さ $v=\\dfrac{1}{\\sqrt{L'C'}}$ で形を変えずに伝わる．ケーブルに沿って右向きに $x$ 軸をとり，各点の電圧 $V$（中心導体の外部導体に対する電位）と，中心導体を $+x$ 向きに流れる電流 $I$ を考えると，右向きに進む波では $V=Z_0I$，左向きに進む波では $V=-Z_0I$ が成り立つ．ここで $Z_0=\\sqrt{L'/C'}$ である．右向きと左向きの波が同時にあるときは，それぞれの $V$，$I$ を足し合わせればよい．導体の抵抗は無視する．"
+   },
+   {
+    "type": "text",
+    "tex": "図のように，起電力 $E$，内部抵抗 $Z_0$ の直流電源とスイッチ S を，長さ $\\ell$ のケーブルの左端（入口）につなぎ，入口の電圧 $V_{\\rm in}$ をオシロスコープで記録する．はじめケーブルのどこにも電圧・電流はなく，時刻 $t=0$ に S を閉じる．入口に戻ってきた波は，内部抵抗 $Z_0$ の電源ですべて吸収され，再び反射することはない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$v$ を $c$，$\\varepsilon_r$ で表し，$\\varepsilon_r=2.25$ のときの値を求めよ．また，$Z_0$ を $\\mu_0$，$\\varepsilon_0$，$\\varepsilon_r$，$a$，$b$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "ケーブルの右端に抵抗値 $R$ の抵抗をつなぐ．右向きの電圧 $V_+$ の波が右端に届くと，左向きの反射波（電圧 $V_-$）が生じる．右端での電圧と電流の関係から，反射の割合 $\\Gamma=\\dfrac{V_-}{V_+}$ を $R$，$Z_0$ で表せ．また，右端を開放したとき（$R\\to\\infty$）と，短絡したとき（$R=0$）の $\\Gamma$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\varepsilon_r=2.25$ の長いケーブルの途中に故障（断線または，中心導体と外部導体の短絡）が1か所ある．S を閉じると $V_{\\rm in}$ ははじめ $\\dfrac E2$ で，時刻 $t_1=1.5\\ \\mu\\mathrm s$ に $E$ に跳ね上がった．故障の種類と，入口から故障の位置までの距離 $x_1$ を求めよ．また，別のケーブルでは $V_{\\rm in}$ が $\\dfrac E2$ から時刻 $t_2=0.80\\ \\mu\\mathrm s$ に $0$ に下がった．故障の種類と距離 $x_2$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "故障のない長さ $\\ell$ のケーブルの右端に，帯電していない電気容量 $C$ のコンデンサーをつなぐ．$T=\\dfrac{\\ell}{v}$ とする．右向きの波（電圧 $V_+=\\dfrac E2$）が右端に届いた時刻 $T$ 以後，右端から見るとケーブルは「起電力 $E$，内部抵抗 $Z_0$ の電源」としてはたらくことを示し，コンデンサーの電圧 $V_C$ を時刻 $t$（$t\\ge T$）の関数として求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) のとき，$t\\ge 2T$ での入口の電圧 $V_{\\rm in}$ を求めよ．また，$Z_0=75\\ \\Omega$ のケーブルでこの測定をしたところ，$V_{\\rm in}$ は $t=2T$ に $0$ に落ちたのち $E$ に向かって戻り，$t=2T+0.30\\ \\mu\\mathrm s$ に $E(1-e^{-1})$ に達した．$C$ を求めよ．"
+     },
+     {
+      "id": "6",
+      "tex": "(4) のコンデンサーの代わりに，自己インダクタンス $L$ のコイルを右端につなぐ．$t\\ge2T$ での $V_{\\rm in}$ を求めよ．また，コンデンサーやコイルからの反射波が，時間とともに「短絡」と「開放」の一方から他方の場合に移り変わる理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に起電力 E，内部抵抗 Z0 の直流電源とスイッチ S があり，長さ ℓ の同軸ケーブル（中心導体，比誘電率 εr の絶縁体，外部導体）の左端（入口）につながる．入口の電圧 V_in（中心導体の外部導体に対する電位）をオシロスコープで記録する．ケーブルの右端には素子をつなぐ場所がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v=\\dfrac{c}{\\sqrt{\\varepsilon_r}}$，$v=2.0\\times10^{8}\\ \\mathrm{m/s}$；$Z_0=\\dfrac{1}{2\\pi}\\sqrt{\\dfrac{\\mu_0}{\\varepsilon_r\\varepsilon_0}}\\ln\\dfrac ba$",
+    "grading": "v：c/sqrt(ε_r) ; vの値：2.0*10^8 [m/s] ; Z_0：sqrt(μ_0/(ε_r ε_0)) ln(b/a)/(2π)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\Gamma=\\dfrac{R-Z_0}{R+Z_0}$；開放で $\\Gamma=1$，短絡で $\\Gamma=-1$",
+    "grading": "Γ：(R-Z_0)/(R+Z_0) ; 開放のΓ：1 ; 短絡のΓ：-1"
+   },
+   {
+    "id": "3",
+    "tex": "$t_1$ の場合：断線，$x_1=150\\ \\mathrm m$；$t_2$ の場合：短絡，$x_2=80\\ \\mathrm m$",
+    "grading": "x_1：150 [m] ; x_2：80 [m] ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$V_C=E\\left(1-e^{-(t-T)/(Z_0C)}\\right)$（電源としてはたらくことの説明は解説）",
+    "grading": "V_C：E(1-exp(-(t-T)/(Z_0 C))) ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$V_{\\rm in}=E\\left(1-e^{-(t-2T)/(Z_0C)}\\right)$，$C=4.0\\times10^{-9}\\ \\mathrm F$",
+    "grading": "V_in：E(1-exp(-(t-2T)/(Z_0 C))) ; C：4.0*10^(-9) [F]"
+   },
+   {
+    "id": "6",
+    "tex": "$V_{\\rm in}=Ee^{-Z_0(t-2T)/L}$；理由は解説",
+    "grading": "V_in：E exp(-Z_0(t-2T)/L) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　与えられた $C'$，$L'$ をかけると $\\ln(b/a)$ が消えて\n\\[ L'C'=\\frac{\\mu_0}{2\\pi}\\ln\\frac ba\\cdot\\frac{2\\pi\\varepsilon_r\\varepsilon_0}{\\ln(b/a)}=\\varepsilon_r\\varepsilon_0\\mu_0=\\frac{\\varepsilon_r}{c^2} \\]\nよって $\\boldsymbol{v=\\dfrac{1}{\\sqrt{L'C'}}=\\dfrac{c}{\\sqrt{\\varepsilon_r}}}$ で，速さはケーブルの太さ $a$，$b$ によらない．$\\varepsilon_r=2.25$ なら $\\sqrt{\\varepsilon_r}=1.5$ で\n\\[ v=\\frac{3.0\\times10^8}{1.5}=\\boldsymbol{2.0\\times10^{8}\\ \\mathrm{m/s}} \\]\n一方，割り算をすると $\\ln(b/a)$ が残り\n\\[ Z_0=\\sqrt{\\frac{L'}{C'}}=\\sqrt{\\frac{\\mu_0}{2\\pi}\\cdot\\frac{1}{2\\pi\\varepsilon_r\\varepsilon_0}}\\,\\ln\\frac ba=\\boldsymbol{\\frac{1}{2\\pi}\\sqrt{\\frac{\\mu_0}{\\varepsilon_r\\varepsilon_0}}\\,\\ln\\frac ba} \\]\n\n\\textbf{(2)}　右端の電圧は入射波と反射波の重ね合わせで $V=V_++V_-$，右向きの電流は $I=\\dfrac{V_+}{Z_0}-\\dfrac{V_-}{Z_0}$（左向きの波では $V/I=-Z_0$）．これが抵抗 $R$ に流れるので $V=RI$：\n\\[ V_++V_-=\\frac{R}{Z_0}(V_+-V_-)\\quad\\Longrightarrow\\quad \\boldsymbol{\\Gamma=\\frac{V_-}{V_+}=\\frac{R-Z_0}{R+Z_0}} \\]\n開放（$R\\to\\infty$）では $\\boldsymbol{\\Gamma=1}$（同じ符号の波が返る．電流が 0 になるように反射），短絡（$R=0$）では $\\boldsymbol{\\Gamma=-1}$（逆符号の波が返る．電圧が 0 になるように反射）．$R=Z_0$ なら $\\Gamma=0$ で反射はない．\n\n\\textbf{(3)}　スイッチを閉じた直後，ケーブルは入口から見て抵抗 $Z_0$ と同じにふるまう（右向きの波だけがあり $V/I=Z_0$）ので，電源の内部抵抗 $Z_0$ と分圧して $V_{\\rm in}=E/2$ の波が送り出される．故障点で反射した波が入口に戻ると $V_{\\rm in}=\\dfrac E2(1+\\Gamma)$ になる．戻ってきた波は内部抵抗 $Z_0$ の電源で吸収され，もう反射しない．\n$V_{\\rm in}$ が $E$ に上がったのは $\\Gamma=1$，すなわち\\textbf{断線}（開放）である．往復に $t_1$ かかったので，距離は\n\\[ x_1=\\frac{vt_1}{2}=\\frac{2.0\\times10^8\\times1.5\\times10^{-6}}{2}=\\boldsymbol{150\\ \\mathrm m} \\]\n$V_{\\rm in}$ が $0$ に下がった場合は $\\Gamma=-1$ で\\textbf{短絡}であり，$x_2=\\dfrac{vt_2}{2}=\\dfrac{2.0\\times10^8\\times0.80\\times10^{-6}}{2}=\\boldsymbol{80\\ \\mathrm m}$．\n\n\\textbf{(4)}　右端の電圧と（右向きの）電流は $V=V_++V_-$，$I=\\dfrac{V_+-V_-}{Z_0}$．$V_-$ を消すと\n\\[ V=2V_+-Z_0I \\]\nこれは「起電力 $2V_+=E$，内部抵抗 $Z_0$ の電源」の端子電圧の式そのものなので，右端のコンデンサーは $t=T$ から，この電源で抵抗 $Z_0$ を通して充電される（ケーブルの長さによる遅れは，右端の電圧には関係しない）．よって時定数 $Z_0C$ で\n\\[ \\boldsymbol{V_C=E\\left(1-e^{-(t-T)/(Z_0C)}\\right)}\\quad(t\\ge T) \\]\n\n\\textbf{(5)}　右端での反射波は $V_-=V_C-V_+=\\dfrac E2-Ee^{-(t-T)/(Z_0C)}$ で，これがさらに時間 $T$ かけて入口に戻る．入口では送り出した $E/2$ に重なるので，$t\\ge2T$ で\n\\[ V_{\\rm in}=\\frac E2+\\left(\\frac E2-Ee^{-(t-2T)/(Z_0C)}\\right)=\\boldsymbol{E\\left(1-e^{-(t-2T)/(Z_0C)}\\right)} \\]\n$t=2T$ で $0$ に落ち，時定数 $Z_0C$ で $E$ に戻る．$E(1-e^{-1})$ に達するまでの時間が $Z_0C=0.30\\ \\mu\\mathrm s$ だから\n\\[ C=\\frac{0.30\\times10^{-6}}{75}=\\boldsymbol{4.0\\times10^{-9}\\ \\mathrm F} \\]\n\n\\textbf{(6)}　右端のコイルの電流を $I$ とすると，(4) と同じく $E=Z_0I+L\\dfrac{dI}{dt}$ で，$I=\\dfrac{E}{Z_0}\\left(1-e^{-Z_0(t-T)/L}\\right)$，右端の電圧は $L\\dfrac{dI}{dt}=Ee^{-Z_0(t-T)/L}$．反射波は $V_-=Ee^{-Z_0(t-T)/L}-\\dfrac E2$ なので，$t\\ge2T$ で\n\\[ \\boldsymbol{V_{\\rm in}=Ee^{-Z_0(t-2T)/L}} \\]\n$t=2T$ で $E$ に跳ね上がり，時定数 $L/Z_0$ で $0$ に下がる．\n理由：波が届いた瞬間，帯電していないコンデンサーの電圧は 0 なので，右端は短絡と同じ（$\\Gamma=-1$）である．十分時間がたつと充電が終わって電流が流れなくなるので，開放と同じ（$\\Gamma=1$）になる．コイルは逆に，届いた瞬間は電流が 0 から急に変われないので開放と同じ，十分時間がたつと電圧が 0 になって短絡と同じになる．このように反射波の時間変化から，終端が抵抗かコンデンサーかコイルかを見分け，時定数からその値まで求められる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ケーブルを伝わる波では電圧と電流の比が $\\pm Z_0$ に決まっているので，端では「入射波＋反射波」が端の素子の電圧・電流の関係を満たすように反射波が決まり，$\\Gamma=\\dfrac{R-Z_0}{R+Z_0}$ となる．往復時間から故障の位置が，反射の符号から故障の種類がわかる．端から見たケーブルは起電力 $2V_+$，内部抵抗 $Z_0$ の電源と同じなので，コンデンサーやコイルの終端では時定数 $Z_0C$，$L/Z_0$ の充放電がそのまま反射波の形に現れる．"
+ },
+ "concepts": [
+  "ac-circuit",
+  "capacitor",
+  "wave-basics"
+ ],
+ "laws": [
+  "capacitance",
+  "wave-speed",
+  "ohm-law",
+  "kirchhoff-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "同軸ケーブル",
+  "特性インピーダンス",
+  "反射",
+  "TDR",
+  "時定数",
+  "過渡現象"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：APhO 2019 T1 RF Reflectometry）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "id": "PHY-ENG-018",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-04",
+ "topic": "昼夜の気温の変化でおもりを持ち上げる気体の装置（取り出せる仕事の最大と効率）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "昼と夜の気温の変化を利用して，おもりを持ち上げる装置を考える．図のように，断面積 $S$ の鉛直なシリンダーに，なめらかに動く軽いピストンで $n\\,\\mathrm{mol}$ の単原子分子理想気体が閉じ込められている．大気圧は $p_0$ で，ピストンは下の止め具より下には動けない．シリンダーの気体の温度は，つねに外の気温に等しくなるとする．外の気温は，夜の最低温度 $T_1$ と昼の最高温度 $T_2$ の間をゆっくり変化する．気体定数を $R$，重力加速度の大きさを $g$ とする．\n\n装置は1日に次のサイクルをくり返す．\n\nA：夜（温度 $T_1$），ピストンは下の止め具の位置にあり，気体の圧力はちょうど $p_0$ である．ここでピストンに質量 $m$ のおもりをのせる．\nB：気温が上がると，ある温度からピストンはおもりとともに上がり始め，温度 $T_2$ になるまで上がる．\nC：温度 $T_2$ のとき，おもりをその高さの棚に移し，同時に，ピストンが上には動けないように留め金をかける（下には動ける）．\nD：気温が下がると，気体の圧力が $p_0$ まで下がったあと，ピストンは下がり始め，温度 $T_1$ で止め具の位置に戻る（A に戻る）．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ピストンが上がり始める温度 $T_{\\rm a}$ を求めよ．また，おもりを持ち上げられるための $m$ の上限を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "1回のサイクルでおもりが上がる高さと，おもりにした仕事 $W$ を，$n$，$R$，$T_1$，$T_2$，$p_0$，$S$，$m$，$g$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$W$ を最大にする $m$ と，$W$ の最大値を求めよ．$W$ の最大値は $n$，$R$，$T_1$，$T_2$ だけで表せる．"
+     },
+     {
+      "id": "4",
+      "tex": "火星の地表のように昼夜の温度差が大きい場所で，$T_1=196\\,\\mathrm K$，$T_2=256\\,\\mathrm K$，$n=1.0\\,\\mathrm{mol}$，$R=8.3\\,\\mathrm{J/(mol\\cdot K)}$ とする．(3) の最大の仕事 $W$ と，そのときこのサイクルで気体が吸収した熱に対する $W$ の割合（効率）$\\eta$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) の温度 $T_1$，$T_2$ の間ではたらくカルノー・サイクルの効率 $\\eta_{\\rm C}=1-\\dfrac{T_1}{T_2}$ の値を求めよ．また，この装置の効率がそれよりずっと低い理由を，気体が熱を吸収・放出するときの温度に注目して述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "鉛直なシリンダーに軽いピストンで n mol の気体が閉じ込められ，ピストンは下の止め具の上にのっている．ピストンの上に質量 m のおもり．横におもりを移す棚がある．大気圧 p₀，断面積 S．外の気温は夜 T₁ と昼 T₂ の間で変わる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_{\\rm a}=T_1\\left(1+\\dfrac{mg}{p_0S}\\right)$，$m<\\dfrac{p_0S(T_2-T_1)}{gT_1}$",
+    "grading": "T_a：T_1(1+m g/(p_0 S)) ; m の上限：p_0 S(T_2-T_1)/(g T_1)"
+   },
+   {
+    "id": "2",
+    "tex": "上がる高さ $\\dfrac{nR}{S}\\left(\\dfrac{T_2S}{p_0S+mg}-\\dfrac{T_1}{p_0}\\right)$，$W=mg\\,nR\\left(\\dfrac{T_2}{p_0S+mg}-\\dfrac{T_1}{p_0S}\\right)$",
+    "grading": "上がる高さ：(n R/S)(T_2 S/(p_0 S+m g)-T_1/p_0) ; W：m g n R(T_2/(p_0 S+m g)-T_1/(p_0 S))"
+   },
+   {
+    "id": "3",
+    "tex": "$m=\\dfrac{p_0S}{g}\\left(\\sqrt{\\dfrac{T_2}{T_1}}-1\\right)$，$W_{\\max}=nR\\left(\\sqrt{T_2}-\\sqrt{T_1}\\right)^2$",
+    "grading": "m：(p_0 S/g)(sqrt(T_2/T_1)-1) ; W：n R(sqrt(T_2)-sqrt(T_1))^2"
+   },
+   {
+    "id": "4",
+    "tex": "$W=33\\,\\mathrm J$，$\\eta=\\dfrac{2}{61}\\fallingdotseq0.033$",
+    "grading": "W：33 [J] ; η：0.033"
+   },
+   {
+    "id": "5",
+    "tex": "$\\eta_{\\rm C}\\fallingdotseq0.23$．気体は $T_2$ より低い温度（$T_1$〜$T_2$）でも熱を吸収し，$T_1$ より高い温度でも熱を放出するので，最高温度 $T_2$ で吸収し最低温度 $T_1$ で放出するカルノー・サイクルより効率が低い．",
+    "grading": "η_C：0.23 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 上がり始める温度}\\\\\nおもりをのせた後，ピストンが動き出すのは気体の圧力が $p_1=p_0+\\dfrac{mg}{S}$ に達したときである．それまで体積は $V_1=\\dfrac{nRT_1}{p_0}$ のままなので，$\\dfrac{p_1}{T_{\\rm a}}=\\dfrac{p_0}{T_1}$ より\n\\[ \\boldsymbol{T_{\\rm a}=T_1\\left(1+\\frac{mg}{p_0S}\\right)} \\]\n持ち上げるには $T_{\\rm a}<T_2$ が必要で\n\\[ \\boldsymbol{m<\\frac{p_0S(T_2-T_1)}{gT_1}} \\]\n\n\\textbf{(2) 上がる高さと仕事}\\\\\nB の間は圧力 $p_1$ 一定で，温度 $T_2$ での体積は $V_2=\\dfrac{nRT_2}{p_1}$．上がる高さは\n\\[ \\frac{V_2-V_1}{S}=\\boldsymbol{\\frac{nR}{S}\\left(\\frac{T_2S}{p_0S+mg}-\\frac{T_1}{p_0}\\right)} \\]\nおもりにした仕事は $mg$ と高さの積で\n\\[ \\boldsymbol{W=mg\\,nR\\left(\\frac{T_2}{p_0S+mg}-\\frac{T_1}{p_0S}\\right)} \\]\n（$p$-$V$ 図ではサイクルは横 $V_2-V_1$，縦 $\\dfrac{mg}{S}$ の長方形で，$W$ はその面積に等しい．大気がピストンにする仕事は1サイクルで打ち消し合う．）\n\n\\textbf{(3) 最大の仕事}\\\\\n$x=\\dfrac{mg}{p_0S}$ とおくと $W=nR\\left(\\dfrac{T_2x}{1+x}-T_1x\\right)$．\n\\[ \\frac{dW}{dx}=nR\\left(\\frac{T_2}{(1+x)^2}-T_1\\right)=0\\quad\\Rightarrow\\quad 1+x=\\sqrt{\\frac{T_2}{T_1}} \\]\n（この前後で正から負に変わるので最大．）よって\n\\[ \\boldsymbol{m=\\frac{p_0S}{g}\\left(\\sqrt{\\frac{T_2}{T_1}}-1\\right)} \\]\nこのとき $\\dfrac{T_2x}{1+x}=T_2-\\sqrt{T_1T_2}$，$T_1x=\\sqrt{T_1T_2}-T_1$ なので\n\\[ \\boldsymbol{W_{\\max}=nR\\left(T_2-2\\sqrt{T_1T_2}+T_1\\right)=nR\\left(\\sqrt{T_2}-\\sqrt{T_1}\\right)^2} \\]\n\n\\textbf{(4) 火星での値}\\\\\n$\\sqrt{T_1}=14$，$\\sqrt{T_2}=16$ なので $W=1.0\\times8.3\\times(16-14)^2=33.2$，$\\boldsymbol{W=33\\,\\mathrm J}$．\n最適なときの $T_{\\rm a}=\\sqrt{T_1T_2}=224\\,\\mathrm K$．気体が熱を吸収するのは A→B の定積変化と B の定圧変化（C の後と D では温度が下がり放出）で\n\\[ Q_{\\rm in}=\\frac32nR(T_{\\rm a}-T_1)+\\frac52nR(T_2-T_{\\rm a})=nR\\left(\\frac32\\times28+\\frac52\\times32\\right)=122nR \\]\n\\[ \\eta=\\frac{4nR}{122nR}=\\boldsymbol{\\frac{2}{61}\\fallingdotseq0.033} \\]\n\n\\textbf{(5) カルノー効率との比較}\\\\\n$\\eta_{\\rm C}=1-\\dfrac{196}{256}=\\dfrac{60}{256}\\fallingdotseq\\boldsymbol{0.23}$．\nカルノー・サイクルは熱をすべて最高温度 $T_2$ で吸収し，最低温度 $T_1$ で放出する．この装置の気体は外気と同じ温度で熱をやりとりするが，熱を吸収するのは温度が $T_1$ から $T_2$ に上がる間全体であり，吸収する熱の多く（定積部分と定圧部分の前半）は $T_2$ よりかなり低い温度で受け取る．放出も $T_2$ から $T_1$ に下がる間全体で起こり，$T_1$ より高い温度で捨てる熱が多い．熱を受け取る温度と捨てる温度の差が実質的に小さいので，効率は $\\eta_{\\rm C}$ よりずっと低くなる．なお，$m\\to0$ では力が $0$，$m$ が (1) の上限に近いと上がる高さが $0$ になり，どちらも $W\\to0$ なので，その間に最適な $m$ がある．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "おもりをのせると気体は「定積で加熱→定圧で膨張」，おろすと「定積で冷却→定圧で収縮」する長方形のサイクルになる．おもりへの仕事は $p$-$V$ 図の長方形の面積で，力（おもりの重さ）と上がる高さの兼ね合いから最適なおもりの重さが決まる．"
+ },
+ "concepts": [
+  "work-energy",
+  "ideal-gas",
+  "first-law",
+  "heat-engine"
+ ],
+ "laws": [
+  "ideal-gas-law",
+  "first-law",
+  "thermal-efficiency",
+  "molar-heat"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱機関",
+  "仕事",
+  "p-V図",
+  "最大値",
+  "効率",
+  "カルノー効率"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2025 理論2（コックスの時計））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

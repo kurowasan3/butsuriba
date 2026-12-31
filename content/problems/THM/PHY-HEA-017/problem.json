@@ -1,0 +1,142 @@
+{
+ "id": "PHY-HEA-017",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "断続的に発熱する部品の温度（時定数による昇温，周期的な発熱での平均温度と上下の幅，周期による最高温度の違い）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "放熱板をとりつけた電子部品（以下，部品）の温度を考える．部品と放熱板は一体として熱容量 $C$ をもち，温度 $T$ は全体で一様とみなす．まわりの空気の温度は $T_0$ で一定で，部品から空気へ単位時間に $G(T-T_0)$ の熱が逃げる（$G$ は定数）．部品の発熱（単位時間あたり）を $P(t)$ とすると\n\\[ C\\frac{\\Delta T}{\\Delta t}=P(t)-G(T-T_0) \\]\nが成り立つ．$\\tau=\\dfrac CG$ とおく．ある量 $x$ が $\\dfrac{\\Delta x}{\\Delta t}=-\\dfrac{x}{\\tau}$ を満たして変化するとき，$x=x_0e^{-t/\\tau}$（$x_0$ は初めの値）となることを用いてよい．\n\n数値は $C=50\\,\\mathrm{J/K}$，$G=0.50\\,\\mathrm{W/K}$，$T_0=25\\,$℃，$P=20\\,\\mathrm W$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\log_e2=0.69$，$\\log_e3=1.10$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "一定の発熱 $P$ を続けたとき，十分時間がたった後の部品の温度 $T_\\infty$ を求めよ．また，$\\tau$ の値を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "温度 $T_0$ の部品に時刻 $0$ から一定の発熱 $P$ を与えた．部品の温度が $60\\,$℃ になる時刻を有効数字 2 桁で求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "発熱を，図のように周期 $t_{\\mathrm p}$ のうち時間 $Dt_{\\mathrm p}$（$0<D<1$）だけ $P$，残りの時間は $0$ とする方式に変えた．$t_{\\mathrm p}$ が $\\tau$ に比べて十分短いとき，十分時間がたった後の部品の温度はほぼ一定の値 $\\bar T$ のまわりでわずかに上下する．$\\bar T$ と，温度の最大値と最小値の差 $\\Delta T$ を，$T_0,P,G,C,D,t_{\\mathrm p}$ で表せ．また，$D=\\dfrac12$，$t_{\\mathrm p}=2.0\\,\\mathrm s$ のときの値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の発熱で十分時間がたち，温度が周期 $t_{\\mathrm p}$ でくり返し変化するようになった．$t_{\\mathrm p}$ が短くない場合も含めて，1 周期の間の温度の時間平均は $T_0+\\dfrac{DP}{G}$ に等しいことを示せ．"
+     },
+     {
+      "id": "5",
+      "tex": "$D=\\dfrac12$，$t_{\\mathrm p}=2\\tau\\log_e3$ のとき，十分時間がたった後の部品の温度の最大値 $T_{\\max}$ を求めよ．また，$D=\\dfrac12$ のまま $t_{\\mathrm p}\\to0$ と $t_{\\mathrm p}\\to\\infty$ の極限で $T_{\\max}$ はそれぞれいくらに近づくか．部品を熱から守るにはどちらがよいか．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "横軸が時刻t，縦軸が発熱のグラフ．発熱は時間Dt_pの間Pで，残りの時間は0となり，これを周期t_pでくり返す方形波である．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_\\infty=T_0+\\dfrac PG=65\\,$℃，$\\tau=1.0\\times10^2\\,\\mathrm s$",
+    "grading": "T_∞：65 [℃] ; τ：1.0×10^2 [s]"
+   },
+   {
+    "id": "2",
+    "tex": "$2.1\\times10^2\\,\\mathrm s$",
+    "grading": "時刻：2.1×10^2 [s]"
+   },
+   {
+    "id": "3",
+    "tex": "$\\bar T=T_0+\\dfrac{DP}{G}$，$\\Delta T=\\dfrac{D(1-D)Pt_{\\mathrm p}}{C}$；$\\bar T=45\\,$℃，$\\Delta T=0.20\\,\\mathrm K$",
+    "grading": "平均の温度：T_0+D P/G ; ΔT：D(1-D)P t_p/C ; 平均の温度の値：45 [℃] ; ΔTの値：0.20 [K]"
+   },
+   {
+    "id": "4",
+    "tex": "証明",
+    "grading": "記述"
+   },
+   {
+    "id": "5",
+    "tex": "$T_{\\max}=55\\,$℃．$t_{\\mathrm p}\\to0$ で $45\\,$℃，$t_{\\mathrm p}\\to\\infty$ で $65\\,$℃ に近づく．平均の温度はどちらも $45\\,$℃ だが，周期が短いほど最高温度が低いので，短い周期の方がよい",
+    "grading": "T_max：55 [℃] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　十分時間がたつと温度は一定になり，$0=P-G(T_\\infty-T_0)$ より\n\\[ T_\\infty=T_0+\\frac PG=25+\\frac{20}{0.50}=\\boldsymbol{65\\,\\text{℃}},\\qquad \\tau=\\frac CG=\\frac{50}{0.50}=\\boldsymbol{1.0\\times10^2\\,\\mathrm s}. \\]\n\n\\textbf{(2)}　$x=T_\\infty-T$ とおくと，$C\\dfrac{\\Delta T}{\\Delta t}=G(T_\\infty-T)$ より $\\dfrac{\\Delta x}{\\Delta t}=-\\dfrac x\\tau$ で，$x=40e^{-t/\\tau}$［K］．$60\\,$℃ では $x=5$ なので $e^{-t/\\tau}=\\frac18$，\n\\[ t=\\tau\\log_e8=3\\tau\\log_e2=3\\times100\\times0.69\\fallingdotseq\\boldsymbol{2.1\\times10^2\\,\\mathrm s}. \\]\n\n\\textbf{(3)}　$t_{\\mathrm p}\\ll\\tau$ なら 1 周期の間の温度変化は小さく，逃げる熱はほぼ $G(\\bar T-T_0)$ で一定である．1 周期の間の温度の上がり下がりは打ち消し合うので，発熱の平均 $DP$ と逃げる熱がつり合い\n\\[ \\bar T=\\boldsymbol{T_0+\\frac{DP}{G}}. \\]\n発熱している時間 $Dt_{\\mathrm p}$ の間は，温度は割合 $\\dfrac{P-G(\\bar T-T_0)}{C}=\\dfrac{(1-D)P}{C}$ で上がるので，最大値と最小値の差は\n\\[ \\Delta T=\\frac{(1-D)P}{C}\\cdot Dt_{\\mathrm p}=\\boldsymbol{\\frac{D(1-D)Pt_{\\mathrm p}}{C}} \\]\n（発熱していない間は割合 $\\frac{DP}{C}$ で下がり，時間 $(1-D)t_{\\mathrm p}$ で同じだけもどる）．$D=\\frac12$，$t_{\\mathrm p}=2.0\\,\\mathrm s$ では\n\\[ \\bar T=25+\\frac{10}{0.50}=\\boldsymbol{45\\,\\text{℃}},\\qquad \\Delta T=\\frac{\\frac14\\times20\\times2.0}{50}=\\boldsymbol{0.20\\,\\mathrm K}. \\]\n\n\\textbf{(4)}　1 周期を短い時間 $\\Delta t$ に分け，熱のつり合いの式 $C\\Delta T=P\\Delta t-G(T-T_0)\\Delta t$ を 1 周期にわたって足し合わせる．温度は周期 $t_{\\mathrm p}$ でくり返すので，左辺の和（1 周期での温度の変化 $\\times C$）は $0$ である．右辺の第 1 項の和は 1 周期の発熱 $DPt_{\\mathrm p}$，第 2 項の和は $G\\times\\{(T-T_0)\\text{の時間平均}\\}\\times t_{\\mathrm p}$ だから\n\\[ 0=DPt_{\\mathrm p}-G(\\langle T\\rangle-T_0)t_{\\mathrm p},\\qquad \\langle T\\rangle=T_0+\\frac{DP}{G}. \\]\nこの導き方では $t_{\\mathrm p}$ が短いという近似を使っていないので，どんな周期でも成り立つ．\\hfill$\\square$\n\n\\textbf{(5)}　$q=e^{-t_{\\mathrm p}/(2\\tau)}$ とし，$x=T-T_0$ で考える（$\\frac PG=40\\,\\mathrm K$）．発熱している半周期では $40-x$ が $q$ 倍に，発熱していない半周期では $x$ が $q$ 倍になる．くり返しの状態での最大値を $x_{\\max}$，最小値を $x_{\\min}$ とすると\n\\[ 40-x_{\\max}=(40-x_{\\min})q,\\qquad x_{\\min}=x_{\\max}q. \\]\n第 2 式を第 1 式に入れて $x_{\\max}(1-q^2)=40(1-q)$，$x_{\\max}=\\dfrac{40}{1+q}$．$t_{\\mathrm p}=2\\tau\\log_e3$ では $q=\\frac13$ なので $x_{\\max}=30\\,\\mathrm K$，\n\\[ T_{\\max}=\\boldsymbol{55\\,\\text{℃}}. \\]\n$t_{\\mathrm p}\\to0$ では $q\\to1$ で $T_{\\max}\\to25+20=45\\,$℃（(3) の $\\bar T$ に一致），$t_{\\mathrm p}\\to\\infty$ では $q\\to0$ で $T_{\\max}\\to65\\,$℃（一定の発熱を続けた (1) と同じ）に近づく．(4) よりどちらの場合も平均の温度は $45\\,$℃ だが，周期が長いと発熱の間に温度が $T_\\infty$ 近くまで上がってしまう．部品を熱から守るには\\textbf{周期を短くする方がよい}．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "熱容量 $C$ と放熱 $G(T-T_0)$ をもつ物体の温度は，時定数 $\\tau=C/G$ で目標の温度に指数関数的に近づく．発熱を断続させるとき，平均の温度は周期によらず発熱の平均で決まる（1 周期で温度変化の和が $0$）が，温度の上下の幅は周期と $\\tau$ の大小で決まり，短い周期ほど最高温度が低い．"
+ },
+ "concepts": [
+  "heat-temperature"
+ ],
+ "laws": [
+  "heat-capacity",
+  "thermal-capacity-def",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱容量",
+  "時定数",
+  "指数関数的な変化",
+  "周期的な発熱",
+  "平均値",
+  "放熱"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2011 8 Heat Sink）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

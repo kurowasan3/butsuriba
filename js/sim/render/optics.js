@@ -2,6 +2,7 @@
 import { arrow, line, text, fmt } from './draw.js';
 import { refract } from '../models/optics/refraction.js';
 import { XMAX } from '../models/optics/double-slit.js';
+import { WEDGE_W as WEDGE } from '../models/optics/thinfilm.js';
 export const FILE_VERSION = '0.7.2';
 
 // 波長 [nm] → 見た目の色（おおよそ）
@@ -81,6 +82,105 @@ export const OPTICS = {
       ctx.globalAlpha = 1;
       text(ctx, `明線の間隔 Δx = Lλ/d = ${fmt(s.dx)} mm`, 10, 16, C.ink2);
       text(ctx, `±${XMAX} mm`, x0 + w / 2, H - 6, C.ink3, { align: 'center', font: '10px sans-serif' });
+    },
+  },
+  'optics.grating': {
+    bounds() { return { xmin: 0, xmax: 1, ymin: 0, ymax: 1 }; },
+    draw(ctx, V, s, p, tr, C, model, t) {
+      const W = V.W, H = V.H, col = waveColor(p.lambda), sn = model.snapshot(p), thMax = model.thMax(p) * Math.PI / 180;
+      const gx = Math.max(56, W * 0.2), cy = (H + 40) / 2, gh = Math.min(H - 70, 170);
+      const R = Math.max(40, Math.min(W - gx - 30, ((H - 40) / 2 - 8) / Math.sin(thMax)));   // 円弧のスクリーンが画面に収まる半径
+      // 入ってくる平面波（波面が右へ進む）
+      const lamPx = 14, ph = (t * 1.0) % 1;
+      ctx.save(); ctx.strokeStyle = col; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.5;
+      for (let x = gx - lamPx * (1 - ph); x > 8; x -= lamPx) { ctx.beginPath(); ctx.moveTo(x, cy - gh / 2); ctx.lineTo(x, cy + gh / 2); ctx.stroke(); }
+      ctx.restore();
+      // 格子（N 本のすき間）
+      const n = p.N, pitch = Math.min(12, gh / (n + 1)), open = Math.max(2, pitch * Math.min(1, p.a / p.d) * 0.8);
+      line(ctx, [[gx, cy - gh / 2 - 6], [gx, cy + gh / 2 + 6]], C.ink, { width: 3 });
+      for (let i = 0; i < n; i++) { const y = cy + (i - (n - 1) / 2) * pitch; ctx.clearRect(gx - 3, y - open / 2, 6, open); }
+      // スクリーン（格子を中心とする円弧。回折角 θ の向きの明るさ）
+      const seg = 240;
+      for (let i = 0; i < seg; i++) {
+        const a0 = -thMax + 2 * thMax * i / seg, a1 = a0 + 2 * thMax / seg, am = (a0 + a1) / 2;
+        ctx.beginPath(); ctx.arc(gx, cy, R, -a1, -a0); ctx.strokeStyle = col; ctx.globalAlpha = Math.min(1, model.intensity(p, am) * 1.0); ctx.lineWidth = 14; ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+      ctx.beginPath(); ctx.arc(gx, cy, R + 9, -thMax, thMax); ctx.strokeStyle = C.ink3; ctx.lineWidth = 1; ctx.stroke();
+      // 回折光（主極大の向き）と、進む波の山
+      for (const o of model.orders(p)) {
+        if (o.missing) continue;
+        const a = o.th * Math.PI / 180; if (Math.abs(a) > thMax) continue;
+        const ux = Math.cos(a), uy = -Math.sin(a), br = Math.max(0.15, o.env);
+        ctx.save(); ctx.globalAlpha = 0.25 + 0.6 * br; line(ctx, [[gx, cy], [gx + ux * (R - 8), cy + uy * (R - 8)]], col, { width: 1.5 });
+        for (let r = lamPx * ph; r < R - 10; r += lamPx) line(ctx, [[gx + ux * r - uy * 4, cy + uy * r + ux * 4], [gx + ux * r + uy * 4, cy + uy * r - ux * 4]], col, { width: 1.6 });
+        ctx.restore();
+        text(ctx, `${o.m}`, gx + ux * (R + 18), Math.max(50, Math.min(H - 4, cy + uy * (R + 18) + 4)), C.ink2, { align: 'center', font: '11px -apple-system, sans-serif' });
+      }
+      const ms = model.measures(p);
+      text(ctx, `N = ${p.N} 本　d = ${fmt(p.d)} μm　a = ${fmt(p.a)} μm　λ = ${fmt(p.lambda)} nm`, 10, 18, C.ink2);
+      text(ctx, ms.th1 != null ? `d sinθ = mλ：1次 θ = ${fmt(ms.th1)}°　中央の明線の幅 ${fmt(ms.width)}°（数字は次数 m）` : '1次の回折光は出ない（d < λ）', 10, 34, C.ink3, { font: '11px -apple-system, sans-serif' });
+    },
+  },
+  'optics.thinfilm': {
+    bounds() { return { xmin: 0, xmax: 1, ymin: 0, ymax: 1 }; },
+    draw(ctx, V, s, p, tr, C, model, t) {
+      const W = V.W, H = V.H, col = waveColor(p.lambda), [n1, n, n3] = model.indices(p), [s1, s2] = model.shifts(p), ms = model.measures(p);
+      const red = '#e0443a', small = { font: '11px -apple-system, sans-serif' };
+      const geoTop = 58, geoBot = Math.round(H * 0.55), wavTop = geoBot + 10;
+      const tint = (y0, y1, idx, x0 = 0, x1 = W) => { ctx.save(); ctx.fillStyle = C.accent; ctx.globalAlpha = 0.05 + 0.18 * (idx - 1); ctx.fillRect(x0, y0, x1 - x0, y1 - y0); ctx.restore(); };
+      let yTop, yBot, xHit;   // 反射する2つの面（画面の y）と、光の当たる位置（画面の x）
+      if (!p.setup) {
+        const fh = Math.max(26, Math.min(60, (geoBot - geoTop) * 0.4)), ym = (geoTop + geoBot) / 2;
+        yTop = ym - fh / 2; yBot = ym + fh / 2; xHit = W * 0.3;
+        tint(yTop, yBot, n); tint(yBot, geoBot, n3);
+        line(ctx, [[0, yTop], [W, yTop]], C.ink2, { width: 1.2 }); line(ctx, [[0, yBot], [W, yBot]], C.ink2, { width: 1.2 });
+        text(ctx, `空気 n = 1.00`, W - 8, yTop - 6, C.ink3, { align: 'right', ...small });
+        text(ctx, `膜 n = ${p.n.toFixed(2)}　厚さ ${fmt(p.d)} nm`, W - 8, (yTop + yBot) / 2 + 4, C.ink2, { align: 'right', ...small });
+        text(ctx, `下の物質 n = ${p.ns.toFixed(2)}`, W - 8, geoBot - 4, C.ink3, { align: 'right', ...small });
+      } else {
+        // 上から見た縞（長さ 50 mm）とくさびの断面（角度は大きく描く）
+        const x0 = 14, x1 = W - 14, sy = geoTop, sh = 16;
+        for (let i = 0; i < x1 - x0; i++) { const D = model.Dmax(p) * i / (x1 - x0); ctx.fillStyle = col; ctx.globalAlpha = model.I(p, D); ctx.fillRect(x0 + i, sy, 1.2, sh); }
+        ctx.globalAlpha = 1; ctx.strokeStyle = C.line; ctx.strokeRect(x0, sy, x1 - x0, sh);
+        const g1 = sy + sh + 16, gap = Math.max(18, (geoBot - g1) * 0.38), plate = 12;
+        xHit = x0 + (x1 - x0) * Math.min(1, model.xOf(p, p.d) / WEDGE);
+        const yUp = (x) => g1 + plate + gap * (1 - (x - x0) / (x1 - x0));   // 上の板の下面
+        yBot = g1 + plate + gap; yTop = yUp(xHit);
+        line(ctx, [[x0, g1 + gap], [x1, g1], [x1, g1 + plate], [x0, g1 + plate + gap]], C.ink2, { width: 1.2, close: true, fill: C.line });
+        ctx.fillStyle = C.line; ctx.fillRect(x0, yBot, x1 - x0, plate); ctx.strokeStyle = C.ink2; ctx.strokeRect(x0, yBot, x1 - x0, plate);
+        ctx.fillStyle = C.ink2; ctx.fillRect(x1 - 4, g1 + plate, 4, gap);
+        text(ctx, `h = ${fmt(p.h)} μm`, x1 - 8, g1 + plate + gap / 2 + 4, C.ink2, { align: 'right', ...small });
+        text(ctx, '上から見た縞', x0, sy - 4, C.ink3, small);
+        line(ctx, [[xHit, sy - 2], [xHit, sy + sh + 2]], C.ink, { width: 2 });
+        text(ctx, `縞の間隔 ${fmt(ms.dx)} mm`, x1, sy - 4, C.ink3, { align: 'right', ...small });
+      }
+      // 光線：入射 → 上の面で反射（1）／下の面で反射（2）。ほぼ垂直だが、見やすく少し傾けて描く
+      const sl = 0.35, up = Math.min(46, yTop - geoTop + 10);
+      line(ctx, [[xHit - up * sl - 4, yTop - up], [xHit, yTop]], red, { width: 2 });
+      arrow(ctx, xHit, yTop, xHit + up * sl, yTop - up, red, { width: 1.6, head: 7 });
+      line(ctx, [[xHit, yTop], [xHit + (yBot - yTop) * sl, yBot]], red, { width: 1.2, dash: [3, 2] });
+      line(ctx, [[xHit + (yBot - yTop) * sl, yBot], [xHit + 2 * (yBot - yTop) * sl, yTop]], red, { width: 1.2, dash: [3, 2] });
+      arrow(ctx, xHit + 2 * (yBot - yTop) * sl, yTop, xHit + 2 * (yBot - yTop) * sl + up * sl, yTop - up, red, { width: 1.6, head: 7 });
+      const l1 = `1：${s1 ? 'π ずれる' : 'ずれない'}`; ctx.font = small.font;
+      text(ctx, l1, Math.max(4 + ctx.measureText(l1).width, xHit - up * sl - 6), yTop - up + 10, C.ink2, { align: 'right', ...small });
+      text(ctx, `2：${s2 ? 'π ずれる' : 'ずれない'}`, xHit + 2 * (yBot - yTop) * sl + up * sl + 6, yTop - up + 10, C.ink2, small);
+      // 下：反射光1・2 と重ね合わせ（位相差 δ）
+      const rows = 3, rh = (H - wavTop - 6) / rows, wx0 = 92, wx1 = W - 12, delta = model.delta(p, p.d), kpx = 2 * Math.PI / 46, om = 2 * Math.PI * 0.8 * t;
+      const bright = s.Inow > 0.75, dark = s.Inow < 0.25;
+      for (let r = 0; r < rows; r++) {
+        const yc = wavTop + rh * (r + 0.5), amp = rh * (r === 2 ? 0.42 : 0.24), pts = [];
+        for (let x = wx0; x <= wx1; x += 2) {
+          const a = Math.sin(kpx * (x - wx0) - om), b = Math.sin(kpx * (x - wx0) - om - delta);
+          pts.push([x, yc - amp * (r === 0 ? a : r === 1 ? b : (a + b) / 2)]);
+        }
+        line(ctx, [[wx0, yc], [wx1, yc]], C.line, { width: 1 });
+        line(ctx, pts, r === 2 ? C.accent : r === 0 ? C.comp : C.cur, { width: r === 2 ? 2.4 : 1.6 });
+        text(ctx, ['反射光 1', '反射光 2', '重ね合わせ'][r], 10, yc + 4, r === 2 ? C.accent : C.ink2, small);
+      }
+      const m2 = 2 * p.n * p.d / p.lambda;
+      text(ctx, `2nD = ${fmt(2 * p.n * p.d)} nm = ${fmt(m2)}λ、位相のずれの差 ${s1 !== s2 ? 'π' : '0'}`, 10, 18, C.ink2);
+      text(ctx, bright ? '→ 強め合う（明るい）' : dark ? '→ 弱め合う（暗い）' : '→ 中くらい', 10, 34, bright ? C.good : dark ? C.force : C.ink2, { font: 'bold 12px -apple-system, sans-serif' });
     },
   },
 };

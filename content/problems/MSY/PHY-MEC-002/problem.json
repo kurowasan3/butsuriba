@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "MSY",
  "unit": "MSY-01",
- "topic": "棒でつながれた2物体の倒れ込みで床上の物体が滑り出す向きと瞬間",
+ "topic": "粗い棒に通した環からつるした振り子が振れるときに環が滑らない条件と，なめらかな棒での張力",
  "course": "物理",
  "level": 5,
  "minutes": 30,
@@ -16,7 +16,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，長さ $l$ の質量の無視できる棒の両端に，質量 $M$ の物体 A と質量 $m$ の物体 B がつながれている．棒は A，B に対してなめらかに回転でき，棒と A，B の間の力は棒に平行である．A は粗い水平な床の上にあり（壁はない），A と床の間の静止摩擦係数を $\\mu$ とする．B を A の真上（棒が鉛直）から右向きにわずかな速さで動かしたところ，B は倒れ始めた．棒が鉛直方向となす角を $\\theta$，重力加速度の大きさを $g$ とし，A，B の大きさは無視する．以下では A が静止している間を考える．"
+    "tex": "図のように，固定された粗い水平な棒に，質量 $M$ の小さな環 A が通してある．A には長さ $l$ の軽くて伸びない糸の一端が結ばれ，他端には質量 $m$ の小球 B がついている．はじめ，糸がたるまないように B を A と同じ高さに持ち上げ（糸は水平），静かにはなした．B は棒を含む鉛直面内で運動する．糸が鉛直方向となす角を $\\theta$，重力加速度の大きさを $g$ とし，A，B の大きさと空気抵抗は無視する．(1)〜(3) では A が棒の上で静止しているとする．"
    },
    {
     "type": "figure",
@@ -27,19 +27,19 @@
     "items": [
      {
       "id": "1",
-      "tex": "B の速さ $v$ と，棒が B を押す力 $F$（押す向きを正）を $\\theta$ を用いて表せ．"
+      "tex": "糸が鉛直方向と角 $\\theta$ をなすときの B の速さ $v$ と，糸の張力の大きさ $T$ を $\\theta$ を用いて表せ．"
      },
      {
       "id": "2",
-      "tex": "棒が A におよぼす力の水平成分（右向きを正）と，床が A におよぼす垂直抗力 $N$ を $\\theta$ を用いて表せ．また，A が静止しているために必要な摩擦力の向きが，$\\theta$ によってどう変わるかを述べよ．"
+      "tex": "このとき棒が A におよぼす垂直抗力の大きさ $N$ と，A を静止させておくのに必要な静止摩擦力の大きさ $f$ を求めよ．また，$f$ が最大になる $\\theta$ と，その最大値を求めよ．"
      },
      {
       "id": "3",
-      "tex": "A は，$\\cos\\theta=\\dfrac45$ になった瞬間に左向きに滑り出した．$\\mu$ を $M,\\ m$ で表せ．また，このようなことが起こるために $M/m$ が満たすべき条件を求めよ．"
+      "tex": "B がはじめの位置から反対側の最高点まで振れる間，A が一度も滑らないための A と棒の間の静止摩擦係数の最小値 $\\mu_0$ を $M$，$m$ で表せ．また，$\\mu$ がちょうど $\\mu_0$ のとき，A が滑り出しそうになる角 $\\theta$ について $\\tan\\theta$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "$M=\\dfrac m5$ とし，$\\mu$ は (3) で求めた値より十分大きく，(3) のような滑り出しは起こらなかったとする．もし A が床の上で動かなければ，ある角で $N=0$ となり A は床から浮き上がるはずである．そのときの $\\cos\\theta$ を求めよ．また，$\\mu$ がどんなに大きくても，A は浮き上がる前に必ず右向きに滑り出すことを示せ．"
+      "tex": "こんどは棒をなめらかなものにかえ，同じようにはなした．B が最下点を通過するときの糸の張力の大きさを $m$，$M$，$g$ で表せ．また，このとき「B の床に対する速さ $u$ を用いて $mg+m\\dfrac{u^2}{l}$ で求まる」という考えはどこが誤りか，説明せよ．"
      }
     ]
    }
@@ -52,7 +52,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "粗い水平な床の上に質量Mの物体Aがあり，長さlの棒の下端がAに，上端が質量mの物体Bにつながれている．棒は鉛直線から右へ角θだけ傾き，Bは棒に垂直に，右下へ倒れる向きに動いている．",
+   "alt": "両端を固定した粗い水平な棒に質量Mの環Aが通してある．Aから長さlの糸で質量mの小球Bがつるされ，糸は鉛直方向から右へ角θだけ傾いて，Bは左下へ向かって振れている．Bのはじめの位置はAと同じ高さで，糸が水平になる点（破線）である．",
    "caption": ""
   }
  ],
@@ -60,23 +60,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$v=\\sqrt{2gl(1-\\cos\\theta)}$，$F=mg(3\\cos\\theta-2)$",
-    "grading": "v：sqrt(2g l(1-cos(θ))) ; F：m g(3cos(θ)-2)"
+    "tex": "$v=\\sqrt{2gl\\cos\\theta}$，$T=3mg\\cos\\theta$",
+    "grading": "v：sqrt(2g l cos(θ)) ; T：3m g cos(θ)"
    },
    {
     "id": "2",
-    "tex": "水平成分 $-mg(3\\cos\\theta-2)\\sin\\theta$，$N=Mg+mg(3\\cos\\theta-2)\\cos\\theta$；必要な摩擦力は $\\cos\\theta>\\frac23$ では右向き，$\\cos\\theta<\\frac23$ では左向き",
-    "grading": "水平成分：-m g(3cos(θ)-2) sin(θ) ; N：M g+m g(3cos(θ)-2) cos(θ) ; 記述"
+    "tex": "$N=Mg+3mg\\cos^2\\theta$，$f=3mg\\sin\\theta\\cos\\theta$；$\\theta=45^\\circ$ のとき最大値 $\\dfrac32mg$",
+    "grading": "N：M g+3m g cos(θ)^2 ; f：3m g sin(θ) cos(θ) ; θ：45° ; 最大値：3m g/2"
    },
    {
     "id": "3",
-    "tex": "$\\mu=\\dfrac{6m}{25M+8m}$，$\\dfrac Mm<\\dfrac{4}{19}$",
-    "grading": "μ：6m/(25M+8m) ; 記述"
+    "tex": "$\\mu_0=\\dfrac{3m}{2\\sqrt{M(M+3m)}}$，$\\tan\\theta=\\sqrt{1+\\dfrac{3m}{M}}$",
+    "grading": "μ_0：3m/(2sqrt(M(M+3m))) ; tanθ：sqrt(1+3m/M)"
    },
    {
     "id": "4",
-    "tex": "$\\cos\\theta=\\dfrac{5+\\sqrt{10}}{15}$；$N\\to0$ でも必要な摩擦力（右向きの引く力の水平成分）は正の値に近づくので，最大摩擦力 $\\mu N$ がそれより先に足りなくなる",
-    "grading": "cos(θ)：(5+sqrt(10))/15 ; 記述"
+    "tex": "$mg\\left(3+\\dfrac{2m}{M}\\right)$；B は A を中心とする円運動をするが，A 自身も動いているので，向心加速度は A に対する B の相対速度で決まる．最下点では A の加速度が $0$ なので，相対速度 $u+\\dfrac mMu$ を使わなければならない",
+    "grading": "張力：m g(3+2m/M) ; 記述"
    }
   ]
  },
@@ -87,32 +87,41 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1) A が静止している間の B}\n\nA が動かなければ B は A を中心とする半径 $l$ の円運動をする．力学的エネルギー保存より $v^2=2gl(1-\\cos\\theta)$，$v=\\boldsymbol{\\sqrt{2gl(1-\\cos\\theta)}}$．中心向きの運動方程式は，重力の中心向き成分 $mg\\cos\\theta$ と棒が外向きに押す力 $F$ を用いて\n\\[ m\\frac{v^2}{l}=mg\\cos\\theta-F\\quad\\Longrightarrow\\quad F=\\boldsymbol{mg(3\\cos\\theta-2)} \\]\n$\\cos\\theta>\\frac23$ では棒は押し（圧縮），$\\cos\\theta<\\frac23$ では引く（張力）．\n\n\\textbf{(2) A にはたらく力}\n\n作用・反作用より，棒は A を B から A へ向かう向きに $F$ で押す．その水平成分は左向きに $F\\sin\\theta$，鉛直成分は下向きに $F\\cos\\theta$．よって\n\\[ \\text{水平成分}=\\boldsymbol{-mg(3\\cos\\theta-2)\\sin\\theta},\\qquad N=\\boldsymbol{Mg+mg(3\\cos\\theta-2)\\cos\\theta} \\]\nA が静止するには摩擦力がこの水平成分を打ち消せばよいので，$\\cos\\theta>\\frac23$（押される）では\\textbf{右向き}，$\\cos\\theta<\\frac23$（引かれる）では\\textbf{左向き}の摩擦力が必要になる．引かれる段階では，棒が A を斜め上に引くため $N$ が $Mg$ より小さくなる点に注意する．\n\n\\textbf{(3) 押される段階での滑り出し}\n\n$k=M/m$ とおく．A が滑らない条件は $|\\text{水平成分}|\\le\\mu N$ で，押される段階では\n\\[ h(\\theta)=\\frac{(3\\cos\\theta-2)\\sin\\theta}{k+(3\\cos\\theta-2)\\cos\\theta}\\le\\mu \\]\n$\\cos\\theta=\\frac45$，$\\sin\\theta=\\frac35$ で $h=\\mu$ となったので\n\\[ \\mu=\\frac{\\frac25\\cdot\\frac35}{k+\\frac25\\cdot\\frac45}=\\frac{6}{25k+8}=\\boldsymbol{\\frac{6m}{25M+8m}} \\]\nただし，これが「初めて」$h=\\mu$ になった瞬間でなければならない．$h$ は $\\theta=0$ で $0$，$\\cos\\theta=\\frac23$ で再び $0$ となる 1 つの山の形をしているので，$\\cos\\theta=\\frac45$ で $h$ が $\\theta$ とともに増加している（山の頂上より手前にある）ことが条件である．$c=\\cos\\theta$ で微分すると\n\\[ \\frac{dh}{dc}\\Big|_{c=4/5}=\\frac{125(19k-4)}{3(25k+8)^2} \\]\nとなり，$\\theta$ の増加は $c$ の減少なので，$\\dfrac{dh}{dc}<0$ が必要十分．よって $\\boldsymbol{\\dfrac Mm<\\dfrac4{19}}$．A が十分軽いと，棒に押される段階で床を滑ってしまう．\n\n\\textbf{(4) 引かれる段階：浮き上がりより滑りが先}\n\n$\\cos\\theta<\\frac23$ では棒の張力 $T=mg(2-3\\cos\\theta)$ が A を斜め上に引き，\n\\[ N=mg\\left\\{k-(2-3\\cos\\theta)\\cos\\theta\\right\\} \\]\n$N=0$ は $3\\cos^2\\theta-2\\cos\\theta+k=0$，$\\cos\\theta=\\dfrac{1\\pm\\sqrt{1-3k}}{3}$．$\\theta$ を増やしていくと先に達するのは大きい方の根で，$k=\\frac15$ では\n\\[ \\cos\\theta=\\frac{1+\\sqrt{2/5}}{3}=\\boldsymbol{\\frac{5+\\sqrt{10}}{15}}\\ (\\approx0.544) \\]\n（これは $\\frac23$ より小さく，確かに引かれる段階にある．）\n\nこの角に近づくと，必要な摩擦力 $T\\sin\\theta$ は正の有限値（およそ $0.31mg$）に近づくが，最大摩擦力 $\\mu N$ は $\\mu$ によらず $0$ に近づく．したがって $N=0$ になる前に必ず $T\\sin\\theta>\\mu N$ となり，A は\\textbf{右向き}（B の側）に滑り出す．浮き上がるには摩擦力が水平方向の力を支えきれなくてはならないが，それは不可能である．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　A が静止している間は B は A を中心とする円運動をする．糸が A を引く力を分解し，必要な摩擦力と垂直抗力の比の最大値を調べる．棒がなめらかな場合は水平方向の運動量保存を使い，A から見た円運動を考える．\n\n\\textbf{(1)}　はじめの高さから $l\\cos\\theta$ だけ下がるので，力学的エネルギー保存より\n\\[ v=\\boldsymbol{\\sqrt{2gl\\cos\\theta}} \\]\n中心（A）向きの運動方程式 $T-mg\\cos\\theta=m\\dfrac{v^2}{l}$ から $T=\\boldsymbol{3mg\\cos\\theta}$．\n\n\\textbf{(2)}　糸は A を B の方向へ張力 $T$ で引く．その水平成分は $T\\sin\\theta$，鉛直成分は下向きに $T\\cos\\theta$．A の鉛直方向のつり合いから\n\\[ N=Mg+T\\cos\\theta=\\boldsymbol{Mg+3mg\\cos^2\\theta} \\]\n水平方向のつり合いから，摩擦力は糸の水平成分と逆向きで\n\\[ f=T\\sin\\theta=\\boldsymbol{3mg\\sin\\theta\\cos\\theta}=\\frac32mg\\sin2\\theta \\]\nよって $f$ は $\\boldsymbol{\\theta=45^\\circ}$ で最大になり，最大値は $\\boldsymbol{\\dfrac32mg}$．\n\n\\textbf{(3)}　滑らない条件は，各瞬間に $f\\leqq\\mu N$，すなわち $\\mu\\geqq\\dfrac fN$．$t=\\tan\\theta$ とおき，分母分子を $\\cos^2\\theta$ で割ると\n\\[ \\frac fN=\\frac{3m\\tan\\theta}{M(1+\\tan^2\\theta)+3m}=\\frac{3mt}{Mt^2+(M+3m)} \\]\n相加平均・相乗平均の関係 $Mt+\\dfrac{M+3m}{t}\\geqq2\\sqrt{M(M+3m)}$ より，$\\dfrac fN$ は $t=\\sqrt{\\dfrac{M+3m}{M}}$ で最大値 $\\dfrac{3m}{2\\sqrt{M(M+3m)}}$ をとる（B が反対側に振れる $\\theta<0$ の間も，摩擦力の向きが逆になるだけで同じ大きさ）．よって\n\\[ \\mu_0=\\boldsymbol{\\frac{3m}{2\\sqrt{M(M+3m)}}},\\qquad \\tan\\theta=\\boldsymbol{\\sqrt{1+\\frac{3m}{M}}} \\]\n必要な摩擦力が最大になる $45^\\circ$ より大きな角（糸がより水平に近い側）で滑り出しそうになるのは，その角では張力の鉛直成分が小さく，垂直抗力 $N$ も小さくなっているからである．\n\n\\textbf{(4)}　棒がなめらかなとき，A，B 全体には水平方向の外力がはたらかないので，水平方向の運動量は $0$ のまま保存される．最下点での A，B の速度（右向き正）を $V$，$u$ とすると\n\\[ MV+mu=0,\\qquad \\frac12MV^2+\\frac12mu^2=mgl \\]\nから $u^2=\\dfrac{2glM}{M+m}$，$V=-\\dfrac mMu$．A に対する B の相対速度は $u-V=\\dfrac{M+m}{M}u$ で，その2乗は\n\\[ (u-V)^2=\\frac{(M+m)^2}{M^2}\\cdot\\frac{2glM}{M+m}=\\frac{2gl(M+m)}{M} \\]\n最下点では糸が鉛直なので，A にはたらく水平方向の力は $0$ で，この瞬間の A の加速度は $0$ である．したがって A とともに動く観測者は（この瞬間）慣性系にいると考えてよく，その観測者から見ると B は半径 $l$ の円運動をしている．中心向きの運動方程式\n\\[ T-mg=m\\frac{(u-V)^2}{l} \\]\nより\n\\[ T=mg+2mg\\frac{M+m}{M}=\\boldsymbol{mg\\left(3+\\frac{2m}{M}\\right)} \\]\n$M\\to\\infty$（A が動かない場合）で (1) の $\\theta=0$ の値 $3mg$ に一致する．\n\n円運動の向心加速度 $\\dfrac{(\\text{速さ})^2}{\\text{半径}}$ は，円の中心に対する速さで決まる．床から見ると B の軌道は A を中心とする円ではなく（中心の A が動いている），床に対する速さ $u$ を使った $mg+m\\dfrac{u^2}{l}=mg\\left(1+\\dfrac{2M}{M+m}\\right)$ は張力を小さく見積もってしまう．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "棒の力は押しから引きへ符号を変えるので，床上の物体に必要な摩擦力の向きは途中で逆転し，同時に垂直抗力も棒の鉛直成分で増減する．滑り出しは「必要な摩擦力／垂直抗力」が初めて $\\mu$ に達する瞬間で決まり，その比が山形なので観測された角が山の手前にあることが質量比の条件になる．引かれて垂直抗力が $0$ に近づくと最大摩擦力が $0$ になるため，浮き上がりより滑り出しが必ず先に起こる．"
+  "tex": "A が静止している間，糸は A を B の方向に $T=3mg\\cos\\theta$ で引く．必要な摩擦力は水平成分 $T\\sin\\theta$ だが，滑るかどうかは垂直抗力との比 $f/N$ で決まるので，その最大値を $\\tan\\theta$ の関数として求める．なめらかな棒では水平方向の運動量保存が成り立ち，最下点では A の加速度が $0$ になるので，A から見た相対速度で円運動の式を立てる．"
  },
  "concepts": [
-  "equation-of-motion",
   "circular-motion",
-  "static-friction"
+  "static-friction",
+  "momentum-conservation",
+  "normal-force"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "centripetal-acceleration",
+  "friction-law",
+  "momentum-conservation",
+  "energy-conservation"
+ ],
+ "misconceptions": [
+  "MC-NORMAL-EQ-MG",
+  "MC-FRICTION-MAX"
+ ],
  "tags": [
   "円運動",
+  "糸の張力",
   "静止摩擦",
   "垂直抗力",
-  "力の符号の切り替わり",
-  "滑り出し",
-  "質量比の条件"
+  "運動量保存",
+  "相対速度"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

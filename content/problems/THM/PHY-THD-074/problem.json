@@ -1,0 +1,145 @@
+{
+ "id": "PHY-THD-074",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "弁でつないだ2つの容器の一方を加熱する（弁が開いた後の熱量が圧力だけで決まること，残る気体の温度と圧力の関係，熱を受けない側の温度上昇）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，容積がともに $V$ の変形しない容器 A，B を細い管でつなぐ．管には弁がついていて，A の圧力 $p_{\\rm A}$ が B の圧力 $p_{\\rm B}$ より $\\Delta$ 以上高くなると開き，気体を A から B へだけ通して $p_{\\rm A}-p_{\\rm B}=\\Delta$ を保つ．はじめ A，B には，どちらも圧力 $p_0$，温度 $T_0$ の単原子分子の理想気体が入っている．容器・管・弁は熱を通さず，熱容量は無視でき，管の容積も無視できる．気体定数を $R$ とする．\n\nA の中の電熱線で気体をゆっくり加熱する．A，B のそれぞれの中で気体の圧力と温度はつねに一様であるとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "気体が A から B へ物質量 $\\delta n$ だけ移るとき，移る気体は，A の中でもっていた内部エネルギー $\\dfrac32RT_{\\rm A}\\delta n$ に加えて，後ろの気体に押し出される仕事 $p_{\\rm A}\\cdot\\dfrac{RT_{\\rm A}\\delta n}{p_{\\rm A}}=RT_{\\rm A}\\delta n$ の分のエネルギーを B へ運び込む（$T_{\\rm A}$ は A の気体の温度）．また，ある量 $x$，$y$ の微小な変化の間に $\\dfrac{\\delta y}{y}=k\\dfrac{\\delta x}{x}$（$k$ は定数）がつねに成り立つならば，$y\\propto x^k$ である．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "弁が開くときの A の気体の温度 $T_1$ と，それまでに電熱線が加えた熱量 $Q_1$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "弁が開いた後も加熱を続け，B の圧力が $p_0+\\Delta$ になったところで加熱をやめた．加熱を始めてからの熱量の合計 $Q_2$ を，$\\Delta$，$V$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "弁が開いている間，A の気体の温度 $T_{\\rm A}$ は A の圧力 $p_{\\rm A}$ だけで決まる．$T_{\\rm A}$ を $T_1$，$p_{\\rm A}$，$p_0$，$\\Delta$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$p_0=1.0\\times10^5$ Pa，$\\Delta=5.0\\times10^4$ Pa，$T_0=300$ K とする．(2)で加熱をやめたときの A の気体の温度 $T_{\\rm A}'$ と B の気体の温度 $T_{\\rm B}'$ を，それぞれ有効数字2桁で求めよ．必要なら，$\\left(\\dfrac43\\right)^{8/5}=1.58$ を用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "B は体積が変わらず，熱も直接は受け取っていないのに，B の気体の温度は上がった．「体積一定で熱を受け取らないので，B の気体の内部エネルギーは変わらないはずだ」という考えの誤りを指摘し，B の温度が上がる理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に容器 A，右に容器 B（容積はともに V）．A と B は細い管でつながり，管の途中に弁がある．弁は A の圧力が B より Δ 以上高いとき A から B の向きに気体を通す．A の底には電熱線がある．A の気体の圧力と温度は p_A，T_A，B は p_B，T_B．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_1=\\dfrac{p_0+\\Delta}{p_0}T_0$，$Q_1=\\dfrac32\\Delta V$",
+    "grading": "T_1：(p_0+Δ) T_0/p_0 ; Q_1：(3/2) Δ V"
+   },
+   {
+    "id": "2",
+    "tex": "$Q_2=\\dfrac92\\Delta V$",
+    "grading": "Q_2：(9/2) Δ V"
+   },
+   {
+    "id": "3",
+    "tex": "$T_{\\rm A}=T_1\\left(\\dfrac{p_{\\rm A}}{p_0+\\Delta}\\right)^{8/5}$",
+    "grading": "T_A：T_1 (p_A/(p_0+Δ))^(8/5)"
+   },
+   {
+    "id": "4",
+    "tex": "$T_{\\rm A}'=7.1\\times10^2$ K，$T_{\\rm B}'=3.9\\times10^2$ K",
+    "grading": "T_A'：7.1×10^2 [K] ; T_B'：3.9×10^2 [K]"
+   },
+   {
+    "id": "5",
+    "tex": "B へは気体そのものが流れ込み，その気体が内部エネルギーと押し込まれる仕事の分のエネルギーを運び込むので，B の内部エネルギーは増える（はじめから B にあった気体は流れ込む気体に圧縮され，仕事をされる）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 弁が開くまで}\n\n弁が開くまで A の気体は定積変化をする．$p_{\\rm A}=p_0+\\Delta$ になると弁が開くので，\n\\[ \\boldsymbol{T_1=\\frac{p_0+\\Delta}{p_0}T_0} \\]\n単原子分子理想気体の内部エネルギーは $U=\\dfrac32nRT=\\dfrac32pV$ なので，加えた熱量は内部エネルギーの増加に等しく\n\\[ \\boldsymbol{Q_1=\\frac32(p_0+\\Delta)V-\\frac32p_0V=\\frac32\\Delta V} \\]\n\n\\textbf{(2) 加熱の合計}\n\nA，B の気体全体を考える．容器は変形しないので全体として外に仕事をせず，熱は電熱線からだけ入る．全体の内部エネルギーは，各容器の中で温度が一様なら\n\\[ U=\\frac32p_{\\rm A}V+\\frac32p_{\\rm B}V \\]\nと，温度や物質量の分かれ方によらず圧力だけで書ける．終わりの状態は $p_{\\rm B}=p_0+\\Delta$，$p_{\\rm A}=p_0+2\\Delta$ なので\n\\[ Q_2=\\frac32\\{(p_0+2\\Delta)+(p_0+\\Delta)-2p_0\\}V=\\boldsymbol{\\frac92\\Delta V} \\]\n\n\\textbf{(3) 弁が開いている間の A の温度}\n\nA の物質量を $n_{\\rm A}$ とする．物質量 $\\delta n$ が B へ移る間に，B の内部エネルギー $\\dfrac32p_{\\rm B}V$ は運び込まれたエネルギー $\\dfrac52RT_{\\rm A}\\delta n$ だけ増える（B は熱を受けず，体積も変わらない）：\n\\[ \\frac32V\\delta p_{\\rm B}=\\frac52RT_{\\rm A}\\delta n \\]\n弁が開いている間は $p_{\\rm A}-p_{\\rm B}=\\Delta$ なので $\\delta p_{\\rm A}=\\delta p_{\\rm B}$．よって $\\delta n=\\dfrac{3V\\delta p_{\\rm A}}{5RT_{\\rm A}}$．\n\n一方，$n_{\\rm A}=\\dfrac{p_{\\rm A}V}{RT_{\\rm A}}$ が $\\delta n$ だけ減るので\n\\[ \\frac{V}{R}\\left(\\frac{\\delta p_{\\rm A}}{T_{\\rm A}}-\\frac{p_{\\rm A}\\delta T_{\\rm A}}{T_{\\rm A}^2}\\right)=-\\frac{3V\\delta p_{\\rm A}}{5RT_{\\rm A}}\\qquad\\therefore\\ \\frac{\\delta T_{\\rm A}}{T_{\\rm A}}=\\frac85\\cdot\\frac{\\delta p_{\\rm A}}{p_{\\rm A}} \\]\nよって $T_{\\rm A}\\propto p_{\\rm A}^{8/5}$ で，弁が開くとき $p_{\\rm A}=p_0+\\Delta$，$T_{\\rm A}=T_1$ だから\n\\[ \\boldsymbol{T_{\\rm A}=T_1\\left(\\frac{p_{\\rm A}}{p_0+\\Delta}\\right)^{8/5}} \\]\n\n\\textbf{(4) 数値}\n\n$T_1=\\dfrac{1.5}{1.0}\\times300=450$ K．終わりは $p_{\\rm A}=2.0\\times10^5$ Pa なので\n\\[ T_{\\rm A}'=450\\times\\left(\\frac{2.0}{1.5}\\right)^{8/5}=450\\times1.58\\fallingdotseq\\boldsymbol{7.1\\times10^2\\ \\text{K}} \\]\nはじめの物質量は各容器 $n_0=\\dfrac{p_0V}{RT_0}$．物質量の合計は保存されるので，B の物質量は\n\\[ n_{\\rm B}=2n_0-\\frac{p_{\\rm A}V}{RT_{\\rm A}'}=\\frac VR\\left(\\frac{2.0\\times10^5}{300}-\\frac{2.0\\times10^5}{711}\\right)=\\frac VR\\times385 \\]\n\\[ T_{\\rm B}'=\\frac{p_{\\rm B}V}{Rn_{\\rm B}}=\\frac{1.5\\times10^5}{385}\\fallingdotseq\\boldsymbol{3.9\\times10^2\\ \\text{K}} \\]\n\n\\textbf{(5) B の温度が上がる理由}\n\n熱力学第1法則 $\\Delta U=Q+W$ は，物質の出入りのない一定量の気体に対する式である．B には気体そのものが流れ込むので，B の中の気体の内部エネルギーは，流れ込む気体が運ぶエネルギー（内部エネルギーと，後ろから押し込まれる仕事の分）だけ増える．B の物質量の増え方 $1.16$ 倍に比べ，内部エネルギー $\\dfrac32p_{\\rm B}V$ は $1.5$ 倍に増えるので，B の気体の温度は上がる．\nはじめから B にあった気体に注目すれば，流れ込む気体に押し縮められて仕事をされるので，熱を受けなくても温度が上がる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "変形しない断熱容器の中の単原子分子気体全体の内部エネルギーは $\\dfrac32\\sum pV$ と圧力だけで決まり，加えた熱量はこれから求まる．気体が容器の間を移るときは，内部エネルギーに押し出す仕事を加えた $\\dfrac52RT$ が1 mol あたり運ばれることを使うと，残る気体の温度と圧力の関係が分かる．"
+ },
+ "concepts": [
+  "first-law",
+  "ideal-gas"
+ ],
+ "laws": [
+  "first-law",
+  "internal-energy",
+  "ideal-gas-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱力学第一法則",
+  "内部エネルギー",
+  "押し出す仕事",
+  "弁",
+  "物質量の変化",
+  "誤概念"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：EuPhO 2021 T1）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

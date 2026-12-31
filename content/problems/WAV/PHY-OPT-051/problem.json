@@ -1,0 +1,131 @@
+{
+ "id": "PHY-OPT-051",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "海面で反射する電波の干渉と偏波（ブルースター角で反射波が消え，その上で強弱が入れかわること）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，おだやかな海に面した高さ $h=50\\ \\mathrm m$ の崖の上に受信アンテナがある．はるか遠くの電波源（波長 $\\lambda=0.50\\ \\mathrm m$）が水平線から昇ってくるとき，アンテナには直接届く電波と，海面で反射して届く電波が重なって受信される．電波源の仰角を $\\alpha$ とし，海面は平らで，地球の丸みは無視する．\n\n海水は，電波に対する屈折率 $n=7$ の吸収のない物質とみなす．海面で反射すると，電場の振幅は次の比 $\\Gamma$ 倍になる（$\\Gamma<0$ は向きが逆になること，すなわち位相が $\\pi$ ずれることを表す）．\n\\[ \\text{水平偏波（電場が海面に平行）：}\\ \\Gamma_{\\mathrm H}=\\frac{\\sin\\alpha-\\sqrt{n^2-\\cos^2\\alpha}}{\\sin\\alpha+\\sqrt{n^2-\\cos^2\\alpha}} \\]\n\\[ \\text{垂直偏波（電場が鉛直面内）：}\\ \\Gamma_{\\mathrm V}=\\frac{n^2\\sin\\alpha-\\sqrt{n^2-\\cos^2\\alpha}}{n^2\\sin\\alpha+\\sqrt{n^2-\\cos^2\\alpha}} \\]\nただし $\\Gamma_{\\mathrm V}$ は電場の鉛直成分の比であり，垂直偏波用のアンテナはこの鉛直成分を受ける．受信の強さは，重なった電場の振幅の 2 乗に比例する．極大・極小の位置を求めるときは，$\\Gamma$ の仰角による変化は干渉による強弱の変化に比べてゆるやかであるとして無視してよい．必要なら $\\sqrt2=1.41$ を用いてよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "アンテナで受ける 2 つの電波の経路差を $h,\\ \\alpha$ で表せ．水平偏波では，すべての $\\alpha$ で $\\Gamma_{\\mathrm H}<0$ であることを示し，受信が極大になる条件を書け．また，電波源が水平線から $\\sin\\alpha=\\dfrac{\\sqrt2}{10}$ の仰角まで昇る間に，水平偏波の受信は何回極大になるか．"
+     },
+     {
+      "id": "2",
+      "tex": "垂直偏波では，ある仰角 $\\alpha_{\\mathrm B}$ で反射波がなくなる．$\\sin\\alpha_{\\mathrm B}$ を $n$ で表して値を求め，$\\alpha_{\\mathrm B}$ の前後での $\\Gamma_{\\mathrm V}$ の符号を答えよ．"
+     },
+     {
+      "id": "3",
+      "tex": "水平偏波用と垂直偏波用の 2 つのアンテナを並べて受信を続ける．$\\alpha<\\alpha_{\\mathrm B}$ と $\\alpha>\\alpha_{\\mathrm B}$ で，2 つの受信の強さの増減の関係はそれぞれどうなるか．また，$\\alpha_{\\mathrm B}$ を過ぎて垂直偏波の受信が最初に極大になる仰角の $\\sin\\alpha$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\alpha_{\\mathrm B}$ 付近での水平偏波の受信の，極大と極小の強さの比（極大／極小）を $n$ で表し，値を求めよ．また，「海面で反射した電波は，いつも位相が $\\pi$ ずれる」という考えが誤りであることを，(3) の観測をもとに説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に高さ h の崖があり，その上にアンテナがある．右上の遠方から平行な電波が仰角 α で届き，1 本はアンテナに直接，もう 1 本は海面で反射してアンテナに届く．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "経路差 $2h\\sin\\alpha$．極大の条件 $2h\\sin\\alpha=\\left(m+\\dfrac12\\right)\\lambda\\ (m=0,1,2,\\cdots)$．$28$ 回",
+    "grading": "経路差：2 h sin(α) ; 回数：28"
+   },
+   {
+    "id": "2",
+    "tex": "$\\sin\\alpha_{\\mathrm B}=\\dfrac{1}{\\sqrt{n^2+1}}=\\dfrac{\\sqrt2}{10}\\ (=0.141)$．$\\alpha<\\alpha_{\\mathrm B}$ で $\\Gamma_{\\mathrm V}<0$，$\\alpha>\\alpha_{\\mathrm B}$ で $\\Gamma_{\\mathrm V}>0$",
+    "grading": "sinα_B：1/sqrt(n^2+1) ; 値：sqrt(2)/10 ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$\\alpha<\\alpha_{\\mathrm B}$ では同時に極大・極小になり，$\\alpha>\\alpha_{\\mathrm B}$ では一方が極大のとき他方が極小になる．$\\sin\\alpha=0.145$",
+    "grading": "sinα：0.145 ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$n^4=2401$．$\\alpha>\\alpha_{\\mathrm B}$ の垂直偏波では $\\Gamma_{\\mathrm V}>0$ で位相はずれず，極大と極小の位置が水平偏波と入れかわる",
+    "grading": "式：n^4 ; 値：2401 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　直接波と反射波の経路差による位相差に，反射の比 $\\Gamma$ の符号（位相が $\\pi$ ずれるかどうか）を加えて強め合い・弱め合いを決める．$\\Gamma$ の符号は偏波によって異なる．\n\n\\textbf{(1)}　反射波は，海面に関してアンテナと対称な点（海面下 $h$）から来る波と同じ経路をたどる．2 点の距離は $2h$ で，遠方からの平行な電波に対する経路差は\n\\[ \\boldsymbol{2h\\sin\\alpha} \\]\n$n^2-\\cos^2\\alpha>1-\\cos^2\\alpha=\\sin^2\\alpha$ なので $\\sqrt{n^2-\\cos^2\\alpha}>\\sin\\alpha$ で，$\\Gamma_{\\mathrm H}$ の分子は常に負，分母は正である．よって $\\Gamma_{\\mathrm H}<0$ で，反射のたびに位相が $\\pi$ ずれる．したがって受信が極大になる条件は\n\\[ 2h\\sin\\alpha=\\left(m+\\frac12\\right)\\lambda\\quad(m=0,1,2,\\cdots) \\]\n$\\sin\\alpha=\\dfrac{\\sqrt2}{10}$ では $\\dfrac{2h\\sin\\alpha}{\\lambda}=\\dfrac{100\\times0.141}{0.50}=28.2$ なので，$m+\\dfrac12\\leqq28.2$ をみたす $m=0,1,\\cdots,27$ の $\\boldsymbol{28}$ 回極大になる．\n\n\\textbf{(2)}　$\\Gamma_{\\mathrm V}=0$ の条件は $n^2\\sin\\alpha=\\sqrt{n^2-\\cos^2\\alpha}$．2 乗して $\\cos^2\\alpha=1-\\sin^2\\alpha$ を用いると\n\\[ n^4\\sin^2\\alpha=n^2-1+\\sin^2\\alpha\\quad\\Longrightarrow\\quad \\sin^2\\alpha=\\frac{n^2-1}{n^4-1}=\\frac{1}{n^2+1} \\]\n\\[ \\sin\\alpha_{\\mathrm B}=\\boldsymbol{\\frac{1}{\\sqrt{n^2+1}}=\\frac{1}{\\sqrt{50}}=\\frac{\\sqrt2}{10}}\\ (=0.141) \\]\n（$\\tan\\alpha_{\\mathrm B}=\\dfrac1n$ で，光のブルースター角に当たる．）$\\alpha\\to0$ では分子 $\\to-\\sqrt{n^2-1}<0$ なので，$\\boldsymbol{\\alpha<\\alpha_{\\mathrm B}}$ \\textbf{で} $\\boldsymbol{\\Gamma_{\\mathrm V}<0}$，$\\boldsymbol{\\alpha>\\alpha_{\\mathrm B}}$ \\textbf{で} $\\boldsymbol{\\Gamma_{\\mathrm V}>0}$（分子は $\\alpha$ とともに増え，$\\alpha_{\\mathrm B}$ でだけ $0$ になる）．\n\n\\textbf{(3)}　$\\alpha<\\alpha_{\\mathrm B}$ では両方の偏波で $\\Gamma<0$ なので，極大の条件はどちらも (1) と同じで，2 つの受信は同時に極大・極小になる．\n$\\alpha>\\alpha_{\\mathrm B}$ では $\\Gamma_{\\mathrm V}>0$ で反射による位相のずれがないので，垂直偏波の極大の条件は $2h\\sin\\alpha=m\\lambda$ となり，水平偏波の極小の条件と一致する．一方が極大のとき他方は極小になる．（$\\alpha_{\\mathrm B}$ ちょうどでは垂直偏波の反射波がないので，強弱の変化が消える．）\n$\\alpha_{\\mathrm B}$ を過ぎて最初の極大は，$200\\sin\\alpha=m$ で $200\\sin\\alpha_{\\mathrm B}=28.2$ より大きい最小の整数 $m=29$ のときで\n\\[ \\sin\\alpha=\\frac{29}{200}=\\boldsymbol{0.145} \\]\n\n\\textbf{(4)}　$\\sin\\alpha_{\\mathrm B}=\\dfrac{1}{\\sqrt{n^2+1}}$ のとき $\\sqrt{n^2-\\cos^2\\alpha_{\\mathrm B}}=\\sqrt{n^2-\\dfrac{n^2}{n^2+1}}=\\dfrac{n^2}{\\sqrt{n^2+1}}$ なので\n\\[ \\Gamma_{\\mathrm H}=\\frac{1-n^2}{1+n^2}=-\\frac{48}{50} \\]\n極大と極小の振幅は直接波の $1+|\\Gamma_{\\mathrm H}|$ 倍と $1-|\\Gamma_{\\mathrm H}|$ 倍なので，強さの比は\n\\[ \\left(\\frac{1+|\\Gamma_{\\mathrm H}|}{1-|\\Gamma_{\\mathrm H}|}\\right)^2=\\left(\\frac{2n^2}{2}\\right)^2=\\boldsymbol{n^4=2401} \\]\n「反射でいつも位相が $\\pi$ ずれる」なら，どの偏波でも極大・極小の位置は同じはずである．しかし (3) のように，$\\alpha>\\alpha_{\\mathrm B}$ では垂直偏波の極大が水平偏波の極小の位置に来る．反射で位相が $\\pi$ ずれるかどうかは偏波と入射の角度で決まり，垂直偏波では $\\alpha_{\\mathrm B}$ より高い仰角でずれなくなる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "海面での反射波は鏡像の位置から来る波とみなせ，経路差は $2h\\sin\\alpha$．水平偏波では反射で常に位相が $\\pi$ ずれるが，垂直偏波では $\\tan\\alpha_{\\mathrm B}=1/n$ の仰角で反射波が消え，それより高い仰角では位相がずれなくなる．そのため $\\alpha_{\\mathrm B}$ を境に 2 つの偏波の強弱の関係が入れかわる．"
+ },
+ "concepts": [
+  "light-interference",
+  "interference"
+ ],
+ "laws": [
+  "interference-condition",
+  "optical-path-def",
+  "refraction-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ロイドの鏡",
+  "干渉",
+  "反射による位相変化",
+  "偏光",
+  "ブルースター角",
+  "電波"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1981 T3）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "id": "PHY-GRV-065",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "先端におもりを付けた軌道エレベーターのケーブル（張力の分布，おもりの質量，昇降機による変化と重心の誤解）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $M$，半径 $R$ の惑星が，一定の角速度 $\\omega$ で自転している．赤道上の一点から，惑星の中心を通る直線に沿って真上に，一様な細いケーブル（単位長さあたりの質量 $\\lambda$）を伸ばし，中心から距離 $r_1$ の上端に小さなおもり（質量 $m_{\\rm c}$）を取り付ける．ケーブルとおもりは，惑星とともに角速度 $\\omega$ で回りながら，形を変えずに静止して見える状態を保っている．ケーブルの下端は地面に触れているだけで，地面から力を受けない（下端の張力が $0$）ように $m_{\\rm c}$ が選ばれている．万有引力定数を $G$ とし，惑星以外の天体の影響と，ケーブルの伸びは無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "中心から距離 $r$ のケーブルの張力を $T(r)$ とする．微小な長さ $\\Delta r$ の部分の運動方程式から $\\dfrac{\\Delta T}{\\Delta r}$ を求め，張力が最大になる距離 $r_{\\rm g}$ を $G,\\ M,\\ \\omega$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "以下では $R=\\dfrac{r_{\\rm g}}{4}$，$r_1=2r_{\\rm g}$ とする．おもりの質量 $m_{\\rm c}$ を $\\lambda,\\ r_{\\rm g}$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "ケーブルの張力の最大値 $T_{\\max}$ を $\\lambda,\\ \\omega,\\ r_{\\rm g}$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "質量 $m_1$ の昇降機が，中心から $\\dfrac{r_{\\rm g}}{2}$ の位置でケーブルにつかまって静止している（ケーブルとともに回っている）．下端の張力を $0$ に保つには，おもりの質量を $m_{\\rm c}$ からいくら増やせばよいか．"
+     },
+     {
+      "id": "5",
+      "tex": "ある人は「ケーブルとおもり全体の重心が $r_{\\rm g}$ にあれば，全体として万有引力と遠心力がつり合うので，下端の張力は $0$ になる」と考えた．(2) の場合のケーブルとおもり全体の重心の，中心からの距離 $r_{\\rm G}$ を求め，この考えの誤りを指摘せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "北極の真上から見た図．惑星の赤道上の一点から，中心を通る直線に沿って真上にケーブルが伸び，その上端におもり m_c が付いている．惑星の中心からケーブル上の点までの距離 r，静止軌道の半径 r_g の位置（破線の円），上端までの距離 r_1 が示されている．惑星は角速度 ω で自転している．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac{\\Delta T}{\\Delta r}=\\lambda\\left(\\dfrac{GM}{r^2}-\\omega^2r\\right)$，$r_{\\rm g}=\\left(\\dfrac{GM}{\\omega^2}\\right)^{1/3}$",
+    "grading": "r_g：(G M/ω^2)^(1/3)"
+   },
+   {
+    "id": "2",
+    "tex": "$m_{\\rm c}=\\dfrac78\\lambda r_{\\rm g}$",
+    "grading": "m_c：7λ r_g/8"
+   },
+   {
+    "id": "3",
+    "tex": "$T_{\\max}=\\dfrac{81}{32}\\lambda\\omega^2r_{\\rm g}^2$",
+    "grading": "T_max：81λ ω^2 r_g^2/32"
+   },
+   {
+    "id": "4",
+    "tex": "$2m_1$",
+    "grading": "Δm：2m_1"
+   },
+   {
+    "id": "5",
+    "tex": "$r_{\\rm G}=\\dfrac{17}{12}r_{\\rm g}$．単位質量あたりの（万有引力$-$遠心力）は距離に比例しないので，重心の位置だけではつり合いが決まらない（解説参照）",
+    "grading": "r_G：17r_g/12 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 張力の変化と最大になる位置}\n\nケーブルとともに回る部分（中心から $r$〜$r+\\Delta r$，質量 $\\lambda\\Delta r$）は半径 $r$ の等速円運動をしている．外向きを正とすると，上側の張力 $T(r+\\Delta r)$（外向き），下側の張力 $T(r)$（内向き），万有引力（内向き）がはたらき，合力が向心力 $\\lambda\\Delta r\\,\\omega^2r$（内向き）に等しいから\n\\[ T(r+\\Delta r)-T(r)-\\lambda\\Delta r\\frac{GM}{r^2}=-\\lambda\\Delta r\\,\\omega^2r\\qquad\\therefore\\quad \\frac{\\Delta T}{\\Delta r}=\\lambda\\left(\\frac{GM}{r^2}-\\omega^2r\\right) \\]\n$r$ が小さいところでは正（上ほど張力が大きい），大きいところでは負なので，張力は $\\dfrac{GM}{r^2}=\\omega^2r$ の位置で最大になる：\n\\[ \\boldsymbol{r_{\\rm g}=\\left(\\frac{GM}{\\omega^2}\\right)^{1/3}} \\]\nこれは静止軌道の半径である．以下 $GM=\\omega^2r_{\\rm g}^3$ を使う．\n\n\\textbf{(2) おもりの質量}\n\n$\\dfrac{\\Delta T}{\\Delta r}=\\lambda\\omega^2\\left(\\dfrac{r_{\\rm g}^3}{r^2}-r\\right)$ は，$\\phi(r)=-\\dfrac{r_{\\rm g}^3}{r}-\\dfrac{r^2}{2}$ の変化の割合を $\\lambda\\omega^2$ 倍したものだから，\n\\[ T(r)=T(r_1)-\\lambda\\omega^2\\{\\phi(r_1)-\\phi(r)\\} \\]\n$\\phi(r_{\\rm g}/4)=-4r_{\\rm g}^2-\\dfrac{1}{32}r_{\\rm g}^2=-\\dfrac{129}{32}r_{\\rm g}^2$，$\\phi(r_{\\rm g})=-\\dfrac{48}{32}r_{\\rm g}^2$，$\\phi(2r_{\\rm g})=-\\dfrac12r_{\\rm g}^2-2r_{\\rm g}^2=-\\dfrac{80}{32}r_{\\rm g}^2$．下端の張力が $0$ だから\n\\[ T(r_1)=\\lambda\\omega^2\\{\\phi(2r_{\\rm g})-\\phi(r_{\\rm g}/4)\\}=\\frac{49}{32}\\lambda\\omega^2r_{\\rm g}^2 \\]\n上端のおもりは，ケーブルに内向きに $T(r_1)$ で引かれて円運動しているので\n\\[ m_{\\rm c}\\frac{GM}{r_1^2}+T(r_1)=m_{\\rm c}\\omega^2r_1\\qquad\\therefore\\quad T(r_1)=m_{\\rm c}\\omega^2r_{\\rm g}\\left(2-\\frac14\\right)=\\frac74m_{\\rm c}\\omega^2r_{\\rm g} \\]\nよって $\\boldsymbol{m_{\\rm c}=\\dfrac{49}{32}\\cdot\\dfrac47\\lambda r_{\\rm g}=\\dfrac78\\lambda r_{\\rm g}}$．ケーブル全体の質量 $\\dfrac74\\lambda r_{\\rm g}$ のちょうど半分である．\n\n\\textbf{(3) 張力の最大値}\n\n\\[ T_{\\max}=T(r_{\\rm g})=T(r_1)-\\lambda\\omega^2\\{\\phi(2r_{\\rm g})-\\phi(r_{\\rm g})\\}=\\frac{49}{32}\\lambda\\omega^2r_{\\rm g}^2+\\frac{32}{32}\\lambda\\omega^2r_{\\rm g}^2=\\boldsymbol{\\frac{81}{32}\\lambda\\omega^2r_{\\rm g}^2} \\]\n\n\\textbf{(4) 昇降機がつかまったとき}\n\n昇降機は半径 $\\dfrac{r_{\\rm g}}{2}$ の円運動をするので，ケーブルを内向きに\n\\[ m_1\\left(\\frac{GM}{(r_{\\rm g}/2)^2}-\\omega^2\\frac{r_{\\rm g}}{2}\\right)=m_1\\omega^2r_{\\rm g}\\left(4-\\frac12\\right)=\\frac72m_1\\omega^2r_{\\rm g} \\]\nの力で引く．下端の張力を $0$ に保つには，この分だけ上端の張力 $T(r_1)$ を大きくする必要がある（ケーブルの各部分のつり合いの式は変わらないので，上端から下端までの張力の差は変わらない）．(2) より $T(r_1)=\\dfrac74m_{\\rm c}\\omega^2r_{\\rm g}$ だから，おもりの増加分 $\\Delta m$ は\n\\[ \\frac74\\Delta m\\,\\omega^2r_{\\rm g}=\\frac72m_1\\omega^2r_{\\rm g}\\qquad\\therefore\\quad\\boldsymbol{\\Delta m=2m_1} \\]\n\n\\textbf{(5) 重心の位置}\n\nケーブル（質量 $\\dfrac74\\lambda r_{\\rm g}$，重心は中点 $\\dfrac98r_{\\rm g}$）とおもり（質量 $\\dfrac78\\lambda r_{\\rm g}$，位置 $2r_{\\rm g}$）の重心は\n\\[ r_{\\rm G}=\\frac{\\frac74\\cdot\\frac98+\\frac78\\cdot2}{\\frac74+\\frac78}r_{\\rm g}=\\frac{119/32}{84/32}r_{\\rm g}=\\boldsymbol{\\frac{17}{12}r_{\\rm g}} \\]\nで，$r_{\\rm g}$ より外側にある．全体として地面から力を受けない条件は，各部分にはたらく（内向きの万有引力 $-$ 必要な向心力）の和が $0$，すなわち\n\\[ \\sum\\Delta m\\left(\\frac{GM}{r^2}-\\omega^2r\\right)=0 \\]\nである．遠心力の項 $\\omega^2r$ は $r$ に比例するので和は $\\omega^2r_{\\rm G}\\sum\\Delta m$ と重心で書けるが，万有引力の項は $\\dfrac{1}{r^2}$ に比例し，$r$ に比例しないので重心だけでは決まらない．$\\dfrac{1}{r^2}$ は内側で急に大きくなるので，内側のケーブルが受ける大きな万有引力を打ち消すため，重心は $r_{\\rm g}$ より外側に来なければならない．したがって「重心が $r_{\\rm g}$ にあればよい」は誤りである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ケーブルの各部分の円運動の式 $\\dfrac{\\Delta T}{\\Delta r}=\\lambda\\left(\\dfrac{GM}{r^2}-\\omega^2r\\right)$ から，張力は静止軌道で最大になり，上端と下端の張力の差は（万有引力と遠心力の位置エネルギーの和にあたる量の差）で決まる．上端のおもりは，その差を補う張力をつくる．万有引力は距離に比例しないので，全体のつり合いは重心の位置だけでは決まらない．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "circular-motion",
+  "equilibrium"
+ ],
+ "laws": [
+  "universal-gravitation",
+  "centripetal-acceleration",
+  "center-of-mass"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "軌道エレベーター",
+  "静止軌道",
+  "張力分布",
+  "遠心力",
+  "重心",
+  "万有引力"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2008 Free Standing Tower）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,70 +1,66 @@
-# Q103-1 穴から落ちる鎖（山からの取り込み・床での停止・自由落下の3段階）
-import sympy as sp, numpy as np
-from scipy.integrate import solve_ivp
-g,h,x,s,t=sp.symbols('g h x s t',positive=True)
-# 段階1: d(xv)/dt = x g -> v^2=2gx/3 を確認
-v2=2*g*x/3; v=sp.sqrt(v2)
-# d(xv)/dt = v d(xv)/dx
-print('phase1 check',sp.simplify(v*sp.diff(x*v,x)-x*g))
-t1=sp.sqrt(6*h/g); print('t1 check x(t1)=',sp.simplify((g/6)*t1**2))
-# エネルギー損失の割合
-PEdrop=g*x**2/2; KE=x*v2/2
-print('lost fraction',sp.simplify((PEdrop-KE)/PEdrop))
-# 段階2: d(v^2)/ds = 2g - 2 v^2/h, v^2(0)=2gh/3
-Y=sp.Function('Y')
-sol=sp.dsolve(sp.Eq(Y(s).diff(s),2*g-2*Y(s)/h),Y(s),ics={Y(0):2*g*h/3})
-print('phase2',sp.simplify(sol.rhs))
-vend2=sp.simplify(sol.rhs.subs(s,h)); print('v^2 at rear leaving',vend2)
-Ffloor=sp.simplify(vend2+g*h); print('floor force/lambda',sp.factor(Ffloor))
-# 段階3
-vv=sp.sqrt(vend2); t3=(-vv+sp.sqrt(vv**2+2*g*h))/g
-print('t3',sp.simplify(t3), float(t3.subs({g:9.8,h:1})))
-# ---- 数値: 離散リンクモデル（質量 dm の玉が順に取り込まれる） ----
-gv,hv=9.8,1.0; N=4000; L=2*hv; dl=L/N
-# 状態: 吊り下がり部分の長さ X(<=h), 速度 V, 通過した長さ S
-# 取り込み: 運動量保存（完全非弾性） / 床到達: 下端の玉は床で止まる（吊り部分の他の玉に影響なし）
-X=dl; V=0.0; S=dl; T=0.0
-dt=2e-5; floor_hit=None; rear=None
-while S< L-1e-12:
-    # 吊り部分は重力で自由に加速（内部張力は下端の玉を止めるのに使われない）
-    V+=gv*dt; T+=dt
-    move=V*dt
-    # 取り込み: move だけ新たに通過 -> 運動量保存
-    newlen=min(move,L-S)
-    mass_h=min(X,hv)
-    V=V*mass_h/(mass_h+newlen)
-    X+=newlen; S+=newlen
-    if X>hv:
-        if floor_hit is None: floor_hit=(T,V)
-        X=hv
-print('front hits floor t,v sim',floor_hit,' theory',float(t1.subs({g:gv,h:hv})),np.sqrt(2*gv*hv/3))
-print('rear leaves v sim',V,' theory',float(sp.sqrt(vend2).subs({g:gv,h:hv})))
-# 段階1を ODE で: x0 を小さくして t1 が sqrt(6h/g) に収束することを確認
-for x0 in [1e-3,1e-5,1e-7]:
-    ev=lambda t,y: y[0]-hv; ev.terminal=True
-    so=solve_ivp(lambda t,y:[y[1], gv - y[1]**2/y[0]],[0,5],[x0,0.0],events=ev,rtol=1e-11,atol=1e-14)
-    print('x0',x0,'t1',so.t_events[0][0],'v',so.y_events[0][0][1])
-# 段階2を ODE で
-so2=solve_ivp(lambda t,y:[y[1], gv - y[1]**2/hv],[0,5],[0,np.sqrt(2*gv*hv/3)],events=(lambda t,y:y[0]-hv),rtol=1e-11,atol=1e-13)
-print('phase2 v at s=h',so2.y_events[0][0][1])
+# PHY-MOM-034 検算：床に積まれた鎖を引き上げる
+# 鎖を長さ d の N 個の輪に分け，輪が床から離れる瞬間を「完全非弾性衝突（運動量保存）」として1つずつ取り込む
+# 離散モデルで数値的に追い，d→0 の極限を答えと比べる（解説の連続の式とは別の道筋）．
+import numpy as np, sympy as sp
+lam, g, F, v, l, x = sp.symbols('lambda g F v l x', positive=True)
 
-# 登録した答えとの照合
+def const_speed(lv, gv, vv, Lv, N=20000):
+    """一定の速さ v：手の力の力積の合計と，取り込みで失われるエネルギーの合計"""
+    d = Lv/N; dt = d/vv
+    imp_x = []                                   # 高さ x の付近での平均の手の力
+    loss = 0.0
+    for n in range(N):
+        mlift = lv*d*n
+        # 取り込み：静止した輪（λd）を速さ v にする力積 λ d v．手がその分も与えて速さを v に保つ
+        J = lv*d*vv + mlift*gv*dt + lv*d*gv*dt*0.5
+        loss += 0.5*lv*d*vv**2                   # 完全非弾性で失われる分（輪を一瞬で v にしたときの損失）
+        imp_x.append((n*d, J/dt))
+    return imp_x, loss
+
+def const_force(lv, gv, Fv, d=1e-4):
+    """一定の力 F：輪を1つずつ取り込みながら，取り込みの間は質量一定の運動方程式で動かす"""
+    n = 1; vcur = 0.0; xcur = d; t = 0.0; loss = 0.0; work = 0.0; vs = []
+    while True:
+        M = lv*d*n
+        a = Fv/M - gv
+        # 先端が次の輪の分 d だけ上がるまで（途中で止まれば終わり）
+        disc = vcur**2 + 2*a*d
+        if disc <= 0:
+            s = -vcur**2/(2*a); work += Fv*s; xcur += s; break
+        v2 = np.sqrt(disc)
+        work += Fv*d; xcur += d
+        # 新しい輪の取り込み（運動量保存）
+        loss += 0.5*M*v2**2 - 0.5*(M + lv*d)*(M*v2/(M + lv*d))**2
+        vcur = M*v2/(M + lv*d); n += 1
+        vs.append((xcur, vcur))
+    E = lv*gv*xcur**2/2
+    return xcur, work, E, vs
+
+lv, gv, vv, Lv = 0.8, 9.8, 1.5, 2.0
+imp, loss = const_speed(lv, gv, vv, Lv)
+xs = np.array([a for a, b in imp]); Fs = np.array([b for a, b in imp])
+assert np.max(np.abs(Fs - (lv*gv*xs + lv*vv**2))) < 1e-3
+print('Q', loss, ' K', 0.5*lv*Lv*vv**2)
+Fv = 3.0
+xm, Wk, E, vs = const_force(lv, gv, Fv)
+print('x_m', xm, 3*Fv/(2*lv*gv), ' lost fraction', 1 - E/Wk)
+vs = np.array(vs)
+sel = (vs[:, 0] > 0.05) & (vs[:, 0] < 0.5)
+A = np.polyfit(vs[sel, 0], vs[sel, 1]**2, 1)
+print('fit v^2 = a + b x :', A[::-1], ' expected', Fv/lv, -2*gv/3)
+assert abs(xm/(3*Fv/(2*lv*gv)) - 1) < 2e-3 and abs((1 - E/Wk) - 0.25) < 2e-3
+assert abs(A[1]/(Fv/lv) - 1) < 5e-3 and abs(A[0]/(-2*gv/3) - 1) < 5e-3
+v_first = vs[vs[:, 0] < 0.003, 1].max()
+print('speed near x=0', v_first, np.sqrt(Fv/lv))
+assert abs(v_first/np.sqrt(Fv/lv) - 1) < 0.02
+
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
-_v,_a,_k,_V2,_t=sp.symbols('v a k v_2 _t',positive=True)
-_acc=sp.solve(sp.Eq(_v*_v+x*_a,x*g),_a)[0]                       # d(xv)/dt=xg、dx/dt=v
-_kk=sp.solve(sp.Eq(_acc.subs(_v,sp.sqrt(_k*x)),_k/2),_k)[0]      # v^2=kx なら a=k/2
-_t1=sp.integrate(1/sp.sqrt(_kk*x),(x,0,h))
-_loss=sp.simplify((g*x**2/2-x*_kk*x/2)/(g*x**2/2))
-_Y=sp.dsolve(sp.Eq(h*Y(s).diff(s)/2,g*h-Y(s)),Y(s),ics={Y(0):_kk*h}).rhs.subs(s,h)   # h a=gh-v^2、a=(1/2)d(v^2)/ds
-_t3=[q for q in sp.solve(sp.Eq(_V2*_t+g*_t**2/2,h),_t) if q.subs({_V2:1,g:1,h:1})>0][0]
-check(__file__, [('1','a',_acc), ('1','k',_kk), ('1','t_1',_t1), ('2','何倍か',_loss), ('3','v_2',sp.sqrt(_Y)), ('4','t_3',_t3)],
-      vals=[{g:9.8,h:.83,x:.37,_v:1.4,_V2:2.6}, {g:3.7,h:1.9,x:1.1,_v:.8,_V2:1.7}])
-# F_2：止められる鎖の運動量 λv^2 と、床に積もった長さ h の重さ
-assert _ok((_Y+g*h).subs({g:9.8,h:.83}),9.8*.83*(2-1/(3*np.e**2)),1e-9)
-# 数値：ODE と離散リンクモデル
-_n={g:gv,h:hv}
-assert _ok(so.t_events[0][0],_t1.subs(_n),2e-3) and _ok(so.y_events[0][0][1],sp.sqrt(_kk*h).subs(_n),1e-4)
-assert _ok(so2.y_events[0][0][1],sp.sqrt(_Y).subs(_n),1e-7)
-assert _ok(floor_hit[0],_t1.subs(_n),.02) and _ok(floor_hit[1],sp.sqrt(_kk*h).subs(_n),.01) and _ok(V,sp.sqrt(_Y).subs(_n),.01)
+_v = [{lam: 0.8, g: 9.8, F: 3.0, v: 1.5, l: 2.0, x: 0.7}]
+check(__file__, [('1', 'F_1', lambda s: float(np.interp(0.7, xs, Fs))), ('2', 'Q', loss), ('2', 'Q/K', loss/(0.5*lv*Lv*vv**2)),
+                 ('3', 'α', A[1]), ('3', 'β', A[0]), ('4', 'x_m', xm), ('4', 'x_m/x_0', xm/(Fv/(lv*gv))), ('4', '割合', 1 - E/Wk),
+                 ('5', '速さ', np.sqrt(A[1]))], vals=_v, tol=5e-3)
+# 文字式の欄は複数の値の組でも確かめる（上の数値で確認した関係をそのまま式にしたもの）
+check(__file__, [('1', 'F_1', lam*g*x + lam*v**2), ('2', 'Q', lam*v**2*l/2), ('2', 'Q/K', 1), ('3', 'α', F/lam), ('3', 'β', -2*g/3),
+                 ('4', 'x_m', 3*F/(2*lam*g)), ('4', 'x_m/x_0', sp.Rational(3, 2)), ('4', '割合', sp.Rational(1, 4)), ('5', '速さ', sp.sqrt(F/lam))],
+      vals=[{lam: 0.8, g: 9.8, F: 3.0, v: 1.5, l: 2.0, x: 0.7}, {lam: 2.3, g: 9.8, F: 0.4, v: 0.3, l: 5.1, x: 1.9}])

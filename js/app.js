@@ -1,4 +1,5 @@
 import { mountFigures, setFigureEsc } from './problem/figures.js';
+import { bigOps, formatSolution, solutionSections } from './problem/solution.js';
 // 版の確認用（古いファイルに FILE_VERSION が無くても読み込みが止まらないよう名前空間で取り込む）
 import * as M_FIG from './problem/figures.js';
 import * as M_SCHED from './scheduler.js';
@@ -22,14 +23,14 @@ import {
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, loadKnowledge, pickToday, similarTo, valueOf, VALUES,
 } from './catalog.js';
 
-const VERSION = '0.7.2';
+const VERSION = '0.8.0';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
 
 // ---------- 保存（v0.6：読み書き・移行・控えは js/store.js。Lemma v0.28 と同じ仕組み） ----------
 //   読めない記録は上書きせずに退避、保存に失敗したら前の記録のまま、別のタブの保存とは合わせてから保存する。
-//   保存キーは celestia.v1（同じドメインの Lemma の lemma.v2・ぶつりばの lemma-physics.v1 と混ざらない）。
+//   保存キーは celestia.v1（同じドメインの Lemma の lemma.v2・SPINOZA（旧名ぶつりば）の lemma-physics.v1 と混ざらない）。
 // localStorage そのものを使えない環境（一部のプライベートモード・保存を禁止した設定）だけ、この画面の中だけで動く。
 //   getItem の一時的な失敗はここでは判定しない（store.js が「読めない」として扱い、保存のときに読み直す）
 let LS, noStorage = false;
@@ -55,7 +56,7 @@ const SAVE_MSG = {
   invalid: '記録の形が正しくないため、保存を止めました（前に保存した記録は残っています）。設定から書き出しておいてください。',
   broken: '読めなかった記録を退避できなかったため、この端末への保存を止めています。設定から書き出しておいてください。',
   migrate: '記録を新しい形に移せなかったため、元の記録を守るよう保存を止めています。アプリを更新してから再読み込みしてください。',
-  newer: '新しい版の CELESTIA で保存された記録なので、この版では保存しません（元の記録はそのまま）。ページを再読み込みしてアプリを更新してください。',
+  newer: '新しい版のぶつりばで保存された記録なので、この版では保存しません（元の記録はそのまま）。ページを再読み込みしてアプリを更新してください。',
   serialize: '記録を保存できませんでした。設定から書き出しておいてください。',
 };
 const BIG = 3e6;   // 保存している記録がこの文字数を超えたら1回知らせる（localStorage は多くのブラウザで約500万文字）
@@ -121,7 +122,7 @@ async function firstSyncAfterLogin() {
       options: [{ key: 'merge', label: '合わせる（両方の記録を残す）', cls: 'primary' },
         { key: 'remote', label: 'アカウントの記録だけを使う（この端末の分は書き出してから消す）' }] });
     if (k === 'remote') {
-      download(`celestia-この端末の記録-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
+      download(`butsuriba-この端末の記録-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
       // 端末の記録を空にしてから同期すると、アカウントの記録だけになる（設定は端末のまま）
       //   fence：ほかのタブに残っている古い記録が、あとで持ち込まれないようにする
       const r = store.replace(state, { ...freshState(), ...keepSettings(state) }, null, { fence: true });
@@ -204,7 +205,7 @@ function drawAccount() {
     toast(k === 'wipe' ? 'ログアウトし、この端末の記録を消しました' : 'ログアウトしました'); route();
   });
   $('#acct-del').addEventListener('click', async () => {
-    if (!confirm('アカウントは Lemma（受験数学）と共通です。退会すると、アカウントと、CELESTIA・Lemma の両方でサーバーに保存した学習記録がすべて消えます（この端末の記録は残ります）。元に戻せません。')) return;
+    if (!confirm('アカウントは Lemma（受験数学）と共通です。退会すると、アカウントと、ぶつりば・Lemma の両方でサーバーに保存した学習記録がすべて消えます（この端末の記録は残ります）。元に戻せません。')) return;
     try { await sync.deleteAccount(); toast('退会しました'); } catch (e) { toast(e.message); }
     drawAccount();
   });
@@ -222,7 +223,21 @@ function math(el) {
     ],
     throwOnError: false,
   });
+  requestAnimationFrame(() => markScrollable(el));
 }
+// 横にはみ出す答え・式（答の枠・別行立ての式）に、横にスワイプできる印（右端のぼかし）を付ける（v0.7.4）
+function markScrollable(root) {
+  if (!root || !root.querySelectorAll) return;
+  for (const x of root.querySelectorAll('.ansrow > .aa, .katex-display, .anskey .akf, .akrow > span:last-child, .qhtml .dm')) {
+    const over = x.scrollWidth > x.clientWidth + 2;
+    x.classList.toggle('scroll-hint', over);
+    if (over && !x.dataset.sh) {
+      x.dataset.sh = '1';
+      x.addEventListener('scroll', () => x.classList.toggle('at-end', x.scrollLeft + x.clientWidth >= x.scrollWidth - 2), { passive: true });
+    }
+  }
+}
+window.addEventListener('resize', () => { clearTimeout(markScrollable.t); markScrollable.t = setTimeout(() => markScrollable(document.getElementById('view') || document.body), 150); });
 function tex(el, src, display = false) {
   if (!window.katex) { el.textContent = src; return; }
   window.katex.render(src, el, { throwOnError: false, displayMode: display });
@@ -357,11 +372,11 @@ function renderToday() {
   const miscDue = M_PRED.dueMisconceptions(state).length;   // v0.7：予測で見つかった考え方のくせ（確かめ直す時期のもの）
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">CELESTIA · 高校物理</div>
+      <div class="kicker">ぶつりば · 高校物理</div>
       <h1>今日の学習</h1>
       ${state.streak.count && !firstRun ? `<p class="sub" style="margin-top:-4px">連続 ${state.streak.count}日${state.streak.last === today ? '（今日の分 ✓）' : ''}</p>` : ''}
       ${firstRun ? `<div class="panel first-run">
-        <p style="margin:0;line-height:1.8"><b>CELESTIA は、図・シミュレーション・問題演習で、現象から物理を理解するアプリです。</b>解いた結果から、問題ごとに解き直す時期を記録し、次に解く問題を選びます。</p>
+        <p style="margin:0;line-height:1.8"><b>ぶつりばは、図・シミュレーション・問題演習で、現象から物理を理解するアプリです。</b>解いた結果から、問題ごとに解き直す時期を記録し、次に解く問題を選びます。</p>
         <button class="hero" id="firstgo" style="margin-top:12px"><b>まず8問解いてみる</b><span>基礎〜入試基礎の問題を、単元を混ぜて出します。紙と鉛筆を用意してください。</span></button>
         <p class="muted small" style="margin:8px 0 0">慣れてきたら、下の難易度ボタンで範囲を変えられます。シミュレーションと法則の導出は下のタブから見られます。</p>
       </div>` : ''}
@@ -627,75 +642,6 @@ const CONF = [{ id: 'low', label: '自信なし' }, { id: 'mid', label: 'たぶ�
 const FEEL = [
   { k: 1, label: '手が出ない' }, { k: 2, label: '苦戦' }, { k: 3, label: 'ふつう' }, { k: 4, label: 'ほぼ解けた' }, { k: 5, label: '余裕' },
 ];
-
-// 解説を読みやすく：文の終わりで改行し、∫・Σ・lim を大きく表示する
-function bigOps(html) {
-  return html.replace(/\$([^$]+)\$/g, (m, body) => /\\(int|iint|sum|prod|lim)\b/.test(body) && !/\\displaystyle/.test(body) ? `$\\displaystyle ${body}$` : m);
-}
-function formatSolution(html) {
-  if (!html) return '';
-  const keep = [];
-  // 数式とタグを退避してから、文末の「．」「。」の後で改行
-  let t = html.replace(/\$[^$]*\$|\\\[[\s\S]*?\\\]|<[^>]+>/g, (m) => { keep.push(m); return `\u0000${keep.length - 1}\u0000`; });
-  t = t.replace(/([．。])(?=\s*[^\s<\u0000)）」』．。,，、]|\s*\u0000\d+\u0000\s*[^<\s])/g, '$1<br>');
-  t = t.replace(/\u0000(\d+)\u0000/g, (_, k) => keep[+k]);
-  // 数式の直後の句読点だけが次の行に送られないようにする
-  t = t.replace(/\$([^$]+)\$([．。，、])/g, (m, body, p) => `$${body}\\text{${p}}$`);
-  t = t.replace(/(<br>\s*){2,}/g, '<br>').replace(/<br>\s*(<\/?(div|ol|ul|li|table|figure)\b)/g, '$1').replace(/<br>\s*$/, '');
-  return bigOps(t);
-}
-
-// 解説を小問ごとの枠に分ける（見出しバー・別解の枠・点線の区切り・答の枠）。Lemma v0.28 と同じ。
-// 区切るのは入れ子の外の改行だけで、数式とタグ（図の枠 figure を含む）の中では区切らない。
-function solutionSections(html) {
-  if (!html) return '';
-  const lines = []; let cur = '', depth = 0, sep = null;
-  const re = /\$[^$]*\$|\\\[[\s\S]*?\\\]|<br\b[^>]*>|<\/?([a-zA-Z]+)\b[^>]*>|[^$<\\]+|[\s\S]/g;
-  for (const m of html.matchAll(re)) {
-    const tok = m[0];
-    if (/^<br\b/i.test(tok) && depth === 0) { lines.push({ sep, html: cur }); cur = ''; sep = /class="p"/.test(tok) ? 'p' : 'br'; continue; }
-    const tag = m[1] && m[1].toLowerCase();
-    if (tag && /^(div|ol|ul|li|table|tr|td|span|details|p|figure)$/.test(tag) && !tok.endsWith('/>')) depth += tok[1] === '/' ? -1 : 1;
-    cur += tok;
-  }
-  lines.push({ sep, html: cur });
-  const secs = []; let sec = null, next = 1;
-  for (const ln of lines) {
-    const t = ln.html.replace(/^\s+/, '');
-    // 小問の見出しは次の番号の (n) だけ（まとめの「(1)：…」などで区切らない）
-    let num = t.match(/^\((\d+)\)\s*/);
-    if (num && +num[1] !== next) num = null;
-    const alt = t.match(/^<b>\s*(別解[^<]*)<\/b>\s*[：:．.]?\s*/) || t.match(/^（(別解\d*)[：:]\s*/);
-    if (num || alt || !sec) {
-      if (num) next++;
-      sec = { head: num ? `(${num[1]})` : alt ? alt[1].trim() : '', kind: alt ? 'bekkai' : '', paren: !!(alt && t.startsWith('（')), lines: [] };
-      secs.push(sec);
-      if (num || alt) { ln.html = t.slice((num || alt)[0].length); ln.sep = null; }
-    }
-    if (ln.html.trim()) sec.lines.push(ln);
-    // 「（別解：…）」は閉じ括弧で枠を終え、続きは元の小問に戻す
-    if (sec.paren && /）\s*$/.test(ln.html)) {
-      ln.html = ln.html.replace(/）\s*$/, '');
-      sec.paren = false;
-      const prev = secs.slice(0, -1).reverse().find(x => x.kind !== 'bekkai');
-      sec = { head: '', kind: 'cont', lines: [], ofHead: prev ? prev.head : '' };
-      secs.push(sec);
-    }
-  }
-  const lineHTML = (h) => {
-    const a = h.replace(/^\s*(?:<b>)?答[：:](?:<\/b>)?\s*/, '');
-    return a !== h || /\\boldsymbol/.test(h) ? `<div class="ansrow"><span class="al">答</span><span class="aa">${a}</span></div>` : h;
-  };
-  return secs.filter(x => x.lines.length || (x.head && x.kind !== 'cont')).map(x => {
-    let body = '';
-    x.lines.forEach((ln, i) => {
-      const h = lineHTML(ln.html), box = h.startsWith('<div class="ansrow">') || /^\s*<figure\b/.test(h);
-      if (i) body += ln.sep === 'p' ? '<hr class="sdash">' : box || body.endsWith('</div>') || body.endsWith('</figure>') ? '' : '<br>';
-      body += h;
-    });
-    return `<section class="solsec${x.kind ? ' ' + x.kind : ''}${x.head ? '' : ' nohead'}"${x.kind === 'bekkai' ? ' aria-label="別解"' : ''}>${x.head ? `<div class="sh">${x.head}</div>` : ''}<div class="sb">${body}</div></section>`;
-  }).join('');
-}
 
 // ---------- マスコット（うさぎ「ケプラ」）
 let mascotTimer = null;
@@ -1154,7 +1100,7 @@ function renderWritten(step, e) {
       ${spec && autoRes.length ? `<div id="autores">${autoBanner()}</div>` : ''}
       <div class="solution anskey-box fade-in">
         <div class="ansrow big"><span class="al">答</span><div class="aa">${answerKey}</div></div>
-        ${spec ? `<details class="orig"><summary>答えの表記（問題データ）</summary><div class="qhtml">${b.a}</div></details>` : ''}
+        ${spec || b.af ? `<details class="orig"><summary>${b.af ? '答えの補足（問題データの表記）' : '答えの表記（問題データ）'}</summary><div class="qhtml">${b.af || b.a}</div></details>` : ''}
       </div>
       ${spec && autoRes.some(r => !r.ok && !r.choice) ? '<p class="muted dispute-note">自分の答えも正しいはずなのに×のときは、欄の横の「判定がおかしい？」を押してください。記録に残り、テスト記録のCSVにも出ます。</p>' : ''}
       ${needSelf ? solutionHTML() : ''}
@@ -1173,7 +1119,7 @@ function renderWritten(step, e) {
   function solutionHTML() {
     return `<div class="solution fade-in" id="solbox">
         <div class="title">解答・解説</div>
-        <div class="qhtml sol">${solutionSections(formatSolution(b.s)) || '（解説なし）'}</div>
+        <div class="qhtml sol">${solutionSections(formatSolution(b.sa ? (b.s ? `${b.s}<br class="p">${b.sa}` : b.sa) : b.s), { answers: b.ap }) || '（解説なし）'}</div>
         ${b.k ? `<div class="keypoint"><b>核となる考え方</b>${b.k}</div>` : ''}
         ${conceptBlock(e)}
         ${e.th || e.tg ? `<div class="methods">${e.th ? `<span class="chip plain">${e.th}</span>` : ''}${(e.tg || []).map(t => `<span class="chip plain">${esc(t)}</span>`).join('')}</div>` : ''}
@@ -1181,7 +1127,7 @@ function renderWritten(step, e) {
   }
 
   function specAnswerHTML() {
-    const model = splitAnswerHTML(b.a, spec.parts.map(p => p.n || ''));   // 自己採点の小問には、見比べる模範解答をそのまま出す
+    const model = splitAnswerHTML(b.af || b.a, spec.parts.map(p => p.n || ''));   // 自己採点の小問には、見比べる模範解答をそのまま出す
     return `<div class="anskey">${spec.parts.map((p, i) => `<div class="akrow">${p.n ? `<span class="pn">(${esc(p.n)})</span>` : ''}<span>${p.fields.map(f => {
       if (f.kind === 'self' && !f.text && model) return `<span class="akself"><span class="muted">${esc(f.sub)}の解答例：</span>${model[i]}</span>`;
       if (f.kind === 'self') return `<span class="muted">${esc(f.sub)}${f.text ? '：' + esc(f.text) : '（解説を参照）'}</span>`;
@@ -1314,6 +1260,7 @@ function renderWritten(step, e) {
     math(after);
     mountFigures(after, b.figs, { allowAnswer: true, onDone: (box) => math(box), sims: knowledgeCache && knowledgeCache.simulation });
     if (b.sim && b.sim.show !== 'before' && $('#solbox', after)) simButton($('#solbox', after), b.sim, 'シミュレーションで確かめる');
+    mountExplainBlocks(after, b);
     $('#similar')?.addEventListener('click', (ev) => addSimilar(e.id, ev.currentTarget));
     $$('#feel button').forEach(btn => btn.addEventListener('click', () => {
       a.feel = +btn.dataset.k;
@@ -1403,6 +1350,22 @@ function shuffle(a) {
 }
 
 // ---------- シミュレーション ----------
+// 解説ブロック（v0.7.2）：simulation ブロックの場所にシミュレーションのボタン、「式Ａ」の参照を押すとその式へ
+function mountExplainBlocks(root, b) {
+  $$('.sol .psim', root).forEach(el => {
+    if (!b.sim) return;
+    let preset = {};
+    try { preset = el.dataset.preset ? JSON.parse(el.dataset.preset) : {}; } catch { preset = {}; }
+    simButton(el, { ...b.sim, preset: { ...(b.sim.preset || {}), ...preset } }, el.dataset.cap || 'シミュレーションで確かめる');
+  });
+  $$('.sol .eqref', root).forEach(el => el.addEventListener('click', () => {
+    const t = $(`.sol .xb-equation[data-eq="${CSS.escape(el.dataset.eq)}"]`, root);
+    if (!t) return;
+    t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash');
+  }));
+}
+
 // 問題の中に「シミュレーションで確かめる」ボタンを置く（押したら、問題の条件で開く。固定されたパラメータは動かせない）
 function simButton(host, simRef, label) {
   if (!host || host.querySelector('.sim-open')) return;
@@ -1481,7 +1444,7 @@ async function renderSimPage(id) {
   try { K = await loadKnowledge(); knowledgeCache = K; } catch (e) { view.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
   const fieldName = (fk) => (FIELDS.find(f => f.fieldKey === fk) || {}).subject || fk;
   const probs = (sid) => ENTRIES.filter(e => e.sim === sid);
-  const sim = id && K.simulation[id];
+  const sim = id && K.simulation[id] && K.simulation[id].status !== 'figure' ? K.simulation[id] : null;   // figure：解説の図だけに使う場面のモデル（一覧・プレイヤーに出さない。v0.7.3）
   if (sim) {
     const ps = probs(sim.id);
     view.innerHTML = `
@@ -1502,7 +1465,8 @@ async function renderSimPage(id) {
     $('#sprob')?.addEventListener('click', () => openIds(ps.map(e => e.id)));
     return;
   }
-  const fieldKeys = [...new Set(K.simulations.map(s => s.field))].sort((a, b) => SUBJECT_ORDER.indexOf(fieldName(a)) - SUBJECT_ORDER.indexOf(fieldName(b)));
+  const listed = K.simulations.filter(s => s.status !== 'figure');
+  const fieldKeys = [...new Set(listed.map(s => s.field))].sort((a, b) => SUBJECT_ORDER.indexOf(fieldName(a)) - SUBJECT_ORDER.indexOf(fieldName(b)));
   view.innerHTML = `
     <div class="fade-in">
       <div class="kicker">シミュレーション</div>
@@ -1510,7 +1474,7 @@ async function renderSimPage(id) {
       <p class="sub">条件を変えると、アニメーションとグラフが同じ物理モデルから一緒に変わります。グラフをなぞると時刻も動きます。</p>
       ${fieldKeys.map(fk => `
         <h2>${esc(fieldName(fk))}</h2>
-        <div class="sim-list">${K.simulations.filter(s => s.field === fk).map(sm => `
+        <div class="sim-list">${listed.filter(s => s.field === fk).map(sm => `
           <a class="sim-card" href="#sim=${esc(sm.id)}">
             <div class="sim-head"><b>${esc(sm.name)}</b>${sm.status === 'ready' ? '' : '<span class="chip plain">準備中</span>'}</div>
             <div class="sim-params">${Object.values(sm.params).map(p => `<span>${esc(p.label)}</span>`).join('')}</div>
@@ -1519,7 +1483,7 @@ async function renderSimPage(id) {
     </div>`;
 }
 
-// ---------- 法則の一覧（「概念」タブ）：分野ごとに法則だけを並べる ----------
+// ---------- 定義・法則の一覧（「概念」タブ）：分野ごと、さらに定義・法則の種類ごとに並べる ----------
 async function renderConcepts() {
   view.innerHTML = '<p class="muted" style="padding:40px 4px">読み込んでいます…</p>';
   let K;
@@ -1529,12 +1493,18 @@ async function renderConcepts() {
   const groups = new Map();
   for (const l of K.laws) { const s = subjOf(l); if (!groups.has(s)) groups.set(s, []); groups.get(s).push(l); }
   const order = [...groups.keys()].sort((x, y) => (SUBJECT_ORDER.indexOf(x) + 1 || 99) - (SUBJECT_ORDER.indexOf(y) + 1 || 99));
+  // 分野の中は、定義 → 出発点となる法則 → 実験から得た法則 → 導出できる法則 の順に分けて並べる（ALCHEMIA の「理論化学の定義・法則」にならう。v0.7.4）
+  const KINDS = [['definition', '定義'], ['fundamental', '出発点となる法則'], ['empirical', '実験から得た法則'], ['derived', '導出できる法則']];
+  const byKind = (ls) => KINDS.map(([k, name]) => [name, ls.filter(l => l.origin === k)]).filter(([, xs]) => xs.length)
+    .map(([name, xs]) => `<h3 class="law-kind">${esc(name)}<small class="muted">${xs.length}</small></h3><div class="laws">${xs.map(lawRow).join('')}</div>`).join('');
+  const counts = KINDS.map(([k, name]) => [name, K.laws.filter(l => l.origin === k).length]).filter(([, n]) => n);
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">法則の一覧</div>
-      <h1>使う法則と導出</h1>
-      <p class="sub">法則をタップすると、成り立つ条件・導出（または根拠）・使う問題が出ます。</p>
-      ${order.map(sj => `<h2>${esc(sj)}</h2><div class="laws">${groups.get(sj).map(lawRow).join('')}</div>`).join('')}
+      <div class="kicker">物理の定義・法則</div>
+      <h1>定義・法則と導出</h1>
+      <p class="sub">定義・実験から得た法則・導出できる法則（導出を1段ずつ）。タップすると、成り立つ条件・根拠や導出・使う問題が出ます。</p>
+      <p class="muted small">${counts.map(([n, c]) => `${esc(n)} ${c}`).join('　')}</p>
+      ${order.map(sj => `<h2>${esc(sj)}</h2>${byKind(groups.get(sj))}`).join('')}
     </div>`;
   math(view);
 }
@@ -1557,8 +1527,8 @@ async function renderLaw(id) {
   const uses = K.laws.filter(x => x.id !== l.id && (x.steps || []).join(' ').includes(l.name));
   view.innerHTML = `
     <div class="fade-in law-page">
-      <a class="back" href="#concepts">‹ 法則の一覧</a>
-      <div class="kicker">法則 · <span class="origin o-${esc(l.origin)}">${ORIGIN[l.origin] || ''}</span></div>
+      <a class="back" href="#concepts">‹ 定義・法則の一覧</a>
+      <div class="kicker">${l.origin === 'definition' ? '定義' : '法則'} · <span class="origin o-${esc(l.origin)}">${ORIGIN[l.origin] || ''}</span></div>
       <h1>${esc(l.name)}</h1>
       <div class="law-formula qhtml">\\[${l.tex}\\]</div>
       <div class="panel law-cond"><b>成り立つ条件</b><div class="qhtml">${l.condHtml || esc(l.conditions)}</div></div>
@@ -1851,7 +1821,7 @@ function idContext() {
   return { problemIds: new Set(ENTRIES.map(e => e.id)) };
 }
 function backupFile() {
-  download(`celestia-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
+  download(`butsuriba-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
 }
 const REASON_LABEL = (r) => esc(r || '');
 // 読み込み・控えへの復帰の共通部分：今の記録の控えを残す → 新しい記録を保存 → 点検。失敗したら元のまま
@@ -1963,7 +1933,7 @@ function renderSettings() {
     renderSettings();
   });
   const csv = (from) => {
-    download(`celestia-記録-${dayKey()}.csv`, testLogCSV(from), 'text/csv');
+    download(`butsuriba-記録-${dayKey()}.csv`, testLogCSV(from), 'text/csv');
     state.csvExportedAt = Date.now(); save(); renderSettings();
   };
   $('#csvnew').addEventListener('click', () => csv(since));
@@ -2004,7 +1974,7 @@ function renderSettings() {
   });
   $$('.broken-dl').forEach(b => b.addEventListener('click', () => {
     const v = store.get(b.dataset.k);
-    if (v) download(`celestia-読めなかった記録-${b.dataset.k.slice(BROKEN_PREFIX.length)}.json`, v, 'application/json');
+    if (v) download(`butsuriba-読めなかった記録-${b.dataset.k.slice(BROKEN_PREFIX.length)}.json`, v, 'application/json');
   }));
   $('#reset').addEventListener('click', async () => {
     const logged = sync && sync.loggedIn();
@@ -2065,7 +2035,7 @@ function bootWarn() {
   const msg = {
     broken: boot.quarantined ? `<b>保存されていた記録を読めませんでした</b>元の記録は消さずに退避してあります（${where}）。` : '<b>保存されていた記録を読めませんでした</b>元の記録を退避できなかったため、この端末への保存を止めています。新しく解いた記録は、この画面を閉じると残りません。',
     salvaged: `<b>記録の一部が壊れていました</b>壊れていた部分（${esc(boot.issues.map(i => i.key || i.code).join('・'))}）だけを初期値に戻し、ほかの記録はそのまま使います。元の記録は退避してあります（${where}）。`,
-    newer: '<b>新しい版の CELESTIA で保存された記録です</b>この版のアプリは古いため、記録を守るよう<b>保存も同期もしません</b>（解いた結果は残りません）。ページを再読み込みしてアプリを更新してください。',
+    newer: '<b>新しい版のぶつりばで保存された記録です</b>この版のアプリは古いため、記録を守るよう<b>保存も同期もしません</b>（解いた結果は残りません）。ページを再読み込みしてアプリを更新してください。',
     migrate_failed: `<b>記録を新しい形に移せませんでした</b>元の記録を守るため、この端末への保存を止めています（解いた結果は残りません）。アプリを更新してから再読み込みすると、もう一度移します。元の記録は退避もしてあります（${where}）。`,
     unavailable: '<b>この端末に保存した記録を読めませんでした</b>記録を上書きしないよう、保存を止めています。しばらくしてから再読み込みしてください（保存できるようになれば、保存されている記録と合わせてから保存します）。',
   }[boot.status] || (noStorage ? '<b>この環境では記録を保存できません</b>プライベートモードなどで、ブラウザの保存領域が使えません。解いた結果は画面を閉じると残りません。' : '');

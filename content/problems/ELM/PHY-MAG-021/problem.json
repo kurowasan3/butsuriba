@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "ELM",
  "unit": "ELM-04",
- "topic": "電圧一定で駆動するホール素子と，傾けた素子の回転による地磁気の水平・鉛直成分の測定",
+ "topic": "n型半導体のホール素子（キャリア密度の決定と，直線電流がつくる磁場の測定）",
  "course": "物理",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "derivation"
  ],
@@ -15,47 +15,34 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図(a)のように，長さ $L$，幅 $d$，厚さ $h$ の直方体の p 型半導体（ホール素子）に，長さの方向に電源で一定の電圧 $V_{\\rm E}$ を加える．キャリアである正孔の電気量を $q$（$q>0$），単位体積あたりの数を $n$，半導体の抵抗率を $\\rho$ とする．正孔は，電場から受ける力と速さ $v$ に比例する抵抗力 $cv$（$c$ は正の定数）がつり合って，一定の速さで動くものとする．素子の正面（$L\\times d$ の面）の外向きの法線の向きを $\\vec e$ とし，磁束密度の $\\vec e$ 方向の成分を $B_e$ とすると，幅の方向の側面 A，B の間にホール電圧が生じる．"
+    "tex": "幅 $b$，厚さ $d$ の直方体の n 型半導体でつくったホール素子がある．キャリアは電気量 $-e$ の電子で，単位体積あたりの数を $n$ とする．図のように，素子の長さの方向（$x$ 軸の正の向き）に一定の電流 $I$ を流し，厚さの方向（$z$ 軸の正の向き）に磁束密度 $B$ の一様な磁場をかけると，幅の方向の面 P（$y$ 軸の正の側）と面 Q の間に電圧が生じる．電子はすべて同じ速さで $x$ 軸に平行に動くものとし，電圧計には電流が流れないとする．"
    },
    {
     "type": "figure",
     "ref": "q-fig"
    },
    {
+    "type": "text",
+    "tex": "以下の数値計算では $e=1.6\\times10^{-19}$ C，真空の透磁率 $\\mu_0=4\\pi\\times10^{-7}$ N/A$^2$ とする．"
+   },
+   {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "$c$ を $n$，$q$，$\\rho$ で表せ．"
+      "tex": "電子の速さ $v$ を $I,\\ n,\\ e,\\ b,\\ d$ で表せ．また，P と Q の間の電圧の大きさ $V_{\\rm H}$ を $I,\\ B,\\ n,\\ e,\\ d$ で表し，P と Q のどちらの電位が高いかを答えよ．キャリアが正孔の素子ではどうなるか．"
      },
      {
       "id": "2",
-      "tex": "ホール電圧の大きさ $V_{\\rm H}$ を $V_{\\rm E}$，$L$，$d$，$n$，$q$，$\\rho$，$|B_e|$ で表せ．また，厚さ $h$ だけを半分にした素子に取りかえたとき，(i) 電圧 $V_{\\rm E}$ を一定にして使う場合，(ii) 素子を流れる電流を一定にして使う場合のそれぞれについて，$V_{\\rm H}$ と素子の消費電力は何倍になるか．"
-     }
-    ]
-   },
-   {
-    "type": "text",
-    "tex": "以下，この素子で地磁気を測る．$V_{\\rm E}=10.0$ V，$L=d=1.00\\times10^{-2}$ m，$n=5.00\\times10^{19}$ /m$^3$，$q=1.60\\times10^{-19}$ C，$\\rho=2.00\\ \\Omega\\cdot$m とする．電圧計の読み $V$ は，(2) の比例定数 $K=V_{\\rm H}/|B_e|$ を用いて $V=KB_e$（$B_e$ の符号を含む）と表されるように接続してある．図(b)のように，$\\vec e$ が水平面から上向きに角 $\\varepsilon=30^\\circ$ だけ傾くように素子を台に固定し，台を鉛直な回転軸のまわりに回す．$\\vec e$ の水平成分の向きが，上から見て基準の向きから反時計回りに角 $\\theta$ の方位を向くとする．地磁気は，水平成分 $B_{\\rm h}$（磁北の向き）と鉛直下向きの成分 $B_{\\rm v}$ をもつ．$\\theta$ を変えて測ると，$V$ は $\\theta=70^\\circ$ で最大値 $+5.0\\ \\mu$V，$\\theta=250^\\circ$ で最小値 $-27.0\\ \\mu$V をとった．"
-   },
-   {
-    "type": "parts",
-    "items": [
+      "tex": "厚さ $d=0.20$ mm の素子に $I=4.0$ mA を流し，磁束密度 $0.10$ T の磁場の中で測ったところ，$V_{\\rm H}=12.5$ mV であった．$n$ を求めよ．"
+     },
      {
       "id": "3",
-      "tex": "$V$ を $\\theta$ の関数として，$K$，$B_{\\rm h}$，$B_{\\rm v}$，$\\varepsilon$ と磁北の方位 $\\theta_{\\rm N}$ で表せ．"
+      "tex": "この素子に $I=4.0$ mA を流したまま，P の電位から Q の電位を引いた値を $V$ とすると，$V=KB_z$（$B_z$ は磁束密度の $z$ 成分）と表せる．$K$ の値を求めよ．次に，十分に長いまっすぐな導線から $2.0$ cm 離れた点に，導線の電流がつくる磁場が素子の $z$ 軸の正の向きになるように素子を置いた．導線に電流 $I_{\\rm w}$ を流すと $V=+15.0\\ \\mu$V，同じ大きさの電流を逆向きに流すと $V=-10.0\\ \\mu$V であった．素子の位置には，導線の電流とは関係のない一定の磁場（地磁気など）もある．導線の電流がつくる磁束密度の大きさ $B_{\\rm w}$，一定の磁場の $z$ 成分 $B_0$，電流 $I_{\\rm w}$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "$K$ の値を求め，$\\theta_{\\rm N}$，$B_{\\rm h}$，$B_{\\rm v}$ と伏角 $I$（$\\tan I=B_{\\rm v}/B_{\\rm h}$）を求めよ（磁束密度は有効数字2桁，$I$ は整数の度で．$I$ と (6) の角は，丸める前の値を使って求めよ）．"
-     },
-     {
-      "id": "5",
-      "tex": "$V>0$ となる $\\theta$ の範囲を求めよ（両端の角は，四捨五入して整数の度で答えよ）．"
-     },
-     {
-      "id": "6",
-      "tex": "$\\varepsilon$ だけを大きくしていくと，ある角を超えたところで $\\theta$ によらず $V\\le0$ となった．この角を求め，その意味を $\\vec e$ と地磁気の向きの関係で説明せよ．"
+      "tex": "「電流をよく通す金属でホール素子をつくれば，もっと大きな電圧が得られる」という考えを確かめる．同じ形の素子を銅（$n=8.0\\times10^{28}$ /m$^3$）でつくり，同じ電流と磁場で使うと，$V_{\\rm H}$ は (2) の素子の何倍になるか．また，この結果からこの考えの誤りを指摘し，磁場の測定に半導体が使われる理由を説明せよ．"
      }
     ]
    }
@@ -68,50 +55,31 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "(a)は長さL，幅d（上下方向），厚さh（奥行き）の直方体の素子．電流は右向き，正面の外向きの法線eは手前向き，上の面が側面A，下の面が側面Bで，長さの方向に電源V_Eをつなぐ．(b)は鉛直な回転軸に固定した素子で，eは水平から上へ角ε傾く．地磁気の成分は磁北向きのB_hと鉛直下向きのB_v．",
+   "alt": "n型半導体のホール素子を上から見た図．横長の長方形の素子に，左から右（x軸の正の向き）へ電流Iが流れる．磁場Bは紙面の裏から表（z軸の正の向き）．幅bの方向（y方向）の上側の面がP，下側の面がQで，PとQの間に電圧計Vがつないである．厚さdは紙面に垂直な向き．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸が角θ，縦軸が電圧V（μV）の余弦形のグラフ．中心線は−11，θ=70°（磁北）で最大値5，250°で最小値−27をとる．振幅がKB_hcosε，中心線のずれがKB_vsinε．V>0となるのは70°をはさむ2つの零点の間である．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$c=nq^2\\rho$",
-    "grading": "c：n q^2 ρ"
+    "tex": "$v=\\dfrac{I}{nebd}$，$V_{\\rm H}=\\dfrac{IB}{ned}$，P の電位が高い（正孔なら Q が高い）",
+    "grading": "v：I/(n e b d) ; V_H：I B/(n e d) ; 記述"
    },
    {
     "id": "2",
-    "tex": "$V_{\\rm H}=\\dfrac{V_{\\rm E}d\\,|B_e|}{nq\\rho L}$；(i) $V_{\\rm H}$ は1倍（変わらない），消費電力は $\\dfrac12$ 倍　(ii) $V_{\\rm H}$ は2倍，消費電力は2倍",
-    "grading": "V_H：V_E d abs(B_e)/(n q ρ L) ; (i) V_Hの倍率：1 ; (i) 消費電力の倍率：1/2 ; (ii) V_Hの倍率：2 ; (ii) 消費電力の倍率：2"
+    "tex": "$n=1.0\\times10^{21}\\ \\mathrm{m^{-3}}$",
+    "grading": "n：1.0*10^21 [m^-3]"
    },
    {
     "id": "3",
-    "tex": "$V=K\\{B_{\\rm h}\\cos\\varepsilon\\cos(\\theta-\\theta_{\\rm N})-B_{\\rm v}\\sin\\varepsilon\\}$",
-    "grading": "V：K(B_h cos(ε)cos(θ-θ_N)-B_v sin(ε))"
+    "tex": "$K=0.125\\ \\mathrm{V/T}$，$B_{\\rm w}=1.0\\times10^{-4}$ T，$B_0=2.0\\times10^{-5}$ T，$I_{\\rm w}=10$ A",
+    "grading": "K：0.125 [V/T] ; B_w：1.0*10^(-4) [T] ; B_0：2.0*10^(-5) [T] ; I_w：10 [A]"
    },
    {
     "id": "4",
-    "tex": "$K=0.625$ V/T，$\\theta_{\\rm N}=70^\\circ$，$B_{\\rm h}=3.0\\times10^{-5}$ T，$B_{\\rm v}=3.5\\times10^{-5}$ T，$I=50^\\circ$",
-    "grading": "θ_N：70° ; B_h：3.0*10^(-5) [T] ; B_v：3.5*10^(-5) [T] ; I：50° ; 記述"
-   },
-   {
-    "id": "5",
-    "tex": "$23^\\circ<\\theta<117^\\circ$",
-    "grading": "θの範囲、単位は度：23<θ<117"
-   },
-   {
-    "id": "6",
-    "tex": "$\\varepsilon=90^\\circ-I=40^\\circ$（$\\vec e$ を水平から $90^\\circ-I$ 以上起こすと，$\\vec e$ と地磁気のなす角がどの方位でも $90^\\circ$ 以上になる）",
-    "grading": "角：40° ; 記述"
+    "tex": "$1.25\\times10^{-8}$ 倍，説明は解説",
+    "grading": "倍率：1.25*10^(-8) ; 記述"
    }
   ]
  },
@@ -121,37 +89,34 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1)}　電場は $E=\\dfrac{V_{\\rm E}}{L}$．つり合い $qE=cv$ より $v=\\dfrac{qE}{c}$．電流密度は $nqv=\\dfrac{nq^2E}{c}$ で，これがオームの法則 $\\dfrac{E}{\\rho}$ に等しいから $c=\\boldsymbol{nq^2\\rho}$．\n\n\\textbf{(2)}　十分時間がたつと，側面にたまった電荷による幅方向の電場 $E_{\\rm H}$ の力がローレンツ力 $qv|B_e|$ とつり合う：$qE_{\\rm H}=qv|B_e|$．よって\n\\[ V_{\\rm H}=E_{\\rm H}d=v|B_e|d=\\frac{q}{c}\\cdot\\frac{V_{\\rm E}}{L}|B_e|d=\\boldsymbol{\\frac{V_{\\rm E}d\\,|B_e|}{nq\\rho L}}. \\]\n電圧を決めると正孔の速さ $v$ が決まり，$V_{\\rm H}$ は $v$ と幅 $d$ だけで決まるので，厚さ $h$ によらない．一方，電流 $I=nqv\\,dh$ を使うと $V_{\\rm H}=\\dfrac{I|B_e|}{nqh}$ とも書ける．\n(i) $V_{\\rm E}$ 一定：$V_{\\rm H}$ は\\textbf{変わらない}．抵抗 $\\dfrac{\\rho L}{dh}$ が2倍になるので，消費電力 $\\dfrac{V_{\\rm E}^2}{R}$ は $\\boldsymbol{\\dfrac12}$ \\textbf{倍}．\n(ii) 電流一定：$V_{\\rm H}=\\dfrac{I|B_e|}{nqh}$ は $\\boldsymbol{2}$ \\textbf{倍}（同じ電流を細い断面に流すので $v$ が2倍）．消費電力 $I^2R$ も $\\boldsymbol{2}$ \\textbf{倍}．\n\n\\textbf{(3)}　$\\vec e$ は水平成分 $\\cos\\varepsilon$（方位 $\\theta$），鉛直上向き成分 $\\sin\\varepsilon$ をもつ．地磁気は水平成分 $B_{\\rm h}$（方位 $\\theta_{\\rm N}$）と鉛直成分 $-B_{\\rm v}$（上向きを正）をもつので，内積をとって\n\\[ V=KB_e=\\boldsymbol{K\\{B_{\\rm h}\\cos\\varepsilon\\cos(\\theta-\\theta_{\\rm N})-B_{\\rm v}\\sin\\varepsilon\\}}. \\]\n傾けたために，地磁気の鉛直成分が $\\theta$ によらない一定のずれ（解答図の中心線 $-KB_{\\rm v}\\sin\\varepsilon$）として現れる．\n\n\\textbf{(4)}　$K=\\dfrac{V_{\\rm E}d}{nq\\rho L}=\\dfrac{10.0\\times1.00\\times10^{-2}}{5.00\\times10^{19}\\times1.60\\times10^{-19}\\times2.00\\times1.00\\times10^{-2}}=\\boldsymbol{0.625}$ \\textbf{V/T}．\n$V$ が最大になるのは $\\cos(\\theta-\\theta_{\\rm N})=1$ のときなので $\\theta_{\\rm N}=\\boldsymbol{70^\\circ}$．最大値と最小値は\n\\[ V_{\\max}=K(B_{\\rm h}\\cos\\varepsilon-B_{\\rm v}\\sin\\varepsilon),\\qquad V_{\\min}=K(-B_{\\rm h}\\cos\\varepsilon-B_{\\rm v}\\sin\\varepsilon) \\]\nだから，振幅と中心線から\n\\[ KB_{\\rm h}\\cos\\varepsilon=\\frac{V_{\\max}-V_{\\min}}{2}=16.0\\ \\mu\\text{V},\\qquad KB_{\\rm v}\\sin\\varepsilon=-\\frac{V_{\\max}+V_{\\min}}{2}=11.0\\ \\mu\\text{V}. \\]\nよって $B_{\\rm h}=\\dfrac{16.0\\times10^{-6}}{0.625\\times0.866}=2.96\\times10^{-5}\\fallingdotseq\\boldsymbol{3.0\\times10^{-5}}$ \\textbf{T}，$B_{\\rm v}=\\dfrac{11.0\\times10^{-6}}{0.625\\times0.500}=3.52\\times10^{-5}\\fallingdotseq\\boldsymbol{3.5\\times10^{-5}}$ \\textbf{T}．$\\tan I=\\dfrac{3.52}{2.96}=1.19$ より $I\\fallingdotseq\\boldsymbol{50^\\circ}$．\n\n\\textbf{(5)}　$V=16.0\\cos(\\theta-70^\\circ)-11.0$（$\\mu$V）$>0$ より $\\cos(\\theta-70^\\circ)>\\dfrac{11.0}{16.0}=0.6875$，すなわち $|\\theta-70^\\circ|<46.6^\\circ$．よって $\\boldsymbol{23^\\circ<\\theta<117^\\circ}$．（中心線がずれているので，$V=0$ の2つの方位は $180^\\circ$ 離れていない．ただし磁北はその2方位のちょうど中央にある．）\n\n\\textbf{(6)}　$\\theta$ によらず $V\\le0$ となる条件は，最大値について $B_{\\rm h}\\cos\\varepsilon-B_{\\rm v}\\sin\\varepsilon\\le0$，すなわち\n\\[ \\tan\\varepsilon\\ge\\frac{B_{\\rm h}}{B_{\\rm v}}=\\frac{1}{\\tan I}\\quad\\Longleftrightarrow\\quad \\varepsilon\\ge 90^\\circ-I. \\]\nよって $\\boldsymbol{\\varepsilon=90^\\circ-I\\fallingdotseq40^\\circ}$．地磁気の向きは水平から下向きに $I$ だけ傾いているので，$\\vec e$ を水平から上向きに $90^\\circ-I$ 以上起こすと，$\\vec e$ が磁北を向いたとき（地磁気に最も近づくとき）でさえ $\\vec e$ と地磁気のなす角は $90^\\circ$ 以上になり，$B_e\\le0$ となる．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　定常状態では，電子が受けるローレンツ力と，P・Q にたまった電荷がつくる電場（ホール電場）の力がつり合う．ホール電圧は $\\dfrac{IB}{ned}$ で，幅 $b$ によらず，キャリアの密度 $n$ と厚さ $d$ に反比例する．測定値に一定の磁場が混ざるときは，導線の電流の向きを逆にした2回の測定の差と和で分ける．\n\n\\textbf{(1)}　断面積 $bd$ を時間 $\\Delta t$ に通る電気量は $nevbd\\,\\Delta t$ なので $I=nevbd$，\n\\[ v=\\boldsymbol{\\frac{I}{nebd}} \\]\n電流が $+x$ 向きなので，電子は $-x$ 向きに動く．ローレンツ力は\n\\[ (-e)(-v\\hat x)\\times(B\\hat z)=evB\\,(\\hat x\\times\\hat z)=-evB\\,\\hat y \\]\nで $-y$ 向き．電子は Q の側にたまり，Q が負，P が正に帯電する．よって \\textbf{P の電位が高い}．定常状態では電場の力とローレンツ力がつり合い，$eE_{\\rm H}=evB$．\n\\[ V_{\\rm H}=E_{\\rm H}b=vBb=\\boldsymbol{\\frac{IB}{ned}} \\]\nキャリアが正孔のときは，正孔は $+x$ 向きに動き，力 $e(v\\hat x)\\times(B\\hat z)=-evB\\,\\hat y$ も $-y$ 向きなので，正の電荷が Q 側にたまり，\\textbf{Q の電位が高く}なる．電圧の向きからキャリアの符号がわかる．\n\n\\textbf{(2)}　$n=\\dfrac{IB}{eV_{\\rm H}d}$ に代入して\n\\[ n=\\frac{4.0\\times10^{-3}\\times0.10}{1.6\\times10^{-19}\\times12.5\\times10^{-3}\\times0.20\\times10^{-3}}=\\frac{4.0\\times10^{-4}}{4.0\\times10^{-25}}=\\boldsymbol{1.0\\times10^{21}\\ /\\mathrm{m^3}} \\]\n\n\\textbf{(3)}　(1) より，P の電位が高いのは $B_z>0$ のときなので $V=KB_z$，$K=\\dfrac{I}{ned}$：\n\\[ K=\\frac{12.5\\times10^{-3}\\ \\mathrm V}{0.10\\ \\mathrm T}=\\boldsymbol{0.125\\ \\mathrm{V/T}} \\]\n2回の測定では，導線の電流による $z$ 成分が $+B_{\\rm w}$ と $-B_{\\rm w}$，一定の磁場による成分 $B_0$ は共通なので\n\\[ K(B_0+B_{\\rm w})=15.0\\times10^{-6},\\qquad K(B_0-B_{\\rm w})=-10.0\\times10^{-6} \\]\n差と和から\n\\[ B_{\\rm w}=\\frac{25.0\\times10^{-6}}{2\\times0.125}=\\boldsymbol{1.0\\times10^{-4}\\ \\mathrm T},\\qquad B_0=\\frac{5.0\\times10^{-6}}{2\\times0.125}=\\boldsymbol{2.0\\times10^{-5}\\ \\mathrm T} \\]\n直線電流の磁場 $B_{\\rm w}=\\dfrac{\\mu_0I_{\\rm w}}{2\\pi r}$ より\n\\[ I_{\\rm w}=\\frac{2\\pi rB_{\\rm w}}{\\mu_0}=\\frac{2\\pi\\times2.0\\times10^{-2}\\times1.0\\times10^{-4}}{4\\pi\\times10^{-7}}=\\boldsymbol{10\\ \\mathrm A} \\]\n\n\\textbf{(4)}　$V_{\\rm H}=\\dfrac{IB}{ned}$ は，$I,\\ B,\\ d$ が同じなら $n$ に反比例する．\n\\[ \\frac{1.0\\times10^{21}}{8.0\\times10^{28}}=\\boldsymbol{1.25\\times10^{-8}}\\ \\text{倍} \\]\n金属は電子の数 $n$ がけた違いに多いので電流をよく通すが，同じ電流を運ぶ電子1個あたりの速さ $v=\\dfrac{I}{nebd}$ がきわめて小さく，ローレンツ力 $evB$ も小さい．そのためホール電圧は小さくなり，「よく電流を通すほど大きな電圧が出る」は誤りである．$n$ の小さい半導体では同じ電流でも電子が速く動くので，弱い磁場でも測れる大きさの電圧が得られる．これが磁場の測定に半導体のホール素子が使われる理由である．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "電圧一定で駆動したホール素子では，正孔の速さが電場で決まるのでホール電圧は抵抗率と幅/長さの比だけで決まり厚さによらない（電流一定とは逆の依存性）．素子の法線を水平から傾けて鉛直軸のまわりに回すと，読みは正弦波に地磁気の鉛直成分による一定のずれが加わった形になり，振幅とずれから水平成分・鉛直成分（伏角）を分離できる．"
+  "tex": "ホール素子では，キャリアが受けるローレンツ力と，側面にたまった電荷がつくる電場の力がつり合う．電流 $I$ が一定ならホール電圧 $\\dfrac{IB}{ned}$ はキャリアの密度 $n$ に反比例し，電圧の向きでキャリアの符号がわかる．測りたい磁場に一定の磁場が重なるときは，測りたい磁場だけを逆向きにした2回の測定の差と和で分ける．"
  },
  "concepts": [
   "lorentz-force",
-  "coulomb-field",
-  "ohm-law-use"
+  "coulomb-field"
  ],
- "laws": [],
+ "laws": [
+  "lorentz-force",
+  "straight-current-field"
+ ],
  "misconceptions": [],
  "tags": [
   "ホール効果",
-  "抵抗率",
-  "キャリアの移動度",
-  "地磁気",
-  "伏角",
-  "ベクトルの成分"
+  "キャリア密度",
+  "直線電流の磁場",
+  "測定",
+  "有効数字"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

@@ -1,0 +1,138 @@
+{
+ "id": "PHY-ENG-019",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-04",
+ "topic": "管でつないだ2つのゴム風船（山形の圧力–半径の関係と，同じ大きさの状態の不安定性）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "ゴム風船の中の空気の圧力と外の大気圧の差 $\\Delta p$ は，風船の半径 $r$ によって変わり，ふくらませ始めは $r$ とともに増えるが，ある大きさを超えると逆に減っていく．ここでは，球形の風船について\n\\[ \\Delta p=K\\frac{r-r_0}{r^2}\\qquad(r\\ge r_0) \\]\nが成り立つとする（$K$，$r_0$ は正の定数で，$r_0$ はゴムが伸びていないときの半径）．\n\n同じ性質の 2 つの風船 A，B を，図のようにコックのついた細い管でつなぐ．風船内の圧力の差 $\\Delta p$ は大気圧に比べて十分小さく，空気の温度は一定なので，A，B の中の空気の体積の和 $\\dfrac43\\pi(r_{\\rm A}^3+r_{\\rm B}^3)$ は一定とみなしてよい（管の体積は無視する）．空気は，風船内の圧力の高い方から低い方へ流れる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\Delta p$ が最大になる半径と，$\\Delta p$ の最大値を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "異なる半径 $r_1$，$r_2$ $(r_1\\ne r_2)$ の風船で $\\Delta p$ が等しくなるための条件は $\\dfrac{1}{r_1}+\\dfrac{1}{r_2}=\\dfrac{1}{r_0}$ であることを示せ．"
+     },
+     {
+      "id": "3",
+      "tex": "コックを閉じて A，B を同じ半径 $R$ $(R>2r_0)$ にふくらませた後，コックを開く．何かのはずみで A が B よりわずかに大きくなったとすると，空気はどちらからどちらへ流れるか．その結果どうなるかも述べよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) で $R^3=\\dfrac{243}{16}r_0^3$ のとき，十分時間がたった後の A，B の半径 $r_{\\rm A}$，$r_{\\rm B}$ を求めよ．ただし，A の方が大きくなったとし，空気の移動は A，B の $\\Delta p$ が等しくなったところで止まるとする．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) の最後の状態から，B の空気が微小な体積だけ A に移ったとする．このときの A の $\\Delta p$ の変化を $\\delta p_{\\rm A}$，B の $\\Delta p$ の変化を $\\delta p_{\\rm B}$ とするとき，比 $\\dfrac{\\delta p_{\\rm B}}{\\delta p_{\\rm A}}$ を求めよ．また，この結果から，(4) の状態が安定であること（空気がもとに戻ろうとすること）を説明せよ．必要なら，半径が $r$ から微小量 $\\delta r$ だけ変わると体積は $4\\pi r^2\\delta r$ だけ変わり，$\\Delta p$ は $K\\dfrac{2r_0-r}{r^3}\\delta r$ だけ変わることを用いてよい．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "大きな風船 A（半径 r_A）と小さな風船 B（半径 r_B）が，コックのついた細い管でつながれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "半径 $2r_0$，最大値 $\\dfrac{K}{4r_0}$",
+    "grading": "半径：2r_0 ; Δp の最大値：K/(4r_0)"
+   },
+   {
+    "id": "2",
+    "tex": "証明",
+    "grading": "記述"
+   },
+   {
+    "id": "3",
+    "tex": "$R>2r_0$ では半径が大きいほど $\\Delta p$ が小さいので，空気は小さい B から大きい A へ流れる．A はさらに大きく，B はさらに小さくなり，差が広がっていく（同じ半径の状態は不安定）．",
+    "grading": "記述"
+   },
+   {
+    "id": "4",
+    "tex": "$r_{\\rm A}=3r_0$，$r_{\\rm B}=\\dfrac32r_0$",
+    "grading": "r_A：3r_0 ; r_B：3r_0/2"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{\\delta p_{\\rm B}}{\\delta p_{\\rm A}}=16$．$\\delta p_{\\rm A}<0$，$\\delta p_{\\rm B}<0$ で $|\\delta p_{\\rm B}|$ の方が 16 倍大きいので，移った後は A の圧力の方が高くなり，空気は A から B へ戻る．よって安定である．",
+    "grading": "比：16 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 最大}\\\\\n$x=\\dfrac{r}{r_0}$ とおくと $\\Delta p=\\dfrac{K}{r_0}\\cdot\\dfrac{x-1}{x^2}$．$\\dfrac{d}{dx}\\dfrac{x-1}{x^2}=\\dfrac{2-x}{x^3}$ は $x=2$ で正から負に変わるので，\n\\[ \\boldsymbol{r=2r_0},\\qquad \\boldsymbol{\\Delta p_{\\max}=K\\frac{r_0}{4r_0^2}=\\frac{K}{4r_0}} \\]\n\n\\textbf{(2) 圧力が等しい2つの半径}\\\\\n$\\dfrac{r_1-r_0}{r_1^2}=\\dfrac{r_2-r_0}{r_2^2}$ の分母をはらうと\n\\[ r_2^2(r_1-r_0)-r_1^2(r_2-r_0)=r_1r_2(r_2-r_1)-r_0(r_2-r_1)(r_2+r_1)=(r_2-r_1)\\{r_1r_2-r_0(r_1+r_2)\\}=0 \\]\n$r_1\\ne r_2$ なので $r_1r_2=r_0(r_1+r_2)$，両辺を $r_0r_1r_2$ で割って $\\boldsymbol{\\dfrac1{r_1}+\\dfrac1{r_2}=\\dfrac1{r_0}}$．逆も同様に成り立つ．\\hfill$\\square$\n（一方が $2r_0$ より小さく，他方が大きい組になる．）\n\n\\textbf{(3) 同じ大きさの風船}\\\\\n$R>2r_0$ では (1) より $\\Delta p$ は $r$ の減少関数なので，わずかに大きくなった A の圧力は，小さくなった B の圧力より低い．空気は圧力の高い $\\boldsymbol{\\text{B から A へ}}$ 流れ，A はさらに大きく，B はさらに小さくなる．ずれが自分で広がるので，同じ半径の状態は不安定で，B がしぼみ A がふくらんでいく．\n\n\\textbf{(4) 最後の半径}\\\\\n空気が止まるのは $\\Delta p$ が等しいときで，$r_{\\rm A}\\ne r_{\\rm B}$ だから (2) より $\\dfrac{r_0}{r_{\\rm A}}+\\dfrac{r_0}{r_{\\rm B}}=1$．体積の和から $r_{\\rm A}^3+r_{\\rm B}^3=2R^3=\\dfrac{243}{8}r_0^3$．$a=\\dfrac{r_{\\rm A}}{r_0}$，$b=\\dfrac{r_{\\rm B}}{r_0}$ とすると $b=\\dfrac{a}{a-1}$ で，$a^3+\\left(\\dfrac{a}{a-1}\\right)^3$ は $a>2$ で増加するので解はただ1つ．$a=3$ とすると $b=\\dfrac32$，$27+\\dfrac{27}{8}=\\dfrac{243}{8}$ を満たす．よって\n\\[ \\boldsymbol{r_{\\rm A}=3r_0},\\qquad \\boldsymbol{r_{\\rm B}=\\frac32r_0} \\]\n\n\\textbf{(5) 安定性}\\\\\nB から A へ微小な体積 $\\delta V$ が移ると，A の半径の変化は $\\delta r_{\\rm A}=\\dfrac{\\delta V}{4\\pi(3r_0)^2}$，B は $\\delta r_{\\rm B}=-\\dfrac{\\delta V}{4\\pi\\left(\\frac32r_0\\right)^2}$．\n\\[ \\delta p_{\\rm A}=K\\frac{2r_0-3r_0}{27r_0^3}\\cdot\\frac{\\delta V}{36\\pi r_0^2}=-\\frac{K\\,\\delta V}{972\\pi r_0^4} \\]\n\\[ \\delta p_{\\rm B}=K\\frac{2r_0-\\frac32r_0}{\\frac{27}{8}r_0^3}\\cdot\\left(-\\frac{\\delta V}{9\\pi r_0^2}\\right)=-\\frac{4K\\,\\delta V}{243\\pi r_0^4}=-\\frac{16K\\,\\delta V}{972\\pi r_0^4} \\]\n\\[ \\boldsymbol{\\frac{\\delta p_{\\rm B}}{\\delta p_{\\rm A}}=16} \\]\nどちらの圧力も下がるが，B の下がり方が 16 倍大きいので，移った後は A の圧力の方が高くなり，空気は A から B へ押し戻される．逆向きのずれでも同様に戻るので，(4) の状態は安定である．\n大きい A は $\\Delta p$ が減少する側にあっても，半径が大きいので体積の変化に対する圧力の変化がとても小さく，小さい B の（増加する側での）変化がそれにまさる．これに対し (3) では，2つとも減少する側にあるので，ずれが広がる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "$\\Delta p$ が半径に対して山形に変わるので，同じ圧力を与える半径が2つある．つながった風船の空気は圧力の高い方から低い方へ流れ，体積の和が一定のもとで，同じ大きさの状態は不安定になり，大小2つの半径の状態に落ち着く．安定かどうかは，体積の移動に対する2つの圧力の変化の大小で決まる．"
+ },
+ "concepts": [
+  "equilibrium",
+  "ideal-gas"
+ ],
+ "laws": [
+  "ideal-gas-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ゴム風船",
+  "圧力差",
+  "安定性",
+  "つり合い",
+  "山形の関係",
+  "体積の保存"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：APhO 2011 理論3（誕生日の風船））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

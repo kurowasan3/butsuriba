@@ -1,0 +1,164 @@
+{
+ "id": "PHY-IND-067",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "円形のレールの上を回る導体棒の電磁制動と磁場の分布（同じ磁束なら半径方向の分布によらず，扇形に集めると制動が強まる）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "水平面内に半径 $a$ の円形の導体レールが固定され，その中心 O を軸として，長さ $a$ の導体棒 OP が水平面内で回る．棒の端 P はレールの上をなめらかにすべる．O とレールの間は，抵抗値 $R$ の抵抗を含む導線でつながれている．$R$ 以外の抵抗，回路の自己インダクタンス，摩擦は無視する．外から力のモーメントを加えて，棒を一定の角速度 $\\omega$ で回し続ける．磁場は鉛直上向きで，その分布を (1)〜(4) のように変える．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "円の内側全体に磁束密度 $B$ の一様な磁場があるとき，棒に生じる誘導起電力 $V_1$ と，棒を回し続けるのに必要な力のモーメントの大きさ $N_1$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "磁場が，O からの距離 $\\rho$ が $b<\\rho<a$ の円環の部分だけにあり，その磁束密度が $B'$ で一様なとき，誘導起電力 $V_2$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "磁束密度が O からの距離 $\\rho$ に比例し，$k\\rho$（$k$ は正の定数）であるとき，誘導起電力 $V_3$ を求めよ．また，(1)〜(3) をふくめ，磁場が O のまわりの回転について対称（$\\rho$ だけで決まる）であれば，誘導起電力は円の内側を貫く磁束 $\\Phi$ と $\\omega$ だけで決まることを示せ．"
+     },
+     {
+      "id": "4",
+      "tex": "磁場が，中心角 $\\alpha$（$0<\\alpha<2\\pi$）の扇形の部分だけに一様にあり，円の内側を貫く磁束は $\\Phi$ であるとする（図の灰色の部分）．棒が1回転する間の，抵抗で発生する熱の平均の仕事率 $\\overline{P}$ を，$\\Phi$，$\\omega$，$\\alpha$，$R$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "円の内側を貫く磁束 $\\Phi$ を一定に保ったまま，磁場を扇形に集める（$\\alpha$ を小さくする）．(4) の $\\overline{P}$ は，同じ $\\Phi$ の一様な磁場（(1)）のときの何倍か．また，1回転あたりの誘導起電力の平均は $\\alpha$ によらないのに，制動が強くなる理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から見た図．中心 O，半径 a の円形のレールの上を，導体棒 OP が角速度 ω で回る．O から下に出た導線が抵抗 R を通ってレールにつながる．中心角 α の扇形の部分（灰色）に鉛直上向きの磁場（⊙印）がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$V_1=\\dfrac12B\\omega a^2$，$N_1=\\dfrac{B^2\\omega a^4}{4R}$",
+    "grading": "V_1：B ω a^2/2 ; N_1：B^2 ω a^4/(4R)"
+   },
+   {
+    "id": "2",
+    "tex": "$V_2=\\dfrac12B'\\omega(a^2-b^2)$",
+    "grading": "V_2：B' ω(a^2-b^2)/2"
+   },
+   {
+    "id": "3",
+    "tex": "$V_3=\\dfrac{k\\omega a^3}{3}$．どの場合も $V=\\dfrac{\\omega\\Phi}{2\\pi}$",
+    "grading": "V_3：k ω a^3/3 ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$\\overline{P}=\\dfrac{\\omega^2\\Phi^2}{2\\pi\\alpha R}$",
+    "grading": "平均の仕事率：ω^2 Φ^2/(2π α R)"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{2\\pi}{\\alpha}$ 倍．熱の仕事率は起電力の2乗に比例するので，平均が同じでも，短い時間に大きな起電力が集中するほど2乗の平均が大きくなる",
+    "grading": "倍率：2π/α ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　回転する棒の誘導起電力は，単位時間に棒が横切る磁束に等しい．棒が角 $d\\theta$ 回る間に横切る磁束は，その扇形を貫く磁束である．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　$d\\theta$ 回る間に横切る面積は $\\dfrac12a^2d\\theta$ なので\n\\[ V_1=\\frac{B\\cdot\\frac12a^2d\\theta}{dt}=\\boldsymbol{\\frac12B\\omega a^2} \\]\n電流は $I=\\dfrac{V_1}{R}$．外からの仕事率 $N_1\\omega$ が抵抗の熱 $\\dfrac{V_1^2}{R}$ に等しいので\n\\[ N_1=\\frac{V_1^2}{R\\omega}=\\boldsymbol{\\frac{B^2\\omega a^4}{4R}} \\]\n（棒が受ける電磁力のモーメント $\\displaystyle\\int_0^aIB\\rho\\,d\\rho=\\frac{IBa^2}{2}$ からも同じ．）"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　磁場があるのは $b<\\rho<a$ の部分だけなので\n\\[ V_2=\\int_b^aB'\\omega\\rho\\,d\\rho=\\boldsymbol{\\frac12B'\\omega(a^2-b^2)} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　\\[ V_3=\\int_0^ak\\rho\\cdot\\omega\\rho\\,d\\rho=\\boldsymbol{\\frac{k\\omega a^3}{3}} \\]\n一般に，磁束密度が $B(\\rho)$ のとき，棒の $\\rho\\sim\\rho+d\\rho$ の部分の起電力は $B(\\rho)\\omega\\rho\\,d\\rho$ で\n\\[ V=\\omega\\int_0^aB(\\rho)\\rho\\,d\\rho=\\frac{\\omega}{2\\pi}\\int_0^aB(\\rho)\\cdot2\\pi\\rho\\,d\\rho=\\frac{\\omega\\Phi}{2\\pi} \\]\n（$2\\pi\\rho\\,d\\rho$ は幅 $d\\rho$ の円環の面積）．実際，(1) は $\\Phi=\\pi a^2B$，(2) は $\\Phi=\\pi(a^2-b^2)B'$，(3) は $\\Phi=\\dfrac{2\\pi ka^3}{3}$ で，すべて $V=\\dfrac{\\omega\\Phi}{2\\pi}$ になる．棒は1回転で円の内側の磁束 $\\Phi$ をすべて横切り，その横切り方が一様だからである．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　扇形の中の磁束密度を $B_\\alpha$ とすると $\\Phi=\\dfrac12\\alpha a^2B_\\alpha$．棒が扇形の中にある間の起電力は\n\\[ V=\\frac12B_\\alpha\\omega a^2=\\frac{\\omega\\Phi}{\\alpha} \\]\nで，これが1回転の時間 $\\dfrac{2\\pi}{\\omega}$ のうち $\\dfrac{\\alpha}{\\omega}$ の間だけ生じる．よって\n\\[ \\overline{P}=\\frac{\\alpha}{2\\pi}\\cdot\\frac{1}{R}\\left(\\frac{\\omega\\Phi}{\\alpha}\\right)^2=\\boldsymbol{\\frac{\\omega^2\\Phi^2}{2\\pi\\alpha R}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　同じ $\\Phi$ の一様な磁場では $\\overline{P}=\\dfrac{V^2}{R}=\\dfrac{\\omega^2\\Phi^2}{4\\pi^2R}$ なので\n\\[ \\frac{\\omega^2\\Phi^2/(2\\pi\\alpha R)}{\\omega^2\\Phi^2/(4\\pi^2R)}=\\boldsymbol{\\frac{2\\pi}{\\alpha}} \\]\n倍（$\\alpha<2\\pi$ なので $1$ より大きい）．\n\n1回転の起電力の平均は $\\dfrac{\\alpha}{2\\pi}\\cdot\\dfrac{\\omega\\Phi}{\\alpha}=\\dfrac{\\omega\\Phi}{2\\pi}$ で $\\alpha$ によらない（1回転で横切る磁束は $\\Phi$ で同じ）．しかし熱の仕事率は起電力の\\textbf{2乗}に比例する．起電力の大きさを $\\dfrac{2\\pi}{\\alpha}$ 倍にして時間を $\\dfrac{\\alpha}{2\\pi}$ 倍に縮めると，2乗の平均は $\\dfrac{2\\pi}{\\alpha}$ 倍になる．平均が同じでも，時間的に集中した（むらのある）起電力ほど多くの熱を生むので，制動が強くなる．（$\\alpha\\to0$ でいくらでも大きくなるが，実際には回路の自己インダクタンスのため，短い時間に大きな電流は流れられなくなり，頭打ちになる．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "回転する棒の起電力は，単位時間に横切る磁束．軸対称な磁場なら棒は磁束を一様に横切るので，起電力は分布によらず $\\omega\\Phi/2\\pi$．磁場が扇形に集まっていると平均の起電力は同じでも，熱は起電力の2乗の平均で決まるので，制動は $2\\pi/\\alpha$ 倍に強まる．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "lorentz-force",
+  "electric-power"
+ ],
+ "laws": [
+  "motional-emf",
+  "joule-heat",
+  "faraday-law",
+  "current-force"
+ ],
+ "misconceptions": [
+  "MC-INDUCTION-FLUX"
+ ],
+ "tags": [
+  "回転する導体棒",
+  "電磁制動",
+  "磁場の分布",
+  "磁束",
+  "2乗の平均",
+  "ジュール熱"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 1999 B2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -15,7 +15,7 @@
 
 import { parse, compile, freeVars, toTeX, toPlain } from './parser.js';
 
-export const FILE_VERSION = '0.7.2';
+export const FILE_VERSION = '0.8.0';
 
 const SELF_WORDS = /^(証明|図示|記述|略|解答参照)/;
 const UNIT_RE = /(°|個|通り|桁|本|人|回|枚|組|点|色|日|番目|倍|秒|分|円|度|段|列|行|面|辺|頂点|種類)$/;
@@ -404,11 +404,15 @@ export function fieldUnit(f) {
 export function exprTeX(src) {
   try { return toTeX(parse(src)); } catch { return null; }
 }
+// 単位の TeX：m/s^2 のような指数のある単位は \text の中では書けない（KaTeX の誤りで赤く出ていた）ので \mathrm にする（v0.7.4）
+export function unitTeX(u) {
+  return /[\^_]/.test(u) ? `\\,\\mathrm{${u.replace(/\^\(?(-?\d+)\)?/g, '^{$1}').replace(/\*/g, '\\cdot ')}}` : `\\text{\u2009${u}}`;
+}
 // 正解の TeX（判定後に表示）
 export function fieldTeX(f) {
   const t = (s) => exprTeX(s) ?? s;
   switch (f.kind) {
-    case 'expr': return t(f.value.src) + (f.value.unit ? `\\text{${f.value.unit}}` : '');
+    case 'expr': return t(f.value.src) + (f.value.unit ? unitTeX(f.value.unit) : '');
     case 'set': return f.items.map(i => t(i.src)).join(',\\ ');
     case 'tuple': return `\\left(${f.items.map(i => toTeX(i.ast)).join(',\\ ')}\\right)`;
     case 'ratio': return f.items.join(':');

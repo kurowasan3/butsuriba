@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "MEC",
  "unit": "MEC-05",
- "topic": "伸びない糸が急に張る2物体の平面運動（動径方向の相対速度の消失と重心系の回転）",
+ "topic": "命綱で結ばれた宇宙飛行士と宇宙船（命綱が張るときの力積・エネルギー損失と押す向き）",
  "course": "物理",
  "level": 4,
  "minutes": 30,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "なめらかな水平な氷の上に $xy$ 座標をとる．質量 $m$ の物体 A と質量 $2m$ の物体 B が，軽くて柔らかい長さ $2L$ の糸で結ばれている．時刻 $t=0$ に，A は原点に静止し，B は点 $(L,0)$ を $y$ 軸の正の向きに速さ $V$ で動いている．糸はぴんと張るとそれ以上まったく伸びず，張る瞬間には，糸の方向の A と B の相対速度が瞬間的に $0$ になる（その後，糸はたるまない）．物体の大きさは無視する．"
+    "tex": "重力の影響が無視できる宇宙空間で，質量 $m$ の宇宙飛行士 A と質量 $3m$ の宇宙船 B が，長さ $\\ell$ の軽い命綱で結ばれている．A と B は質点とみなす．はじめ A と B は互いに静止していて，AB 間の距離は $\\dfrac{\\ell}{\\sqrt2}$ であり，命綱はたるんでいた．\n\nA が B を短い時間押して離れたところ，その直後の B に対する A の相対速度は，大きさが $w$ で，B から A へ向かう向きと $45^\\circ$ をなす向きであった（図）．命綱はたるんでいる間は A，B に力を及ぼさない．命綱がぴんと張る瞬間には，命綱に沿った方向の A と B の相対速度が瞬間的に $0$ になり，その後命綱はたるまずに張ったままである．はじめに A，B が静止していた慣性系で考える．"
    },
    {
     "type": "figure",
@@ -26,23 +26,27 @@
     "items": [
      {
       "id": "1",
-      "tex": "糸が張る時刻 $t_0$ と，そのときの B の位置を求めよ．"
+      "tex": "押した直後の A，B の速さ $v_{\\rm A}$，$v_{\\rm B}$ を $w$ で表せ．"
      },
      {
       "id": "2",
-      "tex": "糸が張った直後の A，B の速度を成分で求めよ．"
+      "tex": "押してから命綱が張るまでの時間 $t_0$ を求めよ．また，張る直前の B に対する A の相対速度を，命綱に沿った成分と命綱に垂直な成分に分け，その大きさ $w_\\parallel$，$w_\\perp$ を求めよ．"
      },
      {
       "id": "3",
-      "tex": "糸が張るときに失われる力学的エネルギーを求めよ．"
+      "tex": "命綱が張る瞬間に，命綱が A に及ぼす力積の大きさ $I$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "糸が張った後の糸の張力の大きさを求めよ．"
+      "tex": "命綱が張るときに失われる力学的エネルギー $\\Delta E$ を求めよ．また，$\\Delta E$ は押した直後の A，B の運動エネルギーの和の何倍か．"
      },
      {
       "id": "5",
-      "tex": "糸が張った後，A の速さの最大値と最小値を求めよ．また，糸が張ってから A の速さが初めて最大になるまでの時間を求めよ．"
+      "tex": "命綱が張った後の命綱の張力の大きさ $S$ と，A，B が重心のまわりを1回転する時間 $\\tau$ を求めよ．"
+     },
+     {
+      "id": "6",
+      "tex": "はじめの AB 間の距離 $\\dfrac{\\ell}{\\sqrt2}$ と相対速度の大きさ $w$ はそのままで，押す向き（相対速度の向き）だけを変える．命綱が張るときに失われる力学的エネルギーの，押した直後の運動エネルギーに対する割合は，A，B の質量や $w$ によらず向きだけで決まる．その理由を説明し，割合の最小値を求めよ．"
      }
     ]
    }
@@ -55,7 +59,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "xy平面で，質量mの物体Aが原点に，質量2mの物体Bが点(L，0)にある．Bはy軸に平行な正の向きに速さVで動く．AとBは長さ2Lの糸で結ばれ，糸はたるんで曲がっている．",
+   "alt": "宇宙船B（質量3m）と宇宙飛行士A（質量m）が距離ℓ/√2だけ離れており，たるんだ命綱で結ばれている．Bを中心とする半径ℓの円が破線で描かれている．Aの相対速度wはBからAへ向かう向きと45°をなす向き．",
    "caption": ""
   }
  ],
@@ -63,28 +67,33 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$t_0=\\dfrac{\\sqrt3L}{V}$，$(L,\\ \\sqrt3L)$",
-    "grading": "t_0：sqrt(3)L/V ; B の位置：(L, sqrt(3)L)"
+    "tex": "$v_{\\rm A}=\\dfrac{3w}{4}$，$v_{\\rm B}=\\dfrac{w}{4}$",
+    "grading": "v_A：3w/4 ; v_B：w/4"
    },
    {
     "id": "2",
-    "tex": "A：$\\left(\\dfrac{\\sqrt3}{6}V,\\ \\dfrac12V\\right)$，B：$\\left(-\\dfrac{\\sqrt3}{12}V,\\ \\dfrac34V\\right)$",
-    "grading": "A の速度：(sqrt(3)V/6, V/2) ; B の速度：(-sqrt(3)V/12, 3V/4)"
+    "tex": "$t_0=\\dfrac{(\\sqrt3-1)\\ell}{2w}$，$w_\\parallel=\\dfrac{\\sqrt3}{2}w$，$w_\\perp=\\dfrac w2$",
+    "grading": "t_0：(sqrt(3)-1)l/(2w) ; w_∥：sqrt(3)w/2 ; w_⊥：w/2"
    },
    {
     "id": "3",
-    "tex": "$\\dfrac14mV^2$",
-    "grading": "失われる力学的エネルギー：(1/4)m V^2"
+    "tex": "$I=\\dfrac{3\\sqrt3}{8}mw$",
+    "grading": "I：3sqrt(3)m w/8"
    },
    {
     "id": "4",
-    "tex": "$\\dfrac{mV^2}{12L}$",
-    "grading": "張力：m V^2/(12L)"
+    "tex": "$\\Delta E=\\dfrac{9}{32}mw^2$，$\\dfrac34$ 倍",
+    "grading": "ΔE：9m w^2/32 ; 何倍か：3/4"
    },
    {
     "id": "5",
-    "tex": "最大 $V$，最小 $\\dfrac V3$，$\\dfrac{8\\pi L}{3V}$",
-    "grading": "最大値：V ; 最小値：V/3 ; 時間：8π L/(3V)"
+    "tex": "$S=\\dfrac{3mw^2}{16\\ell}$，$\\tau=\\dfrac{4\\pi\\ell}{w}$",
+    "grading": "S：3m w^2/(16l) ; τ：4π l/w"
+   },
+   {
+    "id": "6",
+    "tex": "最小値 $\\dfrac12$（理由は解説参照）",
+    "grading": "割合の最小値：1/2 ; 記述"
    }
   ]
  },
@@ -95,31 +104,38 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)}　糸が張るまで B は等速直線運動．$\\sqrt{L^2+(Vt)^2}=2L$ より $\\boldsymbol{t_0=\\dfrac{\\sqrt3L}{V}}$，B は $\\boldsymbol{(L,\\ \\sqrt3L)}$．糸の向きの単位ベクトルは $\\vec e=\\left(\\dfrac12,\\dfrac{\\sqrt3}{2}\\right)$，それに垂直な単位ベクトルを $\\vec n=\\left(-\\dfrac{\\sqrt3}{2},\\dfrac12\\right)$ とする．\n\n\\textbf{(2)}　張る瞬間の力（撃力）は糸に沿った内力だけなので，\\textbf{運動量は保存}するが，糸が引く向きなので\\textbf{力学的エネルギーは保存しない}．重心速度は張る前後で\n\\[ \\vec V_{\\mathrm G}=\\frac{2m\\cdot(0,V)}{3m}=\\left(0,\\frac23V\\right) \\]\nB の A に対する相対速度は張る前 $(0,V)$ で，$\\vec e$ 成分 $\\dfrac{\\sqrt3}{2}V$，$\\vec n$ 成分 $\\dfrac12V$．撃力は $\\vec e$ 方向なので $\\vec n$ 成分は変わらず，$\\vec e$ 成分は $0$ になる．張った直後の相対速度は $\\vec u=\\dfrac V2\\vec n=\\left(-\\dfrac{\\sqrt3}{4}V,\\dfrac14V\\right)$．\n\\[ \\vec v_{\\mathrm A}=\\vec V_{\\mathrm G}-\\frac{2m}{3m}\\vec u=\\boldsymbol{\\left(\\frac{\\sqrt3}{6}V,\\ \\frac12V\\right)},\\qquad \\vec v_{\\mathrm B}=\\vec V_{\\mathrm G}+\\frac{m}{3m}\\vec u=\\boldsymbol{\\left(-\\frac{\\sqrt3}{12}V,\\ \\frac34V\\right)} \\]\n\n\\textbf{(3)}　運動エネルギーは「重心の運動エネルギー＋相対運動のエネルギー $\\frac12\\mu u^2$（$\\mu=\\frac{m\\cdot2m}{3m}=\\frac23m$）」に分けられ，張る前後で前者は不変．相対速度の $\\vec e$ 成分が消えた分だけ失われるので\n\\[ \\Delta E=\\frac12\\cdot\\frac23m\\left(\\frac{\\sqrt3}{2}V\\right)^2=\\boldsymbol{\\frac14mV^2} \\]\n\n\\textbf{(4)}　その後は外力がないので重心は速度 $\\vec V_{\\mathrm G}$ で等速直線運動し，重心から見ると A，B は糸の長さを保ったまま重心のまわりを回る．糸の張力は糸に垂直な相対速度を変えないので，相対速さ $\\dfrac V2$ の等速円運動（角速度 $\\omega=\\dfrac{V/2}{2L}=\\dfrac{V}{4L}$）．A は重心から $\\dfrac23\\cdot2L=\\dfrac43L$ の円周上を速さ $\\dfrac23\\cdot\\dfrac V2=\\dfrac V3$ で回るので\n\\[ T=m\\frac{(V/3)^2}{4L/3}=\\boldsymbol{\\frac{mV^2}{12L}} \\]\n\n\\textbf{(5)}　A の速度は $\\vec V_{\\mathrm G}$（大きさ $\\frac23V$，$+y$ 向き）と，大きさ $\\frac V3$ で角速度 $\\omega$ で反時計回りに回るベクトルの和．よって $|\\vec v_{\\mathrm A}|$ は最大 $\\dfrac23V+\\dfrac13V=\\boldsymbol{V}$，最小 $\\dfrac23V-\\dfrac13V=\\boldsymbol{\\dfrac V3}$（A は一瞬も止まらない）．張った直後の回転部分 $-\\dfrac23\\vec u=\\dfrac V3\\left(\\dfrac{\\sqrt3}{2},-\\dfrac12\\right)$ は $x$ 軸から $-30^\\circ$ の向きで，最大になるのはこれが $+y$ 向き（$90^\\circ$）になるとき．反時計回りに $120^\\circ$ 回る時間は\n\\[ \\frac{2\\pi/3}{\\omega}=\\boldsymbol{\\frac{8\\pi L}{3V}} \\]\n\\hfill$\\square$"
+     "tex": "\\textbf{方針}　外力がないので A，B の運動量の和は保存し，はじめ静止していたから重心 G は静止し続ける．運動は B に対する A の相対運動（換算質量 $\\mu=\\dfrac{m\\cdot3m}{m+3m}=\\dfrac34m$）だけで決まる．\n\n\\textbf{(1)}　運動量保存より $mv_{\\rm A}=3mv_{\\rm B}$（逆向き），相対速度の大きさは $v_{\\rm A}+v_{\\rm B}=w$ なので\n\\[ \\boldsymbol{v_{\\rm A}=\\frac{3w}{4}},\\qquad \\boldsymbol{v_{\\rm B}=\\frac w4}. \\]\n\n\\textbf{(2)}　B から見ると，A ははじめの位置から速度 $w$ で等速直線運動をする．B から A へ向かう向きに $X$ 軸，それに垂直に $Y$ 軸をとると，時刻 $t$ の A の相対位置は\n\\[ \\left(\\frac{\\ell}{\\sqrt2}+\\frac{wt}{\\sqrt2},\\ \\frac{wt}{\\sqrt2}\\right). \\]\n距離が $\\ell$ になる条件は $\\dfrac{\\ell^2}{2}+\\ell wt+w^2t^2=\\ell^2$．正の解は $wt=\\dfrac{(\\sqrt3-1)\\ell}{2}$ なので\n\\[ \\boldsymbol{t_0=\\frac{(\\sqrt3-1)\\ell}{2w}}. \\]\nA の直線経路と B との距離（B から経路に下ろした垂線の長さ）は $b=\\dfrac{\\ell}{\\sqrt2}\\sin45^\\circ=\\dfrac{\\ell}{2}$ である．張る瞬間，相対速度と命綱のなす角を $\\psi$ とすると $\\sin\\psi=\\dfrac b\\ell=\\dfrac12$ なので\n\\[ \\boldsymbol{w_\\parallel=w\\cos\\psi=\\frac{\\sqrt3}{2}w},\\qquad \\boldsymbol{w_\\perp=w\\sin\\psi=\\frac w2}. \\]\n\n\\textbf{(3)}　張る瞬間に命綱は A，B に，命綱に沿って大きさの等しい逆向きの力積 $I$ を与える．命綱に沿った相対速度の変化は $\\dfrac Im+\\dfrac{I}{3m}=\\dfrac{I}{\\mu}$ で，これが $w_\\parallel$ を打ち消すので\n\\[ \\boldsymbol{I}=\\mu w_\\parallel=\\frac34m\\cdot\\frac{\\sqrt3}{2}w=\\boldsymbol{\\frac{3\\sqrt3}{8}mw}. \\]\n\n\\textbf{(4)}　G が静止しているので，運動エネルギーは相対運動の運動エネルギー $\\dfrac12\\mu(\\text{相対速度})^2$ に等しい．張る前は $\\dfrac12\\mu w^2=\\dfrac38mw^2$，張った後は $\\dfrac12\\mu w_\\perp^2$ なので\n\\[ \\boldsymbol{\\Delta E}=\\frac12\\mu w_\\parallel^2=\\boldsymbol{\\frac{9}{32}mw^2},\\qquad \\frac{\\Delta E}{\\frac12\\mu w^2}=\\frac{w_\\parallel^2}{w^2}=\\boldsymbol{\\frac34}. \\]\n\n\\textbf{(5)}　張った後，相対運動は半径 $\\ell$，速さ $w_\\perp$ の等速円運動（A と B は G のまわりを同じ角速度で回る）．換算質量で表した相対運動の運動方程式より\n\\[ \\boldsymbol{S}=\\mu\\frac{w_\\perp^2}{\\ell}=\\frac34m\\cdot\\frac{w^2}{4\\ell}=\\boldsymbol{\\frac{3mw^2}{16\\ell}},\\qquad \\boldsymbol{\\tau}=\\frac{2\\pi\\ell}{w_\\perp}=\\boldsymbol{\\frac{4\\pi\\ell}{w}}. \\]\n（A について確かめると，A は G から $\\dfrac34\\ell$ の距離を角速度 $\\dfrac{w}{2\\ell}$ で回るので，$S=m\\cdot\\dfrac34\\ell\\left(\\dfrac{w}{2\\ell}\\right)^2$ で一致する．）\n\n\\textbf{(6)}　(4) と同じく，失われる割合は $\\dfrac{\\frac12\\mu w_\\parallel^2}{\\frac12\\mu w^2}=\\cos^2\\psi=1-\\left(\\dfrac b\\ell\\right)^2$ である．換算質量 $\\mu$ は分母と分子で打ち消し合い，$w$ も比では消える．B から見た A の経路はまっすぐなので，張る瞬間の角 $\\psi$ は経路と B の距離 $b$ だけ，すなわち押す向きだけで決まる．そのため割合は質量や $w$ によらない．\n\n押す向きが B から A へ向かう向きとなす角を $\\phi$ とすると $b=\\dfrac{\\ell}{\\sqrt2}\\sin\\phi$ で，$b$ が最大になるのは $\\phi=90^\\circ$（B から A へ向かう向きに垂直に押す）ときである．このとき $b=\\dfrac{\\ell}{\\sqrt2}$ で，割合の最小値は\n\\[ 1-\\frac12=\\boldsymbol{\\frac12}. \\]"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "伸びない糸が急に張る瞬間は糸方向の撃力だけがはたらくので，運動量は保存し，相対速度の糸方向成分だけが消え（換算質量で損失が決まる），垂直成分は残る．その後は重心の等速運動と重心のまわりの等速円運動の重ね合わせになり，各物体の速さは2つのベクトルの和として最大・最小をとる．"
+  "tex": "重心が静止した2物体の運動は，換算質量 $\\mu$ をもつ相対運動に置きかえられる．命綱が張ると相対速度の命綱方向の成分だけが消え，失われるエネルギーの割合は張る瞬間の角 $\\psi$ だけ，つまり相対運動の経路の幾何だけで決まる．"
  },
  "concepts": [
   "momentum-conservation",
   "kinematics-components",
   "circular-motion"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "momentum-conservation",
+  "impulse-momentum",
+  "centripetal-acceleration"
+ ],
+ "misconceptions": [
+  "MC-KE-ALWAYS-CONSERVED"
+ ],
  "tags": [
   "運動量保存",
   "撃力",
   "換算質量",
   "重心系",
-  "等速円運動"
+  "等速円運動",
+  "エネルギー損失"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

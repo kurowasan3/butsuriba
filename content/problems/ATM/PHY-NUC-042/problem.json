@@ -1,0 +1,142 @@
+{
+ "id": "PHY-NUC-042",
+ "schema": "celestia.problem/1",
+ "field": "ATM",
+ "unit": "ATM-02",
+ "topic": "液滴模型による核分裂の分かれ方（質量比を変えたときの解放エネルギーと，対称な分裂が最大になる条件）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "原子核を一様な密度の液体の球（液滴）とみなす模型で，重い原子核が2つに分裂するときの分かれ方を考える．この模型では，質量数 $A$，原子番号 $Z$ の原子核のエネルギーは\n\\[ E=-a_{\\mathrm v}A+a_{\\mathrm s}A^{2/3}+a_{\\mathrm c}\\frac{Z^2}{A^{1/3}} \\]\nと表される（$a_{\\mathrm v}$，$a_{\\mathrm s}$，$a_{\\mathrm c}$ は正の定数）．第1項は核子どうしの結合（体積の項），第2項は表面の核子の結合が弱いための補正（表面の項），第3項は陽子どうしの静電気力による位置エネルギー（クーロンの項）を表す．\n\nもとの原子核の表面の項を $E_{\\mathrm s}$，クーロンの項を $E_{\\mathrm c}$ とする．この原子核が，質量数と原子番号の比を保ったまま，質量数 $xA$，原子番号 $xZ$ の原子核と，質量数 $(1-x)A$，原子番号 $(1-x)Z$ の原子核に分裂する（$0<x<1$）．分裂後の2つの原子核は十分離れ，その間の静電気力による位置エネルギーは 0 になったとする．分裂で解放されるエネルギー（分裂の前後のエネルギーの差）を $Q(x)$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$2^{1/3}=1.26$，$2^{-2/3}=0.63$，および $|u|\\ll1$ のとき $(1+u)^p\\fallingdotseq1+pu+\\dfrac{p(p-1)}{2}u^2$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$Q(x)$ を $E_{\\mathrm s}$，$E_{\\mathrm c}$，$x$ で表せ．また，$Q(x)$ に体積の項が現れない理由を述べよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$E_{\\mathrm s}=690\\ \\mathrm{MeV}$，$E_{\\mathrm c}=1010\\ \\mathrm{MeV}$ の原子核が，同じ大きさの2つに分裂する（$x=\\dfrac12$）ときの $Q\\left(\\dfrac12\\right)$ を，有効数字2桁で求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$x=\\dfrac12+\\delta$（$|\\delta|\\ll1$）とすると，$Q(x)\\fallingdotseq Q\\left(\\dfrac12\\right)-C\\delta^2$ と表せる．$C$ を $E_{\\mathrm s}$，$E_{\\mathrm c}$ で表せ．また，$x=\\dfrac12$ で $Q(x)$ が最大になるための $\\chi=\\dfrac{E_{\\mathrm c}}{E_{\\mathrm s}}$ の条件を $\\chi>\\chi_1$ の形で表し，$\\chi_1$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(2) の原子核が，質量数の比が $2:3$ の2つの原子核に分裂する場合，$Q$ は同じ大きさに分裂する場合より何 MeV 小さいか．(3) の近似を使って有効数字1桁で求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(i) $Q\\left(\\dfrac12\\right)>0$ となるための $\\chi$ の条件を $\\chi>\\chi_0$ の形で表し，$\\chi_0$ を小数第2位まで求めよ．\n  (ii) 実際のウランやプルトニウムの核分裂では，同じ大きさに分かれることはまれで，質量数の比がおよそ $2:3$ に分かれることが多い．ある人が「エネルギーが最も多く解放される分かれ方が起こりやすいはずだから，液滴模型でも $2:3$ の分裂のほうが $Q$ が大きいはずだ」と考えた．(3)，(4) と (i) の結果をもとに，この考えについて論ぜよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "質量数 A，原子番号 Z の球形の原子核が，質量数 xA，原子番号 xZ の原子核と，質量数 (1−x)A，原子番号 (1−x)Z の原子核の2つに分裂する様子．分裂後の2つの原子核は十分離れている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$Q(x)=E_{\\mathrm s}\\{1-x^{2/3}-(1-x)^{2/3}\\}+E_{\\mathrm c}\\{1-x^{5/3}-(1-x)^{5/3}\\}$；体積の項は $A$ に比例し，分裂の前後で質量数の和が変わらないから",
+    "grading": "Q(x)：E_s(1-x^(2/3)-(1-x)^(2/3))+E_c(1-x^(5/3)-(1-x)^(5/3)) ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$1.9\\times10^{2}\\ \\mathrm{MeV}$",
+    "grading": "Q：1.9*10^2 [MeV]"
+   },
+   {
+    "id": "3",
+    "tex": "$C=\\dfrac{4}{9}\\cdot2^{-2/3}(5E_{\\mathrm c}-2E_{\\mathrm s})$，$\\chi_1=\\dfrac25$",
+    "grading": "C：(4/9) 2^(-2/3) (5E_c-2E_s) ; χ_1：2/5"
+   },
+   {
+    "id": "4",
+    "tex": "$10\\ \\mathrm{MeV}$",
+    "grading": "ΔQ：10 [MeV]"
+   },
+   {
+    "id": "5",
+    "tex": "(i) $\\chi_0=\\dfrac{2^{1/3}-1}{1-2^{-2/3}}\\fallingdotseq0.70$　(ii) 液滴模型では対称な分裂の $Q$ が最大で，考えは誤り．非対称な分裂は液滴模型にない効果による（解説参照）",
+    "grading": "χ_0：0.70 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　質量数 $xA$，原子番号 $xZ$ の原子核の表面の項は $a_{\\mathrm s}(xA)^{2/3}=x^{2/3}E_{\\mathrm s}$，クーロンの項は $a_{\\mathrm c}\\dfrac{(xZ)^2}{(xA)^{1/3}}=x^{5/3}E_{\\mathrm c}$．体積の項はどちらの原子核でも質量数に比例するので，2つの和 $-a_{\\mathrm v}xA-a_{\\mathrm v}(1-x)A=-a_{\\mathrm v}A$ は分裂の前と同じで，差をとると消える．よって\n\\[ \\boldsymbol{Q(x)=E_{\\mathrm s}\\{1-x^{2/3}-(1-x)^{2/3}\\}+E_{\\mathrm c}\\{1-x^{5/3}-(1-x)^{5/3}\\}} \\]\n第1項は表面積が増えることによる損（負），第2項はクーロンの位置エネルギーが減ることによる得（正）である．\n\n\\textbf{(2)}　$x=\\dfrac12$ では $2\\times\\left(\\dfrac12\\right)^{2/3}=2^{1/3}$，$2\\times\\left(\\dfrac12\\right)^{5/3}=2^{-2/3}$ なので\n\\[ Q\\left(\\frac12\\right)=E_{\\mathrm s}(1-2^{1/3})+E_{\\mathrm c}(1-2^{-2/3})=690\\times(-0.26)+1010\\times0.37=-179+374\\fallingdotseq\\boldsymbol{1.9\\times10^2\\ \\mathrm{MeV}} \\]\n\n\\textbf{(3)}　$x^p=\\left(\\dfrac12\\right)^p(1+2\\delta)^p$，$(1-x)^p=\\left(\\dfrac12\\right)^p(1-2\\delta)^p$ と書いて与えられた近似を使うと，$\\delta$ の1次の項は打ち消し合い\n\\[ x^p+(1-x)^p\\fallingdotseq2^{1-p}\\{1+2p(p-1)\\delta^2\\} \\]\n$p=\\dfrac23$ では $2p(p-1)=-\\dfrac49$，$p=\\dfrac53$ では $2p(p-1)=\\dfrac{20}{9}$ なので\n\\[ Q\\fallingdotseq Q\\left(\\frac12\\right)+\\frac49\\cdot2^{1/3}E_{\\mathrm s}\\delta^2-\\frac{20}{9}\\cdot2^{-2/3}E_{\\mathrm c}\\delta^2 \\]\n$2^{1/3}=2\\cdot2^{-2/3}$ を使ってまとめると\n\\[ \\boldsymbol{C=\\frac49\\cdot2^{-2/3}(5E_{\\mathrm c}-2E_{\\mathrm s})} \\]\n$x=\\dfrac12$ で最大になるのは $C>0$，すなわち $\\dfrac{E_{\\mathrm c}}{E_{\\mathrm s}}>\\dfrac25$ のとき．$\\boldsymbol{\\chi_1=\\dfrac25}$．表面の項は対称な分裂で最も損が大きく（$Q$ を最小にする向き），クーロンの項は対称な分裂で最も得が大きい．どちらが勝つかで決まる．\n\n\\textbf{(4)}　質量数の比 $2:3$ は $x=0.4$，すなわち $\\delta=-0.1$．\n\\[ C=\\frac49\\times0.63\\times(5\\times1010-2\\times690)=0.28\\times3670\\fallingdotseq1.0\\times10^3\\ \\mathrm{MeV} \\]\n\\[ C\\delta^2\\fallingdotseq1.0\\times10^3\\times0.01=\\boldsymbol{10\\ \\mathrm{MeV}} \\]\n$Q\\left(\\dfrac12\\right)\\fallingdotseq190\\ \\mathrm{MeV}$ の約 5\\% にあたる．\n\n\\textbf{(5)}　(i)　(2) の式より $Q\\left(\\dfrac12\\right)>0$ は $E_{\\mathrm c}(1-2^{-2/3})>E_{\\mathrm s}(2^{1/3}-1)$，すなわち\n\\[ \\chi>\\chi_0=\\frac{2^{1/3}-1}{1-2^{-2/3}}=\\frac{0.26}{0.37}\\fallingdotseq\\boldsymbol{0.70} \\]\n(ii)　$\\chi_0=0.70$ は $\\chi_1=0.40$ より大きいので，同じ大きさに分裂するとエネルギーが解放される原子核（$\\chi>0.70$）では，必ず $\\chi>\\chi_1$ も成り立ち，液滴模型では\\textbf{同じ大きさに分かれるときに $Q$ が最大}になる．したがって「液滴模型でも $2:3$ のほうが $Q$ が大きい」は誤りである．実際の分裂が非対称になりやすいのは，液滴模型が入れていない効果（原子核の中の核子の並び方による，特定の陽子数・中性子数の原子核が特に安定になる効果など）によると考えられる．(4) のように，液滴模型での $2:3$ と $1:1$ の $Q$ の差は約 $10\\ \\mathrm{MeV}$ と $Q$ 全体の 5\\% 程度にすぎないので，このような小さな効果でも分かれ方の好みは逆転しうる．また，起こりやすさは $Q$ の大きさだけでなく，分裂の途中で越えるエネルギーの山の高さにもよるので，「$Q$ が最大の分かれ方が最も起こりやすい」という前提そのものも一般には成り立たない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "体積の項は分裂で変わらず，$Q$ は表面の損とクーロンの得の差になる．$x=\\dfrac12$ のまわりで展開すると，表面の項は対称分裂を損に，クーロンの項は得にする向きにはたらき，$E_{\\mathrm c}/E_{\\mathrm s}>\\dfrac25$ なら対称分裂が最大．発熱分裂の条件 $E_{\\mathrm c}/E_{\\mathrm s}>0.70$ はこれを満たすので，液滴模型は常に対称分裂を選ぶ．"
+ },
+ "concepts": [
+  "mass-energy",
+  "coulomb-field"
+ ],
+ "laws": [
+  "mass-energy",
+  "point-charge-potential"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "液滴模型",
+  "核分裂",
+  "非対称分裂",
+  "表面エネルギー",
+  "クーロンエネルギー",
+  "近似計算"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZHO 2012 T3 Nuclear droplet）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

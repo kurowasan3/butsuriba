@@ -1,0 +1,140 @@
+{
+ "id": "PHY-GRV-024",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "楕円軌道から円軌道への移行と，静止させた探査機の月面への落下時間（細い楕円の極限とケプラーの法則）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $M$，半径 $R$ の一様な球形の月のまわりを，探査機が運動している．探査機ははじめ，月の中心 O に最も近い点 P で O からの距離が $2R$，最も遠い点 A で $6R$ の楕円軌道を回っている（図）．エンジンの噴射は一瞬で終わるものとし，噴射による探査機の質量の変化，月の自転，他の天体の影響は無視する．万有引力定数を $G$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "点 P，A での探査機の速さ $v_{\\rm P}$，$v_{\\rm A}$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "探査機が P を通過するとき，進行方向と逆向きに噴射して減速し，O を中心とする半径 $2R$ の円軌道に移った．噴射による速さの減少量 $\\Delta v_1$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "その後，円軌道上の点 Q で噴射して探査機を O に対して一瞬静止させたところ，探査機は O に向かってまっすぐ落下した．Q での噴射による速さの変化の大きさ $\\Delta v_2$ と，月面に達する直前の速さ $v_{\\rm L}$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "Q で静止してから月面に達するまでの時間 $t$ を求めよ．必要なら次のことを用いてよい：O に向かうまっすぐな落下は，O を一方の焦点とし，長軸が落下の経路に重なる極端に細い楕円軌道（離心率を 1 に近づけた極限）の一部とみなせる．細い楕円でもケプラーの第2法則・第3法則は成り立ち，その楕円は，長軸を直径とする円を短軸の向きに一様に縮めたものとして面積を扱ってよい．"
+     },
+     {
+      "id": "5",
+      "tex": "一般に，O から距離 $r_0$（$r_0\\gg R$）の点で静止させた物体が O に達するまでの時間 $t_0$ は，半径 $r_0$ の円軌道の周期 $T_0$ の何倍か．また，この結果を用いて，地球の公転が突然止まったとすると，地球が太陽に落ちるまでに約何日かかるかを，公転周期を 365 日，太陽と地球の大きさを無視して有効数字2桁で求めよ．必要なら $\\sqrt2=1.41$ を用いてよい．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "月の中心 O のまわりに，O に最も近い点 P（距離 2R）と最も遠い点 A（距離 6R）をもつ楕円軌道が描かれている．O を中心とする半径 2R の円軌道が破線で描かれ，その上の点 Q から月面に向かってまっすぐ下向きの矢印がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v_{\\rm P}=\\sqrt{\\dfrac{3GM}{4R}}$，$v_{\\rm A}=\\sqrt{\\dfrac{GM}{12R}}$",
+    "grading": "v_P：sqrt(3G M/(4R)) ; v_A：sqrt(G M/(12R))"
+   },
+   {
+    "id": "2",
+    "tex": "$\\Delta v_1=\\dfrac{\\sqrt3-\\sqrt2}{2}\\sqrt{\\dfrac{GM}{R}}$",
+    "grading": "Δv_1：((sqrt(3)-sqrt(2))/2)sqrt(G M/R)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\Delta v_2=\\sqrt{\\dfrac{GM}{2R}}$，$v_{\\rm L}=\\sqrt{\\dfrac{GM}{R}}$",
+    "grading": "Δv_2：sqrt(G M/(2R)) ; v_L：sqrt(G M/R)"
+   },
+   {
+    "id": "4",
+    "tex": "$t=\\left(1+\\dfrac{\\pi}{2}\\right)\\sqrt{\\dfrac{R^3}{GM}}$",
+    "grading": "t：(1+π/2)sqrt(R^3/(G M))"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{t_0}{T_0}=\\dfrac{\\sqrt2}{8}$（$=\\dfrac{1}{4\\sqrt2}$），約 65 日",
+    "grading": "t_0/T_0：sqrt(2)/8 ; 日数：65"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 楕円軌道の速さ}\n\n面積速度一定より $2R\\,v_{\\rm P}=6R\\,v_{\\rm A}$，すなわち $v_{\\rm A}=v_{\\rm P}/3$．力学的エネルギー保存より\n\\[ \\frac12v_{\\rm P}^2-\\frac{GM}{2R}=\\frac12\\cdot\\frac{v_{\\rm P}^2}{9}-\\frac{GM}{6R} \\]\n\\[ \\frac49v_{\\rm P}^2=\\frac{GM}{3R} \\]\nよって\n\\[ \\boldsymbol{v_{\\rm P}=\\sqrt{\\frac{3GM}{4R}}},\\qquad \\boldsymbol{v_{\\rm A}=\\sqrt{\\frac{GM}{12R}}} \\]\n\n\\textbf{(2) 円軌道への移行}\n\n半径 $2R$ の円軌道の速さ $V$ は $\\dfrac{V^2}{2R}=\\dfrac{GM}{(2R)^2}$ より $V=\\sqrt{\\dfrac{GM}{2R}}$．P では速度が OP に垂直なので，向きはそのままで速さだけを $V$ に下げればよい：\n\\[ \\boldsymbol{\\Delta v_1=v_{\\rm P}-V=\\frac{\\sqrt3-\\sqrt2}{2}\\sqrt{\\frac{GM}{R}}} \\]\n\n\\textbf{(3) 静止させて落とす}\n\nQ では速さ $V$ をすべて打ち消すので $\\boldsymbol{\\Delta v_2=V=\\sqrt{\\dfrac{GM}{2R}}}$．落下中の力学的エネルギー保存より\n\\[ \\frac12v_{\\rm L}^2-\\frac{GM}{R}=-\\frac{GM}{2R}\\quad\\Rightarrow\\quad \\boldsymbol{v_{\\rm L}=\\sqrt{\\frac{GM}{R}}} \\]\n\n\\textbf{(4) 落下の時間}\n\n落下の経路を，O を焦点とし Q（距離 $2R$）を遠い方の端とする細い楕円とみなす．長軸の長さは $2R$ なので長半径は $a=R$ で，ケプラーの第3法則よりこの楕円の周期は，半径 $R$ の円軌道と同じ\n\\[ T'=2\\pi\\sqrt{\\frac{R^3}{GM}} \\]\n長軸を直径とする円（中心 C は O から $R$ の点，すなわち月面の位置）で考える．月面の点は長軸上で C の位置にあり，対応する円周上の点は C の真上の点 D である．Q から月面まで動く間に O と結ぶ線分が掃く面積は，円では「扇形 CQD（四分円）＋三角形 OCD」\n\\[ \\frac{\\pi R^2}{4}+\\frac{R^2}{2} \\]\nに当たる．細い楕円では面積がどれも同じ割合で縮むので，時間の割合は円の面積の割合に等しく\n\\[ \\frac{t}{T'}=\\frac{\\dfrac{\\pi R^2}{4}+\\dfrac{R^2}{2}}{\\pi R^2}=\\frac14+\\frac{1}{2\\pi} \\]\n\\[ \\boldsymbol{t=\\left(1+\\frac{\\pi}{2}\\right)\\sqrt{\\frac{R^3}{GM}}} \\]\n\n\\textbf{(5) 遠くから落とす場合}\n\n月の大きさを無視すると，O に達するまでに細い楕円のちょうど半周（遠い端から焦点まで）をたどる．長半径は $r_0/2$ なので\n\\[ t_0=\\frac12\\cdot2\\pi\\sqrt{\\frac{(r_0/2)^3}{GM}},\\qquad T_0=2\\pi\\sqrt{\\frac{r_0^3}{GM}} \\]\n\\[ \\boldsymbol{\\frac{t_0}{T_0}=\\frac12\\left(\\frac12\\right)^{3/2}=\\frac{\\sqrt2}{8}} \\]\n運動方程式を解かなくても，ケプラーの第3法則だけで落下時間が決まる．地球なら $t_0=\\dfrac{365}{4\\times1.41}\\approx\\boldsymbol{65}$ \\textbf{日}．円軌道の4分の1周（約91日）より短いのは，落ちるにつれて加速度が大きくなるからである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "中心に向かうまっすぐな落下を，離心率が 1 の極限の細い楕円軌道とみなすと，ケプラーの第3法則で周期が，第2法則（面積速度一定）で途中までの時間が求まる．円軌道への移行・静止は，面積速度一定とエネルギー保存で必要な速さの変化を出す．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "kepler-2nd",
+  "kepler-3rd",
+  "gravitational-potential"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "万有引力",
+  "ケプラーの法則",
+  "楕円軌道",
+  "軌道変更",
+  "落下時間",
+  "面積速度一定"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1979 理論1（月への着陸））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

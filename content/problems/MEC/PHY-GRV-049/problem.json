@@ -1,0 +1,139 @@
+{
+ "id": "PHY-GRV-049",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "同じ密度の円柱形の天体の上面の中心での重力（薄い円板の重ね合わせ，平板・細長い柱の極限と，同じ質量の球との比較）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 20,
+ "format": [
+  "derivation",
+  "calc",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "密度 $\\rho$ が一様な天体の表面での重力加速度が，天体の形によってどう変わるかを調べる．万有引力定数を $G$ とし，天体の自転は無視する．必要なら，次のことを用いてよい．\n(i) 面密度 $\\sigma$ の一様な薄い円板（半径 $a$）の中心軸上で，円板から距離 $z$ の点の重力加速度は，円板の中心を向き，大きさは $2\\pi G\\sigma\\left(1-\\dfrac{z}{\\sqrt{z^2+a^2}}\\right)$ である．\n(ii) $\\displaystyle\\int_0^h\\frac{z}{\\sqrt{z^2+a^2}}\\,dz=\\sqrt{h^2+a^2}-a$"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "半径 $R$ の球形の天体の表面での重力加速度の大きさ $g_0$ を，$G$，$\\rho$，$R$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "半径 $a$，高さ $h$ の円柱形の天体（図）の上面の中心 P での重力加速度の大きさ $g_{\\rm P}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) の $g_{\\rm P}$ について，$h\\ll a$ のときと $h\\gg a$ のときの近似式を，それぞれ最も低い次数で求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "円柱形の天体が $h=2a$ で，球形の天体と質量（したがって体積）が等しいとき，$\\dfrac{g_{\\rm P}}{g_0}$ を求め，その値を有効数字3桁で求めよ．必要なら $\\sqrt5=2.236$，$\\left(\\dfrac23\\right)^{1/3}=0.874$ を用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) の円柱の中心から P までの距離は $a=0.874R$ で，球の半径 $R$ より短い．このことから「P での重力加速度は $g_0$ の $\\dfrac{1}{0.874^2}\\approx1.31$ 倍になる」と考えるのは誤りである．その理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に半径 a，高さ h の円柱があり，上面の中心 P から下向きに重力加速度 g_P の矢印がある．右に半径 R の球がある．どちらも密度 ρ．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$g_0=\\dfrac43\\pi G\\rho R$",
+    "grading": "g_0：(4/3)π G ρ R"
+   },
+   {
+    "id": "2",
+    "tex": "$g_{\\rm P}=2\\pi G\\rho\\left(a+h-\\sqrt{a^2+h^2}\\right)$",
+    "grading": "g_P：2π G ρ(a+h-sqrt(a^2+h^2))"
+   },
+   {
+    "id": "3",
+    "tex": "$h\\ll a$：$g_{\\rm P}\\approx2\\pi G\\rho h$，$h\\gg a$：$g_{\\rm P}\\approx2\\pi G\\rho a$",
+    "grading": "h≪a：2π G ρ h ; h≫a：2π G ρ a"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{g_{\\rm P}}{g_0}=\\dfrac32(3-\\sqrt5)\\left(\\dfrac23\\right)^{1/3}\\approx1.00$",
+    "grading": "g_P/g_0：(3/2)(3-sqrt(5))(2/3)^(1/3) ; 値：1.00"
+   },
+   {
+    "id": "5",
+    "tex": "$GM/r^2$ は球対称な分布でしか使えない．円柱では P から遠い側面付近の質量が多く，斜めに引くため鉛直成分が小さくなる（解説参照）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 球の場合}\n\n球対称なので全質量 $M=\\dfrac43\\pi R^3\\rho$ が中心にあるとみなせて\n\\[ \\boldsymbol{g_0=\\frac{GM}{R^2}=\\frac43\\pi G\\rho R} \\]\n\n\\textbf{(2) 円柱の上面の中心}\n\n円柱を，P から深さ $z$，厚さ $dz$ の薄い円板に分ける．面密度は $\\rho\\,dz$ なので，各円板が P につくる重力加速度は下向きに $2\\pi G\\rho\\,dz\\left(1-\\dfrac{z}{\\sqrt{z^2+a^2}}\\right)$．すべて同じ向きなので足し合わせて\n\\[ g_{\\rm P}=2\\pi G\\rho\\int_0^h\\left(1-\\frac{z}{\\sqrt{z^2+a^2}}\\right)dz=\\boldsymbol{2\\pi G\\rho\\left(a+h-\\sqrt{a^2+h^2}\\right)} \\]\n\n\\textbf{(3) 極限}\n\n$h\\ll a$：$\\sqrt{a^2+h^2}=a\\sqrt{1+h^2/a^2}\\approx a+\\dfrac{h^2}{2a}$ なので，$h$ の1次で $\\boldsymbol{g_{\\rm P}\\approx2\\pi G\\rho h}$．$a$ によらず，広い平板の上の重力（ブーゲーの式）になる．\n\n$h\\gg a$：$\\sqrt{a^2+h^2}\\approx h+\\dfrac{a^2}{2h}$ なので $\\boldsymbol{g_{\\rm P}\\approx2\\pi G\\rho a}$．深い部分は遠いので，いくら長くしても重力は頭打ちになる．\n\n\\textbf{(4) 球と同じ質量の円柱}\n\n体積が等しいので $\\pi a^2\\cdot2a=\\dfrac43\\pi R^3$，$a=\\left(\\dfrac23\\right)^{1/3}R$．(2) で $h=2a$ とすると $g_{\\rm P}=2\\pi G\\rho a(3-\\sqrt5)$ だから\n\\[ \\boldsymbol{\\frac{g_{\\rm P}}{g_0}=\\frac{2\\pi G\\rho a(3-\\sqrt5)}{\\frac43\\pi G\\rho R}=\\frac32(3-\\sqrt5)\\left(\\frac23\\right)^{1/3}}=1.5\\times0.764\\times0.874\\approx\\boldsymbol{1.00} \\]\n質量も密度も同じで形だけが違うのに，上面の中心の重力は球の表面とほとんど同じになる．\n\n\\textbf{(5) 誤った考えの指摘}\n\n「中心からの距離の2乗に反比例する」という $GM/r^2$ の式は，質量が球対称に分布している場合に限り，全質量が中心に集まっているとみなせることから導かれる．円柱は球対称ではないので使えない．\n円柱では，P の真下の軸に近い部分は球より近くにあるが，球なら存在しない側面の外側寄りの部分（円柱の角の付近）にも質量があり，それらは P から遠く，しかも P を斜めに引くので鉛直成分が小さい．P に近い部分による増加と，遠く斜めにある部分による減少がほぼ打ち消し合い，結果は $1.31$ 倍ではなく約 $1.00$ 倍になる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "一様な物体の重力は，薄い円板に分けて重ね合わせれば，球対称でない形でも軸上で計算できる．$GM/r^2$ は球対称な分布でしか使えず，同じ質量でも形によって表面の重力は変わる（平板では厚さに，細長い柱では半径に比例して頭打ち）．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "force-concept"
+ ],
+ "laws": [
+  "universal-gravitation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "万有引力",
+  "重ね合わせ",
+  "円柱",
+  "円板の重力",
+  "球対称",
+  "近似計算"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2003 問3（重力））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

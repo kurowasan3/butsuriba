@@ -1,0 +1,203 @@
+{
+ "format": "butsuriba.proposal/1",
+ "id": "ATM-BHR-001",
+ "author": "ai",
+ "status": "shown",
+ "created": "2026-12-21",
+ "basis": "48f6b4a67c4ef84a",
+ "note": "Phase 2-4 第2段階：エネルギー準位の図（levels）3枚。準位・遷移・光子・振動数・波長を同じ状態のデータから描く。人の確認はまだ",
+ "blocks": [
+  {
+   "type": "diagram",
+   "part": "1",
+   "ref": "ai-levels-32",
+   "tex": "$n=3$ の準位から $n=2$ の準位へ下がる遷移なので，光子を放出する（矢印は下向き）．光子のエネルギーは準位の差 $E_3-E_2=\\dfrac5{36}E_0\\fallingdotseq1.89\\,\\mathrm{eV}$ に等しい（エネルギー保存）．(2) は $E=h\\nu=\\dfrac{hc}{\\lambda}$ を使う：準位の差が決まれば，振動数と波長も決まる．$h$，$c$ を図の値にすると $\\lambda\\fallingdotseq656\\,\\mathrm{nm}$（赤い光．この式による値で，実際のスペクトル線の精密な値とは区別する）．なお，$E_n=-\\dfrac{E_0}{n^2}$ は水素原子（と，電子が1個の水素に似たイオン）の準位の式で，ほかの原子の準位にはそのまま使えない．"
+  },
+  {
+   "type": "diagram",
+   "part": "3",
+   "ref": "ai-levels-21",
+   "tex": "$n=2\\to1$ は準位の差が $\\dfrac34E_0\\fallingdotseq10.2\\,\\mathrm{eV}$ と大きいので，光子の振動数は大きく，波長は短い（約 $122\\,\\mathrm{nm}$，紫外線）．同じ放出でも，準位の差が大きいほど振動数は大きく，波長は短い．"
+  },
+  {
+   "type": "diagram",
+   "part": "4",
+   "ref": "ai-levels-ion",
+   "tex": "イオン化は，電子を $n=1$ の準位から $n=\\infty$（$E=0$）より上の連続状態（電子が原子から離れた状態）へ移すこと．$n=\\infty$ は準位（束縛状態）ではなく，連続状態の下端．必要な最小のエネルギーは，離れた電子の運動エネルギーが $0$ になる場合の $0-(-E_0)=E_0\\fallingdotseq13.6\\,\\mathrm{eV}$．これより大きいエネルギーの光子でもイオン化でき，余った分は電子の運動エネルギーになる．"
+  }
+ ],
+ "figures": [
+  {
+   "id": "ai-levels-32",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "水素原子のエネルギー準位。n = 3 の準位（−1.51 eV）から n = 2 の準位（−3.40 eV）への下向きの矢印と、出ていく光子。光子のエネルギー 1.89 eV、波長 656 nm",
+   "caption": "(1)(2)：$n=3\\to2$ の放出",
+   "sim": {
+    "id": "atom.hydrogen",
+    "preset": {
+     "E1": 13.6,
+     "ni": 3,
+     "nf": 2,
+     "h": 6.626,
+     "c": 2.998,
+     "e": 1.602
+    }
+   },
+   "figure": {
+    "type": "levels"
+   },
+   "example": "振動数と波長だけ。h・c は問題文では文字なので、h = 6.626×10⁻³⁴ J·s、c = 2.998×10⁸ m/s（eV から J へは e = 1.602×10⁻¹⁹ C）で計算。準位とエネルギーは問題文の E₁ ≒ 13.6 eV から",
+   "matches": [
+    {
+     "param": "E1",
+     "value": 13.6,
+     "source": "constant",
+     "quote": "E_0\\fallingdotseq13.6\\,\\mathrm{eV}"
+    },
+    {
+     "param": "ni",
+     "value": 3,
+     "source": "statement",
+     "quote": "$n=3$ から $n=2$ の状態に移る"
+    },
+    {
+     "param": "nf",
+     "value": 2,
+     "source": "statement",
+     "quote": "$n=3$ から $n=2$ の状態に移る"
+    },
+    {
+     "param": "h",
+     "value": 6.626,
+     "source": "example"
+    },
+    {
+     "param": "c",
+     "value": 2.998,
+     "source": "example"
+    },
+    {
+     "param": "e",
+     "value": 1.602,
+     "source": "example"
+    }
+   ]
+  },
+  {
+   "id": "ai-levels-21",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "n = 2 の準位（−3.40 eV）から n = 1 の準位（−13.6 eV）への下向きの矢印と、出ていく光子。光子のエネルギー 10.2 eV、波長 122 nm",
+   "caption": "(3)：$n=2\\to1$ の放出",
+   "sim": {
+    "id": "atom.hydrogen",
+    "preset": {
+     "E1": 13.6,
+     "ni": 2,
+     "nf": 1,
+     "h": 6.626,
+     "c": 2.998,
+     "e": 1.602
+    }
+   },
+   "figure": {
+    "type": "levels"
+   },
+   "example": "振動数と波長だけ。h・c は問題文では文字なので、h = 6.626×10⁻³⁴ J·s、c = 2.998×10⁸ m/s（eV から J へは e = 1.602×10⁻¹⁹ C）で計算。準位とエネルギーは問題文の E₁ ≒ 13.6 eV から",
+   "matches": [
+    {
+     "param": "E1",
+     "value": 13.6,
+     "source": "constant",
+     "quote": "E_0\\fallingdotseq13.6\\,\\mathrm{eV}"
+    },
+    {
+     "param": "ni",
+     "value": 2,
+     "source": "statement",
+     "quote": "$n=2$ から $n=1$ に移る"
+    },
+    {
+     "param": "nf",
+     "value": 1,
+     "source": "statement",
+     "quote": "$n=2$ から $n=1$ に移る"
+    },
+    {
+     "param": "h",
+     "value": 6.626,
+     "source": "example"
+    },
+    {
+     "param": "c",
+     "value": 2.998,
+     "source": "example"
+    },
+    {
+     "param": "e",
+     "value": 1.602,
+     "source": "example"
+    }
+   ]
+  },
+  {
+   "id": "ai-levels-ion",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "n = 1 の準位（−13.6 eV）から n = ∞（E = 0、連続状態の下端）への破線の矢印と、入ってくる光子。イオン化に必要な最小のエネルギー 13.6 eV",
+   "caption": "(4)：$n=1$ からのイオン化",
+   "sim": {
+    "id": "atom.hydrogen",
+    "preset": {
+     "E1": 13.6,
+     "ni": 1,
+     "nf": 0,
+     "h": 6.626,
+     "c": 2.998,
+     "e": 1.602
+    }
+   },
+   "figure": {
+    "type": "levels",
+    "ionization": true
+   },
+   "example": "振動数と波長だけ。h・c は問題文では文字なので、h = 6.626×10⁻³⁴ J·s、c = 2.998×10⁸ m/s（eV から J へは e = 1.602×10⁻¹⁹ C）で計算。準位とエネルギーは問題文の E₁ ≒ 13.6 eV から",
+   "matches": [
+    {
+     "param": "E1",
+     "value": 13.6,
+     "source": "constant",
+     "quote": "E_0\\fallingdotseq13.6\\,\\mathrm{eV}"
+    },
+    {
+     "param": "ni",
+     "value": 1,
+     "source": "statement",
+     "quote": "基底状態（$n=1$）の水素原子をイオン化"
+    },
+    {
+     "param": "nf",
+     "value": 0,
+     "source": "statement",
+     "quote": "基底状態（$n=1$）の水素原子をイオン化"
+    },
+    {
+     "param": "h",
+     "value": 6.626,
+     "source": "example"
+    },
+    {
+     "param": "c",
+     "value": 2.998,
+     "source": "example"
+    },
+    {
+     "param": "e",
+     "value": 1.602,
+     "source": "example"
+    }
+   ]
+  }
+ ]
+}

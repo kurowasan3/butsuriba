@@ -1,0 +1,142 @@
+{
+ "id": "PHY-ESF-041",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "飛行時間型質量分析器の時間的な集束（イオンのできる位置のばらつきを打ち消す検出器の位置と分解能）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "イオンの質量を，飛行にかかる時間から求める装置（飛行時間型質量分析器）を考える．図のように，真空中に平らな電極 P と，イオンを通す細かい網の電極 G を平行に置き，その間に強さ $E$ の一様な電場をつくる．G の外側は電場のない領域で，G から距離 $D$ の位置に検出器がある．\n\nP と G の間の気体にレーザー光を当てると，時刻 $t=0$ に質量 $m$，電気量 $q\\,(>0)$ のイオンができる．イオンは静止した状態から電場で加速され，G を通り抜けたあとは等速で進んで検出器に達する．イオンができる位置は光の当たり方によって少しばらつき，G からの距離を $s$ と表す．イオンの運動は G に垂直な直線上に限られ，重力とイオンどうしの力は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$|u|\\ll1$ のとき $\\sqrt{1+u}\\fallingdotseq1+\\dfrac u2-\\dfrac{u^2}8$，$\\dfrac1{\\sqrt{1+u}}\\fallingdotseq1-\\dfrac u2+\\dfrac{3u^2}8$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "G から距離 $s$ の位置でできたイオンが検出器に達するまでの時間 $T(s)$ を，$m,q,E,s,D$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "ある位置 $s_0$ でできたイオンと，それより G から $\\delta$ だけ遠い位置 $s_0+\\delta\\ (|\\delta|\\ll s_0)$ でできたイオンの到着時刻の差 $\\Delta T=T(s_0+\\delta)-T(s_0)$ を，$\\delta$ の 1 次まで求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\delta$ の 1 次の範囲で $\\Delta T=0$ となる（できる位置のばらつきによらず同時に着く）ための $D$ を $s_0$ で表せ．また，このとき G から遠い位置でできたイオンが，遅れて出発するのに追いつける理由を簡単に説明せよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の $D$ を選んだとき，$T(s_0)=T_0$ とする．$T_0$ を求めよ．また，$\\delta$ の 2 次まで考えると到着時刻はわずかにずれる．$T(s_0+\\delta)-T_0$ を $T_0,\\ \\delta,\\ s_0$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) の $D$ を選んだ装置で，質量数 $A$ のイオンと $A+1$ のイオン（質量は質量数に比例し，電気量は等しい）を同時につくる．イオンができる位置は $s_0(1-\\varepsilon)\\le s\\le s_0(1+\\varepsilon)$ の範囲にばらつき，$\\varepsilon=0.10$ とする．2 種類のイオンの到着時刻の範囲が重ならずに分けられるための $A$ の条件を，(4) の近似を用いて求めよ．ただし $A\\gg1$ とし，質量の違いによる時刻の差は $A$ について 1 次まで考えてよい．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に平らな電極P，その右に網の電極Gが平行に立っている．PとGの間には右向きの一様な電場Eの矢印があり，Gから左へ距離sの位置にイオン（質量m，電気量q）が描かれている．Gの右側は電場のない領域で，Gから右へ距離Dの位置に検出器がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T(s)=\\sqrt{\\dfrac{2ms}{qE}}+D\\sqrt{\\dfrac{m}{2qEs}}$",
+    "grading": "T(s)：sqrt(2m s/(q E))+D sqrt(m/(2q E s))"
+   },
+   {
+    "id": "2",
+    "tex": "$\\Delta T=\\left(1-\\dfrac{D}{2s_0}\\right)\\sqrt{\\dfrac{m}{2qEs_0}}\\,\\delta$",
+    "grading": "ΔT：(1-D/(2s_0)) sqrt(m/(2q E s_0)) δ"
+   },
+   {
+    "id": "3",
+    "tex": "$D=2s_0$．遠い位置のイオンは長く加速されて速さが大きく，G を遅れて通っても，検出器までの間に前のイオンに追いつく",
+    "grading": "D：2s_0 ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$T_0=2\\sqrt{\\dfrac{2ms_0}{qE}}$，$T(s_0+\\delta)-T_0=\\dfrac{T_0\\delta^2}{8s_0^2}$",
+    "grading": "T_0：2sqrt(2m s_0/(q E)) ; T(s_0+δ)-T_0：T_0 δ^2/(8s_0^2)"
+   },
+   {
+    "id": "5",
+    "tex": "$A<400$",
+    "grading": "A<400"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　加速区間の時間と，等速区間の時間の和を $s$ の関数として書く．$s$ が増えると加速区間の時間は増え，等速区間の時間は減る．この 2 つの変化が 1 次で打ち消し合うように $D$ を選べば，位置のばらつきが到着時刻に効かなくなる（時間的な集束）．\n\n\\textbf{(1)}　加速度は $a=\\frac{qE}m$．距離 $s$ を進む時間は $t_1=\\sqrt{\\frac{2s}a}=\\sqrt{\\frac{2ms}{qE}}$，G を通る速さは $v=\\sqrt{2as}=\\sqrt{\\frac{2qEs}m}$．等速区間の時間は $t_2=\\frac Dv$．よって\n\\[ T(s)=\\boldsymbol{\\sqrt{\\frac{2ms}{qE}}+D\\sqrt{\\frac{m}{2qEs}}} \\]\n\n\\textbf{(2)}　$s=s_0(1+x)$，$x=\\frac{\\delta}{s_0}$ とおき，$\\tau=\\sqrt{\\frac{2ms_0}{qE}}$ とすると\n\\[ T=\\tau\\left(\\sqrt{1+x}+\\frac{D}{2s_0}\\cdot\\frac1{\\sqrt{1+x}}\\right)\\fallingdotseq\\tau\\left\\{\\left(1+\\frac{D}{2s_0}\\right)+\\left(1-\\frac{D}{2s_0}\\right)\\frac x2\\right\\} \\]\nよって\n\\[ \\Delta T=\\frac{\\tau}{2s_0}\\left(1-\\frac{D}{2s_0}\\right)\\delta=\\boldsymbol{\\left(1-\\frac{D}{2s_0}\\right)\\sqrt{\\frac{m}{2qEs_0}}\\,\\delta} \\]\n\n\\textbf{(3)}　$\\Delta T=0$ より $D=\\boldsymbol{2s_0}$．G から遠い位置でできたイオンは G に着くのが遅れるが，長い距離を加速されるので G を通る速さが大きい．等速区間でこの速さの差により遅れを取り戻し，$D=2s_0$ の位置でちょうど追いつく．（$D<2s_0$ では追いつく前に検出器に着くので遠いイオンが遅れ，$D>2s_0$ では追い越して先に着く．）\n\n\\textbf{(4)}　$D=2s_0$ のとき (2) の式は $T=\\tau\\left(\\sqrt{1+x}+\\frac1{\\sqrt{1+x}}\\right)$．$x=0$ で\n\\[ T_0=2\\tau=\\boldsymbol{2\\sqrt{\\frac{2ms_0}{qE}}} \\]\n2 次まで展開すると\n\\[ \\sqrt{1+x}+\\frac1{\\sqrt{1+x}}\\fallingdotseq\\left(1+\\frac x2-\\frac{x^2}8\\right)+\\left(1-\\frac x2+\\frac{3x^2}8\\right)=2+\\frac{x^2}4 \\]\nしたがって $T=\\tau\\left(2+\\frac{x^2}4\\right)=T_0\\left(1+\\frac{x^2}8\\right)$ で\n\\[ T(s_0+\\delta)-T_0=\\boldsymbol{\\frac{T_0\\delta^2}{8s_0^2}} \\]\nずれは $\\delta$ の正負によらず必ず遅れる向きになる．\n\n\\textbf{(5)}　$T_0\\propto\\sqrt m\\propto\\sqrt A$ なので，質量数 $A$ のイオンの $T_0$ を $T_A$ とすると，$A+1$ のイオンでは\n\\[ T_{A+1}=T_A\\sqrt{1+\\frac1A}\\fallingdotseq T_A\\left(1+\\frac1{2A}\\right) \\]\n(4) より，それぞれのイオンの到着時刻は $T_A$ から $T_A\\left(1+\\frac{\\varepsilon^2}8\\right)$ までに広がる（遅れる向きだけ）．2 つの範囲が重ならない条件は\n\\[ T_A\\left(1+\\frac{\\varepsilon^2}8\\right)<T_A\\left(1+\\frac1{2A}\\right)\\quad\\Rightarrow\\quad A<\\frac4{\\varepsilon^2}=\\frac{4}{0.010}=400 \\]\nよって $\\boldsymbol{A<400}$．（$\\delta$ の 3 次以上の項まで含めて計算すると，$\\delta<0$ 側の遅れがやや大きく，上限は 360 程度になる．また，集束させないと時刻の広がりは $\\varepsilon$ の 1 次になり，分けられる質量数はずっと小さくなる．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "加速区間の時間は出発点が遠いほど長く，等速区間の時間は速さが大きいほど短い．検出器までの距離を加速距離の 2 倍にすると，この 2 つの変化が 1 次で打ち消し合い，出発位置のばらつきが到着時刻に 2 次でしか効かなくなる（時間的な集束）．"
+ },
+ "concepts": [
+  "uniform-acceleration",
+  "coulomb-field"
+ ],
+ "laws": [
+  "uniform-acceleration-eq",
+  "newton-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "一様な電場",
+  "飛行時間型質量分析",
+  "時間的な集束",
+  "近似計算",
+  "分解能",
+  "イオン"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPHO 2007 Temporal Focusing）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

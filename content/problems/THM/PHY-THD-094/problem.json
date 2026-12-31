@@ -1,0 +1,144 @@
+{
+ "id": "PHY-THD-094",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "帯電したシャボン玉の電荷をゆっくり逃がす（気体の断熱圧縮による温度上昇，導線のジュール熱，等温の場合との比較）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，真空中に半径 $r_1$ の球形のシャボン玉があり，その膜の表面には電荷 $Q\\ (>0)$ が一様に分布している．シャボン玉の中には単原子分子理想気体が閉じこめられている．膜の表面張力（単位長さあたりの力）は $\\sigma$ で，膜は内側と外側の2つの表面をもつので，帯電していないシャボン玉の中の気体の圧力は $\\dfrac{4\\sigma}{r}$（$r$ は半径）である．また，半径 $r$ の球面に電荷 $Q$ が一様に分布しているとき，球面には単位面積あたり外向きに $\\dfrac{Q^2}{32\\pi^2\\varepsilon_0r^4}$ の静電気力がはたらく（$\\varepsilon_0$ は真空の誘電率）．膜の質量と熱容量は無視でき，膜を通して熱は伝わらない．重力は考えない．\n\n細い導線をシャボン玉にふれさせて，電荷をごくゆっくり遠くの地面へ逃がした．電荷がすべてなくなったとき，シャボン玉の半径は $r_2=\\dfrac23r_1$ になっていた．変化の間，シャボン玉は球形を保ち，気体は一様な状態のまま変化したものとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "はじめの気体の圧力 $p_1$ を，$\\sigma$，$r_1$，$Q$，$\\varepsilon_0$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$p_1$ を $\\sigma$，$r_1$ で表せ．また，$Q$ を $\\sigma$，$r_1$，$\\varepsilon_0$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "気体のはじめの温度 $T_1$ に対する，電荷がなくなったときの温度 $T_2$ の比 $\\dfrac{T_2}{T_1}$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "膜の表面エネルギーは（表面積）$\\times\\sigma$ で，帯電した球面の静電エネルギーは $\\dfrac{Q^2}{8\\pi\\varepsilon_0r}$ である．電荷を逃がす間に導線で発生したジュール熱を，$\\sigma$，$r_1$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "仮に，電荷を逃がす間に気体の温度が一定に保たれたとすると，電荷がなくなったときの半径はいくらになるか，$r_1$ で表せ．また，実際の（熱が伝わらない）場合のほうが半径の減り方が小さい理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "真空中に半径 r1 の帯電したシャボン玉（電荷 Q，表面張力 σ，膜は2面）があり，中に単原子分子理想気体が入っている．細い導線をふれさせて電荷をゆっくり遠くの地面へ逃がす．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$p_1=\\dfrac{4\\sigma}{r_1}-\\dfrac{Q^2}{32\\pi^2\\varepsilon_0r_1^4}$",
+    "grading": "p_1：4σ/r_1-Q^2/(32π^2 ε_0 r_1^4)"
+   },
+   {
+    "id": "2",
+    "tex": "$p_1=\\dfrac{64\\sigma}{81r_1}$，$Q=\\dfrac{8\\pi r_1}{9}\\sqrt{130\\varepsilon_0\\sigma r_1}$",
+    "grading": "p_1：64σ/(81 r_1) ; Q：(8π r_1/9) sqrt(130 ε_0 σ r_1)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\dfrac{T_2}{T_1}=\\dfrac94$",
+    "grading": "T_2/T_1：9/4"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{1240}{81}\\pi\\sigma r_1^2$",
+    "grading": "ジュール熱：1240π σ r_1^2/81"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac49r_1$；断熱では，縮むときに気体が仕事をされて温度が上がり，圧力が等温の場合より大きく増えるので，少し縮むだけで表面張力による圧力とつり合うから",
+    "grading": "半径：4 r_1/9 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) はじめの圧力}\n\n膜にはたらく単位面積あたりの力のつり合いを考える．内側の気体の圧力 $p_1$ と静電気力 $\\dfrac{Q^2}{32\\pi^2\\varepsilon_0r_1^4}$ が外向き，表面張力による $\\dfrac{4\\sigma}{r_1}$ が内向き（外は真空）なので\n\\[ \\boldsymbol{p_1=\\frac{4\\sigma}{r_1}-\\frac{Q^2}{32\\pi^2\\varepsilon_0r_1^4}} \\]\n\n\\textbf{(2) $p_1$ と $Q$}\n\n電荷をゆっくり逃がす間，気体は準静的な断熱変化をする．単原子分子理想気体では $pV^{5/3}=$ 一定，$V\\propto r^3$ だから $pr^5=$ 一定．電荷がなくなったときの圧力は $p_2=\\dfrac{4\\sigma}{r_2}=\\dfrac{6\\sigma}{r_1}$ なので\n\\[ p_1=p_2\\left(\\frac{r_2}{r_1}\\right)^5=\\frac{6\\sigma}{r_1}\\cdot\\frac{32}{243}=\\boldsymbol{\\frac{64\\sigma}{81r_1}} \\]\nこれを(1)に代入して\n\\[ \\frac{Q^2}{32\\pi^2\\varepsilon_0r_1^4}=\\frac{4\\sigma}{r_1}-\\frac{64\\sigma}{81r_1}=\\frac{260\\sigma}{81r_1}\\qquad\\therefore\\ Q^2=\\frac{8320}{81}\\pi^2\\varepsilon_0\\sigma r_1^3 \\]\n\\[ \\boldsymbol{Q=\\frac{8\\pi r_1}{9}\\sqrt{130\\varepsilon_0\\sigma r_1}} \\]\n\n\\textbf{(3) 温度の比}\n\n$pV=nRT$ より $T\\propto pr^3$．$pr^5=$ 一定 だから $T\\propto r^{-2}$ で\n\\[ \\frac{T_2}{T_1}=\\left(\\frac{r_1}{r_2}\\right)^2=\\boldsymbol{\\frac94} \\]\n\n\\textbf{(4) 導線で発生したジュール熱}\n\n気体・膜・電荷をあわせた系のエネルギーの減少が，導線で発生したジュール熱になる（変化はゆっくりなので運動エネルギーは無視できる）．\n\n気体の内部エネルギーの増加：$\\Delta U=\\dfrac32(p_2V_2-p_1V_1)$．$p_1V_1=\\dfrac{64\\sigma}{81r_1}\\cdot\\dfrac43\\pi r_1^3=\\dfrac{256}{243}\\pi\\sigma r_1^2$，$p_2V_2=\\dfrac{6\\sigma}{r_1}\\cdot\\dfrac43\\pi\\cdot\\dfrac{8}{27}r_1^3=\\dfrac{576}{243}\\pi\\sigma r_1^2$ なので\n\\[ \\Delta U=\\frac32\\cdot\\frac{320}{243}\\pi\\sigma r_1^2=\\frac{160}{81}\\pi\\sigma r_1^2 \\]\n表面エネルギー（表面は2面）の増加：$\\sigma\\cdot2\\cdot4\\pi(r_2^2-r_1^2)=8\\pi\\sigma r_1^2\\left(\\dfrac49-1\\right)=-\\dfrac{360}{81}\\pi\\sigma r_1^2$．\n\n静電エネルギーの増加：$0-\\dfrac{Q^2}{8\\pi\\varepsilon_0r_1}=-\\dfrac{8320}{81}\\cdot\\dfrac{\\pi\\sigma r_1^2}{8}=-\\dfrac{1040}{81}\\pi\\sigma r_1^2$．\n\nよって\n\\[ (\\text{ジュール熱})=\\frac{1040}{81}\\pi\\sigma r_1^2+\\frac{360}{81}\\pi\\sigma r_1^2-\\frac{160}{81}\\pi\\sigma r_1^2=\\boldsymbol{\\frac{1240}{81}\\pi\\sigma r_1^2} \\]\n静電エネルギーと表面エネルギーの減少分の一部は気体を圧縮する仕事として気体に入り，残りが導線でジュール熱になる．\n\n\\textbf{(5) 等温の場合との比較}\n\n等温なら $pr^3=$ 一定．電荷がなくなったときの半径を $r_2'$ とすると，$p_1r_1^3=\\dfrac{4\\sigma}{r_2'}r_2'^3=4\\sigma r_2'^2$ より\n\\[ r_2'^2=\\frac{p_1r_1^3}{4\\sigma}=\\frac{16}{81}r_1^2\\qquad\\therefore\\ \\boldsymbol{r_2'=\\frac49r_1} \\]\n実際の断熱の場合には，シャボン玉が縮むとき気体は膜から仕事をされ，その分だけ内部エネルギーが増えて温度が上がる（(3)で $\\dfrac94$ 倍）．そのため体積が減ったときの圧力の増え方が等温の場合（$p\\propto r^{-3}$）より大きく（$p\\propto r^{-5}$），表面張力による圧力 $\\dfrac{4\\sigma}r$ と少し縮むだけでつり合う．こうして断熱の場合は $\\dfrac23r_1$ で止まり，等温の場合（$\\dfrac49r_1$）ほど縮まない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "帯電したシャボン玉では，気体の圧力と静電気力の和が表面張力による圧力とつり合う．電荷をゆっくり逃がすと気体は準静的な断熱圧縮をし，$pr^5$ が一定．エネルギーの収支（内部エネルギー・表面エネルギー・静電エネルギー）から導線でのジュール熱がわかる．"
+ },
+ "concepts": [
+  "first-law",
+  "ideal-gas"
+ ],
+ "laws": [
+  "adiabatic",
+  "first-law",
+  "ideal-gas-law",
+  "capacitor-energy"
+ ],
+ "misconceptions": [
+  "MC-ADIABATIC-TEMP"
+ ],
+ "tags": [
+  "シャボン玉",
+  "表面張力",
+  "静電気力",
+  "断熱変化",
+  "エネルギーの収支",
+  "等温変化"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2017 理論1.2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "PHY-HEA-025",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "下から一定の熱が届く湖の氷（成長の速さ，安定な平衡の厚さ，半分の厚さまでの時間，寒さが増したときの到達時間）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "寒冷地にある湖では，湖底からわき出る温かい地下水のために，冬でも湖が底まで凍ることはない．この湖の氷の厚さ $h$ の変化を考える．氷の上面は寒気に冷やされて一定の温度 $-T_{\\rm a}$（$^\\circ$C，$T_{\\rm a}>0$）に保たれ，氷の下面は $0^\\circ$C である．氷の下の湖水からは，地下水の熱が氷の下面へ，単位面積・単位時間あたり一定の量 $F$ だけ上向きに届く．\n\n氷の熱伝導率を $\\lambda$，密度を $\\rho$，単位質量あたりの融解熱を $L$ とする．厚さ $h$ の氷の層を，両面の温度差 $\\Delta T$ によって単位面積・単位時間に伝わる熱量は $\\lambda\\Delta T/h$ である．氷の熱容量は無視でき，氷の中の温度は各瞬間に厚さ方向に直線的に変化しているとする．熱は鉛直方向にだけ伝わるとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$0<X<1$ に対して $\\displaystyle\\int_0^X\\frac{x}{1-x}\\,dx=-\\log(1-X)-X$ であること，$\\log2=0.693$ を用いてよい（$\\log$ は自然対数）．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "氷の厚さが $h$ のとき，厚さの増える速さ $\\dfrac{dh}{dt}$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "十分時間がたつと，氷の厚さは一定の値 $h_\\infty$ に近づく．$h_\\infty$ を求めよ．また，何かの理由で氷の厚さが $h_\\infty$ より少し厚くなったり薄くなったりしたとき，その後どうなるかを説明せよ．"
+     },
+     {
+      "id": "3",
+      "tex": "氷の厚さが $0$ から $\\dfrac{h_\\infty}{2}$ になるまでの時間 $t_{1/2}$ を，$\\rho$，$L$，$\\lambda$，$T_{\\rm a}$，$F$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\lambda=2.2\\,$W/(m·K)，$T_{\\rm a}=20\\,$K，$F=22\\,$W/m$^2$，$\\rho=9.2\\times10^2\\,$kg/m$^3$，$L=3.3\\times10^5\\,$J/kg のとき，$h_\\infty$ と $t_{1/2}$ を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある人は「寒さがきびしくなって $T_{\\rm a}$ が2倍になれば，氷は速く成長するから，$h_\\infty/2$ に達するまでの時間は短くなる」と考えた．$T_{\\rm a}$ を2倍にしたとき，新しい $h_\\infty/2$ に達するまでの時間はもとの何倍になるか．また，この人の考えのどこが誤りかを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から，温度 −T_a の寒気，厚さ h の氷（熱伝導率 λ，密度 ρ，融解熱 L，上面 −T_a，下面 0℃），湖水．湖底から地下水がわき，湖水から氷の下面へ単位面積・単位時間あたり F の熱が上向きに届く．氷の中を熱が上向きに伝わる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac{dh}{dt}=\\dfrac{1}{\\rho L}\\left(\\dfrac{\\lambda T_{\\rm a}}{h}-F\\right)$",
+    "grading": "dh/dt：(λ T_a/h-F)/(ρ L)"
+   },
+   {
+    "id": "2",
+    "tex": "$h_\\infty=\\dfrac{\\lambda T_{\\rm a}}{F}$．厚くなると伝導で逃げる熱が $F$ より小さくなって氷がとけ，薄くなると逆に凍るので，どちらでも $h_\\infty$ に戻る（安定）．",
+    "grading": "h_∞：λ T_a/F ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$t_{1/2}=\\dfrac{\\rho L\\lambda T_{\\rm a}}{F^2}\\left(\\log2-\\dfrac12\\right)$",
+    "grading": "t：(ρ L λ T_a/F^2)(log(2)-1/2)"
+   },
+   {
+    "id": "4",
+    "tex": "$h_\\infty=2.0\\,$m，$t_{1/2}=5.3\\times10^6\\,$s",
+    "grading": "h_∞：2.0 [m] ; t：5.3*10^6 [s]"
+   },
+   {
+    "id": "5",
+    "tex": "2倍．$h_\\infty$ も $T_{\\rm a}$ に比例して2倍になるので，成長は速くなっても目標の厚さが遠くなる．同じ厚さ（たとえば $1.0\\,$m）に達する時間は短くなるが，「$h_\\infty/2$ までの時間」は長くなる．",
+    "grading": "倍：2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} 氷の中を上向きに伝わる熱は，単位面積・単位時間あたり $\\dfrac{\\lambda T_{\\rm a}}{h}$ である．氷の下面では，これが下から届く $F$ と，凍るときに出る融解熱でまかなわれる．時間 $dt$ に厚さが $dh$ 増えると単位面積あたり $\\rho L\\,dh$ の融解熱が出るので\n\\[ \\frac{\\lambda T_{\\rm a}}{h}\\,dt=F\\,dt+\\rho L\\,dh\\qquad\\therefore\\quad \\boldsymbol{\\frac{dh}{dt}=\\frac{1}{\\rho L}\\left(\\frac{\\lambda T_{\\rm a}}{h}-F\\right)} \\]\n\n\\textbf{(2)} $\\dfrac{dh}{dt}=0$ となる厚さは $\\dfrac{\\lambda T_{\\rm a}}{h}=F$ より $\\boldsymbol{h_\\infty=\\dfrac{\\lambda T_{\\rm a}}{F}}$．$h>h_\\infty$ では伝導で逃げる熱 $\\lambda T_{\\rm a}/h$ が下から届く $F$ より小さく，余った熱が氷をとかすので $h$ は減る．$h<h_\\infty$ では逃げる熱のほうが大きく，不足分を凍結の融解熱で補うので $h$ は増える．どちらの場合も $h_\\infty$ に戻るので，この厚さは安定である．\n\n\\textbf{(3)} (1) を変形して $dt=\\dfrac{\\rho L\\,h\\,dh}{\\lambda T_{\\rm a}-Fh}$．$x=h/h_\\infty$ とおくと $Fh=\\lambda T_{\\rm a}x$，$h=h_\\infty x$ なので\n\\[ dt=\\frac{\\rho L h_\\infty^2}{\\lambda T_{\\rm a}}\\cdot\\frac{x\\,dx}{1-x}=\\frac{\\rho L\\lambda T_{\\rm a}}{F^2}\\cdot\\frac{x\\,dx}{1-x} \\]\n$x=0$ から $\\frac12$ まで積分して，与えられた式より\n\\[ \\boldsymbol{t_{1/2}=\\frac{\\rho L\\lambda T_{\\rm a}}{F^2}\\left(\\log2-\\frac12\\right)} \\]\n\n\\textbf{(4)} $h_\\infty=\\dfrac{2.2\\times20}{22}=\\boldsymbol{2.0\\,\\text{m}}$．また\n\\[ \\frac{\\rho L\\lambda T_{\\rm a}}{F^2}=\\frac{9.2\\times10^2\\times3.3\\times10^5\\times44}{484}=2.76\\times10^7\\,\\text{s} \\]\nなので $t_{1/2}=2.76\\times10^7\\times0.193=\\boldsymbol{5.3\\times10^6\\,\\text{s}}$（約 62 日）．なお，$h_\\infty$ に近づくにつれて成長はどんどん遅くなり，$h_\\infty$ にちょうど達するには無限の時間がかかる（$x\\to1$ で積分が発散する）．\n\n\\textbf{(5)} (3) の結果は $T_{\\rm a}$ に比例するので，$T_{\\rm a}$ を2倍にすると $t_{1/2}$ は $\\boldsymbol{2}$ \\textbf{倍}になる．たしかに同じ厚さで比べれば $\\lambda T_{\\rm a}/h$ が2倍になって成長は速くなり，たとえば $1.0\\,$m に達する時間は短くなる．しかし平衡の厚さ $h_\\infty=\\lambda T_{\\rm a}/F$ も2倍の $4.0\\,$m になり，目標の $h_\\infty/2$ も2倍の $2.0\\,$m に遠のく．厚くなるほど成長は遅くなるので，速さの増加より目標が遠くなる効果のほうが勝つ（$x=h/h_\\infty$ で見た式は $T_{\\rm a}$ に比例する時間の単位 $\\rho L\\lambda T_{\\rm a}/F^2$ だけで決まる）．この人は「速く成長する」ことと「到達すべき厚さが変わる」ことを区別していない点が誤りである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "氷の下面での熱の収支（伝導で逃げる熱 ＝ 下から届く熱 ＋ 凍結の融解熱）から成長の速さが決まる．伝導で逃げる熱が厚さに反比例するので，下から届く熱とつり合う安定な厚さ $h_\\infty=\\lambda T_{\\rm a}/F$ がある．$h/h_\\infty$ を変数にとると，時間は $\\rho L\\lambda T_{\\rm a}/F^2$ を単位として決まる．"
+ },
+ "concepts": [
+  "heat-temperature"
+ ],
+ "laws": [
+  "heat-capacity"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱伝導",
+  "融解熱",
+  "氷の成長",
+  "安定なつり合い",
+  "次元の見方"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPHO 2016 A4）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "WAV",
  "unit": "WAV-03",
- "topic": "望遠レンズ系の合成焦点距離と，回折によるボケ・ピントの許容幅（絞りとのかね合い）",
+ "topic": "ピンホールカメラの最適な穴の大きさ（光の直進による光斑と回折による広がりのかね合い）",
  "course": "物理",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "derivation"
  ],
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，焦点距離 $6a$，半径 $R$ の凸レンズ L$_1$ と，焦点距離 $3a$ の凹レンズ L$_2$ を，光軸を共通にして間隔 $4a$ で並べ，L$_2$ の後方にスクリーン S を光軸に垂直に置いて，十分遠方の物体の像を S に投影する．レンズの厚さは無視でき，L$_2$ は L$_1$ を通った光をすべて通すとする．光軸と小さな角 $\\varphi$ をなす光について $\\tan\\varphi\\fallingdotseq\\sin\\varphi\\fallingdotseq\\varphi$，$1-\\cos\\varphi\\fallingdotseq\\dfrac{\\varphi^2}{2}$ と近似してよい．"
+    "tex": "図のように，光を通さない薄い板に半径 $\\rho$ の小さな円形の穴をあけ，板から距離 $b$ の位置に板と平行なスクリーンを置いて，レンズを使わずに像をつくる（ピンホールカメラ）．物体は板の前方，穴から距離 $a$ の位置にある．光の波長を $\\lambda$ とし，$\\rho,\\ \\lambda$ は $a,\\ b$ に比べて十分小さい．長さ $X$ に比べて十分小さい $\\varepsilon$ について $\\sqrt{X^2+\\varepsilon^2}\\fallingdotseq X+\\dfrac{\\varepsilon^2}{2X}$ と近似してよい．"
    },
    {
     "type": "figure",
@@ -26,23 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "光軸上の遠方の点から来る光が S 上の 1 点 F に集まるための，L$_2$ と S の距離を求めよ．また，光軸に平行に高さ $w$ で L$_1$ に入射した光線が F に達するときに光軸となす角を $\\alpha$ とすると，$\\dfrac{w}{\\tan\\alpha}$ は $w$ によらない．この値 $f$（合成焦点距離）を求め，L$_1$ から S までの長さと比べよ．"
+      "tex": "光が直進するとして考える．物体上の 1 点から出た光がスクリーン上につくる光斑（光の当たる円形の部分）の直径を $a,\\ b,\\ \\rho$ で表せ．また，大きさ $H$ の物体の像の大きさを求めよ．"
      },
      {
       "id": "2",
-      "tex": "距離 $D$ だけ離れた高さ $H$ の物体（$H\\ll D$）の像の高さを求め，L$_1$ だけで投影した場合の像の高さと比べよ．"
+      "tex": "実際には光は波であり，穴を通ると回折して広がる．十分遠方の物体の 1 点から来て穴に垂直に入射する平行光を考え，スクリーン上で穴の中心の真後ろの点を F とする．スクリーン上で F から穴の直径に沿って距離 $y$ の点 Q（$|y|\\ll b$）に，穴の直径の両端を通って届く 2 つの光の光路差を，$\\rho,\\ b,\\ y$ で表せ．この光路差が $\\lambda$ となる $y$ の 2 倍を回折による光の広がりの直径とみなすとき，これを $\\lambda,\\ b,\\ \\rho$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "実際には光は波であり，L$_2$ を通過した直後の光の波面は，F を中心とする半径 $r$ の球面の一部とみなせる．光軸上の波面上の点を W$_0$，L$_1$ の縁を通った光が通る波面上の点を W とし，FW が光軸となす角を $\\beta$ とする．F を原点とし，光軸に沿ってレンズの向きに $x$ 軸，S に沿って W の側に $y$ 軸をとる．F の近くの点 Q$(x,y)$ $(|x|,|y|\\ll r)$ について，光路差 $\\Delta L=\\mathrm{WQ}-\\mathrm{W_0Q}$ を $x$，$y$，$\\beta$ で表せ．必要なら $|\\varepsilon|\\ll1$ のとき $\\sqrt{1+\\varepsilon}\\fallingdotseq1+\\dfrac{\\varepsilon}{2}$ を用いよ．"
+      "tex": "十分遠方の物体の像のボケの直径 $w$ を，(1) の光斑の直径と (2) の回折による広がりの直径の和で見積もる．$w$ を最小にする $\\rho$ と，$w$ の最小値を $\\lambda,\\ b$ で表せ．また，$\\lambda=5.0\\times10^{-7}\\ \\mathrm m$，$b=0.16\\ \\mathrm m$ のとき，それぞれの値を mm 単位で求めよ．「穴は小さければ小さいほど像はくっきりする」という考えは正しいか．"
      },
      {
       "id": "4",
-      "tex": "波長を $\\lambda$ とする．S 上で $|\\Delta L|=\\dfrac{\\lambda}{2}$ となる $y$ の値を像のボケの大きさ $\\delta$，光軸上で $|\\Delta L|=\\dfrac{\\lambda}{2}$ となる $x$ の値をスクリーン位置の許容幅 $\\ell$ とする．$\\delta$ と $\\ell$ を $a$，$R$，$\\lambda$ で表せ．さらに，ボケ $\\delta$ が物体上でどれだけの大きさに相当するかを求め，それが L$_1$ だけで投影した場合と同じであることを示せ．"
+      "tex": "(3) で求めた最適な穴について，F に届く光のうち，穴の中心を通る光と穴の縁を通る光の光路差 $\\Delta L$ を $\\lambda$ で表せ．また，$\\Delta L=\\dfrac{\\lambda}{2}$ となる穴の半径 $\\rho_1$ を $\\lambda,\\ b$ で表し，穴を $\\rho_1$ より大きくしていくと F の明るさはどうなると考えられるか，理由とともに述べよ．"
      },
      {
       "id": "5",
-      "tex": "ピント合わせを楽にするため，円形の絞りを置いて光の通る部分を制限する．物体は光軸上の十分遠方にあるとし，(4) と同じ近似を用いる．\n(a) L$_1$ の直前に半径 $\\rho\\ (<R)$ の絞りを置く．スクリーン位置の許容幅 $\\ell$ と，距離 $D$ の物体上でのボケの大きさ $X$（(4) と同じ意味）を $a,\\ \\rho,\\ \\lambda,\\ D$ で表せ．また，$\\rho$ を消去して，$X$ を $\\ell,\\ \\lambda,\\ D,\\ a$ で表せ．\n(b) L$_1$ だけで投影する場合にも L$_1$ の直前に絞りを置いて，(a) と同じ許容幅 $\\ell$ を確保する．このときの物体上でのボケの大きさは，(a) の望遠系の何倍か．(4) で示した「物体上でのボケの大きさは L$_1$ だけの場合と同じ」こととの関係を説明せよ．\n(c) 絞りを L$_1$ の直前ではなく L$_2$ の直前に置き，光の通る部分を半径 $\\rho'$ に制限する．$\\ell$ と $X$ を $a,\\ \\rho',\\ \\lambda,\\ D$ で表し，同じ $\\ell$ を確保するとき，$X$ と絞りの大きさが (a) の場合と比べてどうなるかを答えよ．"
+      "tex": "物体が有限の距離 $a$ にある場合に，(3) と同じ見積もりを行う．ただし，回折による広がりの直径は (2) と同じ式で表されるものとする．\n(a) スクリーン上のボケの直径を最小にする $\\rho$ を $\\lambda,\\ a,\\ b$ で表せ．また，そのときのボケを物体上の大きさに換算した値 $X$ を求めよ．\n(b) 物体までの距離 $a$ を変えずに，箱を長くして $b$ を大きくしていくと $X$ はどうなるか．$b\\to\\infty$ の極限での値を求め，箱を長くすることの欠点も述べよ．"
      }
     ]
    }
@@ -55,45 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "共通の光軸上に，左から半径 R の凸レンズ L₁（焦点距離 6a），凹レンズ L₂（焦点距離 3a），光軸に垂直なスクリーン S が並ぶ．L₁ と L₂ の間隔は 4a．遠方の物体からの光が左から L₁ に入る．L₂ と S の距離は示されていない．",
+   "alt": "左から順に，大きさ H の物体（矢印），小さな円形の穴（半径 ρ）をあけた板，板と平行なスクリーンが光軸上に並ぶ．物体と板の距離が a，板とスクリーンの距離が b．物体の先端から穴の両端を通った光線がスクリーン上に広がり，赤い太線で示した光斑をつくる．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "スクリーン S 上の焦点 F を中心とする半径 r の球面の一部が，左側の波面としてかかれている．光軸上の波面の点が W₀，上の縁の点が W で，FW と光軸のなす角が β．F の近く，レンズ側で光軸より上に点 Q(x，y) があり，W と Q，W₀ と Q が破線で結ばれている．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$6a$，$f=18a$（L$_1$ から S までは $10a$ で，$f$ より短い）",
-    "grading": "L_2 と S の距離：6 a ; f：18 a ; 記述"
+    "tex": "光斑の直径 $\\dfrac{2\\rho(a+b)}{a}$，像の大きさ $\\dfrac{Hb}{a}$",
+    "grading": "光斑の直径：2 ρ (a+b)/a ; 像の大きさ：H b/a"
    },
    {
     "id": "2",
-    "tex": "$\\dfrac{18aH}{D}$（L$_1$ だけの場合 $\\dfrac{6aH}{D}$ の 3 倍）",
-    "grading": "記述"
+    "tex": "光路差 $\\dfrac{2\\rho y}{b}$，広がりの直径 $\\dfrac{\\lambda b}{\\rho}$",
+    "grading": "光路差：2 ρ y/b ; 広がりの直径：λ b/ρ"
    },
    {
     "id": "3",
-    "tex": "$\\Delta L=x(1-\\cos\\beta)-y\\sin\\beta$",
-    "grading": "ΔL：x (1-cos(β))-y sin(β)"
+    "tex": "$\\rho=\\sqrt{\\dfrac{\\lambda b}{2}}$，$w_{\\min}=2\\sqrt{2\\lambda b}$；$\\rho=0.20\\ \\mathrm{mm}$，$w_{\\min}=0.80\\ \\mathrm{mm}$．正しくない（小さすぎると回折による広がりが大きくなる）",
+    "grading": "ρ：sqrt(λ b/2) ; w の最小値：2 sqrt(2 λ b) ; ρ の数値：0.20 [mm] ; w の最小値の数値：0.80 [mm] ; 記述"
    },
    {
     "id": "4",
-    "tex": "$\\delta=\\dfrac{9a\\lambda}{R}$，$\\ell=\\dfrac{324a^2\\lambda}{R^2}$，物体上で $\\dfrac{\\lambda D}{2R}$（$f$ によらず L$_1$ だけの場合と同じ）",
-    "grading": "δ：9 a λ/R ; l：324 a^2 λ/R^2 ; 記述"
+    "tex": "$\\Delta L=\\dfrac{\\lambda}{4}$，$\\rho_1=\\sqrt{\\lambda b}$．$\\rho_1$ を超えると縁の部分を通る光が F で中心付近の光と弱め合うので，F はかえって暗くなっていく",
+    "grading": "ΔL：λ/4 ; ρ_1：sqrt(λ b) ; 記述"
    },
    {
     "id": "5",
-    "tex": "(a) $\\ell=\\dfrac{324a^2\\lambda}{\\rho^2}$，$X=\\dfrac{\\lambda D}{2\\rho}$，$X=\\dfrac{D}{36a}\\sqrt{\\lambda\\ell}$．(b) $3$ 倍．(4) は入口の半径が同じ場合の比較で，そのとき望遠系は $\\ell$ が 9 倍大きい．同じ $\\ell$ にそろえると L$_1$ だけの方は絞りを $\\dfrac13$ にせねばならず，ボケが 3 倍になる．(c) $\\ell=\\dfrac{36a^2\\lambda}{\\rho'^2}$，$X=\\dfrac{\\lambda D}{6\\rho'}$．同じ $\\ell$ なら $X$ は (a) と同じで，絞りの半径は (a) の $\\dfrac13$ で済む",
-    "grading": "(a) の l：324 a^2 λ/ρ^2 ; (a) の X：λ D/(2 ρ) ; X（l で表す）：(D/(36 a)) sqrt(λ l) ; (b)：3倍 ; (c) の l：36 a^2 λ/ρ'^2 ; (c) の X：λ D/(6 ρ') ; 記述"
+    "tex": "(a) $\\rho=\\sqrt{\\dfrac{\\lambda ab}{2(a+b)}}$，$X=2\\sqrt{\\dfrac{2\\lambda a(a+b)}{b}}$　(b) $X$ は小さくなり，$2\\sqrt{2\\lambda a}$ に近づく．像が暗くなる（明るさは $\\dfrac{\\rho^2}{b^2}$ に比例して減る）",
+    "grading": "ρ：sqrt(λ a b/(2 (a+b))) ; X：2 sqrt(2 λ a (a+b)/b) ; X の極限：2 sqrt(2 λ a) ; 記述"
    }
   ]
  },
@@ -103,37 +94,35 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1) 合成焦点距離}　光軸に平行な光は L$_1$ を通ると L$_1$ の後方 $6a$ の点に向かう．この点は L$_2$ の後方 $2a$ にあり，L$_2$ にとっては後方にある虚物体（物体距離 $-2a$）である．凹レンズ（焦点距離 $-3a$）の写像公式 $\\dfrac{1}{-2a}+\\dfrac1b=\\dfrac{1}{-3a}$ より $b=\\boldsymbol{6a}$：L$_2$ の後方 $6a$ に S を置けばよい．\n\n高さ $w$ の光線は，L$_2$ では高さ $w\\cdot\\dfrac{2a}{6a}=\\dfrac w3$ を通り，そこから距離 $6a$ で光軸上の F に達するので $\\tan\\alpha=\\dfrac{w/3}{6a}=\\dfrac{w}{18a}$．よって\n\\[ f=\\frac{w}{\\tan\\alpha}=\\boldsymbol{18a} \\]\nL$_1$ から S までの長さは $4a+6a=10a$ で，焦点距離 $18a$ の凸レンズ 1 枚と同じはたらきを，それより短い長さで実現している（望遠レンズ）．\n\n\\textbf{(2) 像の大きさ}　遠方の物体の上端から来る光は，光軸と角 $\\varphi=\\dfrac HD$ をなす平行光である．L$_1$ はこれを L$_1$ の後方 $6a$，高さ $6a\\varphi$ の点に集めようとし，これが L$_2$ に対する虚物体になる．L$_2$ による倍率は $\\dfrac{6a}{2a}=3$（正立）なので像の高さは $18a\\varphi$：\n\\[ \\boldsymbol{\\frac{18aH}{D}} \\]\nL$_1$ だけなら $\\dfrac{6aH}{D}$ なので \\textbf{3 倍}．像の大きさは合成焦点距離 $f$ に比例する．\n\n\\textbf{(3) 光路差}　W$_0=(r,0)$，W$=(r\\cos\\beta,\\ r\\sin\\beta)$，Q$=(x,y)$．\n\\[ \\mathrm{WQ}=\\sqrt{r^2-2r(x\\cos\\beta+y\\sin\\beta)+x^2+y^2}\\fallingdotseq r-x\\cos\\beta-y\\sin\\beta \\]\n（$x^2$，$y^2$ は $r^2$ に比べ 2 次の微小量として無視）．同様に $\\mathrm{W_0Q}\\fallingdotseq r-x$．よって\n\\[ \\Delta L=\\boldsymbol{x(1-\\cos\\beta)-y\\sin\\beta} \\]\n（解答図）．F（$x=y=0$）では波面上のすべての点から等距離なので光は強め合う．\n\n\\textbf{(4) ボケと許容幅}　縁の光線の角度は (1) で $w=R$ とした $\\tan\\beta=\\dfrac{R}{18a}$，すなわち $\\beta\\fallingdotseq\\dfrac{R}{f}$ である．\n・S 上（$x=0$）：$|y|\\sin\\beta=\\dfrac\\lambda2$ より $\\delta=\\dfrac{\\lambda}{2\\sin\\beta}\\fallingdotseq\\dfrac{\\lambda f}{2R}=\\boldsymbol{\\frac{9a\\lambda}{R}}$．\n・光軸上（$y=0$）：$x(1-\\cos\\beta)=\\dfrac\\lambda2$ より $\\ell=\\dfrac{\\lambda}{2(1-\\cos\\beta)}\\fallingdotseq\\dfrac{\\lambda}{\\beta^2}=\\dfrac{\\lambda f^2}{R^2}=\\boldsymbol{\\frac{324a^2\\lambda}{R^2}}$．\n物体上の大きさ $X$ は像の高さ $\\dfrac{fX}{D}$ に写るので，$\\dfrac{fX}{D}=\\delta$ から\n\\[ X=\\frac{D\\delta}{f}=\\boldsymbol{\\frac{\\lambda D}{2R}} \\]\n$f$ が消えるので，L$_1$ だけ（$f=6a$，$\\beta\\fallingdotseq\\dfrac{R}{6a}$，$\\delta=\\dfrac{3a\\lambda}{R}$）で投影した場合と\\textbf{同じ}である．望遠系は像を 3 倍に拡大するが，ボケも同じく 3 倍になるので，見分けられる細かさは入口の半径 $R$ だけで決まる．一方，許容幅 $\\ell$ は $f^2$ に比べて大きくなり，L$_1$ だけの場合の 9 倍である．\n\n\\textbf{(5) 絞りによる調整}\n(a) 絞りを L$_1$ の直前に置くと，(4) の $R$ を $\\rho$ に置きかえればよい（縁の光線は $\\beta\\fallingdotseq\\dfrac{\\rho}{f}$，$f=18a$）．\n\\[ \\boldsymbol{\\ell=\\frac{\\lambda f^2}{\\rho^2}=\\frac{324a^2\\lambda}{\\rho^2}},\\qquad \\boldsymbol{X=\\frac{\\lambda D}{2\\rho}} \\]\n第1式から $\\rho=f\\sqrt{\\dfrac{\\lambda}{\\ell}}$ を第2式に代入すると\n\\[ X=\\frac{D}{2f}\\sqrt{\\lambda\\ell}=\\boldsymbol{\\frac{D}{36a}\\sqrt{\\lambda\\ell}} \\]\n絞るとピント合わせは楽になる（$\\ell\\propto\\rho^{-2}$）が，細かいものは見分けにくくなる（$X\\propto\\rho^{-1}$）．両者のかね合いは $\\dfrac{X^2}{\\ell}=\\dfrac{\\lambda D^2}{4f^2}$ で，絞りの大きさによらず焦点距離 $f$ だけで決まる．\n\n(b) L$_1$ だけ（焦点距離 $6a$）の場合も同様に $X_1=\\dfrac{D}{2\\cdot6a}\\sqrt{\\lambda\\ell}=\\dfrac{D}{12a}\\sqrt{\\lambda\\ell}$ なので，同じ $\\ell$ では\n\\[ \\frac{X_1}{X}=\\frac{18a}{6a}=\\boldsymbol{3}\\ \\textbf{倍} \\]\n(4) の結論は「入口の半径が同じ」場合の比較であった．そのとき物体上のボケ $\\dfrac{\\lambda D}{2R}$ は等しいが，許容幅は $\\ell\\propto f^2$ なので望遠系の方が 9 倍大きい．許容幅をそろえるには，L$_1$ だけの系は絞りの半径を望遠系の $\\dfrac13$ にしなければならず，その分ボケ（$\\propto\\rho^{-1}$）が 3 倍になる．つまり，入口の大きさが同じなら分解能は同じだが，必要なピントの許容幅が決まっている場合は，焦点距離の長い望遠系の方が大きな入口を使えて細かいものを見分けられる．矛盾はない．\n\n(c) (1) より，L$_1$ に高さ $w$ で平行に入った光線は L$_2$ を高さ $\\dfrac w3$ で通る．したがって L$_2$ の直前の半径 $\\rho'$ の絞りを通るのは，L$_1$ で高さ $w<3\\rho'$ の光線であり，L$_1$ の直前に半径 $3\\rho'$ の絞りを置いたのと同じである（$3\\rho'<R$ とする）．縁の光線の F での傾きは $\\beta\\fallingdotseq\\dfrac{3\\rho'}{f}=\\dfrac{\\rho'}{6a}$ なので，(a) で $\\rho$ を $3\\rho'$ に置きかえて\n\\[ \\boldsymbol{\\ell=\\frac{36a^2\\lambda}{\\rho'^2}},\\qquad \\boldsymbol{X=\\frac{\\lambda D}{6\\rho'}} \\]\n$\\rho'$ を消去すると再び $X=\\dfrac{D}{36a}\\sqrt{\\lambda\\ell}$ となる．同じ $\\ell$ を確保するとき \\textbf{$X$ は (a) と同じ}で，必要な絞りの半径は $\\rho'=\\dfrac\\rho3$，すなわち\\textbf{ (a) の $\\dfrac13$ で済む}．ボケと許容幅を決めるのは，F に集まる光の円錐の広がり（$\\beta$）と $f$ であり，絞りをどこに置くかは同じ円錐を切り取るのに必要な絞りの大きさを変えるだけである．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　穴を大きくすると光の直進による光斑が大きくなり，小さくすると回折による広がりが大きくなる．2 つの和が最小になるところが最適な穴である．\n\n\\textbf{(1) 幾何光学のボケ}　物体上の点から穴の両端を通る 2 本の光線は，穴で間隔 $2\\rho$ であり，スクリーンまで進むと間隔が $\\dfrac{a+b}{a}$ 倍に広がる．よって光斑の直径は\n\\[ \\boldsymbol{\\frac{2\\rho(a+b)}{a}} \\]\n物体の上端と下端から穴の中心を通る光線を考えると，相似より像の大きさは $\\boldsymbol{\\dfrac{Hb}{a}}$（倒立）．\n\n\\textbf{(2) 回折による広がり}　穴の直径の両端を $(0,\\ \\rho)$，$(0,\\ -\\rho)$，Q を $(b,\\ y)$ とすると\n\\[ \\sqrt{b^2+(y+\\rho)^2}-\\sqrt{b^2+(y-\\rho)^2}\\fallingdotseq\\frac{(y+\\rho)^2-(y-\\rho)^2}{2b}=\\boldsymbol{\\frac{2\\rho y}{b}} \\]\nこれが $\\lambda$ となるのは $y=\\dfrac{\\lambda b}{2\\rho}$ なので，広がりの直径は\n\\[ \\boldsymbol{\\frac{\\lambda b}{\\rho}} \\]\n穴が小さいほど回折による広がりは大きい．\n\n\\textbf{(3) 最適な穴}　遠方の物体では $a\\to\\infty$ として (1) の光斑の直径は $2\\rho$ なので\n\\[ w=2\\rho+\\frac{\\lambda b}{\\rho}\\geqq2\\sqrt{2\\rho\\cdot\\frac{\\lambda b}{\\rho}}=2\\sqrt{2\\lambda b} \\]\n（相加平均と相乗平均の関係）．等号は $2\\rho=\\dfrac{\\lambda b}{\\rho}$，すなわち\n\\[ \\rho=\\boldsymbol{\\sqrt{\\frac{\\lambda b}{2}}},\\qquad w_{\\min}=\\boldsymbol{2\\sqrt{2\\lambda b}} \\]\n数値を入れると $\\dfrac{\\lambda b}{2}=4.0\\times10^{-8}\\ \\mathrm{m^2}$ より $\\rho=\\boldsymbol{0.20\\ \\mathrm{mm}}$，$w_{\\min}=4\\rho=\\boldsymbol{0.80\\ \\mathrm{mm}}$．\n最適な穴より小さくすると，光斑は小さくなるが回折による広がり $\\dfrac{\\lambda b}{\\rho}$ がそれ以上に大きくなるので，\\textbf{像はかえってぼける}．「小さいほどくっきり」は光の直進だけを考えた誤りである．\n\n\\textbf{(4) 最適な穴の意味}　F は穴の中心から距離 $b$，縁から距離 $\\sqrt{b^2+\\rho^2}\\fallingdotseq b+\\dfrac{\\rho^2}{2b}$ にあるので\n\\[ \\Delta L=\\frac{\\rho^2}{2b}=\\frac{1}{2b}\\cdot\\frac{\\lambda b}{2}=\\boldsymbol{\\frac{\\lambda}{4}} \\]\n最適な穴では，穴のどの部分を通った光も F に位相のずれ $\\dfrac{\\pi}{2}$ 以内でそろって届き，強め合う．$\\Delta L=\\dfrac\\lambda2$ となるのは $\\dfrac{\\rho_1^2}{2b}=\\dfrac\\lambda2$ より $\\rho_1=\\boldsymbol{\\sqrt{\\lambda b}}$．\nこれより大きい穴では，縁に近い部分を通った光は中心付近を通った光と位相が $\\pi$ 以上ずれて F に届き，打ち消し合う．そのため穴を広げても F は明るくならず，かえって暗くなっていく（光が F の 1 点に集まらなくなる）．\n\n\\textbf{(5) 有限の距離の物体}\n(a) ボケの直径は $w=\\dfrac{2\\rho(a+b)}{a}+\\dfrac{\\lambda b}{\\rho}$．(3) と同様に，2 項が等しいとき最小で\n\\[ \\rho^2=\\frac{\\lambda ab}{2(a+b)}\\quad\\text{より}\\quad \\rho=\\boldsymbol{\\sqrt{\\frac{\\lambda ab}{2(a+b)}}},\\qquad w_{\\min}=2\\sqrt{\\frac{2\\lambda b(a+b)}{a}} \\]\n物体上の大きさ $X$ は，像の倍率 $\\dfrac ba$ で割って\n\\[ X=\\frac ab\\,w_{\\min}=\\boldsymbol{2\\sqrt{\\frac{2\\lambda a(a+b)}{b}}} \\]\n$a\\to\\infty$ では $\\rho$ は (3) の値に一致する．\n(b) $\\dfrac{a+b}{b}=1+\\dfrac ab$ は $b$ とともに減るので，$X$ は\\textbf{小さくなり}（細かいところまで見分けられる），$b\\to\\infty$ で\n\\[ X\\to\\boldsymbol{2\\sqrt{2\\lambda a}} \\]\nに近づく．物体を見分ける細かさには，箱をいくら長くしても $\\sqrt{\\lambda a}$ 程度の限界がある．一方，スクリーンの明るさは穴の面積に比例し，像の面積（$b^2$ に比例）に反比例するので $\\dfrac{\\rho^2}{b^2}=\\dfrac{\\lambda a}{2b(a+b)}$ に比例し，$b$ を大きくすると\\textbf{像が暗くなる}（露光に長い時間がかかる）．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "凸レンズと凹レンズを組み合わせると，全長より長い焦点距離のレンズと同じ像が得られる．集束する球面波の中心と縁から近くの点までの光路差が半波長になる距離で，横方向のボケ $\\lambda f/(2R)$ と光軸方向の許容幅 $\\lambda f^2/R^2$ が決まり，物体側に換算したボケは $\\lambda D/(2R)$ となって焦点距離によらず入口の半径だけで決まる．許容幅を決めて絞ると，物体側のボケは $\\frac{D}{2f}\\sqrt{\\lambda\\ell}$ となって焦点距離の長い系ほど有利になり，絞りの位置は必要な絞りの大きさだけを変える．"
+  "tex": "穴を大きくすると光の直進による光斑（直径 $\\approx2\\rho$）が大きくなり，小さくすると回折による広がり（$\\approx\\lambda b/\\rho$）が大きくなる．和を最小にする最適な穴は $\\rho=\\sqrt{\\lambda b/2}$ で，このとき穴の中心と縁から F までの光路差は $\\lambda/4$ とそろい，光が強め合って集まる．有限の距離の物体では，物体上で見分けられる細かさに $\\sqrt{\\lambda a}$ 程度の限界がある．"
  },
  "concepts": [
   "light-interference",
-  "lens-imaging",
+  "interference",
   "wave-basics"
  ],
- "laws": [],
+ "laws": [
+  "interference-condition"
+ ],
  "misconceptions": [],
  "tags": [
-  "レンズの組み合わせ",
-  "合成焦点距離",
+  "ピンホールカメラ",
   "回折",
   "光路差",
-  "焦点深度",
-  "分解能"
+  "ボケ",
+  "最適化",
+  "相加平均と相乗平均"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

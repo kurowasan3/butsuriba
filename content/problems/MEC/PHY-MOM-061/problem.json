@@ -1,0 +1,143 @@
+{
+ "id": "PHY-MOM-061",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-05",
+ "topic": "噴出の速さが段ごとに異なる2段式ロケット（目標の速さに必要な最小の全質量と，空のタンクを切り離す効果）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "重力の影響が無視できる宇宙空間で静止している2段式ロケットがある．先端の人工衛星の質量は $m$ である．2段目は質量 $m$ の空のタンクと質量 $4m$ の燃料からなり，燃料を後方へ，ロケットに対して速さ $2w$ で噴出する．1段目は質量 $2m$ の空のタンクと質量 $F$ の燃料からなり，燃料をロケットに対して速さ $w$ で噴出する．まず1段目の燃料をすべて噴出し，次に1段目の空のタンクをロケットの速度を変えずに切り離してから，2段目の燃料をすべて噴出する．ロケットは一直線上を進むものとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\log_e2=0.693$，$\\log_e3=1.099$，$e^{4.0}=54.6$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "質量 $M$ のロケットが速さ $v$ で進んでいるとき，質量 $\\mu$ の燃料を，噴出後のロケットに対して速さ $u$ で後方へ噴出した．ロケットの速さの増加 $\\Delta v$ を $M$，$\\mu$，$u$ で表せ．さらにこれを用いて，燃料を少しずつ噴出してロケットの質量が $M_0$ から $M_1$ に減ったときの速さの増加が $u\\log_e\\dfrac{M_0}{M_1}$ であることを示せ．"
+     },
+     {
+      "id": "2",
+      "tex": "2段目の燃料の噴出によるロケットの速さの増加 $\\Delta V_2$ を $w$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$F=24m$ のとき，人工衛星の最終的な速さ $V$ を $w$ で表せ．また，$w=2.0\\ \\mathrm{km/s}$ のときの $V$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "人工衛星の最終的な速さを $V$（$V>2w\\log_e3$）にするために必要な，発射時のロケットの全質量 $M_{\\rm all}$ の最小値を $m$，$V$，$w$ で表せ．また，$w=2.0\\ \\mathrm{km/s}$，$V=8.0\\ \\mathrm{km/s}$ のとき，それは $m$ の何倍か．"
+     },
+     {
+      "id": "5",
+      "tex": "$F=24m$ で，1段目の空のタンクを切り離さずに2段目の燃料を噴出した場合，最終的な速さは (3) の場合よりいくら小さくなるか．$w$ で表し，$w=2.0\\ \\mathrm{km/s}$ のときの値も求めよ．また，ある生徒は「切り離す瞬間にタンクはロケットと同じ速度なので，切り離してもロケットの速度は変わらない．したがって切り離しには意味がない」と考えた．この考えの誤りを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "右向きに進む2段式ロケットの模式図．右端の先端に質量mの衛星，その左に2段目（タンクm，燃料4m，噴出の相対速さ2w），さらに左に1段目（タンク2m，燃料F，噴出の相対速さw）．左端から燃料が後方へ噴出される．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\Delta v=\\dfrac{u\\mu}{M}$（後半は証明）",
+    "grading": "Δv：u μ/M ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$\\Delta V_2=2w\\log_e3$",
+    "grading": "ΔV_2：2w log(3)"
+   },
+   {
+    "id": "3",
+    "tex": "$V=w\\log_e36$，$7.17\\ \\mathrm{km/s}$",
+    "grading": "V：w log(36) ; Vの値：7.17 [km/s]"
+   },
+   {
+    "id": "4",
+    "tex": "$M_{\\rm all}=\\dfrac{8m}{9}e^{V/w}$，$48.5$ 倍",
+    "grading": "M_all：(8m/9) e^(V/w) ; 倍率：48.5"
+   },
+   {
+    "id": "5",
+    "tex": "$2w\\log_e\\dfrac32$，$1.62\\ \\mathrm{km/s}$（誤りの説明は解説）",
+    "grading": "差：2w log(3/2) ; 差の値：1.62 [km/s] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　噴出の前後で，ロケットと噴出した燃料の運動量の和は保存する．噴出後のロケットの速さを $v+\\Delta v$ とすると，燃料の速さは $v+\\Delta v-u$ なので\n\\[ Mv=(M-\\mu)(v+\\Delta v)+\\mu(v+\\Delta v-u)\\qquad\\Longrightarrow\\qquad \\Delta v=\\boldsymbol{\\frac{u\\mu}{M}}. \\]\n少しずつ噴出するとき，ロケットの質量が $M$ から $M-\\mu$ に減るたびに速さは $\\dfrac{u\\mu}{M}$ 増える．質量の減少を $-dM$ と書いて足し合わせると\n\\[ \\Delta v=\\int_{M_1}^{M_0}\\frac{u}{M}\\,dM=u\\log_e\\frac{M_0}{M_1}. \\]\n\n\\textbf{(2)}　2段目の噴出の前のロケットの質量は $m+m+4m=6m$，噴出の後は $2m$ なので $\\Delta V_2=2w\\log_e\\dfrac{6m}{2m}=\\boldsymbol{2w\\log_e3}$．\n\n\\textbf{(3)}　1段目の噴出の前の全質量は $6m+2m+24m=32m$，後は $8m$ なので $\\Delta V_1=w\\log_e4$．切り離しでは速度は変わらないので\n\\[ V=w\\log_e4+2w\\log_e3=\\boldsymbol{w\\log_e36}. \\]\n$w=2.0\\ \\mathrm{km/s}$ では $V=2.0\\times(2\\times0.693+2\\times1.099)=\\boldsymbol{7.17\\ \\mathrm{km/s}}$．\n\n\\textbf{(4)}　2段目による増加は $2w\\log_e3$ で決まっているので，1段目で $V-2w\\log_e3$ を得ればよい．1段目の燃料を $F$ とすると，噴出前の全質量は $M_{\\rm all}=8m+F$，噴出後は $8m$ だから\n\\[ w\\log_e\\frac{M_{\\rm all}}{8m}=V-2w\\log_e3\\qquad\\Longrightarrow\\qquad M_{\\rm all}=8m\\cdot\\frac{e^{V/w}}{e^{2\\log_e3}}=\\boldsymbol{\\frac{8m}{9}e^{V/w}}. \\]\n燃料が少なければ $V$ に届かないので，これが必要な全質量の最小値である．$\\dfrac Vw=4.0$ のとき $\\dfrac{M_{\\rm all}}{m}=\\dfrac89\\times54.6=\\boldsymbol{48.5}$ 倍．$V$ を $w$ だけ増やすごとに全質量は $e\\approx2.7$ 倍になる．\n\n\\textbf{(5)}　切り離さない場合，2段目の噴出の前後の質量は $8m$ と $4m$ なので，増加は $2w\\log_e2$ である．差は\n\\[ 2w\\log_e3-2w\\log_e2=\\boldsymbol{2w\\log_e\\frac32}, \\]\n$w=2.0\\ \\mathrm{km/s}$ のとき $4.0\\times(1.099-0.693)=\\boldsymbol{1.62\\ \\mathrm{km/s}}$．\n切り離した瞬間にロケットの速度が変わらないのは正しい．しかしその後の噴出では，(1) のとおり同じ量の燃料を噴出したときの速さの増加 $\\dfrac{u\\mu}{M}$ が，加速すべき質量 $M$ に反比例する．空のタンクを持ったままだと，燃料が与える運動量の一部が不要なタンクを加速するのに使われ，衛星の速さの増加が小さくなる．切り離しの効果は，その瞬間ではなく，その後の加速に現れる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "噴出の前後の運動量保存から，質量 $M$ のロケットが質量 $\\mu$ の燃料を相対速さ $u$ で噴出すると速さが $u\\mu/M$ 増える．足し合わせると $u\\log_e(M_0/M_1)$ となり，速さの増加は質量の「比」で決まる．目標の速さから逆に必要な質量比を求めると，全質量は速さに対して指数関数的に増える．空のタンクを切り離すのは，その後に加速する質量を減らすためである．"
+ },
+ "concepts": [
+  "momentum-conservation"
+ ],
+ "laws": [
+  "momentum-conservation",
+  "impulse-momentum"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ロケット",
+  "運動量保存",
+  "質量比",
+  "多段式",
+  "指数関数",
+  "切り離し"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2016 問3（Multi-Stage Rocket））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "PHY-ESF-063",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "帯電した液体のしずくが球形を保てる電気量の上限（表面張力と電気的な圧力，空気の放電との競合と分裂のエネルギー）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "電気をよく通す液体のしずくが，空気中で電気量 $Q\\,(>0)$ をもって浮かんでいる．しずくは半径 $a$ の導体球とみなせ，電荷は表面に一様に分布する．液体の表面張力を $\\gamma$ とする．表面張力のため，しずくの内部の圧力は外部より $\\dfrac{2\\gamma}{a}$ だけ高い．また，液体の表面積を $\\Delta S$ 増やすには $\\gamma\\Delta S$ の仕事が必要である（表面のエネルギー）．\n\n一方，導体の表面の電荷は外向きの静電気力を受ける．その単位面積あたりの大きさ（電気的な圧力）は，表面の電荷密度を $\\sigma$ として $\\dfrac{\\sigma^2}{2\\varepsilon_0}$ である．空気の誘電率は真空の誘電率 $\\varepsilon_0$ に等しいとし，重力は無視する．\n\nここでは簡単なモデルとして，電気的な圧力が表面張力による圧力 $\\dfrac{2\\gamma}{a}$ を上回ると，しずくは球形を保てなくなり，ちぎれて分裂するものとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "しずくの表面のすぐ外側の電場の強さ $E$ と，電気的な圧力 $p_{\\rm e}$ を，$Q$，$a$，$\\varepsilon_0$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "半径 $a$ のしずくが球形を保てる電気量の上限 $Q_{\\rm R}$ を，$\\gamma$，$a$，$\\varepsilon_0$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "半径 $a_0$ のしずくが電気量 $\\dfrac18Q_{\\rm R}(a_0)$ をもっている（$Q_{\\rm R}(a_0)$ は半径 $a_0$ のときの上限）．しずくは電気量を保ったまま蒸発して小さくなっていく．上限に達するときの半径 $a_1$ を $a_0$ で表せ．また，そのときの表面の電場の強さは，はじめの何倍か．"
+     },
+     {
+      "id": "4",
+      "tex": "空気は電場の強さが $E_{\\rm b}$ を超えると放電を起こす．電気量がちょうど上限 $Q_{\\rm R}$ に達したしずくの表面の電場の強さ $E_{\\rm R}$ を $\\gamma$，$a$，$\\varepsilon_0$ で表せ．さらに，$\\gamma=7.2\\times10^{-2}\\ {\\rm N/m}$，$\\varepsilon_0=8.9\\times10^{-12}\\ {\\rm F/m}$，$E_{\\rm b}=3.0\\times10^{6}\\ {\\rm V/m}$ として，しずくの電気量を増やしていったとき，上限 $Q_{\\rm R}$ より先に空気の放電が起こるようになるしずくの半径の境目 $a^*$ を有効数字2桁で求め，$a<a^*$ と $a>a^*$ のどちらの場合に放電が先に起こるかを答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "電気量がちょうど $Q_{\\rm R}$ になった半径 $a$ のしずくが，同じ大きさの2つのしずくに分裂し，それぞれ電気量 $\\dfrac{Q_{\\rm R}}2$ をもって十分遠くに離れたとする（液体の体積は変わらない）．表面のエネルギーと静電エネルギーの和の変化 $\\Delta U$ を $\\gamma$，$a$ で表せ．また，分裂後の1つのしずくの電気量は，そのしずくの半径での上限の何倍か．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "半径aの導体のしずく．表面に正の電荷が一様に分布し，外向きの矢印で電気的な圧力が示されている．表面張力γ，電気量Q．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$E=\\dfrac{Q}{4\\pi\\varepsilon_0a^2}$，$p_{\\rm e}=\\dfrac{Q^2}{32\\pi^2\\varepsilon_0a^4}$",
+    "grading": "E：Q/(4π ε_0 a^2) ; p_e：Q^2/(32π^2 ε_0 a^4)"
+   },
+   {
+    "id": "2",
+    "tex": "$Q_{\\rm R}=8\\pi\\sqrt{\\varepsilon_0\\gamma a^3}$",
+    "grading": "Q_R：8π sqrt(ε_0 γ a^3)"
+   },
+   {
+    "id": "3",
+    "tex": "$a_1=\\dfrac{a_0}4$，$16$ 倍",
+    "grading": "a_1：a_0/4 ; 倍率：16 [倍]"
+   },
+   {
+    "id": "4",
+    "tex": "$E_{\\rm R}=2\\sqrt{\\dfrac{\\gamma}{\\varepsilon_0a}}$，$a^*=3.6\\times10^{-3}\\ {\\rm m}$，$a<a^*$ のとき放電が先",
+    "grading": "E_R：2 sqrt(γ/(ε_0 a)) ; a^*：3.6*10^(-3) [m] ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$\\Delta U=-(3-2^{\\frac43})\\cdot4\\pi\\gamma a^2\\fallingdotseq-0.48\\times4\\pi\\gamma a^2$（減少），$\\dfrac1{\\sqrt2}$ 倍",
+    "grading": "ΔU：4π(2^(4/3)-3)γ a^2 ; 比：1/sqrt(2)"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 表面の電場と電気的な圧力}\n\n球の外側の電場は，中心に $Q$ を置いた点電荷の電場と同じだから\n\\[ E=\\boldsymbol{\\frac{Q}{4\\pi\\varepsilon_0a^2}} \\]\n表面の電荷密度は $\\sigma=\\dfrac{Q}{4\\pi a^2}$ なので\n\\[ p_{\\rm e}=\\frac{\\sigma^2}{2\\varepsilon_0}=\\boldsymbol{\\frac{Q^2}{32\\pi^2\\varepsilon_0a^4}} \\]\n（$E=\\sigma/\\varepsilon_0$ だから $p_{\\rm e}=\\frac12\\sigma E$ とも書ける．）\n\n\\textbf{(2) 電気量の上限}\n\n$p_{\\rm e}=\\dfrac{2\\gamma}{a}$ とおくと $Q^2=64\\pi^2\\varepsilon_0\\gamma a^3$．よって\n\\[ Q_{\\rm R}=\\boldsymbol{8\\pi\\sqrt{\\varepsilon_0\\gamma a^3}} \\]\n$Q_{\\rm R}\\propto a^{\\frac32}$ で，小さいしずくほど少ない電気量で上限に達する．\n\n\\textbf{(3) 蒸発するしずく}\n\n電気量 $Q=\\dfrac18Q_{\\rm R}(a_0)$ は一定で，上限は $Q_{\\rm R}(a)=Q_{\\rm R}(a_0)\\left(\\dfrac{a}{a_0}\\right)^{\\frac32}$ と小さくなる．等しくなるのは\n\\[ \\left(\\frac{a_1}{a_0}\\right)^{\\frac32}=\\frac18\\quad\\Longrightarrow\\quad a_1=\\boldsymbol{\\frac{a_0}4} \\]\n表面の電場は $Q$ 一定で $a^{-2}$ に比例するから，はじめの $4^2=\\boldsymbol{16}$ 倍になる．\n\n\\textbf{(4) 空気の放電との比較}\n\n(1)の $E$ に $Q=Q_{\\rm R}$ を代入すると\n\\[ E_{\\rm R}=\\frac{8\\pi\\sqrt{\\varepsilon_0\\gamma a^3}}{4\\pi\\varepsilon_0a^2}=\\boldsymbol{2\\sqrt{\\frac{\\gamma}{\\varepsilon_0a}}} \\]\nしずくの電気量を増やすと表面の電場は $Q$ に比例して強くなる．$E_{\\rm R}<E_{\\rm b}$ なら電場が $E_{\\rm b}$ に届く前に上限 $Q_{\\rm R}$ に達し，$E_{\\rm R}>E_{\\rm b}$ なら上限より先に放電が起こる．境目は $E_{\\rm R}=E_{\\rm b}$，すなわち\n\\[ a^*=\\frac{4\\gamma}{\\varepsilon_0E_{\\rm b}^2}=\\frac{4\\times7.2\\times10^{-2}}{8.9\\times10^{-12}\\times(3.0\\times10^6)^2}\\fallingdotseq\\boldsymbol{3.6\\times10^{-3}\\ {\\rm m}} \\]\n$E_{\\rm R}$ は $a$ が小さいほど大きいので，$\\boldsymbol{a<a^*}$ \\textbf{の小さいしずくでは放電が先}に起こり，$a>a^*$ の大きいしずくでは分裂が先に起こる．\n\n\\textbf{(5) 分裂のエネルギー}\n\n分裂前の表面のエネルギーを $U_{\\rm s}=4\\pi a^2\\gamma$ とする．静電エネルギーは，電気容量 $4\\pi\\varepsilon_0a$ の導体に $Q_{\\rm R}$ を与えたときの $U_{\\rm e}=\\dfrac{Q_{\\rm R}^2}{8\\pi\\varepsilon_0a}=\\dfrac{64\\pi^2\\varepsilon_0\\gamma a^3}{8\\pi\\varepsilon_0a}=8\\pi\\gamma a^2=2U_{\\rm s}$ である．\n\n分裂後の半径を $a'$ とすると，体積が半分ずつだから $a'=2^{-\\frac13}a$．\n\\[ U_{\\rm s}'=2\\cdot4\\pi a'^2\\gamma=2^{\\frac13}U_{\\rm s},\\qquad U_{\\rm e}'=2\\cdot\\frac{(Q_{\\rm R}/2)^2}{8\\pi\\varepsilon_0a'}=2^{-\\frac23}U_{\\rm e}=2^{\\frac13}U_{\\rm s} \\]\nよって\n\\[ \\Delta U=(2^{\\frac13}+2^{\\frac13})U_{\\rm s}-3U_{\\rm s}=\\boldsymbol{-(3-2^{\\frac43})\\cdot4\\pi\\gamma a^2}\\fallingdotseq-0.48\\times4\\pi\\gamma a^2 \\]\nで，分裂によりエネルギーは減る（表面のエネルギーの増加より静電エネルギーの減少が大きい）．\n\n分裂後のしずくの上限は $Q_{\\rm R}(a')=Q_{\\rm R}(a)\\cdot(2^{-\\frac13})^{\\frac32}=\\dfrac{Q_{\\rm R}(a)}{\\sqrt2}$ なので，電気量 $\\dfrac{Q_{\\rm R}}2$ は上限の\n\\[ \\frac{Q_{\\rm R}/2}{Q_{\\rm R}/\\sqrt2}=\\boldsymbol{\\frac1{\\sqrt2}}\\ \\text{倍} \\]\nで，分裂したしずくはそれぞれ球形を保てる．蒸発が続けば，再び上限に達して分裂をくり返す．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "導体のしずくの表面では，外向きの電気的な圧力 $\\sigma^2/(2\\varepsilon_0)\\propto Q^2/a^4$ と表面張力の圧力 $2\\gamma/a$ が競う．上限 $Q_{\\rm R}\\propto a^{3/2}$ のとき表面の電場は $a^{-1/2}$ に比例するので，小さいしずくほど空気の放電が先に起こる．上限では静電エネルギーが表面のエネルギーの2倍で，分裂するとエネルギーが下がる．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "capacitor"
+ ],
+ "laws": [
+  "point-charge-field",
+  "capacitor-energy"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "導体表面の電荷",
+  "電気的な圧力",
+  "表面張力",
+  "放電",
+  "静電エネルギー",
+  "分裂"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：WOPHO 2012 静電気球）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

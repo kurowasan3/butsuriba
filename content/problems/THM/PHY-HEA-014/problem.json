@@ -1,0 +1,141 @@
+{
+ "id": "PHY-HEA-014",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "暖かい層を落ちるひょうが融ける量（気温のグラフの面積，粒が小さくなる効果と地上まで届く最小の大きさ）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "上空でできた氷の粒（ひょう）が，地上近くの暖かい層を落ちる間に融ける量を考える．気温は高さ $h$ の 1 次関数で，地上（$h=0$）で $T_{\\mathrm g}$［℃］，高さ $h_0$ で $0\\,$℃ であり，それより上では $0\\,$℃ より低い（図）．\n\n氷の粒は半径 $r$ の球で，高さ $h_0$ を通過するときに温度が $0\\,$℃ であった．その後も粒の温度は $0\\,$℃ に保たれ，受け取った熱はすべて氷を融かすのに使われ，融けた水はすぐに粒から離れるとする．粒が単位時間に空気から受け取る熱は，その高さの気温を $T$［℃］として $4\\pi\\lambda rT$ である（$\\lambda$ は空気の流れの効果を含めた定数）．粒はつねに終端速度で落ち，その大きさは $v=b\\sqrt r$（$b$ は定数）である．氷の密度を $\\rho$，氷の融解熱（単位質量あたり）を $L$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "(3) では，$r$ が $\\Delta r$ だけ変わるとき，$r^{5/2}$ の変化は $\\dfrac52r^{3/2}\\Delta r$ と近似してよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "粒の半径の変化を無視し，半径 $r$ のまま暖かい層を通り抜けるとする．地上に達するまでに融ける氷の質量 $\\Delta m$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1) と同じ近似で，融ける割合 $f=\\dfrac{\\Delta m}{m}$（$m$ は初めの質量）を求めよ．また，粒の半径が 2 倍になると $f$ は何倍になるか．"
+     },
+     {
+      "id": "3",
+      "tex": "実際には，融けるにつれて粒は小さくなる．高さ $h_0$ での半径を $r_0$，地上での半径を $r_{\\mathrm g}$ とするとき，$r_{\\mathrm g}^{5/2}$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\lambda=20\\,\\mathrm{W/(m\\cdot K)}$，$\\rho L=3.0\\times10^8\\,\\mathrm{J/m^3}$，$b=1.0\\times10^2\\,\\mathrm{m^{1/2}/s}$，$T_{\\mathrm g}=8.0\\,$℃，$h_0=1.5\\times10^3\\,\\mathrm m$ とする．地上まで融けきらずに届くための $r_0$ の最小値 $r_{\\mathrm c}$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$r_0=r_{\\mathrm c}$ の粒について，(2) の式（半径の変化を無視した見積もり）で $f$ を求めると，いくらになるか．また，実際の値 $f=1$ との違いが生じる理由を，融ける速さと落ちる速さが半径によってどう変わるかに着目して説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "縦軸が高さh，横軸が気温（℃）のグラフ．地上（h=0）で気温Tg，高さh₀で0℃となる右下がりの直線（高さとともに気温が一次関数で下がる）で，h₀より上は0℃より低い（破線）．地上からh₀までが暖かい層である．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\Delta m=\\dfrac{2\\pi\\lambda\\sqrt r\\,T_{\\mathrm g}h_0}{bL}$",
+    "grading": "Δm：2π λ sqrt(r) T_g h_0/(b L)"
+   },
+   {
+    "id": "2",
+    "tex": "$f=\\dfrac{3\\lambda T_{\\mathrm g}h_0}{2\\rho Lb\\,r^{5/2}}$，$2^{-5/2}=\\dfrac{\\sqrt2}{8}$ 倍",
+    "grading": "f：3λ T_g h_0/(2ρ L b r^(5/2)) ; 倍：sqrt(2)/8"
+   },
+   {
+    "id": "3",
+    "tex": "$r_{\\mathrm g}^{5/2}=r_0^{5/2}-\\dfrac{5\\lambda T_{\\mathrm g}h_0}{4\\rho Lb}$",
+    "grading": "r_g^(5/2)：r_0^(5/2)-5λ T_g h_0/(4ρ L b)"
+   },
+   {
+    "id": "4",
+    "tex": "$r_{\\mathrm c}=1.0\\times10^{-2}\\,\\mathrm m$",
+    "grading": "r_c：1.0×10^-2 [m]"
+   },
+   {
+    "id": "5",
+    "tex": "$f=\\dfrac65$．粒が小さくなると，熱を受け取る速さ（$\\propto r$）は落ちる時間の増え方（$\\propto r^{-1/2}$）より強く減り，単位の高さあたりに融ける量（$\\propto\\sqrt r$）が減るので，半径を初めの値のままとする見積もりは融ける量を多く見積もりすぎる",
+    "grading": "割合：6/5 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "高さ $h$ の気温は $T=T_{\\mathrm g}\\left(1-\\dfrac{h}{h_0}\\right)$（$0\\le h\\le h_0$）である．粒が高さ $\\Delta h$ だけ落ちる時間は $\\Delta t=\\dfrac{\\Delta h}{v}$ なので，その間に受け取る熱は $4\\pi\\lambda rT\\cdot\\dfrac{\\Delta h}{v}$ で，気温のグラフの面積 $T\\Delta h$ に比例する．\n\n\\textbf{(1)}　$r$ と $v$ が一定なら，暖かい層全体で受け取る熱は $\\dfrac{4\\pi\\lambda r}{v}\\times(\\text{グラフの三角形の面積})$ で，面積は $\\frac12T_{\\mathrm g}h_0$ である．したがって\n\\[ \\Delta m=\\frac{1}{L}\\cdot\\frac{4\\pi\\lambda r}{b\\sqrt r}\\cdot\\frac{T_{\\mathrm g}h_0}{2}=\\boldsymbol{\\frac{2\\pi\\lambda\\sqrt r\\,T_{\\mathrm g}h_0}{bL}}. \\]\n\n\\textbf{(2)}　$m=\\frac43\\pi\\rho r^3$ で割って\n\\[ f=\\boldsymbol{\\frac{3\\lambda T_{\\mathrm g}h_0}{2\\rho Lb\\,r^{5/2}}}. \\]\n$f\\propto r^{-5/2}$ なので，半径が 2 倍になると $f$ は $2^{-5/2}=\\boldsymbol{\\dfrac{\\sqrt2}{8}}\\fallingdotseq0.18$ \\textbf{倍}になる．大きな粒ほど体積に比べて熱を受け取りにくく，しかも速く落ちるので，融ける割合は小さい．\n\n\\textbf{(3)}　半径が $r$ から $r+\\Delta r$（$\\Delta r<0$）に変わる間に融ける質量は $-4\\pi r^2\\rho\\,\\Delta r$ で，これに必要な熱を高さ $\\Delta h$ 落ちる間に受け取るので\n\\[ -4\\pi r^2\\rho L\\,\\Delta r=4\\pi\\lambda rT\\cdot\\frac{\\Delta h}{b\\sqrt r},\\qquad r^{3/2}\\Delta r=-\\frac{\\lambda}{\\rho Lb}T\\,\\Delta h. \\]\n左辺は $r^{5/2}$ の変化の $\\frac25$ 倍なので\n\\[ \\Delta\\!\\left(r^{5/2}\\right)=-\\frac{5\\lambda}{2\\rho Lb}\\,T\\,\\Delta h \\]\nで，$r^{5/2}$ の減り方は粒の大きさによらず $T\\Delta h$ だけで決まる．暖かい層全体で $T\\Delta h$ を足し合わせるとグラフの面積 $\\frac12T_{\\mathrm g}h_0$ になるから\n\\[ r_{\\mathrm g}^{5/2}=\\boldsymbol{r_0^{5/2}-\\frac{5\\lambda T_{\\mathrm g}h_0}{4\\rho Lb}}. \\]\n\n\\textbf{(4)}　地上でちょうど $r_{\\mathrm g}=0$ となる $r_0$ が $r_{\\mathrm c}$ である．\n\\[ r_{\\mathrm c}^{5/2}=\\frac{5\\lambda T_{\\mathrm g}h_0}{4\\rho Lb}=\\frac{5\\times20\\times8.0\\times1.5\\times10^3}{4\\times3.0\\times10^8\\times1.0\\times10^2}=\\frac{1.2\\times10^6}{1.2\\times10^{11}}=1.0\\times10^{-5}\\,\\mathrm{m^{5/2}}. \\]\n$(10^{-2})^{5/2}=10^{-5}$ なので\n\\[ r_{\\mathrm c}=\\boldsymbol{1.0\\times10^{-2}\\,\\mathrm m}. \\]\n\n\\textbf{(5)}　(4) の式から $\\dfrac{\\lambda T_{\\mathrm g}h_0}{\\rho Lb}=\\dfrac45r_{\\mathrm c}^{5/2}$ なので，(2) の式で $r=r_{\\mathrm c}$ とすると\n\\[ f=\\frac32\\cdot\\frac45=\\boldsymbol{\\frac65}. \\]\n実際には $r_0=r_{\\mathrm c}$ の粒は地上でちょうど融けきる（$f=1$）ので，半径の変化を無視した見積もりは融ける量を $1.2$ 倍に多く見積もっている．粒が小さくなると，熱を受け取る速さ $4\\pi\\lambda rT$ は $r$ に比例して減る．一方，落ちる速さ $b\\sqrt r$ が小さくなるので同じ高さを落ちる時間は $r^{-1/2}$ に比例して長くなる．差し引き，単位の高さあたりに受け取る熱は $\\sqrt r$ に比例して減るので，初めの半径のまま計算すると後半の融け方を多く見積もりすぎる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "温度が一定の物体が受け取る熱は「熱の流れの速さ×時間」で，一定の速さで落ちる粒では時間を高さに置きかえると，気温のグラフの面積に比例する．粒が小さくなる効果まで入れると，$r^{5/2}$ の減り方が粒の大きさによらずグラフの面積だけで決まり，地上まで届く最小の大きさが求まる．"
+ },
+ "concepts": [
+  "heat-temperature"
+ ],
+ "laws": [
+  "heat-capacity",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "融解熱",
+  "熱の移動",
+  "グラフの面積",
+  "終端速度",
+  "大きさの依存性",
+  "近似の精度"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：EuPhO 2019 T1 Ice pellets）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

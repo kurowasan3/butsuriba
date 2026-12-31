@@ -1,0 +1,141 @@
+{
+ "id": "PHY-WAV-033",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-01",
+ "topic": "管の中の2つのスピーカーで片側だけに音を送る（位相差と間隔の条件，時間の遅れで位相差をつけたときの振動数による違い，エネルギーの合計）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "空調のダクトの騒音を，スピーカーを2つ使って片側だけに送り出す（反対側を静かにする）しくみを考える．図のように，十分長いまっすぐな細い管（$x$ 軸方向）の中で，音は $x$ 軸に沿って速さ $v$ で両方向に進み，減衰しない．管の両端では反射は起こらないものとする．$x=0$ に小さなスピーカー $\\mathrm S_1$，$x=d\\ (>0)$ に小さなスピーカー $\\mathrm S_2$ があり，どちらも同じ振動数 $f$（波長 $\\lambda=\\dfrac vf$）で，それぞれ両方向へ振幅 $a$ の音波を出す．スピーカーは管の中の波の進行をさまたげない．\n\n$\\mathrm S_1$ の振動を $a\\sin\\omega t$（$\\omega=2\\pi f$）とすると，$\\mathrm S_1$ から距離 $l$ の点には変位 $a\\sin\\omega\\left(t-\\dfrac lv\\right)$ の波が届く．$\\mathrm S_2$ の振動は $a\\sin(\\omega t-\\delta)$ で，$\\mathrm S_1$ より位相が $\\delta\\ (0\\leqq\\delta<2\\pi)$ だけ遅れている．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$x>d$ の領域での合成波の振幅 $A_{\\mathrm R}$ と，$x<0$ の領域での合成波の振幅 $A_{\\mathrm L}$ を，$a$，$d$，$\\lambda$，$\\delta$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$x<0$ の側には音が出ず（$A_{\\mathrm L}=0$），$x>d$ の側には振幅 $2a$ の音が出るようにしたい．これを満たす最小の $d$ と，そのときの $\\delta$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2)の $d$，$\\delta$ のとき，$0<x<d$ の領域での合成波の振幅を $x$ の関数として表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "実際には，$\\mathrm S_2$ には $\\mathrm S_1$ と同じ電気信号を，一定の時間 $\\tau=\\dfrac dv$ だけ遅らせて送る．このとき，どの振動数でも $A_{\\mathrm R}=2a$ となることを示し，$A_{\\mathrm L}$ を $a$，$f$，$d$，$v$ で表せ．また，$d=0.17$ m，$v=340$ m/s のとき，$A_{\\mathrm L}=0$ となる振動数のうち，低いほうから2つを求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4)の装置で $f=1000$ Hz の音を出すと，管の両側に振幅 $2a$ の音が出る．このとき両側へ出ていく音のエネルギーの合計（単位時間あたり）は，2つのスピーカーを互いに十分離して別々に鳴らした場合の何倍か．音のエネルギーの流れは振幅の2乗に比例する．また，これがエネルギー保存則に反しない理由を，各スピーカーの振動板が受ける力に着目して説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "十分長いまっすぐな管が x 軸方向にあり，x=0 にスピーカー S1，x=d にスピーカー S2 がある．それぞれ両方向へ音波を出す．S2 の振動は S1 より位相が δ 遅れている．管の両端では反射しない．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$A_{\\mathrm R}=2a\\left|\\cos\\left(\\dfrac{\\pi d}{\\lambda}-\\dfrac\\delta2\\right)\\right|$，$A_{\\mathrm L}=2a\\left|\\cos\\left(\\dfrac{\\pi d}{\\lambda}+\\dfrac\\delta2\\right)\\right|$",
+    "grading": "A_R：2a abs(cos(π d/λ-δ/2)) ; A_L：2a abs(cos(π d/λ+δ/2))"
+   },
+   {
+    "id": "2",
+    "tex": "$d=\\dfrac\\lambda4$，$\\delta=\\dfrac\\pi2$",
+    "grading": "d：λ/4 ; δ：π/2"
+   },
+   {
+    "id": "3",
+    "tex": "$2a\\left|\\sin\\dfrac{2\\pi x}{\\lambda}\\right|$",
+    "grading": "振幅：2a abs(sin(2π x/λ))"
+   },
+   {
+    "id": "4",
+    "tex": "$\\delta=\\omega\\tau=\\dfrac{2\\pi d}{\\lambda}$ となり $A_{\\mathrm R}=2a|\\cos0|=2a$；$A_{\\mathrm L}=2a\\left|\\cos\\dfrac{2\\pi fd}{v}\\right|$；$5.0\\times10^2$ Hz，$1.5\\times10^3$ Hz",
+    "grading": "記述 ; A_L：2a abs(cos(2π f d/v)) ; 低いほう：5.0*10^2 [Hz] ; 2番目：1.5*10^3 [Hz]"
+   },
+   {
+    "id": "5",
+    "tex": "$2$ 倍；各スピーカーの振動板は，もう一方のスピーカーからの音波の圧力も受ける．$1000$ Hz ではその圧力が振動板の動きを妨げる向きにはたらくので，振動板を同じ振幅で動かすには，より大きな仕事が必要になる．電気から供給されるエネルギーが増え，その分が音のエネルギーになる",
+    "grading": "倍：2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "波数を $k=\\dfrac{2\\pi}{\\lambda}=\\dfrac\\omega v$ とする．\n\n\\textbf{(1) 両側の振幅}\n\n$x>d$ では，$\\mathrm S_1$ からの波は $a\\sin(\\omega t-kx)$，$\\mathrm S_2$ からの波は $a\\sin\\{\\omega t-\\delta-k(x-d)\\}=a\\sin\\{\\omega t-kx+(kd-\\delta)\\}$．位相差 $kd-\\delta$ の同じ振幅の波の合成なので\n\\[ \\boldsymbol{A_{\\mathrm R}=2a\\left|\\cos\\frac{kd-\\delta}{2}\\right|=2a\\left|\\cos\\left(\\frac{\\pi d}{\\lambda}-\\frac\\delta2\\right)\\right|} \\]\n$x<0$ では，$\\mathrm S_1$ からの波は $a\\sin(\\omega t+kx)$，$\\mathrm S_2$ からの波は $a\\sin\\{\\omega t-\\delta-k(d-x)\\}=a\\sin\\{\\omega t+kx-(kd+\\delta)\\}$ なので\n\\[ \\boldsymbol{A_{\\mathrm L}=2a\\left|\\cos\\left(\\frac{\\pi d}{\\lambda}+\\frac\\delta2\\right)\\right|} \\]\n右へ進む波では $\\mathrm S_2$ の波が $\\mathrm S_1$ の波より $kd$ だけ「先に出発した」ことになり，左へ進む波では $kd$ だけ「後から出発した」ことになるため，位相差が両側で違う．\n\n\\textbf{(2) 片側だけに音を出す条件}\n\n$A_{\\mathrm R}=2a$ には $kd-\\delta=2m\\pi$，$A_{\\mathrm L}=0$ には $kd+\\delta=(2n+1)\\pi$（$m$，$n$ は整数）．辺々足すと $2kd=(2m+2n+1)\\pi$．$d>0$ で最小となるのは $kd=\\dfrac\\pi2$ のとき：\n\\[ \\boldsymbol{d=\\frac\\lambda4},\\qquad \\delta=kd-2m\\pi=\\boldsymbol{\\frac\\pi2} \\]\n\n\\textbf{(3) スピーカーの間の振幅}\n\n$0<x<d$ では，$\\mathrm S_1$ から右向きの波 $a\\sin(\\omega t-kx)$ と，$\\mathrm S_2$ から左向きの波 $a\\sin\\{\\omega t-\\frac\\pi2-k(d-x)\\}=a\\sin(\\omega t+kx-\\pi)=-a\\sin(\\omega t+kx)$ が重なる：\n\\[ a\\sin(\\omega t-kx)-a\\sin(\\omega t+kx)=-2a\\sin kx\\cos\\omega t \\]\nこれは定常波で，振幅は\n\\[ \\boldsymbol{2a\\left|\\sin\\frac{2\\pi x}{\\lambda}\\right|} \\]\n$x=0$ で $0$（左側の $A_{\\mathrm L}=0$ につながる），$x=d=\\dfrac\\lambda4$ で $2a$（右側の $A_{\\mathrm R}=2a$ につながる）．\n\n\\textbf{(4) 時間の遅れで位相差をつける場合}\n\n時間 $\\tau$ の遅れは位相の遅れ $\\delta=\\omega\\tau=\\dfrac{\\omega d}{v}=kd$ にあたる．すると $kd-\\delta=0$ で，どの振動数でも $A_{\\mathrm R}=2a|\\cos0|=2a$．（$\\mathrm S_1$ の右向きの波が $\\mathrm S_2$ に着くのと同時に，$\\mathrm S_2$ が同じ信号を出すので，右向きには必ず強め合う．）左側は $kd+\\delta=2kd$ より\n\\[ \\boldsymbol{A_{\\mathrm L}=2a|\\cos kd|=2a\\left|\\cos\\frac{2\\pi fd}{v}\\right|} \\]\n$A_{\\mathrm L}=0$ は $\\dfrac{2\\pi fd}{v}=\\dfrac{(2m+1)\\pi}{2}$，すなわち $f=\\dfrac{(2m+1)v}{4d}$（$m=0,1,2,\\cdots$）．$\\dfrac{v}{4d}=\\dfrac{340}{0.68}=500$ Hz なので\n\\[ \\boldsymbol{5.0\\times10^2\\ \\mathrm{Hz}},\\qquad\\boldsymbol{1.5\\times10^3\\ \\mathrm{Hz}} \\]\n（この間の $1000$ Hz では $A_{\\mathrm L}=2a$ となり，左側を静かにする効果はまったくない．）\n\n\\textbf{(5) エネルギーの合計と保存則}\n\n別々に鳴らすと，1つのスピーカーは両側に振幅 $a$ の音を出すので，エネルギーの流れは $2a^2$ に比例し，2つで $4a^2$．$1000$ Hz では両側とも振幅 $2a$ なので $(2a)^2+(2a)^2=8a^2$，すなわち $\\boldsymbol{2}$ 倍．\n\n（$500$ Hz では $(2a)^2+0=4a^2$ で，別々の場合と同じ．）\n\n保存則に反しない理由：管の中のスピーカーの振動板は，自分が出す音だけでなく，もう一方のスピーカーから届く音波の圧力も受ける．$1000$ Hz では $kd=\\pi$，$\\delta=\\pi$ で，届いた音波の圧力は，振動板が押し出そうとする向きと逆向きに，振動板の動きと同じ位相で加わる．このため，振動板を同じ振幅で動かし続けるには，別々のときより大きな力，つまり大きな仕事が必要で，スピーカーを動かす電気から供給されるエネルギーが増える．出ていく音のエネルギーが2倍になるのは，この余分に供給されたエネルギーによるもので，エネルギーは保存している．（逆に，干渉で弱め合う場合には，振動板にかかる仕事が減り，供給されるエネルギーも減る．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "管の中では波は減衰せず，2つの波源の波の位相差だけで合成波の振幅が決まる．右向き・左向きの波では波源の間隔による位相のずれの符号が逆なので，波源の位相差を選ぶと片側だけに音を出せる．時間の遅れで位相差をつけると，打ち消す効果は振動数で変わる．"
+ },
+ "concepts": [
+  "interference",
+  "superposition"
+ ],
+ "laws": [
+  "interference-condition",
+  "superposition",
+  "sine-wave"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "干渉",
+  "位相差",
+  "消音",
+  "定常波",
+  "時間の遅れ",
+  "エネルギーの流れ"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2017 理論1.3）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

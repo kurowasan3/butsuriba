@@ -1,0 +1,141 @@
+{
+ "id": "PHY-GRV-043",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "傾いた円盤銀河の輝線のドップラー効果から回転の速さと内側の質量を求める（軸比による傾きの補正）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "遠方の円盤銀河を観測する．銀河の円盤は薄い円形で，円盤内のガスは銀河の中心 O のまわりを，中心からの距離によらない一定の速さ $V$ で等速円運動している．円盤の面の法線は視線と角 $i$（$0<i<90^\\circ$）をなすため，円盤は空の上で楕円に見える（図）．銀河全体は地球から速さ $v_{\\rm s}$ で遠ざかっている．\n\nガスは，静止しているとき波長 $\\lambda_0$ の光を出す．光源が視線方向に速さ $u$ で遠ざかるとき（$|u|\\ll c$，$c$ は光の速さ），観測される波長は $\\lambda=\\lambda_0\\left(1+\\dfrac uc\\right)$ である．楕円の長軸の両端付近の点 P，Q のガスからの光の波長は，それぞれ $\\lambda_{\\rm P}$，$\\lambda_{\\rm Q}$（$\\lambda_{\\rm P}>\\lambda_{\\rm Q}$）であった．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "楕円の短軸と長軸の長さの比 $\\dfrac ba$ を $i$ で表せ．また，$v_{\\rm s}$ と $V\\sin i$ を，$\\lambda_0$，$\\lambda_{\\rm P}$，$\\lambda_{\\rm Q}$，$c$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\lambda_0=600.00\\,\\mathrm{nm}$，$\\lambda_{\\rm P}=607.32\\,\\mathrm{nm}$，$\\lambda_{\\rm Q}=606.68\\,\\mathrm{nm}$，$\\dfrac ba=0.60$，$c=3.0\\times10^5\\,\\mathrm{km/s}$ のとき，$v_{\\rm s}$ と $V$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "銀河までの距離はハッブルの法則 $v_{\\rm s}=H_0D$（$H_0=70\\,\\mathrm{km/s/Mpc}$，$1\\,\\mathrm{Mpc}=3.1\\times10^{22}\\,\\mathrm{m}$）で求められる．O から P までの見かけの角度（視角）は $1.0\\times10^{-4}\\,\\mathrm{rad}$ であった．O から P までの実際の距離 $r$ と，半径 $r$ の内側にある質量 $M$（球対称に分布しているとみなす）を有効数字2桁で求めよ．$G=6.7\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}$ とする．"
+     },
+     {
+      "id": "4",
+      "tex": "円盤上で，O から見て長軸の向き（P の向き）から円盤の面内で角 $\\varphi$ だけ回った位置にあるガスについて，その光の視線方向の速度（遠ざかる向きを正）$u$ を求めよ．また，楕円の短軸の端の点 R での波長を $\\lambda_0$，$v_{\\rm s}$，$c$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "傾き $i$ を考えずに，$\\lambda_{\\rm P}$ と $\\lambda_{\\rm Q}$ の差から得た $V\\sin i$ をそのまま回転の速さとして質量を求めると，(3) の値の何倍になるか．また，真正面から見える銀河（$i=0$）では，この方法で質量を求められない理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "空の上に楕円に見える円盤銀河．中心 O を通る水平な長軸の右端に P，左端に Q，縦の短軸の上端に R がある．円盤の回転の向きを表す矢印があり，P 側が遠ざかり Q 側が近づく向きに回っている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac ba=\\cos i$，$v_{\\rm s}=c\\left(\\dfrac{\\lambda_{\\rm P}+\\lambda_{\\rm Q}}{2\\lambda_0}-1\\right)$，$V\\sin i=\\dfrac{c(\\lambda_{\\rm P}-\\lambda_{\\rm Q})}{2\\lambda_0}$",
+    "grading": "b/a：cos(i) ; v_s：c((λ_P+λ_Q)/(2λ_0)-1) ; V sin i：c(λ_P-λ_Q)/(2λ_0)"
+   },
+   {
+    "id": "2",
+    "tex": "$v_{\\rm s}=3.5\\times10^3\\,\\mathrm{km/s}$，$V=2.0\\times10^2\\,\\mathrm{km/s}$",
+    "grading": "v_s：3500 [km/s] ; V：200 [km/s]"
+   },
+   {
+    "id": "3",
+    "tex": "$r\\approx1.6\\times10^{20}\\,\\mathrm{m}$，$M\\approx9.3\\times10^{40}\\,\\mathrm{kg}$",
+    "grading": "r：1.6*10^(20) [m] ; M：9.3*10^(40) [kg]"
+   },
+   {
+    "id": "4",
+    "tex": "$u=v_{\\rm s}+V\\sin i\\cos\\varphi$，R での波長 $\\lambda_0\\left(1+\\dfrac{v_{\\rm s}}{c}\\right)$",
+    "grading": "u：v_s+V sin(i)cos(φ) ; R での波長：λ_0(1+v_s/c)"
+   },
+   {
+    "id": "5",
+    "tex": "$\\sin^2i=0.64$ 倍．$i=0$ では回転の速度が視線に垂直で，ドップラー効果に現れないため",
+    "grading": "何倍：0.64 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 見かけの形と速度}\n\n円盤を傾けると，傾きの軸（円盤の面と空の面の交線）の向きの長さはそのままで，それに垂直な向きの長さが $\\cos i$ 倍に縮む．よって長軸が交線の向きで $\\boldsymbol{\\dfrac ba=\\cos i}$．\nP，Q は交線上にあり，そこでのガスの速度は交線に垂直で円盤の面内にある．その視線方向の成分は $V\\sin i$ で，P では遠ざかり，Q では近づく．\n\\[ \\lambda_{\\rm P}=\\lambda_0\\left(1+\\frac{v_{\\rm s}+V\\sin i}{c}\\right),\\qquad \\lambda_{\\rm Q}=\\lambda_0\\left(1+\\frac{v_{\\rm s}-V\\sin i}{c}\\right) \\]\n和と差をとって\n\\[ \\boldsymbol{v_{\\rm s}=c\\left(\\frac{\\lambda_{\\rm P}+\\lambda_{\\rm Q}}{2\\lambda_0}-1\\right)},\\qquad \\boldsymbol{V\\sin i=\\frac{c(\\lambda_{\\rm P}-\\lambda_{\\rm Q})}{2\\lambda_0}} \\]\n\n\\textbf{(2) 数値}\n\\[ v_{\\rm s}=3.0\\times10^5\\times\\frac{7.00}{600.00}=\\boldsymbol{3.5\\times10^3\\,\\mathrm{km/s}},\\qquad V\\sin i=3.0\\times10^5\\times\\frac{0.32}{600.00}=160\\,\\mathrm{km/s} \\]\n$\\cos i=0.60$ より $\\sin i=0.80$ で，$\\boldsymbol{V=2.0\\times10^2\\,\\mathrm{km/s}}$．\n\n\\textbf{(3) 距離と質量}\n\n$D=\\dfrac{3500}{70}=50\\,\\mathrm{Mpc}=1.55\\times10^{24}\\,\\mathrm{m}$．OP は長軸の向きで傾きの影響を受けないので，$r=D\\times1.0\\times10^{-4}=\\boldsymbol{1.6\\times10^{20}\\,\\mathrm{m}}$（約 $5\\,\\mathrm{kpc}$）．ガスの円運動の運動方程式 $\\dfrac{V^2}{r}=\\dfrac{GM}{r^2}$ より\n\\[ M=\\frac{V^2r}{G}=\\frac{(2.0\\times10^5)^2\\times1.55\\times10^{20}}{6.7\\times10^{-11}}\\approx\\boldsymbol{9.3\\times10^{40}\\,\\mathrm{kg}} \\]\n（太陽質量の約 $5\\times10^{10}$ 倍）．\n\n\\textbf{(4) 円盤上の一般の点}\n\n円盤の面内で，交線の向きを $X$，それに垂直な向きを $Y$ とする．位置 $(r\\cos\\varphi,\\,r\\sin\\varphi)$ のガスの速度は $V(-\\sin\\varphi,\\,\\cos\\varphi)$ のように位置に垂直である．$X$ の向きは空の面内にあり視線に垂直である．一方，$Y$ の向きの単位ベクトルは円盤の傾きのため視線方向に $\\sin i$ の成分をもつ．よって視線方向の速度は，回転の速度の $Y$ 成分 $V\\cos\\varphi$ の $\\sin i$ 倍である．P（$\\varphi=0$）で遠ざかる向きを正とすると\n\\[ \\boldsymbol{u=v_{\\rm s}+V\\sin i\\cos\\varphi} \\]\n短軸の端 R（$\\varphi=90^\\circ$）ではガスの速度が交線の向きで，視線に垂直なので回転の寄与は $0$．R での波長は $\\boldsymbol{\\lambda_0\\left(1+\\dfrac{v_{\\rm s}}{c}\\right)}$（$=607.00\\,\\mathrm{nm}$）．円盤は回っていても，短軸上では回転が見えない．\n\n\\textbf{(5) 傾きを無視した場合}\n\n$M=\\dfrac{V^2r}{G}$ は速さの2乗に比例するので，$V\\sin i$ を使うと $\\sin^2i=\\boldsymbol{0.64}$ \\textbf{倍}に小さく見積もってしまう．\n$i=0$ では，円盤の面が視線に垂直で，ガスの速度はすべて視線に垂直になる．ドップラー効果は視線方向の速度にしか現れないので，P，Q でも波長は同じになり，回転の速さ（したがって質量）は求められない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "傾いた円盤では，回転の速度のうち視線方向の成分 $V\\sin i\\cos\\varphi$ だけがドップラー効果に現れる．長軸の両端の波長の平均から後退速度，差から $V\\sin i$ がわかり，楕円の軸比 $\\cos i$ で傾きを補正すると，円運動の運動方程式で内側の質量が求まる．"
+ },
+ "concepts": [
+  "doppler",
+  "circular-motion",
+  "universal-gravitation"
+ ],
+ "laws": [
+  "doppler",
+  "universal-gravitation",
+  "centripetal-acceleration"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ドップラー効果",
+  "銀河の回転",
+  "視線速度",
+  "傾き",
+  "ハッブルの法則",
+  "質量の見積もり"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2025 理論1（水素と銀河））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

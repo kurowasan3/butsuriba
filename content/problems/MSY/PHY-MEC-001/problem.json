@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "MSY",
  "unit": "MSY-01",
- "topic": "宙返り軌道の入口での弾性衝突で両方の車両が離れない質量比の範囲",
+ "topic": "衝突で振り子の小球が得る速さと，糸がたるむ点・たるんだ後に支点を通る条件",
  "course": "物理",
  "level": 4,
- "minutes": 25,
+ "minutes": 30,
  "format": [
   "derivation",
   "synthesis"
@@ -16,7 +16,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，水平な台の上に，左側の斜面，半径 $R$ の円形の宙返り部分，右側の線路をなめらかにつないだ模型の線路がある．円の最下点は台の上面に接し，高さは台の上面から測る．車両はレールの上に乗っているだけで，線路からぶら下がることはできない．右側の線路のうち高さ $R$ 以上の部分は傾斜角 $\\theta$ の直線で，ここでは車両と線路の間に動摩擦係数 $\\mu=\\tan\\theta$ の摩擦がはたらく（静止摩擦係数は $\\mu$ 以上）．それ以外の場所では摩擦は無視できる．重力加速度の大きさを $g$ とし，車両の大きさと空気抵抗は無視する．\n\n円の最下点に質量 $m_2$ の車両 B を置き，左側の斜面の高さ $4R$ の地点から質量 $m_1$ の車両 A を静かにはなす．A は最下点で B と弾性衝突する．衝突後も A は取り除かず，そのまま運動させる．$r=m_2/m_1$ とおく．"
+    "tex": "図のように，鉛直な壁に打った釘 O に長さ $\\ell$ の軽くて伸びない糸の一端を結び，他端に質量 $M$ の小球 B をつるす．B は最下点で静止しており，そのすぐ下にはなめらかな水平な床がある．質量 $m$ の小物体 A が床の上を右向きに速さ $v_0=\\sqrt{5g\\ell}$ で進んできて，B に正面から弾性衝突した．A は衝突の直後に取り除く．B は壁に平行な鉛直面内で運動し，糸は釘に引っかかることなく O のまわりを回れる．$r=\\dfrac Mm$ とおき，重力加速度の大きさを $g$ とする．A，B の大きさと空気抵抗は無視する．"
    },
    {
     "type": "figure",
@@ -27,19 +27,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "衝突直前の A の速さを $v$ とする．衝突直後の A，B の速度を，右向き（宙返りに入る向き）を正として $v$，$r$ で表せ．"
+      "tex": "衝突直後の B の速さ $V$ を $v_0$，$r$ で表せ．また，衝突直後の糸の張力の大きさ $S_0$ を $m$，$g$，$r$ で表せ．"
      },
      {
       "id": "2",
-      "tex": "B が線路から離れずに宙返りをするための $r$ の条件を求めよ．"
+      "tex": "B が糸をたるませることなく O のまわりを1周するための $r$ の条件を求めよ．"
      },
      {
       "id": "3",
-      "tex": "A，B のどちらも，その後一度も線路から離れないための $r$ の範囲を求めよ．"
+      "tex": "衝突の後，B の糸が一度もたるまないための $r$ の範囲を求めよ．"
      },
      {
       "id": "4",
-      "tex": "$r=\\dfrac12$ のとき，B が右側の線路で達する最高点の高さ $h_4$ を求め，その後の B の運動を述べよ．また，A のその後の運動を述べよ．"
+      "tex": "$1<r<\\sqrt{10}-1$ のとき，B は O より高いある点で糸がたるむ．その点で糸が水平となす角を $\\alpha$ とする．$\\sin\\alpha$ を $r$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "糸がたるんだ後，B は放物運動をする．B がちょうど点 O を通過するような $r$ の値を求めよ．また，(4) の結果で $r\\to1$，$r\\to\\sqrt{10}-1$ としたときの $\\alpha$ の値は，それぞれ何を表しているか．"
      }
     ]
    }
@@ -52,7 +56,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "左の斜面の高さ4Rの点に車両Aがある．斜面は水平な台の面で半径Rの円形の宙返り軌道の最下点につながり，そこに車両Bがある．右側の線路は最下点から曲線で上り，高さRから先は傾斜角θの直線で，この直線の部分にだけ摩擦がある．",
+   "alt": "壁に打った釘Oから長さℓの糸で質量Mの小球Bがつるされ，最下点で静止している．Bのすぐ下はなめらかな水平な床で，その上を質量mの小物体Aが右向きに速さv₀でBに向かって進んでいる．Oを中心とする半径ℓの円が破線で描かれている．",
    "caption": ""
   }
  ],
@@ -60,23 +64,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "A：$\\dfrac{1-r}{1+r}v$，B：$\\dfrac{2}{1+r}v$",
-    "grading": "A：((1-r)/(1+r))v ; B：(2/(1+r))v"
+    "tex": "$V=\\dfrac{2v_0}{1+r}$，$S_0=rmg\\left\\{1+\\dfrac{20}{(1+r)^2}\\right\\}$",
+    "grading": "V：2v_0/(1+r) ; S_0：r m g(1+20/(1+r)^2)"
    },
    {
     "id": "2",
-    "tex": "$r\\le\\dfrac{4\\sqrt{10}}{5}-1$",
+    "tex": "$0<r\\leqq1$",
     "grading": "記述"
    },
    {
     "id": "3",
-    "tex": "$0<r\\le\\dfrac{13-4\\sqrt{10}}{3}$ または $\\dfrac13\\le r\\le\\dfrac{4\\sqrt{10}}{5}-1$",
+    "tex": "$0<r\\leqq1$ または $r\\geqq\\sqrt{10}-1$",
     "grading": "記述"
    },
    {
     "id": "4",
-    "tex": "$h_4=\\dfrac{73}{18}R$，B はそこで静止し続ける．A は高さ $\\dfrac49R$ までしか上がらず，円の下部と左側の斜面の間を往復し続ける．",
-    "grading": "h_4：(73/18)R ; 記述"
+    "tex": "$\\sin\\alpha=\\dfrac13\\left\\{\\dfrac{20}{(1+r)^2}-2\\right\\}$",
+    "grading": "sinα：(20/(1+r)^2-2)/3"
+   },
+   {
+    "id": "5",
+    "tex": "$r=\\sqrt{30}-\\sqrt{10}-1$．$r\\to1$ で $\\alpha\\to90^\\circ$（最高点でちょうど張力が $0$ になる，1周できる限界），$r\\to\\sqrt{10}-1$ で $\\alpha\\to0$（O の高さでちょうど速さが $0$ になる，振り子として往復する限界）",
+    "grading": "r：sqrt(30)-sqrt(10)-1 ; 記述"
    }
   ]
  },
@@ -87,32 +96,38 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1) 弾性衝突}\n\n$v^2=2g\\cdot4R=8gR$．運動量保存 $m_1v=m_1v_A+m_2v_B$ と，はね返り係数 $1$ の式 $v_B-v_A=v$ から\n\\[ v_A=\\boldsymbol{\\frac{1-r}{1+r}v},\\qquad v_B=\\boldsymbol{\\frac{2}{1+r}v} \\]\n\n\\textbf{(2) B が宙返りする条件}\n\n最下点の速さ $u$ の車両が最高点で線路から離れない条件は，最高点の運動方程式 $m\\dfrac{u_{\\rm top}^2}{R}=mg+N$ で $N\\ge0$，すなわち $u_{\\rm top}^2\\ge gR$．力学的エネルギー保存 $u^2=u_{\\rm top}^2+4gR$ と合わせて $u^2\\ge5gR$．これを「最下点の速さで上がれる高さ」$H=u^2/(2g)$ で書くと $H\\ge\\frac52R$ である．\n\nB では $H_B=\\left(\\dfrac{2}{1+r}\\right)^2\\cdot4R\\ge\\dfrac52R$，$(1+r)^2\\le\\dfrac{32}{5}$ より\n\\[ \\boldsymbol{r\\le\\frac{4\\sqrt{10}}{5}-1}\\ (\\approx1.53) \\]\n\n\\textbf{(3) A も離れない条件}\n\nA は衝突後，$r<1$ なら右へ，$r>1$ なら左の斜面を上ってから戻ってきて，いずれにしても速さ $|v_A|$ で円に入る（$r=1$ なら最下点で静止）．円に入った車両が離れないのは，\n\n・宙返りしきる：$H\\ge\\frac52R$，または\n\n・円の中心の高さ $R$ までしか上がらない：$H\\le R$（中心より下の円弧では，速さ $0$ になるまで垂直抗力は正で，そのまま滑り戻る）\nのどちらかであり，$R<H<\\frac52R$ では中心より上で垂直抗力が $0$ になり線路から離れる．\n\nA では $H_A=\\left(\\dfrac{1-r}{1+r}\\right)^2\\cdot4R$．\n\n・$H_A\\le R$：$\\dfrac{|1-r|}{1+r}\\le\\dfrac12$ より $\\dfrac13\\le r\\le3$．\n\n・$H_A\\ge\\frac52R$：$\\dfrac{|1-r|}{1+r}\\ge\\sqrt{\\dfrac58}$ より $r\\le\\dfrac{13-4\\sqrt{10}}{3}$ または $r\\ge\\dfrac{13+4\\sqrt{10}}{3}$．\nこれと (2) の共通部分をとり，\n\\[ \\boldsymbol{0<r\\le\\frac{13-4\\sqrt{10}}{3}\\ (\\approx0.117)\\quad\\text{または}\\quad\\frac13\\le r\\le\\frac{4\\sqrt{10}}{5}-1} \\]\nなお，前者の場合は A も宙返りして右側の線路に進むが，A は B より遅いので円の中で追いつくことはなく，(4) と同様に B より低い位置で止まるので再び衝突することもない．\n\n\\textbf{(4) 摩擦のある斜面}\n\n$r=\\frac12$ では $v_B=\\frac43v$，$v_B^2=\\frac{16}{9}\\cdot8gR=\\frac{128}{9}gR$．高さ $R$ に達したときの速さ $w$ は $w^2=v_B^2-2gR=\\frac{110}{9}gR$．\n\n斜面を上る間，重力の斜面成分 $mg\\sin\\theta$ と動摩擦力 $\\mu mg\\cos\\theta=mg\\sin\\theta$ がともに下向きにはたらき，減速度は $2g\\sin\\theta$．上る距離を $s$ とすると $w^2=2\\cdot2g\\sin\\theta\\cdot s$，上がる高さは $s\\sin\\theta=\\dfrac{w^2}{4g}$（運動エネルギーの半分が位置エネルギー，半分が摩擦熱になる）．よって\n\\[ h_4=R+\\frac{w^2}{4g}=R+\\frac{110}{36}R=\\boldsymbol{\\frac{73}{18}R} \\]\n最高点では，重力の斜面成分 $mg\\sin\\theta$ が最大静止摩擦力 $\\mu' mg\\cos\\theta\\ (\\mu'\\ge\\mu)$ 以下なので，\\textbf{B はそこで静止し続ける}．\n\nA は $v_A=\\frac13v$ で，$H_A=\\frac19\\cdot4R=\\frac49R<R$．A は円の高さ $\\frac49R$ まで上って戻り，左の斜面を高さ $\\frac49R$ まで上ってまた戻る．摩擦がないので，\\textbf{円の下部と左側の斜面の間を往復し続ける}．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　衝突で B が得る速さを求め，円運動の中心方向の運動方程式で張力を調べる．糸の張力が $0$ になる点が，たるむ点である．\n\n\\textbf{(1)}　衝突直後の A の速度を $v_{\\rm A}$（右向き正）とすると，運動量保存 $mv_0=mv_{\\rm A}+MV$ と，はね返り係数 $1$ の式 $V-v_{\\rm A}=v_0$ から\n\\[ V=\\boldsymbol{\\frac{2v_0}{1+r}},\\qquad V^2=\\frac{4\\cdot5g\\ell}{(1+r)^2}=\\frac{20g\\ell}{(1+r)^2} \\]\n最下点での B の運動方程式（中心向き）$S_0-Mg=M\\dfrac{V^2}{\\ell}$ と $M=rm$ より\n\\[ S_0=\\boldsymbol{rmg\\left\\{1+\\frac{20}{(1+r)^2}\\right\\}} \\]\n\n\\textbf{(2)}　B が最下点から角 $\\varphi$ だけ回った位置での速さを $w$ とすると，力学的エネルギー保存より $w^2=V^2-2g\\ell(1-\\cos\\varphi)$，中心向きの運動方程式 $S-Mg\\cos\\varphi=M\\dfrac{w^2}{\\ell}$ から\n\\[ S=\\frac{M}{\\ell}\\left\\{V^2-g\\ell(2-3\\cos\\varphi)\\right\\} \\]\n$S$ は最高点 $\\varphi=180^\\circ$ で最小になるので，1周する条件は $V^2\\geqq5g\\ell$，すなわち $\\dfrac{20}{(1+r)^2}\\geqq5$，$(1+r)^2\\leqq4$．よって $\\boldsymbol{0<r\\leqq1}$．\n\n\\textbf{(3)}　1周しない場合でも，B が O の高さ（$\\varphi=90^\\circ$）を越えなければ，$\\varphi\\leqq90^\\circ$ では $\\cos\\varphi\\geqq0$ で，速さが $0$ になる点でも $S=Mg\\cos\\varphi\\geqq0$ なので糸はたるまない．一方，速さが残ったまま O より高い点（$90^\\circ<\\varphi<180^\\circ$）に達して止まることはできず，そこで $S=0$ となる．O の高さまでしか上がらない条件は $V^2\\leqq2g\\ell$，$\\dfrac{20}{(1+r)^2}\\leqq2$，$(1+r)^2\\geqq10$．(2) と合わせて\n\\[ \\boldsymbol{0<r\\leqq1\\quad\\text{または}\\quad r\\geqq\\sqrt{10}-1} \\]\n\n\\textbf{(4)}　糸が水平と角 $\\alpha$ をなす点（O より $\\ell\\sin\\alpha$ 高い）での速さを $w$ とすると\n\\[ w^2=V^2-2g\\ell(1+\\sin\\alpha) \\]\n中心向きの運動方程式 $S+Mg\\sin\\alpha=M\\dfrac{w^2}{\\ell}$ で $S=0$ とおくと $w^2=g\\ell\\sin\\alpha$．2式から $V^2=g\\ell(2+3\\sin\\alpha)$ で\n\\[ \\sin\\alpha=\\boldsymbol{\\frac13\\left\\{\\frac{20}{(1+r)^2}-2\\right\\}} \\]\n\n\\textbf{(5)}　O を原点に，たるむ点を $(\\ell\\cos\\alpha,\\ \\ell\\sin\\alpha)$ とする．そこでの速度は糸に垂直で $(-w\\sin\\alpha,\\ w\\cos\\alpha)$．$x=0$ となる時刻は $t=\\dfrac{\\ell\\cos\\alpha}{w\\sin\\alpha}$ で，そのときの高さは，$w^2=g\\ell\\sin\\alpha$ を使うと\n\\[ y=\\ell\\sin\\alpha+\\frac{\\ell\\cos^2\\alpha}{\\sin\\alpha}-\\frac{g}{2}\\cdot\\frac{\\ell^2\\cos^2\\alpha}{w^2\\sin^2\\alpha}=\\frac{\\ell}{\\sin\\alpha}-\\frac{\\ell\\cos^2\\alpha}{2\\sin^3\\alpha} \\]\n$y=0$ より $2\\sin^2\\alpha=\\cos^2\\alpha=1-\\sin^2\\alpha$，$\\sin\\alpha=\\dfrac1{\\sqrt3}$．このとき $V^2=g\\ell(2+\\sqrt3)$ なので\n\\[ \\frac{20}{(1+r)^2}=2+\\sqrt3,\\qquad (1+r)^2=20(2-\\sqrt3)=10(\\sqrt3-1)^2 \\]\n\\[ r=\\boldsymbol{\\sqrt{30}-\\sqrt{10}-1}\\ (\\approx1.32) \\]\nこれは $1<r<\\sqrt{10}-1\\ (\\approx2.16)$ を満たす．なお，たるんだ点から O までの間，B は O から距離 $\\ell$ より内側を動くので，糸が途中で張ることはない．\n\n$r\\to1$ では $\\sin\\alpha\\to1$，$\\boldsymbol{\\alpha\\to90^\\circ}$：たるむ点が最高点になる．これは最高点でちょうど張力が $0$ になる「1周できる限界」で，(2) の境界 $r=1$ に対応する．\n\n$r\\to\\sqrt{10}-1$ では $\\sin\\alpha\\to0$，$\\boldsymbol{\\alpha\\to0}$：たるむ点が O の高さまで下がり，そこでは $w^2=g\\ell\\sin\\alpha\\to0$ で速さも $0$ になる．これは O の高さでちょうど止まって引き返す「振り子として往復する限界」で，(3) の境界 $r=\\sqrt{10}-1$ に対応する．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "衝突で分け合った速さを「上がれる高さ」$H=u^2/2g$ に直すと，円軌道で離れないのは $H\\ge\\frac52R$（宙返り）か $H\\le R$（中心の高さ以下で引き返す）のどちらかであり，その中間が危険域になる．はね返った側の車両も後で必ず円に入るので，2台の条件の共通部分として質量比の範囲が飛び飛びに決まる．$\\mu=\\tan\\theta$ の斜面では運動エネルギーの半分だけが高さになり，最高点で静止する．"
+  "tex": "糸につるした小球の運動では，糸の張力が $0$ になる点で糸がたるむ．衝突で得た速さが十分大きければ1周し（最高点で張力 $\\geqq0$），十分小さければ O の高さ以下で引き返す．その中間では O より高い点でたるみ，そこから放物運動になる．たるむ点では $w^2=g\\ell\\sin\\alpha$ が成り立ち，これと放物運動の式から，O を通る条件 $\\sin\\alpha=1/\\sqrt3$ が質量比によらずに決まる．"
  },
  "concepts": [
-  "equation-of-motion",
+  "restitution",
   "circular-motion",
-  "restitution"
+  "mechanical-energy",
+  "projectile-motion"
  ],
- "laws": [],
+ "laws": [
+  "momentum-conservation",
+  "restitution",
+  "centripetal-acceleration",
+  "energy-conservation"
+ ],
  "misconceptions": [],
  "tags": [
   "弾性衝突",
   "円運動",
-  "垂直抗力",
-  "力学的エネルギー保存",
-  "動摩擦",
+  "糸の張力",
+  "糸のたるみ",
+  "放物運動",
   "場合分け"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

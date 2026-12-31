@@ -1,0 +1,146 @@
+{
+ "id": "PHY-ACC-025",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "分圧した点を基準にしたリサジュー図形：線分になる条件からコイルを決め，周波数を変えても線分のままで振幅の積が一定な理由",
+ "course": "物理",
+ "level": 4,
+ "minutes": 35,
+ "format": [
+  "derivation",
+  "numeric"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，交流電源（電圧 $V_0\\sin\\omega t$）の端子 K，N の間に3つの枝を並列につなぐ．枝1 は K 側から電気容量 $C$ のコンデンサー，抵抗値 $R_1$ の抵抗の順につなぎ，その間の点を F とする．枝2 は K 側から自己インダクタンス $L$ のコイル（抵抗は無視できる），抵抗値 $R_2$ の抵抗の順につなぎ，その間の点を Q とする．枝3 は K 側から抵抗値 $3r$，$r$ の2つの抵抗をつないだ分圧器で，その間の点を M とする．"
+   },
+   {
+    "type": "text",
+    "tex": "オシロスコープの共通端子を M につなぎ，F の M に対する電位を X 入力（横軸），Q の M に対する電位を Y 入力（縦軸）に，同じ感度で加える．オシロスコープには電流は流れず，電源とオシロスコープは互いに絶縁されている．十分に時間がたった後の，一定の振幅の振動だけを考える．画面の図形が線分になるのは，X 入力と Y 入力の位相が等しいか逆のときである．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\sqrt3=1.73$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "N を基準にした F の電位の振幅 $V_{F0}$ を求めよ．また，F の電位は電源電圧より位相 $\\beta$ だけ進み，Q の電位は電源電圧より位相 $\\delta$ だけ遅れる．$\\tan\\beta$ と $\\tan\\delta$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "画面の図形が線分になる条件を，$L$ を $C$，$R_1$，$R_2$ で表す形で求めよ．また，$C=0.10\\ \\mu\\mathrm F$，$R_1=1.0\\ \\mathrm{k\\Omega}$，$R_2=2.0\\ \\mathrm{k\\Omega}$ のとき，図形が線分になった．$L$ の値を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) の条件が成り立っているとき，電源の角周波数 $\\omega$ を変えても，図形は線分のままであることを説明せよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(2) の条件のもとで，X 入力の振幅を $X_0$，Y 入力の振幅を $Y_0$ とする．積 $X_0Y_0$ を $V_0$ で表せ．また，(2) の数値の回路で，線分が横軸と $45^\\circ$ の角をなす $\\omega$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(2) の条件のもとで，$\\omega\\to0$ での $X_0$ と $Y_0$ を $V_0$ で表せ．また，$\\omega$ を変えても $X_0Y_0$ が一定に保たれる理由を，ベクトル図（フェーザー図）での F，Q，M の位置関係から説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "交流電源 V0 sin ωt の端子 K（上），N（下）の間に3つの枝が並列につながる．枝1 は上からコンデンサー C，点 F，抵抗 R1．枝2 は上からコイル L，点 Q，抵抗 R2．枝3 は上から抵抗 3r，点 M，抵抗 r．オシロスコープの X 入力に F，Y 入力に Q，共通端子に M がつながる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$V_{F0}=\\dfrac{\\omega CR_1V_0}{\\sqrt{1+(\\omega CR_1)^2}}$，$\\tan\\beta=\\dfrac{1}{\\omega CR_1}$，$\\tan\\delta=\\dfrac{\\omega L}{R_2}$",
+    "grading": "V_F0：ω C R_1 V_0/sqrt(1+(ω C R_1)^2) ; tanβ：1/(ω C R_1) ; tanδ：ω L/R_2"
+   },
+   {
+    "id": "2",
+    "tex": "$L=3CR_1R_2$，$L=0.60\\ \\mathrm H$",
+    "grading": "L：3C R_1 R_2 ; Lの値：0.60 [H]"
+   },
+   {
+    "id": "3",
+    "tex": "証明（解説参照）",
+    "grading": "記述"
+   },
+   {
+    "id": "4",
+    "tex": "$X_0Y_0=\\dfrac{3V_0^{\\,2}}{16}$，$\\omega=5.8\\times10^{3}\\ \\mathrm{rad/s}$",
+    "grading": "X_0 Y_0：3V_0^2/16 ; ω：5.8*10^3 [rad/s]"
+   },
+   {
+    "id": "5",
+    "tex": "$X_0\\to\\dfrac{V_0}{4}$，$Y_0\\to\\dfrac{3V_0}{4}$；理由は解説（方べきの定理）",
+    "grading": "X_0：V_0/4 ; Y_0：3V_0/4 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "以下，電圧を複素数（フェーザー）で表し，電源電圧を $V$，N の電位を $0$ とする．$x_1=\\omega CR_1$，$x_2=\\dfrac{\\omega L}{R_2}$ とおく．\n\n\\textbf{(1)}　枝1 の電流は $\\dfrac{V}{R_1+\\frac{1}{j\\omega C}}$ なので\n\\[ V_F=\\frac{R_1V}{R_1+\\frac{1}{j\\omega C}}=\\frac{jx_1}{1+jx_1}V,\\qquad \\boldsymbol{V_{F0}=\\frac{\\omega CR_1V_0}{\\sqrt{1+(\\omega CR_1)^2}}} \\]\n偏角は $\\dfrac\\pi2-\\arctan x_1$ なので，$V_F$ は電源より $\\beta$ 進み，$\\boldsymbol{\\tan\\beta=\\dfrac{1}{\\omega CR_1}}$．同様に\n\\[ V_Q=\\frac{R_2V}{R_2+j\\omega L}=\\frac{1}{1+jx_2}V \\]\nで，$V_Q$ は電源より $\\delta$ 遅れ，$\\boldsymbol{\\tan\\delta=\\dfrac{\\omega L}{R_2}}$．\nフェーザー図では，各枝の2つの素子の電圧が直交するので，F も Q も KN を直径とする円の上にある．F は実軸の上側（進み），Q は下側（遅れ）にあり，M は直径 KN を $1:3$ に分ける点（$V_M=\\dfrac V4$）である．\n\n\\textbf{(2)}　図形が線分になるのは，X 入力 $V_F-V_M$ と Y 入力 $V_Q-V_M$ の位相が一致するか逆になるとき，すなわちフェーザー図で F，M，Q が一直線に並ぶときである．$k=\\dfrac14$ として\n\\[ V_F-kV=\\frac{(1-k)x_1^{\\,2}-k+jx_1}{1+x_1^{\\,2}}V,\\qquad V_Q-kV=\\frac{1-k-kx_2^{\\,2}-jx_2}{1+x_2^{\\,2}}V \\]\n2つが実数倍の関係にあるには，（実部）/（虚部）が等しければよい：\n\\[ \\frac{(1-k)x_1^{\\,2}-k}{x_1}=\\frac{kx_2^{\\,2}-(1-k)}{x_2} \\]\n分母を払って整理すると $(1-k)x_1(1+x_1x_2)=kx_2(1+x_1x_2)$，$1+x_1x_2>0$ より $(1-k)x_1=kx_2$，すなわち $x_2=3x_1$：\n\\[ \\frac{\\omega L}{R_2}=3\\omega CR_1\\quad\\Longrightarrow\\quad \\boldsymbol{L=3CR_1R_2} \\]\n数値は $L=3\\times0.10\\times10^{-6}\\times1.0\\times10^3\\times2.0\\times10^3=\\boldsymbol{0.60\\ \\mathrm H}$．\nこのとき虚部の符号が逆なので，2つの入力は逆位相で，線分は右下がりになる．\n\n\\textbf{(3)}　(2) の条件 $L=3CR_1R_2$ には $\\omega$ が含まれない．$x_2=3x_1$ の関係は $\\omega$ を変えても両辺が同じ割合で変わるだけで保たれるので，F，M，Q はどの $\\omega$ でも一直線上にあり，図形は線分のままである．物理的には，M が直径を $1:3$ に分ける位置にあることと，2つの枝の「時定数」$CR_1$ と $\\dfrac{L}{R_2}$ の比が $1:3$ であることが，周波数によらずに対応している．このため，電源の周波数が正確にわからなくても，線分になるように $R_2$ などを調節すれば $L$ を測ることができる．\n\n\\textbf{(4)}　F，Q は円周上，M は直径 KN 上の点で，直線 FQ は M を通る．円の2本の弦 KN と FQ が M で交わるので，方べきの定理より\n\\[ X_0Y_0=\\mathrm{MF}\\cdot\\mathrm{MQ}=\\mathrm{MK}\\cdot\\mathrm{MN}=\\frac{3V_0}{4}\\cdot\\frac{V_0}{4}=\\boldsymbol{\\frac{3V_0^{\\,2}}{16}} \\]\nで，$\\omega$ によらない．線分が横軸と $45^\\circ$ をなすのは $X_0=Y_0=\\dfrac{\\sqrt3}{4}V_0$ のときである．\n\\[ X_0^{\\,2}=\\left|V_F-\\tfrac V4\\right|^2=\\left(|V_F|^2-\\tfrac12\\mathrm{Re}\\,V_F\\right)+\\tfrac{V_0^{\\,2}}{16}=\\left(\\frac{x_1^{\\,2}}{2(1+x_1^{\\,2})}+\\frac1{16}\\right)V_0^{\\,2} \\]\n（$|V_F|^2=\\mathrm{Re}\\,V_F=\\dfrac{x_1^{\\,2}}{1+x_1^{\\,2}}V_0^{\\,2}$ を用いた）．これが $\\dfrac{3}{16}V_0^{\\,2}$ に等しいとして $\\dfrac{x_1^{\\,2}}{1+x_1^{\\,2}}=\\dfrac14$，$x_1=\\dfrac{1}{\\sqrt3}$：\n\\[ \\omega=\\frac{1}{\\sqrt3\\,CR_1}=\\frac{1}{1.73\\times0.10\\times10^{-6}\\times1.0\\times10^3}\\fallingdotseq\\boldsymbol{5.8\\times10^{3}\\ \\mathrm{rad/s}} \\]\n\n\\textbf{(5)}　$\\omega\\to0$ ではコンデンサーに電流が流れず $V_F\\to0$（F→N），コイルの電圧が 0 になって $V_Q\\to V$（Q→K）なので\n\\[ \\boldsymbol{X_0\\to\\mathrm{MN}=\\frac{V_0}{4}},\\qquad \\boldsymbol{Y_0\\to\\mathrm{MK}=\\frac{3V_0}{4}} \\]\n$\\omega\\to\\infty$ では逆に F→K，Q→N で $X_0\\to\\dfrac{3V_0}{4}$，$Y_0\\to\\dfrac{V_0}{4}$．$\\omega$ を増やすと，線分は M を中心に「急な傾き」から「ゆるい傾き」へ回っていくが，長さの積 $X_0Y_0$ は変わらない．\n積が一定になる理由：F と Q は KN を直径とする円の上を動き，しかも直線 FQ がいつも M を通る．円の内部の定点 M を通る弦では，M で分けられた2つの部分の長さの積が弦の向きによらず一定（方べきの定理）であり，その値は直径 KN を M で分けた長さの積 $\\dfrac{3V_0}{4}\\cdot\\dfrac{V_0}{4}$ に等しいからである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "抵抗とリアクタンスを直列にした枝の中間点は，フェーザー図で電源電圧を直径とする円の上を動く．基準点 M を直径の上にとると，図形が線分になる条件は「F，M，Q が一直線」であり，ここでは2つの枝の時定数の比で決まって周波数によらない．さらに M を通る弦の2つの部分の積は方べきの定理で一定になる．"
+ },
+ "concepts": [
+  "ac-circuit",
+  "series-parallel"
+ ],
+ "laws": [
+  "ac-reactance",
+  "kirchhoff-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "リサジュー図形",
+  "フェーザー図",
+  "位相",
+  "交流ブリッジ",
+  "オシロスコープ"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2026 2 Lissajous Bridge）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

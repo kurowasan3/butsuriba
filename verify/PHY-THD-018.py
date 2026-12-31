@@ -1,38 +1,32 @@
-# T20043-1 connected piston (areas 2S0 | S0), gas2 under weighted piston B (area S), adiabatic, then stopper
-import sympy as sp
-from scipy.integrate import solve_ivp
-import numpy as np
-R,T0,M,g,S,S0,h,x,u=sp.symbols('R T0 M g S S0 h x u',positive=True)
-P2=M*g/S; P1=P2*S0/(2*S0)   # P1*2S0 = P2*S0
-V1=R*T0/P1; V2=R*T0/P2
-print('V1,V2=',sp.simplify(V1),sp.simplify(V2))
-# stage1: gas2 adiabatic quasi-static at const P: (3/2)P dV2 = -P dV2 -> dV2=0
-dV2=sp.symbols('dV2'); print('dV2 sol:',sp.solve(sp.Eq(sp.Rational(3,2)*P2*dV2,-P2*dV2),dV2))
-xs=sp.solve(sp.Eq(S0*x,S*h),x)[0]; print('x=',xs)
-dV1=2*S0*xs; T1=sp.simplify(P1*(V1+dV1)/R); print('T1=',T1)
-Q1=sp.simplify(sp.Rational(3,2)*R*(T1-T0)+P1*dV1); print('Q1=',Q1)
-# stage2: gas2 adiabatic from V2 to V2/8 (gamma=5/3) -> T2=4T0, P2'=32P2
-g53=sp.Rational(5,3)
-P2p=P2*8**g53; T2p=T0*8**(g53-1); print('P2p/P2,T2p=',sp.simplify(P2p/P2),T2p)
-P1p=P2p/2
-V1p=V1+dV1+2*(V2-V2/8)
-T1p=sp.simplify(P1p*V1p/R); print('T1p=',sp.expand(T1p))
-Q2=sp.simplify(sp.Rational(3,2)*R*(T1p-T1)+sp.Rational(3,2)*R*(T2p-T0)); print('Q2=',sp.factor(sp.expand(Q2)))
-# Q2 via work integral: W1 = int P1 dV1 = int P2 dV2(-) = Delta U2
-W1=sp.Rational(3,2)*R*(T2p-T0)
-Q2b=sp.Rational(3,2)*R*(T1p-T1)+W1
-print('check same:',sp.simplify(Q2-Q2b)==0)
-# numeric: integrate stage 2 quasi-statically with u = S0*x (volume swept into container2)
-vals={R:8.31,T0:300.0,M:10.0,g:9.8,S:0.01,S0:0.02,h:0.05}
-P2n=float(P2.subs(vals)); V2n=float(V2.subs(vals)); V1s=float((V1+dV1).subs(vals))
-def P2u(uu): return P2n*(V2n/(V2n-uu))**(5/3)
-us=np.linspace(0,7*V2n/8,200001)
-P1s=P2u(us)/2
-W=np.trapezoid(P1s*2,us)   # P1 dV1 with dV1 = 2 du
-T1n=P1s[-1]*(V1s+2*us[-1])/8.31
-Q2n=1.5*8.31*(T1n-float(T1.subs(vals)))+W
-print('Q2 numeric',Q2n,' formula',float(Q2.subs(vals)))
-assert abs(Q2n/float(Q2.subs(vals))-1)<1e-6
-# check gas2 energy: W equals Delta U2
-print('W1 numeric',W,' DeltaU2',1.5*8.31*3*300)
-print('OK')
+# 改題（2026-12-30）：鉛直シリンダーの気体を加熱、ピストンがばねに接するまで定圧、接した後は PS=Mg+ky
+import sympy as sp, numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+M,g,S,R,T0,k,L0=sp.symbols('M g S R T_0 k L_0',positive=True)
+L0v=R*T0/(M*g)
+def run(Mv,gv,Sv,Rv,T0v,kv=None):
+    L=Rv*T0v/(Mv*gv); kk=Mv*gv/L if kv is None else kv
+    P=lambda h: Mv*gv/Sv+(kk*(h-2*L)/Sv if h>2*L else 0)    # h：ピストンの高さ
+    T=lambda h: P(h)*Sv*h/Rv
+    hT1=2*L; T1=T(hT1)
+    h6=brentq(lambda h:T(h)-6*T0v,2*L,10*L)
+    W=quad(lambda h:P(h)*Sv,L,h6,points=[2*L])[0]
+    Q=1.5*Rv*(6*T0v-T0v)+W
+    Q1=1.5*Rv*(T1-T0v)+quad(lambda h:P(h)*Sv,L,2*L)[0]
+    return dict(L=L,T1=T1,Q1=Q1,h6=h6,Q=Q,dU=1.5*Rv*5*T0v,PE=Mv*gv*(h6-L),spring=0.5*kk*(h6-2*L)**2,W=W)
+def C_after(Mv,gv,Sv,Rv,T0v,kv):
+    L=Rv*T0v/(Mv*gv); P=lambda h: Mv*gv/Sv+kv*(h-2*L)/Sv
+    h0=2*L; dh=1e-7*L; dT=(P(h0+dh)*(h0+dh)-P(h0)*h0)*Sv/Rv; dQ=1.5*Rv*dT+quad(lambda h:P(h)*Sv,h0,h0+dh)[0]
+    return dQ/dT
+r=run(2.0,9.8,0.01,8.31,300.)
+assert abs(r['dU']+r['W']-r['Q'])<1e-6 and abs(r['W']-r['PE']-r['spring'])<1e-6*r['W']
+for kv in (0.0,1.0,50.0,1e9):
+    Cn=C_after(2.0,9.8,0.01,8.31,300.,kv); Mv,gv=2.0,9.8; L=8.31*300/(Mv*gv)
+    assert abs(Cn-(1.5*8.31+8.31*Mv*gv/(Mv*gv+2*kv*L)))<1e-4
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+vals=[{M:2.0,g:9.8,S:0.01,R:8.31,T0:300.,k:37.,L0:8.31*300/(2*9.8)},{M:0.7,g:3.3,S:0.3,R:1.4,T0:2.1,k:2.2,L0:1.4*2.1/(0.7*3.3)}]
+f=lambda key:(lambda v: run(v[M],v[g],v[S],v[R],v[T0])[key])
+check(__file__,[('1','圧力',M*g/S),('1','L_0',L0v),('2','T_1',f('T1')),('2','Q_1',f('Q1')),('3','高さ',f('h6')),('3','Q',f('Q')),
+ ('4','内部エネルギーの増加',f('dU')),('4','ピストンの位置エネルギーの増加',f('PE')),('4','ばねの弾性エネルギー',f('spring')),
+ ('5','C',lambda v:C_after(v[M],v[g],v[S],v[R],v[T0],v[k]))],vals=vals,tol=1e-5)

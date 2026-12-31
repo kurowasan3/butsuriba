@@ -1,70 +1,67 @@
-# S0411-1 Young double slit with polarizers on each slit, elliptically polarized light
-import numpy as np, sympy as sp
-def pattern(a,b,theta,phis):
-    t=np.linspace(0,2*np.pi,4000,endpoint=False)  # psi = omega t
-    out=[]
-    eth=np.array([np.cos(theta),np.sin(theta)])
-    for phi in phis:
-        # slit1 polarizer along x ; slit2 along e_theta, its light delayed by phase phi
-        E1x=a*np.cos(t); E1=np.array([E1x,0*t])
-        psi2=t-phi
-        Eth=a*np.cos(theta)*np.cos(psi2)+b*np.sin(theta)*np.sin(psi2)
-        E2=np.outer(eth,Eth)
-        E=E1+E2
-        out.append(np.mean(E[0]**2+E[1]**2)*2)  # x2: amplitude^2 normalization
-    return np.array(out)
-phis=np.linspace(-np.pi,np.pi,3601)
-def analyse(a,b,theta):
-    I=pattern(a,b,theta,phis); k=np.argmax(I)
-    V=(I.max()-I.min())/(I.max()+I.min())
-    return phis[k],V
-# circular light
-for th in [np.pi/6,np.pi/4,np.pi/3]:
-    phimax,V=analyse(1,1,th)
-    print('circular theta=%.3f: bright at phi=%.4f (theory %.4f), V=%.4f (theory %.4f)'%(th,phimax,-th,V,np.cos(th)))
-# elliptic b=sqrt3 a, theta=45
-phimax,V=analyse(1,np.sqrt(3),np.pi/4)
-print('b/a=sqrt3, theta=45: phi_bright=%.4f (theory -pi/3=%.4f), V=%.4f (theory 2/3)'%(phimax,-np.pi/3,V))
-# without polarizer on slit2 check intensity sums with a,b (original-type): skip
-# symbolic formula
-a,b,th,phi,psi=sp.symbols('a b theta phi psi',real=True)
-E2=a*sp.cos(th)*sp.cos(psi-phi)+b*sp.sin(th)*sp.sin(psi-phi)
-Ex=a*sp.cos(psi)+E2*sp.cos(th); Ey=E2*sp.sin(th)
-I=sp.integrate(sp.expand(Ex**2+Ey**2),(psi,0,2*sp.pi))/sp.pi
-I=sp.simplify(sp.expand_trig(I))
-A2=a**2*sp.cos(th)**2+b**2*sp.sin(th)**2
-beta=sp.atan(b/a*sp.tan(th))
-test=a**2+A2+2*a*sp.sqrt(A2)*sp.cos(th)*sp.cos(phi+beta)
-import random
-for _ in range(5):
-    vals={a:random.uniform(0.5,2),b:random.uniform(0.5,2),th:random.uniform(-1.4,1.4),phi:random.uniform(-3,3)}
-    print('symbolic check',float(I.subs(vals)),float(test.subs(vals)))
-
-# 登録した答えとの照合
+# PHY-OPT-041 結晶板つきヤングの実験：ジョーンズ・ベクトル（x, y 成分の複素振幅）を厳密な距離で足し合わせ，縞を数値で調べる
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+import numpy as np, sympy as sp
 from anscheck import check
-from scipy.optimize import brentq
-# 複素振幅：cosψ→1、sinψ→-i。S2 の光は、透過軸方向の成分 a cosθ+b sinθ(-i)=A e^{-iβ}
-_e=lambda a_,b_,t_: np.array([a_,b_*-1j])@np.array([np.cos(t_),np.sin(t_)])
-_dl=lambda s_,u_: 2*np.pi/s_['lam']*2*s_['s']*u_/(np.hypot(s_['L'],u_-s_['s']/2)+np.hypot(s_['L'],u_+s_['s']/2))      # 経路差 S2P-S1P（厳密）の位相
-_gr=np.arange(64)*2*np.pi/64
-def _fr(a_,b_,t_):                                        # 位相差を1周期動かした強さから、平均 C0、振幅 C1、明線の位相差
-    E_=np.array([a_,0])[:,None]+np.outer([np.cos(t_),np.sin(t_)],_e(a_,b_,t_)*np.exp(-1j*_gr))
-    I_=(abs(E_)**2).sum(0); c_=(I_*np.exp(-1j*_gr)).mean(); return I_.mean(),2*abs(c_),-np.angle(c_)
-def _track(b_,t_): return np.unwrap([_fr(1,b_,q_)[2] for q_ in np.linspace(0,t_,400)])[-1]      # θ=0 で O にあった明線を連続的に追う
-_V=lambda a_,b_,t_: _fr(a_,b_,t_)[1]/_fr(a_,b_,t_)[0]
-_bs=[q_ for q_ in np.linspace(-30,30,1202)]; _sh=[_track(q_,np.pi/4)/(2*np.pi) for q_ in _bs]      # b/a を走査：縞の間隔を単位とした移動
-def _sol(v_): return [brentq(lambda q_:_track(q_,np.pi/4)/(2*np.pi)-v_,p_,q_) for p_,q_,k_,l_ in zip(_bs,_bs[1:],_sh,_sh[1:]) if (k_-v_)*(l_-v_)<0]
-_r4,_r5=_sol(-1/6),_sol(1/6); assert len(_r4)==1 and len(_r5)==1      # S2 の側（u<0）、S1 の側（u>0）。解は1つずつ
-def _set(a_,b_,t_,**k_): return {'a':a_,'b':b_,'theta':t_,'A':abs(_e(a_,b_,t_)),**k_}
-_v41=[_set(1.3,.7,.52,s=2.3e-4,L=1.37,lam=5.3e-7,u=1.9e-4), _set(.6,1.9,1.07,s=1.7e-4,L=.89,lam=6.1e-7,u=-3.1e-4)]
-check(__file__, [('1','A',lambda s_:abs(_e(s_['a'],s_['b'],s_['theta']))), ('1','tan(β)',lambda s_:np.tan(-np.angle(_e(s_['a'],s_['b'],s_['theta'])))),
-      ('2','Δ(u)',lambda s_:_dl(s_,s_['u'])), ('2','C_0',lambda s_:_fr(s_['a'],s_['b'],s_['theta'])[0]), ('2','C_1',lambda s_:_fr(s_['a'],s_['b'],s_['theta'])[1]),
-      ('3','u_0',lambda s_:brentq(lambda u_:_dl(s_,u_)-_track(1,s_['theta']),-.01,.01,xtol=1e-15)), ('3','V',lambda s_:_V(s_['a'],s_['a'],s_['theta'])),
-      ('4','b/a',_r4[0]), ('4','V',_V(1,_r4[0],np.pi/4))], vals=_v41, tol=3e-6)
-for _s in _v41:                                           # 明線の位相差は -β、強さは kの式の形
-    _a,_b,_t=_s['a'],_s['b'],_s['theta']; assert abs(_fr(_a,_b,_t)[2]-np.angle(_e(_a,_b,_t)))<1e-9
-assert abs(_r5[0]+np.sqrt(3))<1e-9                         # S1 の側なら b=-√3 a（電場の回る向き E×dE/dψ=ab の符号が逆）
-_rot=lambda b_: np.cos(.3)*b_*np.cos(.3)-b_*np.sin(.3)*(-np.sin(.3)); assert _rot(_r4[0])>0>_rot(_r5[0])
-for _b,_t in [(1,np.pi/6),(1,np.pi/3),(np.sqrt(3),np.pi/4)]:      # 時間平均を直接とった数値計算とも比べる
-    _p,_c=analyse(1,_b,_t); assert abs(_p-_fr(1,_b,_t)[2])<2e-3 and abs(_c-_V(1,_b,_t))<1e-5
+def screen(lam, s, L, t, nx, ny, g, plate=True, pol=None, u=None):
+    if u is None: u = np.linspace(-6 * lam * L / s, 6 * lam * L / s, 120001)
+    k = 2 * np.pi / lam
+    r1 = np.sqrt(L**2 + (u - s / 2)**2); r2 = np.sqrt(L**2 + (u + s / 2)**2)     # S1 は u>0 の側
+    J = np.array([np.cos(g), np.sin(g)], dtype=complex)
+    J2 = J * (np.exp(1j * k * np.array([nx - 1, ny - 1]) * t) if plate else 1)
+    E = J[:, None] * np.exp(1j * k * r1) + J2[:, None] * np.exp(1j * k * r2)
+    if pol is not None:
+        p = np.array([np.cos(pol), np.sin(pol)]); E = (p[:, None] * (p @ E))
+    return u, np.sum(np.abs(E)**2, axis=0)
+def vis(I): return (I.max() - I.min()) / (I.max() + I.min())
+def peak_near(u, I, center):
+    pk = u[1:-1][(I[1:-1] > I[:-2]) & (I[1:-1] >= I[2:])]
+    return pk[np.argmin(np.abs(pk - center))]
+lam_, s_, L_, t_, nx_, ny_ = 6.0e-7, 2.0e-4, 1.0, 3.0e-6, 1.50, 1.55
+u, I = screen(lam_, s_, L_, t_, nx_, ny_, 0.3, plate=False)
+pk = u[1:-1][(I[1:-1] > I[:-2]) & (I[1:-1] >= I[2:])]
+assert abs(np.mean(np.diff(pk)) - lam_ * L_ / s_) < 1e-6 * lam_ * L_ / s_ * 1e3
+for g in (0.0, 0.7, 1.4):
+    assert abs(screen(lam_, s_, L_, t_, nx_, ny_, g, plate=False)[1].max() - 4) < 1e-6     # γ によらない
+# (2) x だけ / y だけの縞の移動：γ=0, π/2
+def shift(nx, ny, g):
+    u, I = screen(lam_, s_, L_, t_, nx, ny, g)
+    c = -(nx - 1 if g == 0 else ny - 1) * t_ * L_ / s_
+    return -peak_near(u, I, c)
+assert abs(shift(nx_, ny_, 0) - (nx_ - 1) * t_ * L_ / s_) < 1e-6
+assert abs(shift(nx_, ny_, np.pi / 2) - (ny_ - 1) * t_ * L_ / s_) < 1e-6
+# (3)(4) はっきりさ
+assert abs(vis(screen(lam_, s_, L_, t_, nx_, ny_, np.pi / 4)[1]) - abs(np.cos(np.pi * (ny_ - nx_) * t_ / lam_))) < 1e-4
+tq = lam_ / 4 / (ny_ - nx_); th = lam_ / 2 / (ny_ - nx_)
+assert abs(vis(screen(lam_, s_, L_, tq, nx_, ny_, np.pi / 4)[1]) - 1 / np.sqrt(2)) < 1e-4
+for g in (0.2, 0.6, 1.0):
+    assert abs(vis(screen(lam_, s_, L_, th, nx_, ny_, g)[1]) - abs(np.cos(2 * g))) < 1e-4
+assert vis(screen(lam_, s_, L_, th, nx_, ny_, np.pi / 4)[1]) < 1e-4
+# (5)(b) x の偏光板：V=1，結晶板なしの縞を Δu_x ずらした形（形を直接比べる）
+tb = th
+def shifted5(lam, s, L, t, nx, ny):
+    d = (nx - 1) * t * L / s
+    u = np.linspace(-3 * lam * L / s, 3 * lam * L / s, 2001)
+    Ib = screen(lam, s, L, t, nx, ny, np.pi / 4, pol=0.0, u=u - d)[1]
+    I0 = screen(lam, s, L, t, nx, ny, np.pi / 4, plate=False, pol=0.0, u=u)[1]
+    assert np.max(np.abs(Ib - I0)) < 5e-2 * I0.max()
+    return d
+u, I = screen(lam_, s_, L_, tb, nx_, ny_, np.pi / 4, pol=0.0)
+assert abs(vis(I) - 1) < 1e-4
+shifted5(lam_, s_, L_, tb, nx_, ny_)
+# (5)(c) 入射と同じ向きの偏光板：縞なし
+assert vis(screen(lam_, s_, L_, tb, nx_, ny_, np.pi / 4, pol=np.pi / 4)[1]) < 1e-4
+lam, s, L, t, nx, ny, g = sp.symbols('lambda s L t n_x n_y gamma', positive=True)
+sets = [{lam: 6e-7, s: 2e-4, L: 1.0, t: 3e-6, nx: 1.5, ny: 1.55, g: 0.3}, {lam: 5e-7, s: 3e-4, L: 1.5, t: 2e-6, nx: 1.6, ny: 1.7, g: 1.2}]
+def V3(v):
+    return vis(screen(v[lam], v[s], v[L], v[t], v[nx], v[ny], np.pi / 4)[1])
+def V4(v):
+    return vis(screen(v[lam], v[s], v[L], v[lam] / 2 / (v[ny] - v[nx]), v[nx], v[ny], v[g])[1])
+def shx(v):
+    u, I = screen(v[lam], v[s], v[L], v[t], v[nx], v[ny], 0.0); return -peak_near(u, I, -(v[nx] - 1) * v[t] * v[L] / v[s])
+def shy(v):
+    u, I = screen(v[lam], v[s], v[L], v[t], v[nx], v[ny], np.pi / 2); return -peak_near(u, I, -(v[ny] - 1) * v[t] * v[L] / v[s])
+def near5(v):
+    return shifted5(v[lam], v[s], v[L], v[t], v[nx], v[ny])
+check(__file__, [('1', '間隔', lam * L / s), ('2', 'Δu_x', shx), ('2', 'Δu_y', shy), ('3', 'V', V3), ('3', '4 分の 1 波長板の V', 1 / np.sqrt(2)),
+                 ('4', 'V', V4), ('4', 'γ', sp.pi / 4), ('5', 'V', vis(screen(lam_, s_, L_, tb, nx_, ny_, np.pi / 4, pol=0.0)[1])), ('5', 'ずれ', near5)],
+      vals=sets, tol=3e-3)

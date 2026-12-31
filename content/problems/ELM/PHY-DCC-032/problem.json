@@ -1,0 +1,142 @@
+{
+ "id": "PHY-DCC-032",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-03",
+ "topic": "抵抗率が中心軸からの距離に比例する同軸円筒（一様な電場，電極の電荷，電源を外した後の場所ごとに違う時定数）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，半径 $a$ の導体の円柱と，それと中心軸が同じ内半径 $b$ の導体の円筒（長さはどちらも $\\ell$）の間を，誘電率 $\\varepsilon$ が一様で，抵抗率が中心軸からの距離 $r$ に比例して $\\rho=kr$（$k$ は正の定数）となる物質で満たす．$\\ell$ は $b$ に比べて十分長く，端の影響は無視する．物質中の電場は中心軸から放射状で，その強さは $r$ だけで決まる．はじめスイッチ S は閉じてあり，電圧 $V$ の電池によって，円柱が円筒より高電位に保たれて一定の電流が流れている．\n\n物質中でもガウスの法則が成り立ち，中心軸を軸とする半径 $r$，長さ $\\ell$ の円筒面を外向きに貫く電気力線の数 $2\\pi r\\ell E$ は，その内側にある電荷（円柱の電荷と物質中の電荷の和）の $\\dfrac1\\varepsilon$ 倍である．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "時間とともに変わる量 $X$ が $\\dfrac{\\Delta X}{\\Delta t}=-\\dfrac{X}{\\tau}$（$\\tau$ は一定）を満たすとき，$X=X_0e^{-t/\\tau}$（$X_0$ は $t=0$ の値）である．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "物質中の電場の強さが $r$ によらないことを示し，その強さ $E_0$ と，流れる電流 $I$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "物質中の単位体積あたりのジュール熱の発生率 $w$ を $r$ の関数として求め，円柱の表面（$r=a$）と円筒の内面（$r=b$）での $w$ の比 $\\dfrac{w(a)}{w(b)}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "円柱の電荷 $Q_a$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "時刻 $t=0$ に S を開くと，円柱と円筒はどちらも孤立する．半径 $r$ の円筒面の内側にある電荷の変化と，その面を通って外へ流れ出る電流を考えて，時刻 $t$ での半径 $r$ の位置の電場の強さ $E(r,t)$ を求めよ．また，円柱の電荷が $\\dfrac{Q_a}{2}$ になる時刻 $t_{1/2}$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(1) で求めた電極間の抵抗 $R=\\dfrac VI$ と，$C_a=\\dfrac{Q_a}{V}$ の積 $RC_a$ を求めよ．また，S を開いた後の電極間の電圧は，一つの時定数で指数関数的に減るか．物質の抵抗率が一様な場合（$\\rho=\\rho_0$）と比べて説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左は断面図で，半径aの導体の円柱と，内半径bの導体の円筒が同じ中心をもち，その間を誘電率ε，抵抗率ρ=krの物質が満たす．中心からの距離rの点が示されている．右は横から見た図で，長さℓの円柱と円筒が，スイッチSと電圧Vの電池につながれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$E_0=\\dfrac{V}{b-a}$，$I=\\dfrac{2\\pi\\ell V}{k(b-a)}$",
+    "grading": "E_0：V/(b-a) ; I：2π ℓ V/(k (b-a))"
+   },
+   {
+    "id": "2",
+    "tex": "$w=\\dfrac{V^2}{k(b-a)^2r}$，$\\dfrac{w(a)}{w(b)}=\\dfrac ba$",
+    "grading": "w：V^2/(k (b-a)^2 r) ; w(a)/w(b)：b/a"
+   },
+   {
+    "id": "3",
+    "tex": "$Q_a=\\dfrac{2\\pi\\varepsilon\\ell aV}{b-a}$",
+    "grading": "Q_a：2π ε ℓ a V/(b-a)"
+   },
+   {
+    "id": "4",
+    "tex": "$E(r,t)=\\dfrac{V}{b-a}e^{-t/(\\varepsilon kr)}$，$t_{1/2}=\\varepsilon ka\\log_e2$",
+    "grading": "E(r,t)：V exp(-t/(ε k r))/(b-a) ; t_1/2：ε k a ln(2)"
+   },
+   {
+    "id": "5",
+    "tex": "$RC_a=\\varepsilon ka$．一つの時定数では減らない（場所ごとに時定数 $\\varepsilon kr$ が違う．解説）",
+    "grading": "R C_a：ε k a ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} 定常状態では，半径 $r$ の円筒面（面積 $2\\pi r\\ell$）を通る電流はどこでも $I$ なので，電流密度は $j=\\dfrac{I}{2\\pi r\\ell}$．電場の強さは\n\\[ E=\\rho j=kr\\cdot\\frac{I}{2\\pi r\\ell}=\\frac{kI}{2\\pi\\ell} \\]\nで，$r$ によらない（証明終）．電極間の電位差は $E_0(b-a)=V$ だから\n\\[ \\boldsymbol{E_0=\\frac{V}{b-a}},\\qquad \\boldsymbol{I=\\frac{2\\pi\\ell E_0}{k}=\\frac{2\\pi\\ell V}{k(b-a)}}. \\]\n\n\\textbf{(2)} 単位体積あたりの発熱率は $w=jE=\\dfrac{E^2}{\\rho}$ なので\n\\[ \\boldsymbol{w=\\frac{E_0^{\\,2}}{kr}=\\frac{V^2}{k(b-a)^2r}},\\qquad \\boldsymbol{\\frac{w(a)}{w(b)}=\\frac ba}. \\]\n（$\\displaystyle\\int_a^b w\\cdot2\\pi r\\ell\\,dr=\\frac{2\\pi\\ell V^2}{k(b-a)}=VI$ で，電池の供給する電力に等しい．）\n\n\\textbf{(3)} 円柱の表面のすぐ外側の円筒面（半径 $a$）にガウスの法則を使うと，内側の電荷は円柱の電荷だけなので\n\\[ 2\\pi a\\ell E_0=\\frac{Q_a}{\\varepsilon}\\quad\\Longrightarrow\\quad\\boldsymbol{Q_a=\\frac{2\\pi\\varepsilon\\ell aV}{b-a}}. \\]\n（半径 $r$ の円筒面の内側の電荷は $2\\pi\\varepsilon\\ell rE_0$ で $r$ とともに増えるので，物質中には正の電荷が分布している．）\n\n\\textbf{(4)} 半径 $r$ の円筒面の内側にある電荷を $q(r,t)$ とすると，ガウスの法則より $q=2\\pi\\varepsilon\\ell rE$．この面を外へ通る電流は\n\\[ I(r,t)=2\\pi r\\ell\\cdot\\frac{E}{\\rho}=2\\pi r\\ell\\cdot\\frac{E}{kr}=\\frac{2\\pi\\ell E}{k}. \\]\nS を開くと電荷は外から補われないので，$\\dfrac{\\Delta q}{\\Delta t}=-I(r,t)$．これに代入して\n\\[ 2\\pi\\varepsilon\\ell r\\frac{\\Delta E}{\\Delta t}=-\\frac{2\\pi\\ell E}{k}\\quad\\Longrightarrow\\quad\\frac{\\Delta E}{\\Delta t}=-\\frac{E}{\\varepsilon kr}. \\]\n各位置で $E$ は時定数 $\\varepsilon kr$ で減るので，$t=0$ での値 $E_0$ から\n\\[ \\boldsymbol{E(r,t)=\\frac{V}{b-a}e^{-t/(\\varepsilon kr)}}. \\]\n円柱の電荷は $Q_a(t)=2\\pi\\varepsilon\\ell aE(a,t)$ だから，$e^{-t_{1/2}/(\\varepsilon ka)}=\\dfrac12$ より $\\boldsymbol{t_{1/2}=\\varepsilon ka\\log_e2}$．\n\n\\textbf{(5)} $R=\\dfrac VI=\\dfrac{k(b-a)}{2\\pi\\ell}$，$C_a=\\dfrac{Q_a}{V}=\\dfrac{2\\pi\\varepsilon\\ell a}{b-a}$ より\n\\[ \\boldsymbol{RC_a=\\varepsilon ka}. \\]\nこれは円柱の電荷が減る時定数（$r=a$ での $\\varepsilon kr$）に一致するが，電極間の電圧 $V(t)=\\displaystyle\\int_a^bE(r,t)\\,dr$ は，時定数がそれぞれ $\\varepsilon kr$（$\\varepsilon ka$ から $\\varepsilon kb$ まで）の指数関数の重ね合わせであり，\\textbf{一つの時定数では減らない}．円柱の近くの電場は速く消えるが，円筒の近くの電場は遅くまで残り，時間がたつほど電圧は外側の部分（時定数 $\\varepsilon kb$）で決まるようになる．\n\n抵抗率が一様（$\\rho=\\rho_0$）なら，(4) と同じ考え方で，半径 $r$ の面の外向きの電流は $2\\pi r\\ell\\dfrac{E}{\\rho_0}$，内側の電荷は $2\\pi\\varepsilon\\ell rE$ なので，$\\dfrac{\\Delta E}{\\Delta t}=-\\dfrac{E}{\\varepsilon\\rho_0}$ となり，どの位置でも同じ時定数 $\\varepsilon\\rho_0$ で減る．このとき電場の形は変わらずに全体が小さくなるので，電圧も時定数 $\\varepsilon\\rho_0$（$=RC$）の一つの指数関数で減る．$\\rho=kr$ では場所ごとに「その場所の $\\varepsilon\\rho$」が違うため，電場の形が時間とともに変わる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ガウスの法則は円筒面の内側の電荷と電場を結び，電荷の保存はその面を流れ出る電流と内側の電荷の減少を結ぶ．2つを合わせると，各位置の電場はその場所の $\\varepsilon\\rho$ を時定数として減る．抵抗率が一様でないと場所ごとに時定数が違い，電圧は一つの時定数では減らない．"
+ },
+ "concepts": [
+  "ohm-law-use",
+  "coulomb-field",
+  "capacitor"
+ ],
+ "laws": [
+  "ohm-law",
+  "joule-heat"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "抵抗率",
+  "電流密度",
+  "ガウスの法則",
+  "時定数",
+  "同軸円筒"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2020 理論1.2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,145 @@
+{
+ "id": "PHY-EMX-010",
+ "schema": "celestia.problem/1",
+ "field": "ESY",
+ "unit": "ESY-01",
+ "topic": "交流の電場で倒立させる帯電した振り子：速い細かなゆれの平均がつくる有効ポテンシャルと，振動を速くしすぎると倒れる理由",
+ "course": "物理",
+ "level": 5,
+ "minutes": 40,
+ "format": [
+  "derivation",
+  "numeric",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，水平に置いた2枚の大きな平行な極板の間に，長さ $\\ell$ の軽くて変形しない絶縁体の棒の一端を，なめらかに回転できる支点にとりつける．棒の他端には質量 $m$，電気量 $q$（$q>0$）の小球がついていて，小球は支点を通る鉛直面内で運動する．極板に交流電圧を加え，極板間に鉛直方向の一様な電場 $E(t)=E_0\\cos\\Omega t$（上向きを正）をつくる．棒が支点の真上の鉛直線となす角を $\\theta$ とし，$A=\\dfrac{qE_0}{m}$ とする．重力加速度の大きさを $g$ とし，空気の抵抗や小球と極板の間の静電誘導の影響は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "$\\Omega$ が十分大きいとき，$\\theta$ はゆっくり変わる部分 $\\Theta$ と，小さく速く振動する部分 $\\xi$ の和 $\\theta=\\Theta+\\xi$ で表せるとする（$|\\xi|\\ll1$）．$\\Theta$ は角周波数 $\\Omega$ の1周期の間ほとんど変わらず，$\\xi$ の1周期の平均は 0 である．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\theta$ の角加速度 $\\ddot\\theta$ を，$g$，$A$，$\\Omega$，$t$，$\\ell$，$\\theta$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "速い部分 $\\xi$ は，(1) の式のうち $\\cos\\Omega t$ を含む項 $-\\dfrac{A}{\\ell}\\sin\\Theta\\cos\\Omega t$ だけで決まる振動 $\\ddot\\xi=-\\dfrac{A}{\\ell}\\sin\\Theta\\cos\\Omega t$ をするとしてよい．平均が 0 となる $\\xi$ を $A$，$\\Theta$，$\\ell$，$\\Omega$，$t$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "(1) の式に $\\theta=\\Theta+\\xi$ を代入し，$\\sin\\theta\\fallingdotseq\\sin\\Theta+\\xi\\cos\\Theta$ として1周期で平均することで，$\\ddot\\Theta$ を $g$，$A$，$\\ell$，$\\Omega$，$\\Theta$ で表せ．ただし $\\langle\\cos^2\\Omega t\\rangle=\\dfrac12$ である．また，倒立の位置 $\\Theta=0$ が安定になる $\\Omega$ の条件を $\\Omega<\\Omega_c$ の形で求め，そのときの $\\Theta=0$ のまわりの小さな振動の角振動数 $\\omega_s$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$m=1.0\\times10^{-4}\\ \\mathrm{kg}$，$q=2.0\\times10^{-8}\\ \\mathrm C$，$E_0=1.4\\times10^6\\ \\mathrm{V/m}$，$\\ell=0.40\\ \\mathrm m$，$g=9.8\\ \\mathrm{m/s^2}$ とする．$\\Omega_c$ の値を求めよ．また，$\\Omega=80\\ \\mathrm{rad/s}$ のときの $\\omega_s$ の値を求めよ．必要なら $\\sqrt2=1.41$ を用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) の $\\ddot\\Theta$ が $\\ddot\\Theta=-\\dfrac{1}{m\\ell^2}\\dfrac{dU_{\\rm eff}}{d\\Theta}$ と表されるとき，$U_{\\rm eff}$ を求めよ（定数の差は除く）．$U_{\\rm eff}$ のうち $\\Omega$ を含む項が，速い振動 $\\xi$ の運動エネルギーの時間平均に等しいことを示せ．また，「交流の振動を速くするほど，倒立はより安定になる」という考えの誤りを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "水平な2枚の極板の間に交流電源で鉛直方向の電場 E(t) = E0 cos Ωt（上向き正）がある．なめらかな支点から長さ ℓ の棒が上向きにのび，先端に質量 m，電気量 q の小球がある．棒は真上の鉛直線から角 θ だけ傾いている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\ddot\\theta=\\dfrac{(g-A\\cos\\Omega t)\\sin\\theta}{\\ell}$",
+    "grading": "θの角加速度：(g-A cos(Ω t)) sin(θ)/ℓ"
+   },
+   {
+    "id": "2",
+    "tex": "$\\xi=\\dfrac{A\\sin\\Theta}{\\ell\\Omega^2}\\cos\\Omega t$",
+    "grading": "ξ：A sin(Θ) cos(Ω t)/(ℓ Ω^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\ddot\\Theta=\\dfrac g\\ell\\sin\\Theta-\\dfrac{A^2}{2\\ell^2\\Omega^2}\\sin\\Theta\\cos\\Theta$；$\\Omega_c=\\dfrac{A}{\\sqrt{2g\\ell}}$，$\\omega_s=\\sqrt{\\dfrac{A^2}{2\\ell^2\\Omega^2}-\\dfrac g\\ell}$",
+    "grading": "Θの角加速度：(g/ℓ) sin(Θ)-(A^2/(2ℓ^2 Ω^2)) sin(Θ) cos(Θ) ; Ω_c：A/sqrt(2g ℓ) ; ω_s：sqrt(A^2/(2ℓ^2 Ω^2)-g/ℓ)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\Omega_c=1.0\\times10^{2}\\ \\mathrm{rad/s}$，$\\omega_s=3.7\\ \\mathrm{rad/s}$",
+    "grading": "Ω_c：1.0*10^2 [rad/s] ; ω_s：3.7 [rad/s]"
+   },
+   {
+    "id": "5",
+    "tex": "$U_{\\rm eff}=mg\\ell\\cos\\Theta+\\dfrac{mA^2}{4\\Omega^2}\\sin^2\\Theta$；証明と説明は解説",
+    "grading": "U_eff：m g ℓ cos(Θ)+m A^2 sin(Θ)^2/(4Ω^2) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　小球にはたらく力の，回転の向き（$\\theta$ が増える向き）の成分を考える．重力 $mg$（下向き）の成分は $mg\\sin\\theta$，電場から受ける力 $qE_0\\cos\\Omega t$（上向き）の成分は $-qE_0\\cos\\Omega t\\sin\\theta$ である．棒の力は棒の方向なので寄与しない．円運動の接線方向の運動方程式 $m\\ell\\ddot\\theta=(mg-qE_0\\cos\\Omega t)\\sin\\theta$ より\n\\[ \\boldsymbol{\\ddot\\theta=\\frac{(g-A\\cos\\Omega t)\\sin\\theta}{\\ell}} \\]\n電場は，重力加速度が $g-A\\cos\\Omega t$ に周期的に変わるのと同じはたらきをする．\n\n\\textbf{(2)}　$\\xi$ は小さく速く変わるので，$\\ddot\\xi$ の式では $\\ddot\\Theta$ や $\\dfrac{g}{\\ell}\\sin\\Theta$ よりも $\\Omega^2$ に比例する項が圧倒的に大きい．速い部分だけを取り出して $\\ddot\\xi=-\\dfrac{A}{\\ell}\\sin\\Theta\\cos\\Omega t$．$\\Theta$ は1周期の間ほぼ一定なので，平均が 0 の振動解は\n\\[ \\boldsymbol{\\xi=\\frac{A\\sin\\Theta}{\\ell\\Omega^2}\\cos\\Omega t} \\]\n（2回微分すると $-\\dfrac{A}{\\ell}\\sin\\Theta\\cos\\Omega t$ にもどる）．小球は電場の力と同じ位相で細かくゆれる．\n\n\\textbf{(3)}　(1) の右辺に $\\theta=\\Theta+\\xi$ を入れ，$\\xi$ の1次まで展開すると $\\sin\\theta\\fallingdotseq\\sin\\Theta+\\xi\\cos\\Theta$．1周期で平均すると，$\\langle\\cos\\Omega t\\rangle=0$，$\\langle\\xi\\rangle=0$ で，残るのは\n\\[ \\ddot\\Theta=\\frac g\\ell\\sin\\Theta-\\frac A\\ell\\langle\\xi\\cos\\Omega t\\rangle\\cos\\Theta=\\frac g\\ell\\sin\\Theta-\\frac{A}{\\ell}\\cdot\\frac{A\\sin\\Theta}{\\ell\\Omega^2}\\cdot\\frac12\\cos\\Theta \\]\n\\[ \\boldsymbol{\\ddot\\Theta=\\frac g\\ell\\sin\\Theta-\\frac{A^2}{2\\ell^2\\Omega^2}\\sin\\Theta\\cos\\Theta} \\]\n$|\\Theta|\\ll1$ では $\\ddot\\Theta=-\\left(\\dfrac{A^2}{2\\ell^2\\Omega^2}-\\dfrac g\\ell\\right)\\Theta$ なので，括弧の中が正なら $\\Theta=0$ のまわりの単振動になり，倒立が安定する：\n\\[ \\frac{A^2}{2\\ell^2\\Omega^2}>\\frac g\\ell\\iff\\Omega<\\boldsymbol{\\Omega_c=\\frac{A}{\\sqrt{2g\\ell}}},\\qquad \\boldsymbol{\\omega_s=\\sqrt{\\frac{A^2}{2\\ell^2\\Omega^2}-\\frac g\\ell}} \\]\n\n\\textbf{(4)}　$A=\\dfrac{qE_0}{m}=\\dfrac{2.0\\times10^{-8}\\times1.4\\times10^{6}}{1.0\\times10^{-4}}=2.8\\times10^2\\ \\mathrm{m/s^2}$，$\\sqrt{2g\\ell}=\\sqrt{2\\times9.8\\times0.40}=\\sqrt{7.84}=2.8\\ \\mathrm{m/s}$ より\n\\[ \\Omega_c=\\frac{2.8\\times10^2}{2.8}=\\boldsymbol{1.0\\times10^{2}\\ \\mathrm{rad/s}} \\]\n$\\omega_s^{\\,2}=\\dfrac g\\ell\\left\\{\\left(\\dfrac{\\Omega_c}{\\Omega}\\right)^2-1\\right\\}$ と書けるので，$\\Omega=80\\ \\mathrm{rad/s}$ では\n\\[ \\omega_s=\\sqrt{\\frac{9.8}{0.40}\\left(\\frac{100^2}{80^2}-1\\right)}=\\sqrt{24.5\\times\\frac{9}{16}}=\\frac34\\times\\frac{7}{\\sqrt2}\\fallingdotseq\\boldsymbol{3.7\\ \\mathrm{rad/s}} \\]\n$\\Omega$ は $\\omega_s$ の約 20 倍，細かいゆれの振幅の比 $\\dfrac{A}{\\ell\\Omega^2}=\\dfrac{280}{0.40\\times6400}\\fallingdotseq0.11$ も小さく，(2)，(3) の扱いが成り立つ．\n\n\\textbf{(5)}　$\\ddot\\Theta=-\\dfrac{1}{m\\ell^2}\\dfrac{dU}{d\\Theta}$ となる $U$ は，(3) の右辺を積分して\n\\[ \\boldsymbol{U_{\\rm eff}=mg\\ell\\cos\\Theta+\\frac{mA^2}{4\\Omega^2}\\sin^2\\Theta} \\]\n（$\\dfrac{d}{d\\Theta}\\sin^2\\Theta=2\\sin\\Theta\\cos\\Theta$ を使って確かめられる）．第1項は重力の位置エネルギー（支点の高さを基準）．第2項は，細かいゆれの運動エネルギー $\\dfrac12m\\ell^2\\dot\\xi^2$ の時間平均\n\\[ \\frac12m\\ell^2\\left(\\frac{A\\sin\\Theta}{\\ell\\Omega}\\right)^2\\langle\\sin^2\\Omega t\\rangle=\\frac{mA^2}{4\\Omega^2}\\sin^2\\Theta \\]\nに等しい．小球は，細かいゆれが小さい位置（$\\sin\\Theta=0$，すなわち電場の力が棒に沿う向き）ほど「低い」ところにいるようにふるまうので，倒立の位置でも安定になりうる．\n「$\\Omega$ を大きくするほど安定する」は誤りである．電場の強さ $E_0$（力の振幅 $mA$）を一定にして $\\Omega$ を大きくすると，ゆれの振幅は $\\dfrac{A}{\\ell\\Omega^2}$ と $\\Omega^2$ に反比例して小さくなり，第2項 $\\dfrac{mA^2}{4\\Omega^2}\\sin^2\\Theta$ が弱まる．$\\Omega>\\Omega_c$ ではこれが重力に負けて倒立は不安定になる．支点を一定の振幅で上下にゆらす場合（加速度の振幅が $\\Omega^2$ に比例して増える）と違い，力の振幅が決まっているときは，速い振動の近似が成り立つ範囲（$\\Omega\\gg\\omega_s$）で，しかも $\\Omega<\\Omega_c$ を満たすような，ほどよい角周波数を選ぶ必要がある．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "速く振動する力を受ける物体の運動を「ゆっくり変わる部分＋小さく速いゆれ」に分け，ゆれと力の積の平均を取ると，ゆっくりした運動には新しい力がはたらく．その力は有効ポテンシャル（ゆれの運動エネルギーの平均）で表され，倒立の位置を安定にできる．力の振幅が一定なら，ゆれの振幅は $\\dfrac{1}{\\Omega^2}$ に比例するので，振動を速くしすぎると安定化の効果が弱まる．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "simple-harmonic-motion",
+  "circular-motion"
+ ],
+ "laws": [
+  "newton-2nd",
+  "uniform-field-potential",
+  "shm-period"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "倒立振り子",
+  "有効ポテンシャル",
+  "速い振動の平均",
+  "動的安定化",
+  "交流の電場"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2024 T2 Trapping Ions and Cooling Atoms）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

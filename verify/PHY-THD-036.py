@@ -1,50 +1,25 @@
-# Soap bubble (2 surfaces, surface tension sigma) containing gas A inside cylinder of gas B at const P
-import sympy as sp
-P,s,r,R,nA,nB,T=sp.symbols('P sigma r R n_A n_B T',positive=True)
-PA=P+4*s/r
-VA=sp.Rational(4,3)*sp.pi*r**3
-# force balance on hemisphere: (PA-P)*pi r^2 = 2 surfaces * sigma * 2 pi r
-print('excess p:',sp.solve(sp.Eq((sp.Symbol('dp'))*sp.pi*r**2,2*s*2*sp.pi*r),sp.Symbol('dp')))
-# membrane energy: (PA-P) dVA vs d(sigma*2*4pi r^2)
-print('film energy check:',sp.simplify((PA-P)*sp.diff(VA,r)-sp.diff(s*8*sp.pi*r**2,r)))
-# T as function of r (gas A eq of state)
-TA=PA*VA/(nA*R)
-dTdr=sp.diff(TA,r)
-# heat: dQ = 3/2(nA+nB) R dT + P dVB + PA dVA ; P VB = nB R T
-dQdr=sp.Rational(3,2)*(nA+nB)*R*dTdr+nB*R*dTdr+PA*sp.diff(VA,r)
-C=sp.simplify(dQdr/dTdr)
-target=sp.Rational(5,2)*nB*R+nA*R*(sp.Rational(3,2)+(3*P*r+12*s)/(3*P*r+8*s))
-print('C matches:',sp.simplify(C-target)==0)
-print('limit sigma->0:',sp.simplify(sp.limit(C,s,0)),' limit P->0:',sp.simplify(sp.limit(C,P,0)))
-# independent check: energy bookkeeping via total enthalpy-like route: Q = dU + P dV_total + d(film energy)
-VB=nB*R*T/P
-# param by r: T(r)
-Tr=TA
-Utot=sp.Rational(3,2)*(nA+nB)*R*Tr
-Vtot=VA+VB.subs(T,Tr)
-Efilm=s*8*sp.pi*r**2
-dQ2=sp.diff(Utot,r)+P*sp.diff(Vtot,r)+sp.diff(Efilm,r)
-print('route2 equal:',sp.simplify(dQ2-dQdr)==0)
-# 参考（数値例）: r=1.0e-2 m, sigma=2.5e-2, P=1.0e5: relative deviation of A's molar heat capacity from 5/2 R
-x=(3*P*r+12*s)/(3*P*r+8*s)
-val=((sp.Rational(3,2)+x)/sp.Rational(5,2)-1).subs({P:1.0e5,r:1.0e-2,s:2.5e-2})
-print('relative deviation:',sp.N(val),' approx 8 sigma/(15 P r)=',sp.N((8*s/(15*P*r)).subs({P:1.0e5,r:1.0e-2,s:2.5e-2})))
-# 参考: radius doubling: T2/T1 with x=4 sigma/(P r1)
-r1,xx=sp.symbols('r1 x',positive=True)
-ratio=sp.simplify(TA.subs(r,2*r1)/TA.subs(r,r1))
-print('T2/T1=',sp.simplify(ratio.subs(s,xx*P*r1/4)))
-# heat for doubling radius expressed
-# ---- 新しい (5)：外が真空（P=0）のとき P_A V_A^k = 一定，k=1/3，ポリトロープのモル比熱
-PA0=4*s/r
-kk=sp.simplify(-sp.diff(sp.log(PA0),r)/sp.diff(sp.log(VA),r)); print('(5a) k=',kk); assert kk==sp.Rational(1,3)
-assert sp.simplify(sp.diff(PA0*VA**sp.Rational(1,3),r))==0
-k_=sp.symbols('k',positive=True); V_=sp.symbols('V',positive=True); n_=sp.symbols('n',positive=True)
-Pp=1/V_**k_                        # P V^k = 1
-dW=Pp; dnRT=sp.diff(Pp*V_,V_)      # 単位体積変化あたり
-Cpoly=sp.simplify((sp.Rational(3,2)*dnRT+dW)/dnRT*R)
-print('(5b) C=',Cpoly); assert sp.simplify(Cpoly-(sp.Rational(3,2)*R+R/(1-k_)))==0
-assert sp.simplify(Cpoly.subs(k_,sp.Rational(1,3))-3*R)==0 and sp.simplify(Cpoly.subs(k_,0)-sp.Rational(5,2)*R)==0
-cA=sp.simplify((C-sp.Rational(5,2)*nB*R)/nA)
-assert sp.simplify(cA.subs(P,0)-3*R)==0
-print('    k=1/3 → 3R，(3) の式で P=0 としても c_A=3R')
-print('OK (5)')
+# 改題（2026-12-30）：シャボン玉の中の圧力、外圧を変えたときの半径（等温・断熱）、外を真空にしたときの半径、2つのつなぎ
+import sympy as sp, numpy as np
+from scipy.optimize import brentq
+p0,sig,r,gam=sp.symbols('p_0 sigma r gamma',positive=True)
+def new_r(p0v,sv,rv,dp,k):    # (p0+4σ/r) r^(3k) 一定の厳密解
+    C=(p0v+4*sv/rv)*rv**(3*k)
+    return brentq(lambda x:(p0v+dp+4*sv/x)*x**(3*k)-C,rv*0.2,rv*5)
+def slope(p0v,sv,rv,k):
+    d=1e-7*p0v; return (new_r(p0v,sv,rv,d,k)-new_r(p0v,sv,rv,-d,k))/(2*d)
+# 真空：4σ/x · x^3 = (p0+4σ/r) r^3
+rinf=lambda p0v,sv,rv: brentq(lambda x:4*sv*x**2-(p0v+4*sv/rv)*rv**3,rv,1e6)
+print('p-p0 =',4*2.5e-2/1.0e-2,' r_inf =',rinf(1.0e5,2.5e-2,1.0e-2))
+# (5) 2つをつなぐ：全体の空気量一定・等温で、圧力をそろえる状態が r1=r2 の対称解のまわりで不安定なことを数値で
+def total_dp(x,P0,s,N):       # 小さい方の半径 x、大きい方は残りの空気量から決まる：圧力差 (小)-(大)
+    V=lambda rr:4/3*np.pi*rr**3; pin=lambda rr:P0+4*s/rr
+    n1=pin(x)*V(x); n2=N-n1
+    y=brentq(lambda rr:pin(rr)*V(rr)-n2,1e-6,1e3)
+    return pin(x)-pin(y)
+P0,s=1.0,0.05; ra=0.5; N=2*(P0+4*s/ra)*4/3*np.pi*ra**3
+assert total_dp(0.49,P0,s,N)>0      # 少し小さくなった側の圧力が高い → さらに空気が出ていく（不安定）
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+vals=[{p0:1.0e5,sig:2.5e-2,r:1.0e-2,gam:1.4},{p0:3.0,sig:0.7,r:0.9,gam:1.67}]
+check(__file__,[('1','p',p0+4*sig/r),('1','p-p_0の値',10.0),('2','Δr/Δp_0',lambda v:slope(v[p0],v[sig],v[r],1.0)),
+ ('3','Δr/Δp_0',lambda v:slope(v[p0],v[sig],v[r],v[gam])),('4','r_∞',lambda v:rinf(v[p0],v[sig],v[r])),('4','r_∞の値',round(rinf(1.0e5,2.5e-2,1.0e-2),1))],vals=vals,tol=1e-5)

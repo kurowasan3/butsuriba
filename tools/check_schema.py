@@ -44,6 +44,16 @@ def main():
         for f in sorted(d.glob('*.fig.json')):
             nfig += 1
             check(fv, read(f), f'{d.name}/{f.name}', errs)
+    # v0.7.2：AI の下書き（content/proposals/<問題ID>.json）。ブロックの形は問題と同じ（$defs を差し込む）
+    ps = read(S / 'proposal.schema.json')
+    pschema = read(S / 'problem.schema.json')
+    ps['$defs'] = pschema['$defs']
+    fprops = pschema['properties']['figures']['items']['properties']
+    for k in ('kind', 'sim', 'plot', 'figure'):   # 図の形は問題の図と同じ
+        ps['properties']['figures']['items']['properties'][k] = fprops[k]
+    prv = Draft202012Validator(ps)
+    for f in sorted((C / 'proposals').glob('*.json')) if (C / 'proposals').exists() else []:
+        check(prv, read(f), f'proposals/{f.name}', errs)
     cv = validator('collection')
     for f in sorted((C / 'collections').glob('*.json')) if (C / 'collections').exists() else []:
         check(cv, read(f), f'collections/{f.name}', errs)

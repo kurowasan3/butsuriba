@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "ELM",
  "unit": "ELM-02",
- "topic": "直列コンデンサーとネオンランプの点滅（孤立部分にたまる電荷と点灯回数の上限）",
+ "topic": "ネオンランプとRC回路の点滅：点滅の周期，エネルギーの行き先と点滅の条件",
  "course": "物理",
  "level": 4,
  "minutes": 25,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，起電力 $E$ の電池（内部抵抗は無視できる），スイッチ S，抵抗値 $R$ の抵抗，電気容量 $C_{\\mathrm A}$ のコンデンサー A，電気容量 $C_{\\mathrm B}$ のコンデンサー B を直列につなぎ，A と並列にネオンランプ N をつなぐ．N は，両端の電圧が $V_{\\text{on}}$ に達すると点灯して電流を流し，電圧が $V_{\\text{off}}$（$0<V_{\\text{off}}<V_{\\text{on}}$）まで下がると消灯する．消灯している間は電流を流さない．N の電気容量は無視できる．N が点灯してから消灯するまでの時間は，R を通して電荷が運ばれる時間に比べて十分に短く，点灯中に R を通る電荷は無視できるとする．はじめ A，B は電荷をもたず，時刻 $0$ に S を閉じる．\n\nA の上側の極板と B の下側の極板の間の電圧を $V$，A，B の電圧をそれぞれ $V_{\\mathrm A}$，$V_{\\mathrm B}$ とし，点 P につながる2枚の極板（A の下側の極板と B の上側の極板）の電気量の和を $q$ とする．"
+    "tex": "図のように，起電力 $E$ の電池，スイッチ S，抵抗値 $R$ の抵抗，電気容量 $C$ のコンデンサーを直列につなぎ，コンデンサーと並列にネオンランプ N をつなぐ．N は，両端の電圧が $V_{\\mathrm{on}}$ に達すると点灯して電流をよく通すようになり，コンデンサーはすぐに N を通して放電する．コンデンサーの電圧が $V_{\\mathrm{off}}$（$0<V_{\\mathrm{off}}<V_{\\mathrm{on}}$）まで下がると N は消灯し，電流を通さなくなる．点灯している時間は非常に短く，その間に抵抗を流れる電気量は無視できる．電池の内部抵抗と導線の抵抗は無視する．\n\n消灯中は，コンデンサーは抵抗を通して充電される．時刻 $t=0$ にコンデンサーの電圧が $V_a$ であったとき，その後の電圧は $V(t)=E-(E-V_a)e^{-\\frac{t}{RC}}$ で表される（$e$ は自然対数の底）．はじめ，コンデンサーに電荷はなく，$t=0$ に S を閉じた．"
    },
    {
     "type": "figure",
@@ -26,23 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "N が消灯しているとき，$V_{\\mathrm A}$ を $V$，$q$，$C_{\\mathrm A}$，$C_{\\mathrm B}$ で表せ．また，$q$ が変化しうるのはどのようなときか．"
+      "tex": "N が点灯をくり返すためには，$E$ はどのような条件を満たす必要があるか．以下ではこの条件が満たされているとする．N が初めて点灯する時刻 $t_1$ を求めよ．"
      },
      {
       "id": "2",
-      "tex": "N が初めて点灯する直前の $V_{\\mathrm B}$ を求めよ．また，この1回目の点灯で N を通過する電気量，$q$ の変化量，N から光や熱として失われるエネルギーをそれぞれ求めよ．"
+      "tex": "1回目の点灯の後，N は一定の周期 $T$ で点灯をくり返す．$T$ を求めよ．"
      },
      {
       "id": "3",
-      "tex": "N が $k$ 回点灯して消灯した後，もう点灯しないとすると，十分に時間がたったとき $V_{\\mathrm A}$ はいくらになるか．これを用いて，$k+1$ 回目の点灯が起こる条件を求めよ．"
+      "tex": "1回の点灯で N を通る電気量と，N で消費されるエネルギー $W_{\\mathrm N}$ を求めよ．また，1周期の間に電池がする仕事 $W_E$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "$C_{\\mathrm A}=C$，$C_{\\mathrm B}=2C$，$V_{\\text{on}}=90\\ \\mathrm{V}$，$V_{\\text{off}}=60\\ \\mathrm{V}$，$E=280\\ \\mathrm{V}$ とする．S を閉じてから N は全部で何回点灯するか．また，十分に時間がたった後の $V_{\\mathrm A}$ と $V_{\\mathrm B}$ を求めよ．"
+      "tex": "$E=150\\ \\mathrm V$，$V_{\\mathrm{on}}=100\\ \\mathrm V$，$V_{\\mathrm{off}}=50\\ \\mathrm V$，$R=5.0\\times10^{5}\\ \\Omega$，$C=2.0\\ \\mu\\mathrm F$ のとき，$T$ と $W_{\\mathrm N}$ の値，および電池がする仕事のうち N で消費される割合 $\\dfrac{W_{\\mathrm N}}{W_E}$ の値を求めよ．$\\ln2=0.69$ とする．"
      },
      {
       "id": "5",
-      "tex": "一般の場合にもどり，N が $k$ 回目（$k\\geqq1$）の点灯を終えてから $k+1$ 回目の点灯が始まるまでの間を考える（$k+1$ 回目の点灯は起こるものとする）．\n(a) この間に電池がする仕事 $W_k$ と，抵抗で発生するジュール熱 $H_k$ を，$E$，$C_{\\mathrm A}$，$C_{\\mathrm B}$，$V_{\\text{on}}$，$V_{\\text{off}}$，$k$ で表せ．\n(b) $H_k$ は $R$ によらず，$k$ が $1$ 増えるごとに一定の量ずつ減る．その減少量を求め，減る理由を，孤立部分の電気量 $q$ に注目して説明せよ．"
+      "tex": "\n  (i) ある人が「抵抗 $R$ を小さくすれば抵抗での損失が減るので，電池の仕事のうち N で消費される割合が大きくなる」と考えた．この考えの誤りを，(3) の結果を用いて指摘せよ．\n  (ii) 実際のネオンランプは，点灯中は両端の電圧がほぼ $V_{\\mathrm{off}}$ に保たれ，流れる電流が $I_{\\mathrm m}$ より小さくなったときに消灯する．$R$ が小さすぎると N は点滅せず，点灯し続けてしまう．N が点滅するための $R$ の条件を求めよ．"
      }
     ]
    }
@@ -55,7 +55,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "起電力Eの電池の正極から，スイッチS，抵抗Rを通り，コンデンサーA（容量C_A），点P，コンデンサーB（容量C_B）が上から順に直列につながり，電池の負極に戻る．ネオンランプNはAと並列に，Aの上側と点Pの間につながれている．",
+   "alt": "起電力 E の電池，スイッチ S，抵抗 R，コンデンサー C が直列につながれ，コンデンサーと並列にネオンランプ N がつながれた回路．",
    "caption": ""
   }
  ],
@@ -63,28 +63,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$V_{\\mathrm A}=\\dfrac{C_{\\mathrm B}V-q}{C_{\\mathrm A}+C_{\\mathrm B}}$．$q$ は N が点灯している間だけ変化する",
-    "grading": "V_A：(C_B V-q)/(C_A+C_B) ; 記述"
+    "tex": "$E>V_{\\mathrm{on}}$；$t_1=RC\\ln\\dfrac{E}{E-V_{\\mathrm{on}}}$",
+    "grading": "t_1：R C ln(E/(E-V_on)) ; 記述"
    },
    {
     "id": "2",
-    "tex": "$V_{\\mathrm B}=\\dfrac{C_{\\mathrm A}}{C_{\\mathrm B}}V_{\\text{on}}$，通過電気量 $C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})$，$q$ の変化量 $+C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})$，エネルギー $\\dfrac12C_{\\mathrm A}(V_{\\text{on}}^2-V_{\\text{off}}^2)$",
-    "grading": "V_B：C_A V_on/C_B ; 通過する電気量：C_A (V_on-V_off) ; qの変化量：C_A (V_on-V_off) ; 失われるエネルギー：(1/2)C_A (V_on^2-V_off^2)"
+    "tex": "$T=RC\\ln\\dfrac{E-V_{\\mathrm{off}}}{E-V_{\\mathrm{on}}}$",
+    "grading": "T：R C ln((E-V_off)/(E-V_on))"
    },
    {
     "id": "3",
-    "tex": "$V_{\\mathrm A}=\\dfrac{C_{\\mathrm B}E-kC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})}{C_{\\mathrm A}+C_{\\mathrm B}}$，条件 $C_{\\mathrm B}E-kC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})>(C_{\\mathrm A}+C_{\\mathrm B})V_{\\text{on}}$",
-    "grading": "V_A：(C_B E-k C_A (V_on-V_off))/(C_A+C_B) ; 記述"
+    "tex": "電気量 $C(V_{\\mathrm{on}}-V_{\\mathrm{off}})$，$W_{\\mathrm N}=\\dfrac12C(V_{\\mathrm{on}}^{\\,2}-V_{\\mathrm{off}}^{\\,2})$，$W_E=EC(V_{\\mathrm{on}}-V_{\\mathrm{off}})$",
+    "grading": "電気量：C(V_on-V_off) ; W_N：(1/2)C(V_on^2-V_off^2) ; W_E：E C(V_on-V_off)"
    },
    {
     "id": "4",
-    "tex": "10回，$V_{\\mathrm A}=\\dfrac{260}{3}\\fallingdotseq87\\ \\mathrm{V}$，$V_{\\mathrm B}=\\dfrac{580}{3}\\fallingdotseq193\\ \\mathrm{V}$",
-    "grading": "点灯回数：10回 ; V_A：87 [V] ; 記述"
+    "tex": "$T=0.69\\ \\mathrm s$，$W_{\\mathrm N}=7.5\\times10^{-3}\\ \\mathrm J$，$\\dfrac{W_{\\mathrm N}}{W_E}=0.50$",
+    "grading": "T：0.69 [s] ; W_N：7.5*10^(-3) [J] ; 割合：0.50"
    },
    {
     "id": "5",
-    "tex": "(a) $W_k=EC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})$，$H_k=C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})\\left\\{E-\\dfrac{(C_{\\mathrm A}+C_{\\mathrm B})(V_{\\text{on}}+V_{\\text{off}})}{2C_{\\mathrm B}}-\\dfrac{kC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})}{C_{\\mathrm B}}\\right\\}$　(b) 減少量 $\\dfrac{C_{\\mathrm A}^{\\,2}(V_{\\text{on}}-V_{\\text{off}})^2}{C_{\\mathrm B}}$．点灯のたびに $q$ が増え，同じ $V_{\\mathrm A}$ でも B の電圧（したがって電池が電荷を送り込む相手の電圧 $V$）が $\\dfrac{C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})}{C_{\\mathrm B}}$ ずつ高くなる．電池が運ぶ電気量と仕事は毎回同じなので，静電エネルギーとして蓄えられる分が増え，ジュール熱になる分が減る",
-    "grading": "(a) W_k：E C_A (V_on-V_off) ; (a) H_k：C_A (V_on-V_off) (E-(C_A+C_B)(V_on+V_off)/(2C_B)-k C_A (V_on-V_off)/C_B) ; (b) 減少量：C_A^2 (V_on-V_off)^2/C_B ; 記述"
+    "tex": "(i) 割合 $\\dfrac{V_{\\mathrm{on}}+V_{\\mathrm{off}}}{2E}$ は $R$ によらない（解説参照）　(ii) $R>\\dfrac{E-V_{\\mathrm{off}}}{I_{\\mathrm m}}$",
+    "grading": "記述 ; Rの条件：R>(E-V_off)/I_m"
    }
   ]
  },
@@ -95,32 +95,35 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1) 孤立部分}　点 P につながる2枚の極板と N の下側の端子は，N が消灯している間は電池にも大地にもつながらない孤立部分なので，その電気量 $q$ は一定である．A の上側の極板の電気量を $Q_{\\mathrm A}=C_{\\mathrm A}V_{\\mathrm A}$，B の上側の極板の電気量を $Q_{\\mathrm B}=C_{\\mathrm B}V_{\\mathrm B}$ とすると，$q=-Q_{\\mathrm A}+Q_{\\mathrm B}$，$V=V_{\\mathrm A}+V_{\\mathrm B}$ だから\n\\[ V=V_{\\mathrm A}+\\frac{q+C_{\\mathrm A}V_{\\mathrm A}}{C_{\\mathrm B}}\\quad\\Longrightarrow\\quad V_{\\mathrm A}=\\boldsymbol{\\frac{C_{\\mathrm B}V-q}{C_{\\mathrm A}+C_{\\mathrm B}}} \\]\nである．$q$ が変化しうるのは，\\textbf{N が点灯して A の上側から P へ電荷が流れ込むときだけ}である．\n\n\\textbf{(2) 1回目の点灯}　はじめ $q=0$ なので $Q_{\\mathrm A}=Q_{\\mathrm B}$，すなわち $C_{\\mathrm A}V_{\\mathrm A}=C_{\\mathrm B}V_{\\mathrm B}$．点灯の直前は $V_{\\mathrm A}=V_{\\text{on}}$ なので\n\\[ V_{\\mathrm B}=\\boldsymbol{\\frac{C_{\\mathrm A}}{C_{\\mathrm B}}V_{\\text{on}}} \\]\nである．点灯中は R を電荷が通らないので，A の上側の極板と B の下側の極板の電気量は変わらない．B の電気量 $Q_{\\mathrm B}$（B の下側の極板の電気量 $-Q_{\\mathrm B}$）は変わらず，N は A の上側の極板から P へ電荷を運んで A だけを放電させる．$V_{\\mathrm A}$ が $V_{\\text{on}}$ から $V_{\\text{off}}$ まで下がるので，N を通過する電気量は\n\\[ \\boldsymbol{C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})} \\]\nで，その分だけ $q$ が増える（$q$ の変化量 $\\boldsymbol{+C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})}$）．点灯中は電池も仕事をせず（電池を通る電荷が $0$），B のエネルギーも変わらないので，N で失われるエネルギーは A の静電エネルギーの減少に等しく\n\\[ \\boldsymbol{\\frac12C_{\\mathrm A}(V_{\\text{on}}^2-V_{\\text{off}}^2)} \\]\nである．\n\n\\textbf{(3) 点灯が起こる条件}　$k$ 回の点灯で $q=kC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})$ となる．もう点灯しなければ，十分に時間がたつと R に電流が流れなくなって $V=E$ となるので，(1) より\n\\[ V_{\\mathrm A}=\\boldsymbol{\\frac{C_{\\mathrm B}E-kC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})}{C_{\\mathrm A}+C_{\\mathrm B}}} \\]\nである．消灯直後の $V_{\\mathrm A}=V_{\\text{off}}$ から，$V_{\\mathrm A}$ はこの値に向かって単調に変化するので，$k+1$ 回目の点灯が起こるのはこの値が $V_{\\text{on}}$ を超えるとき，すなわち\n\\[ \\boldsymbol{C_{\\mathrm B}E-kC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})>(C_{\\mathrm A}+C_{\\mathrm B})V_{\\text{on}}} \\]\nである．点灯のたびに孤立部分に電荷がたまり，A にかかる電圧の行き着く先が下がっていくので，直流では点灯はいつか止まる（B は直流を通さない）．\n\n\\textbf{(4) 数値}　$C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})=30C$ なので，条件は $2C\\times280-30kC>3C\\times90$，すなわち $30k<290$，$k\\le9$．$k=0,1,\\dots,9$ の各段階で次の点灯が起こるので，点灯は全部で $\\boldsymbol{10}$ \\textbf{回}である．10回後は $q=300C$ で\n\\[ V_{\\mathrm A}=\\frac{560C-300C}{3C}=\\boldsymbol{\\frac{260}{3}\\ \\mathrm{V}}\\fallingdotseq87\\ \\mathrm{V},\\qquad V_{\\mathrm B}=E-V_{\\mathrm A}=\\boldsymbol{\\frac{580}{3}\\ \\mathrm{V}}\\fallingdotseq193\\ \\mathrm{V} \\]\nとなる（$V_{\\mathrm A}<V_{\\text{on}}$ なので11回目は起こらない）．\n\n\\textbf{(5) 1区間ごとのエネルギー収支}　$\\Delta V=V_{\\text{on}}-V_{\\text{off}}$ とおく．$k$ 回目の点灯の後から $k+1$ 回目の点灯の前までは N が消灯していて，$q=kC_{\\mathrm A}\\Delta V$ は一定である．R を通って電気量 $\\delta Q$ が運ばれると，A の上側の極板の電気量 $Q_{\\mathrm A}$ と B の電気量 $Q_{\\mathrm B}=q+Q_{\\mathrm A}$ がともに $\\delta Q$ 増える．\n\n(a)　この区間で $V_{\\mathrm A}$ は $V_{\\text{off}}$ から $V_{\\text{on}}$ まで上がるので，運ばれる電気量は $\\delta Q=C_{\\mathrm A}\\Delta V$（$k$ によらない）．電池の仕事は\n\\[ W_k=E\\,\\delta Q=\\boldsymbol{EC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})}. \\]\n静電エネルギー $U=\\dfrac{Q_{\\mathrm A}^{\\,2}}{2C_{\\mathrm A}}+\\dfrac{(q+Q_{\\mathrm A})^2}{2C_{\\mathrm B}}$ について $\\dfrac{dU}{dQ_{\\mathrm A}}=V_{\\mathrm A}+V_{\\mathrm B}=V$ であり，$V=\\dfrac{Q_{\\mathrm A}}{C_{\\mathrm A}}+\\dfrac{q+Q_{\\mathrm A}}{C_{\\mathrm B}}$ は $Q_{\\mathrm A}$ の1次式だから，静電エネルギーの増加は $\\delta Q$ と $V$ の始めと終わりの値の平均との積になる．\n\\[ V_{\\text{始}}=V_{\\text{off}}+\\frac{q+C_{\\mathrm A}V_{\\text{off}}}{C_{\\mathrm B}},\\qquad V_{\\text{終}}=V_{\\text{on}}+\\frac{q+C_{\\mathrm A}V_{\\text{on}}}{C_{\\mathrm B}} \\]\n\\[ \\Delta U=\\delta Q\\cdot\\frac{V_{\\text{始}}+V_{\\text{終}}}{2}=C_{\\mathrm A}\\Delta V\\left\\{\\frac{(C_{\\mathrm A}+C_{\\mathrm B})(V_{\\text{on}}+V_{\\text{off}})}{2C_{\\mathrm B}}+\\frac{kC_{\\mathrm A}\\Delta V}{C_{\\mathrm B}}\\right\\}. \\]\nこの区間に N は電流を流さないので，エネルギー保存より $H_k=W_k-\\Delta U$：\n\\[ H_k=\\boldsymbol{C_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})\\left\\{E-\\frac{(C_{\\mathrm A}+C_{\\mathrm B})(V_{\\text{on}}+V_{\\text{off}})}{2C_{\\mathrm B}}-\\frac{kC_{\\mathrm A}(V_{\\text{on}}-V_{\\text{off}})}{C_{\\mathrm B}}\\right\\}}. \\]\n（(3) の条件 $E-\\dfrac{kC_{\\mathrm A}\\Delta V}{C_{\\mathrm B}}>\\dfrac{(C_{\\mathrm A}+C_{\\mathrm B})V_{\\text{on}}}{C_{\\mathrm B}}$ のもとで，$\\{\\ \\}$ の中は正である．）\n\n(b)　$H_k$ の式に $R$ は含まれない．$R$ は充電にかかる時間を決めるだけで，熱の量はエネルギー収支だけで決まる．$k$ を含む項から，$k$ が $1$ 増えるごとの減少量は\n\\[ H_k-H_{k+1}=\\boldsymbol{\\frac{C_{\\mathrm A}^{\\,2}(V_{\\text{on}}-V_{\\text{off}})^2}{C_{\\mathrm B}}}. \\]\n理由：点灯のたびに孤立部分の電気量 $q$ が $C_{\\mathrm A}\\Delta V$ ずつ増える．(1) の関係から，同じ $V_{\\mathrm A}$ に対して B の電圧 $V_{\\mathrm B}=\\dfrac{q+C_{\\mathrm A}V_{\\mathrm A}}{C_{\\mathrm B}}$ は $\\dfrac{C_{\\mathrm A}\\Delta V}{C_{\\mathrm B}}$ ずつ高くなり，電池が電荷を送り込む相手の電圧 $V$ も同じだけ高くなる．電池が1区間に運ぶ電気量 $C_{\\mathrm A}\\Delta V$ と仕事 $W_k$ は毎回同じなので，高い電圧に逆らって送り込む分だけ静電エネルギーとして蓄えられる量が $C_{\\mathrm A}\\Delta V\\cdot\\dfrac{C_{\\mathrm A}\\Delta V}{C_{\\mathrm B}}$ 増え，その分ジュール熱が減る．電池の起電力と送り込む相手の電圧の差が小さいほど損失が小さい，という充電の一般的な性質の現れである．\n\n（(4) の値では $C_{\\mathrm A}\\Delta V=30C$ で $H_k=30C(167.5-15k)$ となる．）\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　消灯中のコンデンサーの電圧は $E$ に近づくが $E$ を超えない．点灯するには電圧が $V_{\\mathrm{on}}$ に達する必要があるので $\\boldsymbol{E>V_{\\mathrm{on}}}$（$E\\leqq V_{\\mathrm{on}}$ では一度も点灯しない）．$V_a=0$ として $V(t_1)=V_{\\mathrm{on}}$ より\n\\[ E\\left(1-e^{-\\frac{t_1}{RC}}\\right)=V_{\\mathrm{on}}\\qquad\\therefore\\ \\boldsymbol{t_1=RC\\ln\\frac{E}{E-V_{\\mathrm{on}}}} \\]\n\n\\textbf{(2)}　点灯のたびにコンデンサーの電圧は $V_{\\mathrm{off}}$ にもどり，そこから再び $V_{\\mathrm{on}}$ まで充電される．$V_a=V_{\\mathrm{off}}$ として $V(T)=V_{\\mathrm{on}}$ より\n\\[ (E-V_{\\mathrm{off}})e^{-\\frac{T}{RC}}=E-V_{\\mathrm{on}}\\qquad\\therefore\\ \\boldsymbol{T=RC\\ln\\frac{E-V_{\\mathrm{off}}}{E-V_{\\mathrm{on}}}} \\]\n（はじめの $t_1$ は電圧 0 からの充電なので $T$ より長い．）\n\n\\textbf{(3)}　点灯中に抵抗を流れる電気量は無視できるので，コンデンサーの電気量の減少 $\\boldsymbol{C(V_{\\mathrm{on}}-V_{\\mathrm{off}})}$ がすべて N を通る．このとき N で消費されるエネルギーは，コンデンサーの静電エネルギーの減少に等しく\n\\[ \\boldsymbol{W_{\\mathrm N}=\\frac12CV_{\\mathrm{on}}^{\\,2}-\\frac12CV_{\\mathrm{off}}^{\\,2}=\\frac12C(V_{\\mathrm{on}}^{\\,2}-V_{\\mathrm{off}}^{\\,2})} \\]\n1周期の間に電池を通る電気量は，充電で増える電気量 $C(V_{\\mathrm{on}}-V_{\\mathrm{off}})$ に等しいので\n\\[ \\boldsymbol{W_E=EC(V_{\\mathrm{on}}-V_{\\mathrm{off}})} \\]\n（残りの $W_E-W_{\\mathrm N}=C(V_{\\mathrm{on}}-V_{\\mathrm{off}})\\left(E-\\dfrac{V_{\\mathrm{on}}+V_{\\mathrm{off}}}{2}\\right)$ は抵抗でのジュール熱になる．）\n\n\\textbf{(4)}　$\\dfrac{E-V_{\\mathrm{off}}}{E-V_{\\mathrm{on}}}=\\dfrac{100}{50}=2$，$RC=5.0\\times10^{5}\\times2.0\\times10^{-6}=1.0\\ \\mathrm s$ より\n\\[ T=1.0\\times\\ln2=\\boldsymbol{0.69\\ \\mathrm s} \\]\n\\[ W_{\\mathrm N}=\\frac12\\times2.0\\times10^{-6}\\times(100^2-50^2)=\\boldsymbol{7.5\\times10^{-3}\\ \\mathrm J} \\]\n\\[ \\frac{W_{\\mathrm N}}{W_E}=\\frac{V_{\\mathrm{on}}+V_{\\mathrm{off}}}{2E}=\\frac{150}{300}=\\boldsymbol{0.50} \\]\n\n\\textbf{(5)}　(i)　(3) より\n\\[ \\frac{W_{\\mathrm N}}{W_E}=\\frac{V_{\\mathrm{on}}+V_{\\mathrm{off}}}{2E} \\]\nで，$R$ を含まない．$R$ を小さくすると充電が速くなり周期 $T$ が短くなる（点滅が速くなる）だけで，1回の充電で抵抗に生じるジュール熱は変わらない．実際，一定の起電力 $E$ で電気量 $\\Delta Q$ を電圧 $V_{\\mathrm{off}}$ から $V_{\\mathrm{on}}$ のコンデンサーに送るときの熱は，電池の仕事 $E\\Delta Q$ と静電エネルギーの増加の差で決まり，抵抗値によらない．したがって「$R$ を小さくすれば損失が減る」は誤りである（割合を大きくするには，$E$ を $V_{\\mathrm{on}}$ に近づける必要があるが，そのぶん周期は長くなる）．\n(ii)　N が点灯してコンデンサーの電圧が $V_{\\mathrm{off}}$ まで下がると，コンデンサーからの放電は止まり，N を流れる電流は電池から抵抗を通って来る電流 $\\dfrac{E-V_{\\mathrm{off}}}{R}$ だけになる．これが $I_{\\mathrm m}$ 以上なら N は消えずに点灯し続ける．点滅するには，この電流が $I_{\\mathrm m}$ より小さければよく\n\\[ \\frac{E-V_{\\mathrm{off}}}{R}<I_{\\mathrm m}\\qquad\\therefore\\ \\boldsymbol{R>\\frac{E-V_{\\mathrm{off}}}{I_{\\mathrm m}}} \\]\n\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "ネオンランプが一方のコンデンサーを放電させるたびに，2つのコンデンサーの間の孤立部分に一定の電荷が送り込まれ，孤立部分の電気量保存の式から，A の電圧が行き着く値が点灯ごとに一定量ずつ下がる．そのため直流電源でも点灯は有限回で止まり，その回数は「行き着く値が点灯電圧を超えるか」で決まる．抵抗のジュール熱は電池の仕事・終状態の静電エネルギー・点灯で失われるエネルギーの収支から求まる．"
+  "tex": "消灯中のコンデンサーは抵抗を通して $E$ に向かって充電され，$V_{\\mathrm{on}}$ で点灯して $V_{\\mathrm{off}}$ まで一気に放電する．周期は充電の式 $V=E-(E-V_a)e^{-t/RC}$ から対数で求まる．1周期に電池を通る電気量は $C(V_{\\mathrm{on}}-V_{\\mathrm{off}})$ で，N で消費される割合 $\\dfrac{V_{\\mathrm{on}}+V_{\\mathrm{off}}}{2E}$ は $R$ によらない．$R$ が小さすぎると，電池からの電流だけで点灯が続き，点滅しなくなる．"
  },
  "concepts": [
   "capacitor",
   "work-energy",
   "electric-power"
  ],
- "laws": [],
+ "laws": [
+  "capacitor-energy",
+  "joule-heat",
+  "capacitance"
+ ],
  "misconceptions": [],
  "tags": [
-  "コンデンサー",
-  "孤立部分の電気量保存",
+  "RC回路",
   "ネオンランプ",
-  "ヒステリシス",
-  "エネルギー収支",
+  "緩和振動",
+  "電池の仕事",
   "ジュール熱"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

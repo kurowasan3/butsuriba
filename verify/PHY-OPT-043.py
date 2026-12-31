@@ -1,73 +1,42 @@
-# PHY-OPT-043 : 位相がゆらぐ二重スリット干渉の強度相関（一様ゆらぎと二値ゆらぎ）
-import sympy as sp
-import numpy as np
-
-A, Bv, ph = sp.symbols('A B phi', real=True)
-al = sp.symbols('alpha', positive=True)
-I1 = al/2*(1 + sp.cos(A - ph)); I2 = al/2*(1 + sp.cos(Bv - ph))
-# 一様分布の平均
-avg_u = lambda f: sp.simplify(sp.integrate(f, (ph, 0, 2*sp.pi))/(2*sp.pi))
-Ibar = avg_u(I1)
-Mbar = sp.simplify(sp.expand_trig(avg_u(sp.expand(I1*I2))))
-print('uniform: Ibar', Ibar, ' Mbar', sp.simplify(Mbar))
-assert sp.simplify(Ibar - al/2) == 0
-assert sp.simplify(Mbar - al**2/4*(1 + sp.cos(A - Bv)/2)) == 0
-# 二値 φ = 0, π
-avg_b = lambda f: sp.simplify((f.subs(ph, 0) + f.subs(ph, sp.pi))/2)
-Ib = avg_b(I1); Mb = avg_b(sp.expand(I1*I2))
-print('binary: Ibar', Ib, ' Mbar', sp.simplify(Mb))
-assert sp.simplify(Ib - al/2) == 0
-assert sp.simplify(Mb - al**2/4*(1 + sp.cos(A)*sp.cos(Bv))) == 0
-
-# 幾何：B が +x 側，B の光が φ 遅れる → 位相差 δ = (2π/λ)(L_A - L_B) - φ,  L_A - L_B ≈ a x / L
-lam, L, a, x = sp.symbols('lambda L a x', positive=True)
-LA = sp.sqrt(L**2 + (x + a/2)**2); LB = sp.sqrt(L**2 + (x - a/2)**2)
-eps = sp.symbols('eps', positive=True)
-dexpr = (LA - LB).subs({x: eps*x, a: eps*a}, simultaneous=True)
-diff = sp.series(dexpr, eps, 0, 3).removeO().subs(eps, 1)
-print('L_A - L_B ≈', sp.simplify(diff))
-assert sp.simplify(diff - a*x/L) == 0
-# (4) 数値
-P = 0.40e-3; lamv = 600e-9; Lv = 2.0
-print('a =', lamv*Lv/P)
-# モンテカルロで (3)(5) を確認
+# PHY-OPT-043 2 つの星の明るさの相関：平面波の電場を直接足して明るさをつくり，φ をたくさん乱数でとって平均する
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+import numpy as np, sympy as sp
+from anscheck import check
 rng = np.random.default_rng(1)
-Pn = 1.0; x1 = 0.13; x2s = np.linspace(-1, 1, 9)
-phs = rng.uniform(0, 2*np.pi, 400000)
-for x2 in x2s:
-    r1 = 0.5*(1+np.cos(2*np.pi*x1/Pn - phs)); r2 = 0.5*(1+np.cos(2*np.pi*x2/Pn - phs))
-    mc = np.mean(r1*r2); th = 0.25*(1+0.5*np.cos(2*np.pi*(x2-x1)/Pn))
-    assert abs(mc-th) < 3e-3, (x2, mc, th)
-phb = rng.choice([0, np.pi], 400000)
-for x2 in x2s:
-    r1 = 0.5*(1+np.cos(2*np.pi*x1/Pn - phb)); r2 = 0.5*(1+np.cos(2*np.pi*x2/Pn - phb))
-    mc = np.mean(r1*r2); th = 0.25*(1+np.cos(2*np.pi*x1/Pn)*np.cos(2*np.pi*x2/Pn))
-    assert abs(mc-th) < 3e-3, (x2, mc, th)
-# 二値で x1 = P/4 なら x2 によらない
-x1 = 0.25
-vals = [0.25*(1+np.cos(2*np.pi*x1)*np.cos(2*np.pi*x2)) for x2 in x2s]
-assert max(vals)-min(vals) < 1e-12
-# (6)(a) same position: g-1 = var(I)/mean(I)^2 >= 0 for arbitrary phi distributions
-for trial in range(200):
-    k = rng.integers(1, 6); vals_phi = rng.uniform(0, 2*np.pi, k); w = rng.uniform(0, 1, k); w /= w.sum()
-    x = rng.uniform(0, 1)
-    I = 0.5*(1+np.cos(2*np.pi*x - vals_phi))
-    m = np.sum(w*I); M = np.sum(w*I*I); var = np.sum(w*(I-m)**2)
-    assert abs((M/m**2 - 1) - var/m**2) < 1e-12 and M/m**2 >= 1-1e-12
-print('(6)(a) g(x,x) >= 1 for random discrete phi distributions; equality iff var=0')
-# binary at x=P/4: var = 0 -> g = 1
-I = 0.5*(1+np.cos(2*np.pi*0.25 - np.array([0, np.pi]))); assert np.ptp(I) < 1e-12
-# (6)(b) binary case: g = 0 exactly at x1 = jP/2, x2 = x1 + (k+1/2)P
-gb = lambda x1, x2: 1+np.cos(2*np.pi*x1)*np.cos(2*np.pi*x2)
-X1, X2 = np.meshgrid(np.linspace(-1, 1, 801), np.linspace(-1, 1, 801))
-G = gb(X1, X2); zs = np.argwhere(G < 1e-12)
-for (r, c) in zs:
-    x1v, x2v = X1[r, c], X2[r, c]
-    assert abs(2*x1v - round(2*x1v)) < 1e-9 and abs((x2v-x1v-0.5) - round(x2v-x1v-0.5)) < 1e-9
-print('(6)(b) zeros of binary g found at', len(zs), 'grid points, all of the predicted form')
-for (x1v, x2v) in [(0, 0.5), (0.5, 0), (0.5, 1.0), (1.5, -1.0)]:
-    r1 = 0.5*(1+np.cos(2*np.pi*x1v - np.array([0, np.pi]))); r2 = 0.5*(1+np.cos(2*np.pi*x2v - np.array([0, np.pi])))
-    assert np.allclose(r1*r2, 0)
-# uniform case never reaches 0: min g = 1/2
-print('uniform g min =', min(1+0.5*np.cos(2*np.pi*d) for d in np.linspace(0, 1, 1001)))
-print('ALL OK')
+phis = np.linspace(0, 2 * np.pi, 4000, endpoint=False)          # 一様分布（等間隔の標本で平均）
+def I_at(x, lam, alpha, IA, IB, phi, psi=0.0):
+    k = 2 * np.pi / lam
+    a = np.sqrt(IA) * np.exp(1j * (k * x * np.sin(alpha / 2) + psi))                 # A の光（複素振幅）
+    b = np.sqrt(IB) * np.exp(1j * (-k * x * np.sin(alpha / 2) - phi + psi))           # B の光
+    return np.abs(a + b)**2
+def g_num(lam, alpha, IA, IB, D, x1=0.37, psi1=None, psi2=None):
+    p1 = 0 if psi1 is None else psi1; p2 = 0 if psi2 is None else psi2
+    I1 = I_at(x1, lam, alpha, IA, IB, phis, p1); I2 = I_at(x1 + D, lam, alpha, IA, IB, phis, p2)
+    return np.mean(I1 * I2) / (np.mean(I1) * np.mean(I2)), np.mean(I1)
+# (1) 瞬間の縞の間隔
+lam, al = 4.0e-7, 5.0e-8
+x = np.linspace(0, 40, 400001); I = I_at(x, lam, al, 1.0, 0.5, 0.3)
+pk = x[1:-1][(I[1:-1] > I[:-2]) & (I[1:-1] >= I[2:])]
+assert abs(np.mean(np.diff(pk)) - lam / al) < 1e-3
+# (4) g の最小の位置と最大値
+Ds = np.linspace(0, 6, 6001); gs = np.array([g_num(lam, al, 1.0, 2 / 3, D)[0] for D in Ds])
+assert abs(gs[0] - 1.48) < 1e-9 and abs(Ds[np.argmin(gs)] - 4.0) < 2e-3
+# r を数値で解く（暗い方/明るい方）
+from scipy.optimize import brentq
+r4 = brentq(lambda r: g_num(lam, al, 1.0, r, 0.0)[0] - 1.48, 1e-3, 1.0)
+alpha4 = lam / (2 * Ds[np.argmin(gs)])          # 最小の位置は縞の半分の間隔
+# (5)(a) 各検出器に共通の位相のずれ：乱数で変えても g は同じ
+for _ in range(3):
+    p1, p2 = rng.uniform(0, 2 * np.pi, len(phis)), rng.uniform(0, 2 * np.pi, len(phis))
+    assert abs(g_num(lam, al, 1.0, 0.4, 1.3, psi1=p1, psi2=p2)[0] - g_num(lam, al, 1.0, 0.4, 1.3)[0]) < 1e-12
+# 光そのものを重ねる場合：ψ1-ψ2 が乱れると縞（x による変化）が消える
+E1 = lambda psi: np.exp(1j * psi); xs = np.linspace(0, 1, 50)
+vis = np.ptp([np.mean(np.abs(E1(p1) + np.exp(1j * (2 * np.pi * xx) + 1j * p2))**2) for xx in xs])
+assert vis < 0.2
+# (5)(b) r→0 で g→1
+assert abs(g_num(lam, al, 1.0, 1e-8, 1.7)[0] - 1) < 1e-7
+L, A, D, r, IA, IB = sp.symbols('lambda alpha D r I_A I_B', positive=True)
+sets = [{L: 5e-7, A: 3e-8, D: 2.7, r: 0.3, IA: 1.2, IB: 0.36}, {L: 6e-7, A: 1e-7, D: 1.1, r: 1.7, IA: 0.5, IB: 0.85}]
+check(__file__, [('1', 'Λ', L / A), ('2', '平均', lambda v: g_num(v[L], v[A], v[IA], v[IB], 0.0)[1]),
+                 ('3', 'g', lambda v: g_num(v[L], v[A], 1.0, v[r], v[D])[0]), ('4', 'α', alpha4), ('4', '何倍か', r4)],
+      vals=sets, tol=2e-3)

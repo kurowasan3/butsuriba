@@ -52,18 +52,10 @@ async function open(id, change = {}) {
   ok(Math.abs(a + 30) < 1 && Math.abs(b - 30) < 1, `ACC-003：φ = ${a.toFixed(1)}°、${b.toFixed(1)}°`);
   ok(Math.abs(c) < 3, `ACC-003：0.7 Hz で φ = ${c.toFixed(1)}°`);
 }
-// PHY-OPT-026：n = 1.48 のガラスで、液体が 1.42 なら全反射、1.43 なら全反射しない。入射角 θ₂ = 45° + θ₁
-{
-  const crit = async n2 => { const { M, p } = await open('PHY-OPT-026', { n2 }); const c = M.measures(p).crit; return c; };
-  const th2 = 45 + Math.asin(Math.SQRT1_2 / 1.48) * 180 / Math.PI;
-  const { preset } = problem('PHY-OPT-026').simulation;
-  ok(Math.abs(th2 - preset.theta1) < 0.6, `OPT-026：θ₂ = ${th2.toFixed(2)}°`);
-  const a = await crit(1.42), b = await crit(1.43);
-  ok(a < preset.theta1 && b > preset.theta1, `OPT-026：臨界角 ${a.toFixed(2)}°（1.42）、${b.toFixed(2)}°（1.43）`);
-}
+// PHY-OPT-026 は類題点検 C を受けて屈折計の問題に改題し、シミュレーションへのリンクを外した（v0.7.4）
 // 案内のある問題は、ここで確かめたものだけ（足したら、このテストにも足す）
 {
-  const checked = ['PHY-GRV-009', 'PHY-GRV-014', 'ELM-ACC-408', 'PHY-ACC-003', 'PHY-OPT-026'], got = [];
+  const checked = ['PHY-GRV-009', 'PHY-GRV-014', 'ELM-ACC-408', 'PHY-ACC-003'], got = [];
   for (const u of fs.readdirSync(path.join(root, 'content/problems'))) for (const id of fs.readdirSync(path.join(root, 'content/problems', u))) { const f = path.join(root, 'content/problems', u, id, 'problem.json'); if (fs.existsSync(f) && fs.readFileSync(f, 'utf8').includes('"note"') && problem(id).simulation?.note) got.push(id); }
   ok(JSON.stringify(got.sort()) === JSON.stringify(checked.sort()), `案内のある問題をすべて確かめた（${got}）`);
 }

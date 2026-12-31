@@ -1,0 +1,140 @@
+{
+ "id": "PHY-HEA-023",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "外気温の1日の変化に対する室温の遅れと振幅（熱容量と熱の逃げやすさで決まる応答，換気の効果，遅れが6時間をこえない理由）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "冷暖房をしていない木造の家の室温が，外気温の1日の変化にどのように追従するかを考える．家の中の空気・壁・家具をひとまとめにして，全体の熱容量を $C$，温度（室温）を $T$ とする．家から外気へは，壁や窓・すきま風を通して，単位時間に $G(T-T_{\\rm out})$ の熱が逃げる（$G$ は正の定数）．また，家の中では人や電気器具から一定の仕事率 $P$ で熱が出ている．\n\n外気温は1日の周期で\n\\[ T_{\\rm out}=T_0+A\\sin\\omega t\\qquad\\left(\\omega=\\frac{2\\pi}{24\\,\\text{h}}\\right) \\]\nと変化する（$A>0$）．十分時間がたつと，室温も同じ周期で\n\\[ T=T_{\\rm m}+B\\sin(\\omega t-\\phi)\\qquad(B>0,\\ 0<\\phi<\\tfrac{\\pi}{2}) \\]\nと変化するようになった．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\sqrt3=1.73$，$\\sqrt7=2.65$，$\\pi=3.14$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "室温の時間変化の割合を $\\dfrac{dT}{dt}$ として，家の熱の収支の式を書け．また，その式から $T_{\\rm m}$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\tan\\phi$ と $B$ を，$\\omega$，$C$，$G$，$A$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "ある日の観測では，室温が最高になる時刻は外気温が最高になる時刻より $4.0$ 時間遅れていた．$B/A$ と，$\\tau=C/G$ の値（時間（h）の単位）を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の家で窓を少し開けて換気を増やし，$G$ を2倍にした．$B/A$ はいくらになるか．有効数字2桁で答えよ．また，最高温度の時刻の遅れは長くなるか短くなるかを答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "以下では $P=0$ とする．室温が最高になる瞬間には，外気温が室温と等しいことを示せ．また，ある生徒は「家の熱容量 $C$ を大きくすれば，室温が最高になる時刻を外気温の最高の時刻からいくらでも遅らせられる」と考えた．前半の結果を用いて，遅れは $C$ や $G$ によらず 6 時間をこえないことを，三角関数の式を使わずに説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上のグラフは外気温 T_out の1日の変化（平均 T_0 のまわりの振幅 A の正弦波），下に家の模式図．家（熱容量 C，室温 T）の中で器具が仕事率 P の熱を出し，壁・窓を通って外気へ G(T−T_out) の熱が逃げる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$C\\dfrac{dT}{dt}=P-G(T-T_{\\rm out})$，$T_{\\rm m}=T_0+\\dfrac{P}{G}$",
+    "grading": "T_m：T_0+P/G ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$\\tan\\phi=\\dfrac{\\omega C}{G}$，$B=\\dfrac{A}{\\sqrt{1+(\\omega C/G)^2}}$",
+    "grading": "tanφ：ω C/G ; B：A/sqrt(1+(ω C/G)^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\dfrac BA=\\dfrac12$，$\\tau=6.6\\,$h",
+    "grading": "B/A：1/2 ; τ：6.6 [h]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac BA=0.76$，遅れは短くなる",
+    "grading": "B/A：0.76 ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "最高の瞬間は $\\dfrac{dT}{dt}=0$ なので収支の式から $T_{\\rm out}=T$．そのとき外気温は自分の平均より高い（室温の最高値は平均より高い）ので，外気温はまだ平均まで下がっておらず，最高から 6 時間（4分の1周期）たっていない．",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} 単位時間に家に入る熱は，器具からの $P$ と，外気へ逃げる分を引いた $-G(T-T_{\\rm out})$ である．これが内部のエネルギーの増加 $C\\dfrac{dT}{dt}$ になるので\n\\[ \\boldsymbol{C\\frac{dT}{dt}=P-G(T-T_{\\rm out})} \\]\n1周期にわたって平均すると，$T$ はもとの値に戻るので左辺の平均は $0$，$\\sin$ の平均も $0$ である．よって $0=P-G(T_{\\rm m}-T_0)$ より\n\\[ \\boldsymbol{T_{\\rm m}=T_0+\\frac{P}{G}} \\]\n\n\\textbf{(2)} $T=T_{\\rm m}+B\\sin(\\omega t-\\phi)$ を代入する．$\\dfrac{dT}{dt}=B\\omega\\cos(\\omega t-\\phi)$ であり，定数の部分は (1) で打ち消すので\n\\[ CB\\omega\\cos(\\omega t-\\phi)=-GB\\sin(\\omega t-\\phi)+GA\\sin\\omega t \\]\n$\\sin(\\omega t-\\phi)=\\sin\\omega t\\cos\\phi-\\cos\\omega t\\sin\\phi$，$\\cos(\\omega t-\\phi)=\\cos\\omega t\\cos\\phi+\\sin\\omega t\\sin\\phi$ を用いて，すべての $t$ で成り立つように $\\sin\\omega t$，$\\cos\\omega t$ の係数を比べると\n\\[ \\cos\\omega t:\\ CB\\omega\\cos\\phi=GB\\sin\\phi,\\qquad \\sin\\omega t:\\ CB\\omega\\sin\\phi=-GB\\cos\\phi+GA \\]\n第1式より $\\boldsymbol{\\tan\\phi=\\dfrac{\\omega C}{G}}$．第2式に $CB\\omega=GB\\tan\\phi$ を入れると $GB\\left(\\dfrac{\\sin^2\\phi}{\\cos\\phi}+\\cos\\phi\\right)=GA$，すなわち $B=A\\cos\\phi$ なので\n\\[ \\boldsymbol{B=\\frac{A}{\\sqrt{1+(\\omega C/G)^2}}} \\]\n\n\\textbf{(3)} 遅れの時間 $\\Delta t$ と $\\phi$ の関係は $\\phi=\\omega\\Delta t=\\dfrac{2\\pi}{24}\\times4.0=\\dfrac{\\pi}{3}$．よって\n\\[ \\frac BA=\\cos\\frac\\pi3=\\boldsymbol{\\frac12},\\qquad \\tau=\\frac CG=\\frac{\\tan\\phi}{\\omega}=\\frac{\\sqrt3\\times24}{2\\pi}\\,\\text{h}=\\frac{1.73\\times24}{6.28}\\,\\text{h}\\approx\\boldsymbol{6.6\\,\\text{h}} \\]\n\n\\textbf{(4)} $G$ が2倍になると $\\tan\\phi'=\\dfrac{\\omega C}{2G}=\\dfrac{\\sqrt3}{2}$．よって\n\\[ \\frac BA=\\frac{1}{\\sqrt{1+3/4}}=\\frac{2}{\\sqrt7}=\\frac{2}{2.65}\\approx\\boldsymbol{0.76} \\]\n$\\tan\\phi'<\\tan\\phi$ なので $\\phi'<\\phi$，遅れは\\textbf{短くなる}．外気とのつながりが強いほど，室温は外気温に大きく，遅れずについていく．\n\n\\textbf{(5)} 室温が最高になる瞬間には $\\dfrac{dT}{dt}=0$ なので，$P=0$ の収支の式から $G(T-T_{\\rm out})=0$，すなわち $T_{\\rm out}=T$ である（室温が上がるのは外気のほうが暖かい間だけで，外気温が室温を下回った瞬間から室温は下がり始める）．\n\n$P=0$ では $T_{\\rm m}=T_0$ である．室温の最高値は $T_0+B$ で，$B>0$ だから $T_0$ より高い．その瞬間の外気温はこれと等しいので，外気温も平均 $T_0$ より高い．外気温が最高になってから平均の値まで下がるのにちょうど 4分の1周期（6 時間）かかるから，室温が最高になる時刻は，外気温の最高から 6 時間以内である．これは $C$，$G$ の値によらない．$C$ を大きくすると，遅れは 6 時間に近づくが，そのかわり $B$ は $0$ に近づき，室温はほとんど変化しなくなる．したがって「いくらでも遅らせられる」という考えは誤りである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "熱の収支 $C\\,dT/dt=P-G(T-T_{\\rm out})$ は，外気温の正弦波の変化に対して，同じ周期で振幅が $\\cos\\phi$ 倍に縮み，位相が $\\phi$（$\\tan\\phi=\\omega C/G$）だけ遅れた応答を与える．室温の極値では外気温と室温が等しいことから，遅れが4分の1周期をこえないことがわかる．"
+ },
+ "concepts": [
+  "heat-temperature"
+ ],
+ "laws": [
+  "heat-capacity",
+  "thermal-capacity-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱容量",
+  "熱の逃げ",
+  "周期的な変化",
+  "位相の遅れ",
+  "線形応答"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPHO 2006 B2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

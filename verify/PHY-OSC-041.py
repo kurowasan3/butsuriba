@@ -1,46 +1,29 @@
-# P7 類題：倒立するバンジージャンプ（重心降下が H にちょうど等しい）とゴムの設計条件
+# 改題（2026-12-30）：落下カプセルを受け止める緩衝ばね
 import sympy as sp, numpy as np
 from scipy.integrate import solve_ivp
-m,g,H,l,e,k,L=sp.symbols('m g H ell e k L',positive=True)
-ksol=sp.solve(sp.Eq(m*g*H,k*e**2/2),k)[0]; print('k=',ksol)
-amax=sp.simplify(ksol*e/m-g); print('amax=',amax)
-ecrit=sp.solve(sp.Eq(amax,3*g),e)[0]; print('e at 3g:',ecrit)
-Lmax=H-l-ecrit; print('Lmax=',Lmax)
-vals={H:30,l:1.8,g:9.8}
-print('Lmax num',float(Lmax.subs(vals)))
-kk=ksol.subs(e,H/2)  # = 8mg/H
-e0=sp.simplify(m*g/kk); print('e0=',e0)
-head=sp.simplify(ecrit-e0); print('head at rest=',head, float(head.subs(vals)))
-v2=sp.simplify(2*g*(H-ecrit+e0)-kk/m*e0**2); print('vmax^2=',v2, ' v=',float(sp.sqrt(v2).subs(vals)))
-# numerical simulation (CM 1D model, person already inverted)
-def sim(mass,Lc,kc,Hn=30,ln=1.8,gn=9.8):
-    def f(t,y):
-        yG,vG=y; feet=yG+ln/2; cord=Hn-feet; F=kc*(cord-Lc) if cord>Lc else 0.0
-        return [vG,-gn+F/mass]
-    ev=lambda t,y:y[1]; ev.terminal=True; ev.direction=1
-    s=solve_ivp(f,[0,20],[Hn+ln/2,0.0],events=ev,max_step=1e-3,rtol=1e-10,atol=1e-12)
-    yG=s.y[0]; vG=s.y[1]
-    acc=np.array([f(0,[a,b])[1] for a,b in zip(yG,vG)])
-    return yG.min()-ln/2, abs(vG).max(), acc.max()/gn
-kc=8*1*9.8/30
-print('sim m=1, L=13.2:',sim(1.0,13.2,kc))
-r=sim(1.0,13.2,kc); assert abs(r[0])<1e-3 and abs(r[1]-18.19)<0.01 and abs(r[2]-3)<1e-3
-
-# --- (4) 同じ k（=8mg/H）で質量 lam*m の人
-lam=sp.symbols('lambda',positive=True)
-ep=sp.solve(sp.Eq(lam*m*g*H,kk*e**2/2),e)[0]; print("e'=",ep)
-assert sp.simplify(ep-sp.sqrt(lam)*H/2)==0
-ap=sp.simplify(kk*ep/(lam*m)-g); print("a'max=",ap)
-assert sp.simplify(ap-(4/sp.sqrt(lam)-1)*g)==0
-lam_max=sp.solve(sp.Eq(H-l-ep,0),lam)[0]; print('lambda max =',sp.factor(lam_max))
-assert sp.simplify(lam_max-4*(1-l/H)**2)==0
-a_lim=sp.simplify(ap.subs(lam,lam_max).subs(sp.Abs(H-l),H-l)); print('a at limit (H>ell) =',a_lim)
-assert sp.simplify(a_lim-(H+l)/(H-l)*g)==0
-for lv in [0.5,1.0,1.5,2.5,3.2]:
-    if lv>=float(lam_max.subs(vals)): continue
-    Lc=float((H-l-ep).subs(vals).subs(lam,lv))
-    r=sim(lv,Lc,kc)
-    print('lambda',lv,'L',Lc,'sim (head min, vmax, amax/g)',r,' formula',4/np.sqrt(lv)-1)
-    assert abs(r[0])<2e-3 and abs(r[2]-(4/np.sqrt(lv)-1))<2e-3
-print('lambda max for H=30,l=1.8:',float(lam_max.subs(vals)),' a/g there',float((a_lim/g).subs(vals)))
-print('(4) OK')
+m,g,k,h=sp.symbols('m g k h',positive=True)
+def sim(mm,gg,kk,hh):
+    # y：受け板の位置から上向き。y<0 でばねの力 -k y
+    def f(t,Y): y,v=Y; return [v,-gg+(-kk*y/mm if y<0 else 0)]
+    ev=lambda t,Y:Y[1]; ev.direction=1; ev.terminal=True   # 最下点
+    s=solve_ivp(f,[0,50],[hh,0],events=ev,rtol=1e-11,atol=1e-13,max_step=1e-3)
+    y=s.y[0]; v=s.y[1]; acc=np.array([f(0,[a,b])[1] for a,b in zip(y,v)])
+    i=np.argmax(np.abs(v)); return np.sqrt(2*gg*hh), -y[i], abs(v[i]), -s.y_events[0][0][0], np.abs(acc).max()
+N=[{m:1.3,g:9.8,k:40.0,h:0.7},{m:60.0,g:9.8,k:588.0,h:7.5}]
+x=sp.symbols('x',positive=True)
+s_sym=max(sp.solve(sp.Eq(m*g*(h+x),k*x**2/2),x),key=lambda e:float(e.subs(N[0])))
+x1=m*g/k; vmax=sp.sqrt(2*g*h+2*g*x1-k*x1**2/m); amax=k*s_sym/m-g
+for n in N:
+    v0,xm,vm,sm,am=sim(*[float(n[q]) for q in (m,g,k,h)])
+    assert abs(xm-float(x1.subs(n)))<5e-3 and abs(vm-float(vmax.subs(n)))<1e-4 and abs(sm-float(s_sym.subs(n)))<1e-6 and abs(am-float(amax.subs(n)))<1e-4
+# (3)
+kk=sp.solve(sp.Eq(amax.subs({m:60,g:sp.Rational(49,5),h:sp.Rational(15,2)}),4*sp.Rational(49,5)),k)[0]
+n3={m:60,g:9.8,h:7.5,k:kk}
+# (4)(b) 一定の減速 4g：v0^2=2(4g)L
+L=sp.symbols('L',positive=True); Lb=sp.solve(sp.Eq(2*g*h,2*4*g*L),L)[0]
+for kv in (1e-3,1e-1,1,10,1e3): assert float(amax.subs({m:1,g:9.8,h:1,k:kv}))>9.8
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+vals=[{m:1.3,g:9.8,k:40.0,h:0.7},{m:0.5,g:9.8,k:3.0,h:2.2}]
+check(__file__,[('1','(a) v_0',sp.sqrt(2*g*h)),('1','(b) x_1',x1),('1','(b) v_max',vmax),('2','(a) s',s_sym),('2','(b) a_max',sp.simplify(amax)),('4','(b) 距離',Lb)],vals=vals,skip={('3','k'):'丸めた数値なので次の check で比べる',('3','s'):'同上',('3','v_max'):'同上'})
+check(__file__,[('3','k',kk),('3','s',s_sym.subs(n3)),('3','v_max',vmax.subs(n3))],tol=5e-3,skip={('1','(a) v_0'):'文字式は上で比べた',('1','(b) x_1'):'同上',('1','(b) v_max'):'同上',('2','(a) s'):'同上',('2','(b) a_max'):'同上',('4','(b) 距離'):'同上'})

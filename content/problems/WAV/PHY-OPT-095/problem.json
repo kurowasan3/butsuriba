@@ -1,0 +1,138 @@
+{
+ "id": "PHY-OPT-095",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "液中の点光源の上に浮かぶ不透明な球（球に遮られる光と全反射で，空気中へ出る光が液面につくる輪と光の割合，光源が浅いと光が出なくなる理由）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，屈折率 $n$ の透明な液体の中に，大きさの無視できる光源 Q がある．液面には半径 $R$ の不透明な球が浮かんでおり，球の中心 C はちょうど液面上にある（球の下半分が液中にある）．Q は C の真下，液面からの深さ $h$（$h>R$）の位置にあり，あらゆる向きに一様に光を出している．液面は十分に広く平らで，空気の屈折率は $1$ とする．容器の壁や底での反射は考えず，液面で反射する光の量は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "Q から出た光のうち，球に当たる光は，Q から C へ向かう鉛直上向きと角 $\\alpha$ 以内の向きに出た光である．$\\sin\\alpha$ を求めよ．また，球に当たらずに液面に達する光が液面を通る点の，C からの距離の最小値 $r_1$ を $R,\\ h$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "液面から空気中へ出られる光が液面を通る範囲は，C を中心とする内径 $r_1$，外径 $r_2$ の輪の形になる．$r_2$ を $n,\\ h$ で表せ．また，空気中へ光が出るための $h$ の条件を $n,\\ R$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$n=1.25$，$R=3.0\\ \\mathrm{cm}$，$h=5.0\\ \\mathrm{cm}$ のとき，$r_1,\\ r_2$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "点光源から，ある向きを中心とする半頂角 $\\beta$ の円錐の中に出る光の量は，全体の $\\dfrac{1-\\cos\\beta}{2}$ である．(3) の数値のとき，Q から出る光のうち空気中へ出る光の割合を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) の $n,\\ R$ のまま，Q を少しずつ上げて（$h$ を小さくして）いくと，空気中へ出る光はどう変わるか．ある深さより浅くなると，球に当たらずに液面に届く光がたくさんあるにもかかわらず，空気中へは光がまったく出なくなる．その深さを求め，そうなる理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "水平な液面に，中心 C が液面上にある半径 R の不透明な球が浮かんでいる．C の真下，液面から深さ h の位置に点光源 Q がある．Q から球の下半分に接する2本の接線が引かれ，鉛直とのなす角が α と示されている．液体の屈折率は n．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\sin\\alpha=\\dfrac Rh$，$r_1=\\dfrac{Rh}{\\sqrt{h^2-R^2}}$",
+    "grading": "sinα：R/h ; r_1：R h/sqrt(h^2-R^2)"
+   },
+   {
+    "id": "2",
+    "tex": "$r_2=\\dfrac{h}{\\sqrt{n^2-1}}$；$h>nR$",
+    "grading": "r_2：h/sqrt(n^2-1) ; 条件：h>n R"
+   },
+   {
+    "id": "3",
+    "tex": "$r_1=3.75\\ \\mathrm{cm}\\fallingdotseq3.8\\ \\mathrm{cm}$，$r_2=\\dfrac{20}3\\ \\mathrm{cm}\\fallingdotseq6.7\\ \\mathrm{cm}$",
+    "grading": "r_1：3.75 [cm] ; r_2：20/3 [cm]"
+   },
+   {
+    "id": "4",
+    "tex": "$0.10$（$10\\ \\%$）",
+    "grading": "割合：0.10"
+   },
+   {
+    "id": "5",
+    "tex": "空気中へ出る光は減っていき，$h=nR=3.75\\ \\mathrm{cm}$ より浅いとまったく出なくなる．球の縁をかすめる光の入射角 $\\alpha$ が臨界角以上になり，球に当たらずに液面に届く光はすべて臨界角以上の入射角で液面に当たって全反射するから",
+    "grading": "h：3.75 [cm] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　Q から球の液中の部分に引いた接線が，球に当たる光の境目になる．接点を T とすると $\\angle\\mathrm{QTC}=90^\\circ$，$\\mathrm{CT}=R$，$\\mathrm{QC}=h$ なので\n\\[ \\sin\\alpha=\\boldsymbol{\\frac Rh} \\]\n（接点 T は C から Q の側へ $\\dfrac{R^2}{h}$ だけ下がった高さにあり，液中にある．）接線は液面上で C から $h\\tan\\alpha$ の点を通るので\n\\[ r_1=h\\tan\\alpha=\\boldsymbol{\\frac{Rh}{\\sqrt{h^2-R^2}}} \\]\n$r_1=\\dfrac{R}{\\cos\\alpha}>R$ なので，この点は球の外側の液面にある．$\\alpha$ より大きい角で出た光は球に当たらず，C から $r_1$ より遠い液面に達する．\n\n\\textbf{(2)}　液面への入射角 $i$ の光が空気中へ出られるのは，臨界角 $i_{\\mathrm c}$（$\\sin i_{\\mathrm c}=\\dfrac1n$）より $i$ が小さいときである．Q から出て液面に達する光の入射角は，鉛直となす角に等しいので，空気中へ出る光は液面上で C から $h\\tan i_{\\mathrm c}$ 以内の点を通る．$\\tan i_{\\mathrm c}=\\dfrac{1}{\\sqrt{n^2-1}}$ より\n\\[ r_2=\\boldsymbol{\\frac{h}{\\sqrt{n^2-1}}} \\]\n光が出るのは $r_1<r_2$，すなわち $\\alpha<i_{\\mathrm c}$ のときで，$\\sin\\alpha<\\sin i_{\\mathrm c}$ より\n\\[ \\frac Rh<\\frac1n\\qquad\\Longleftrightarrow\\qquad\\boldsymbol{h>nR} \\]\n\n\\textbf{(3)}　$\\sqrt{h^2-R^2}=\\sqrt{25-9}=4.0\\ \\mathrm{cm}$，$\\sqrt{n^2-1}=\\sqrt{1.5625-1}=0.75$ より\n\\[ r_1=\\frac{3.0\\times5.0}{4.0}=\\boldsymbol{3.75\\ \\mathrm{cm}}\\fallingdotseq3.8\\ \\mathrm{cm},\\qquad r_2=\\frac{5.0}{0.75}=\\boldsymbol{\\frac{20}3\\ \\mathrm{cm}}\\fallingdotseq6.7\\ \\mathrm{cm} \\]\n\n\\textbf{(4)}　空気中へ出るのは，鉛直上向きとのなす角が $\\alpha$ より大きく $i_{\\mathrm c}$ より小さい向きに出た光である．$\\sin\\alpha=0.60$ より $\\cos\\alpha=0.80$，$\\sin i_{\\mathrm c}=0.80$ より $\\cos i_{\\mathrm c}=0.60$ ．半頂角 $i_{\\mathrm c}$ の円錐の中の光から，半頂角 $\\alpha$ の円錐の中の光を除いて\n\\[ \\frac{1-\\cos i_{\\mathrm c}}2-\\frac{1-\\cos\\alpha}2=\\frac{\\cos\\alpha-\\cos i_{\\mathrm c}}2=\\frac{0.80-0.60}2=\\boldsymbol{0.10} \\]\nQ から出る光の $10\\ \\%$ だけが空気中へ出る（下向きの半分は液中に向かい，残りの多くは球に当たるか全反射する）．\n\n\\textbf{(5)}　$h$ を小さくすると $\\sin\\alpha=\\dfrac Rh$ が大きくなり，球に当たる円錐が広がる．一方，空気中へ出られる円錐の半頂角 $i_{\\mathrm c}$ は $h$ によらない．そのため空気中へ出る光（$\\alpha$ と $i_{\\mathrm c}$ の間の向きの光）は減っていき，$\\alpha=i_{\\mathrm c}$，すなわち\n\\[ h=nR=1.25\\times3.0=\\boldsymbol{3.75\\ \\mathrm{cm}} \\]\nで $0$ になる．これより浅いと，球に当たらない光は必ず鉛直と $\\alpha$ 以上の角をなす向きに進み，$\\alpha>i_{\\mathrm c}$ なので，液面への入射角はどれも臨界角より大きい．\\textbf{球の縁をかすめる光でさえ臨界角を超えてしまう} ので，液面に届く光はすべて全反射し，空気中には1本も出ない．光源を液面に近づけるほど暗くなるという，一見逆の結果になるのはこのためである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "球に当たる光は Q から球に引いた接線の円錐の内側（半頂角 $\\alpha$，$\\sin\\alpha=R/h$），空気中へ出られる光は臨界角の円錐の内側（半頂角 $i_{\\mathrm c}$，$\\sin i_{\\mathrm c}=1/n$）にある．出ていく光はこの2つの円錐にはさまれた向きの光で，液面上では輪になり，$\\alpha\\ge i_{\\mathrm c}$ になると消える．"
+ },
+ "concepts": [
+  "refraction-light"
+ ],
+ "laws": [
+  "critical-angle",
+  "refraction-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "全反射",
+  "臨界角",
+  "影",
+  "接線",
+  "立体角",
+  "点光源"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2018 Q2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

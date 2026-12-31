@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "ATM",
  "unit": "ATM-01",
- "topic": "中性子干渉計の重力による位相差と，単色化結晶の2次反射で混じる半波長成分の影響",
+ "topic": "長方形の中性子干渉計で，波長を変えたときの計数の変化から重力加速度を求める",
  "course": "物理",
  "level": 4,
  "minutes": 25,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "中性子（質量 $m$）の物質波（ド・ブロイ波）の干渉で重力の効果を調べる．図 (a) のように，薄い結晶板を A，B，C，D の4か所に置き，中性子の波を A で2つに分ける．一方は経路 A→B→C，他方は経路 A→D→C を進み，C で再び重なって検出器 E に入る．ABCD は平行四辺形で，$\\mathrm{AB}=\\mathrm{DC}=\\ell$，辺 AB と辺 DC の間隔を $s$ とする．入射ビーム NA と辺 AB は同一直線上にあって水平である．平行四辺形を含む平面 Σ は，直線 AB を軸として回転でき，図 (b) のように Σ が水平面となす角を $\\alpha\\ (0\\le\\alpha\\le\\frac{\\pi}{2})$ とする（DC は AB より高い）．\n\n中性子は A に速さ $v_0$ で入射し，そのド・ブロイ波長を $\\lambda_0=\\dfrac{h}{mv_0}$ とする（$h$ はプランク定数）．重力加速度の大きさを $g$ とし，$gs\\ll v_0^{\\,2}$ とする．中性子の経路が重力で曲がる効果，結晶板の中での波長の変化は無視し，結晶板で反射するときの位相の変化は2つの経路で同じとする．また，波の振動数は経路によらないので，2つの経路を通った波の位相の差は経路上の波長の違いだけから生じるものとする．必要なら，$|x|\\ll1$ のとき $(1+x)^p\\fallingdotseq 1+px$ を用いてよい．"
+    "tex": "重力が物質波の干渉におよぼす影響を調べる．図のように，鉛直面内に長方形 PQSR をなすように，中性子のビームを2つに分ける板 P，2つのビームを重ねる板 S，中性子を反射する鏡 Q，R を置く．PQ と RS は水平で長さ $L$，PR と QS は鉛直で長さ $H$ である．左から水平に進んできた中性子（質量 $m$）は，P で経路 I（P→Q→S）と経路 II（P→R→S）に分かれ，S で重なって検出器に入る．検出器で数えられる中性子の数は，2つの経路を通る波の位相差によって強め合い・弱め合いを示す．\n\nP に入る中性子のド・ブロイ波長 $\\lambda_0$ は，装置の外で中性子の速さを選ぶことで変えられる．プランク定数を $h$，重力加速度の大きさを $g$ とする．中性子の通り道は図の長方形の辺に沿うものとし，重力の影響は高さによる速さの変化だけを考える．また，P，Q，R，S での反射・透過による位相の変化は，2つの経路で等しいとする．$gH$ は P での速さの2乗に比べて十分小さく，$|\\varepsilon|\\ll1$ のとき $\\sqrt{1-\\varepsilon}\\fallingdotseq1-\\dfrac{\\varepsilon}{2}$ を用いてよい．"
    },
    {
     "type": "figure",
@@ -26,19 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "辺 DC 上での中性子の速さ $v_1$ を求めよ．また，辺 DC 上でのド・ブロイ波長 $\\lambda_1$ を，$gs/v_0^{\\,2}$ の1次までの近似で $\\lambda_0,\\ g,\\ s,\\ v_0,\\ \\alpha$ で表せ．"
+      "tex": "PQ 上の中性子の速さ $v_0$ を $h$，$m$，$\\lambda_0$ で表せ．また，RS 上の速さ $v_H$ を $v_0$，$g$，$H$ で表せ．"
      },
      {
       "id": "2",
-      "tex": "辺 AD と辺 BC の部分は2つの経路の位相差に寄与しない．その理由を述べ，C での2つの波の位相差 $\\Delta\\varphi_1$ を $m,\\ g,\\ h,\\ \\ell,\\ s,\\ \\lambda_0,\\ \\alpha$ で表せ．"
+      "tex": "鉛直な辺 PR と QS は，2つの経路の波数（辺の上にのる波の数）の差に寄与しないことを説明せよ．そのうえで，経路 I と経路 II の波数の差 $\\Delta n$（経路 I の波数から経路 II の波数を引いたもの）を，$m$，$g$，$H$，$L$，$\\lambda_0$，$h$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "実際の中性子ビームは，格子面の間隔 $d$ の単色化用の結晶でブラッグ反射させて作る．このとき，入射ビームと格子面のなす角 $\\theta$ を $2d\\sin\\theta=\\lambda_0$ となるように合わせても，波長 $\\frac{\\lambda_0}{2}$ の中性子も同じ角度で反射されてビームに混じり，干渉計の結晶板でも同様に反射される．その理由を述べ，波長 $\\frac{\\lambda_0}{2}$ の成分についての C での位相差 $\\Delta\\varphi_2$ を $\\Delta\\varphi_1$ で表せ．"
+      "tex": "P に入る中性子の波長 $\\lambda_0$ を $\\lambda_a$ から $\\lambda_b$（$\\lambda_a<\\lambda_b$）まで少しずつ長くしていくと，検出器の計数は強弱をくり返し，その間に $K$ 周期分変化した．$g$ を $K$，$h$，$m$，$H$，$L$，$\\lambda_a$，$\\lambda_b$ で表せ．"
      },
      {
       "id": "4",
-      "tex": "ビームに含まれる中性子のうち割合 $w$（$0<w<1$）が波長 $\\frac{\\lambda_0}{2}$，残りが波長 $\\lambda_0$ であるとし，E での計数は $(1-w)(1+\\cos\\Delta\\varphi_1)+w(1+\\cos\\Delta\\varphi_2)$ に比例するとする（異なる波長の成分どうしは干渉せず，計数は単に足し合わされる）．また，$\\alpha$ を $\\frac{\\pi}{2}$ まで増やすと $\\Delta\\varphi_1$ は $2\\pi$ を超えるものとする．\n  (i) $\\alpha$ を $0$ から増やして $\\Delta\\varphi_1$ を $0$ から増やしていくとき，計数が初めて極小になる $\\Delta\\varphi_1$ の値を $\\varphi^*$ とする．$0<\\varphi^*<2\\pi$ となるための $w$ の条件を求め，そのときの $\\cos\\dfrac{\\varphi^*}{2}$ と，極小での計数の $\\alpha=0$ のときの計数に対する比を $w$ で表せ．\n  (ii) 実験者が $\\frac{\\lambda_0}{2}$ の成分の混入に気づかず，「計数が初めて極小になるのは $\\Delta\\varphi_1=\\pi$ のとき」と考えて，そのときの $\\alpha$ と (2) の式から波長を求めたとする．(i) の条件のもとで，求めた波長 $\\lambda'$ と真の波長 $\\lambda_0$ の比 $\\dfrac{\\lambda'}{\\lambda_0}$ を $\\varphi^*$ で表し，$\\lambda'$ は $\\lambda_0$ より大きいか小さいかを答えよ．また，$w\\to0$ でどうなるか．"
+      "tex": "$\\dfrac{m}{h}=2.5\\times10^{6}\\ \\mathrm{s/m^2}$，$HL=8.0\\times10^{-4}\\ \\mathrm{m^2}$ の装置で，$\\lambda_b-\\lambda_a=1.00\\times10^{-10}\\ \\mathrm{m}$ の間に計数が $K=4.9$ 周期分変化した．$g$ の値を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "\n  (i) 重力のもとでの物体の運動（落下のしかた）は質量によらないのに，$\\Delta n$ は $m$ によって変わる．$\\Delta n$ が $m$ によるのはなぜか，ド・ブロイ波長に着目して説明せよ．\n  (ii) 同じ装置で，質量 $4m$ の粒子の干渉を調べるとする．P での速さが中性子と同じ場合と，P での波長が中性子と同じ場合のそれぞれについて，$\\Delta n$ は中性子の場合の何倍になるか．"
      }
     ]
    }
@@ -51,40 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "(a) 平面 Σ 内の平行四辺形 ABCD．下の辺 AB は長さ ℓ で水平，上の辺 DC は AB と平行で間隔 s．頂点に薄い結晶板がある．中性子は左の N から A に入り，A→B→C と A→D→C の2つの経路を通って C で重なり，右の検出器 E に入る．(b) AB の方向から見ると，A，B を通る水平線に対して Σ は角 α だけ傾き，D，C が高い側にある．重力 g は下向き．",
+   "alt": "鉛直面内の長方形 PQSR．左下が P，右下が Q，左上が R，右上が S．左から水平に来た波長 λ0 の中性子が P で分かれ，経路 I は P から右へ Q，上へ S，経路 II は P から上へ R，右へ S と進み，S で重なって右の検出器に入る．水平の辺の長さは L，鉛直の辺の長さは H，重力加速度 g は下向き．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸は位相差 Δφ₁（0 から 4π），縦軸は α=0 の値を 1 とした強度．λ₀ だけの破線は π と 3π で 0，2π で 1 になる．λ₀ と λ₀/2 が等量の実線は 1 から下がり，Δφ₁≒3.65 で最初の極小 7/32，2π で 0.5 の山，その後もう一度同じ深さの極小を経て 4π で 1 に戻る．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$v_1=\\sqrt{v_0^{\\,2}-2gs\\sin\\alpha}$，$\\lambda_1\\fallingdotseq\\lambda_0\\left(1+\\dfrac{gs\\sin\\alpha}{v_0^{\\,2}}\\right)$",
-    "grading": "v_1：sqrt(v_0^2-2g s sin(α)) ; λ_1：λ_0(1+g s sin(α)/v_0^2)"
+    "tex": "$v_0=\\dfrac{h}{m\\lambda_0}$，$v_H=\\sqrt{v_0^{\\,2}-2gH}$",
+    "grading": "v_0：h/(m λ_0) ; v_H：sqrt(v_0^2-2g H)"
    },
    {
     "id": "2",
-    "tex": "AD と BC は同じ長さで高さの変化も同じなので，2経路で同じ位相が加わる；$\\Delta\\varphi_1=\\dfrac{2\\pi m^2g\\ell s\\lambda_0\\sin\\alpha}{h^2}$",
-    "grading": "Δφ_1：2π m^2 g l s λ_0 sin(α)/h^2 ; 記述"
+    "tex": "$\\Delta n=\\dfrac{m^2gHL\\lambda_0}{h^2}$（説明は解説）",
+    "grading": "Δn：m^2 g H L λ_0/h^2 ; 記述"
    },
    {
     "id": "3",
-    "tex": "$2d\\sin\\theta=2\\cdot\\dfrac{\\lambda_0}{2}$ で2次の反射条件を満たすから；$\\Delta\\varphi_2=\\dfrac{\\Delta\\varphi_1}{2}$",
-    "grading": "Δφ_2：Δφ_1/2 ; 記述"
+    "tex": "$g=\\dfrac{Kh^2}{m^2HL(\\lambda_b-\\lambda_a)}$",
+    "grading": "g：K h^2/(m^2 H L (λ_b-λ_a))"
    },
    {
     "id": "4",
-    "tex": "(i) $w<\\dfrac45$．$\\cos\\dfrac{\\varphi^*}{2}=-\\dfrac{w}{4(1-w)}$，比は $\\dfrac12\\left\\{w-\\dfrac{w^2}{8(1-w)}\\right\\}$（$w=\\frac12$ で $\\frac{7}{32}$）．$w\\geqq\\dfrac45$ では初めての極小は $\\Delta\\varphi_1=2\\pi$．　(ii) $\\dfrac{\\lambda'}{\\lambda_0}=\\dfrac{\\pi}{\\varphi^*}$．$\\varphi^*>\\pi$ なので $\\lambda'<\\lambda_0$（小さく見積もる）．$w\\to0$ で $\\varphi^*\\to\\pi$，比は $1$ に近づく．",
-    "grading": "(i) cos(φ*/2)：-w/(4(1-w)) ; (i) 計数の比：(1/2)(w-w^2/(8(1-w))) ; 記述"
+    "tex": "$g=9.8\\ \\mathrm{m/s^2}$",
+    "grading": "g：9.8 [m/s^2]"
+   },
+   {
+    "id": "5",
+    "tex": "(i) 解説参照　(ii) 速さが同じなら4倍，波長が同じなら16倍",
+    "grading": "記述 ; (ii) 速さが同じ：4倍 ; (ii) 波長が同じ：16倍"
    }
   ]
  },
@@ -94,37 +94,36 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{方針}　波の振動数（中性子のエネルギー）は経路によらず一定で，位置エネルギーが高いところでは運動エネルギーが小さく，速さが小さく，波長が長い．波長が違うと同じ長さの経路に含まれる波の数が違い，それが位相差になる．\n\n\\textbf{(1)}　DC は AB より $s\\sin\\alpha$ だけ高い．力学的エネルギー保存から\n\\[ \\frac12mv_1^{\\,2}=\\frac12mv_0^{\\,2}-mgs\\sin\\alpha\\quad\\Longrightarrow\\quad \\boldsymbol{v_1=\\sqrt{v_0^{\\,2}-2gs\\sin\\alpha}} \\]\n\\[ \\lambda_1=\\frac{h}{mv_1}=\\lambda_0\\left(1-\\frac{2gs\\sin\\alpha}{v_0^{\\,2}}\\right)^{-1/2}\\fallingdotseq\\boldsymbol{\\lambda_0\\left(1+\\frac{gs\\sin\\alpha}{v_0^{\\,2}}\\right)} \\]\n\n\\textbf{(2)}　経路 A→B→C は AB（高さ0）と BC，経路 A→D→C は AD と DC（高さ $s\\sin\\alpha$）からなる．AD と BC は平行で長さが等しく，どちらも高さ0から $s\\sin\\alpha$ まで同じように上るので，各点の波長の分布がまったく同じであり，含まれる波の数（位相）が等しい．したがって位相差は AB と DC の違いだけで決まる．長さ $\\ell$ の区間の位相は $2\\pi\\ell/\\lambda$ なので\n\\[ \\Delta\\varphi_1=2\\pi\\ell\\left(\\frac1{\\lambda_0}-\\frac1{\\lambda_1}\\right)\\fallingdotseq\\frac{2\\pi\\ell}{\\lambda_0}\\cdot\\frac{gs\\sin\\alpha}{v_0^{\\,2}} \\]\n$v_0=\\dfrac{h}{m\\lambda_0}$ を代入して\n\\[ \\boldsymbol{\\Delta\\varphi_1=\\frac{2\\pi m^2g\\ell s\\lambda_0\\sin\\alpha}{h^2}} \\]\n位相差は平行四辺形の面積 $\\ell s$ と $\\sin\\alpha$ に比例し，波長 $\\lambda_0$ に比例する（遅い中性子ほど，DC を通る時間が長く，重力の効果が大きい）．\n\n\\textbf{(3)}　ブラッグ反射の条件は $2d\\sin\\theta=k\\lambda\\ (k=1,2,\\dots)$ である．$2d\\sin\\theta=\\lambda_0$ なら $2d\\sin\\theta=2\\times\\dfrac{\\lambda_0}{2}$ も成り立ち，波長 $\\frac{\\lambda_0}{2}$ の波は2次の反射条件を満たして同じ向きに反射される．干渉計の結晶板でも角度は同じなので同様である．(2) の結果は $\\lambda_0$ に比例するから\n\\[ \\boldsymbol{\\Delta\\varphi_2=\\frac{\\Delta\\varphi_1}{2}} \\]\n\n\\textbf{(4)}　$\\phi=\\Delta\\varphi_1$ とおくと，(3) より $\\Delta\\varphi_2=\\dfrac\\phi2$．計数は\n\\[ I(\\phi)\\propto(1-w)(1+\\cos\\phi)+w\\left(1+\\cos\\frac\\phi2\\right) \\]\nで，$\\alpha=0$ では $I(0)\\propto2$（両成分とも強め合う）．\n\n\\textbf{(i)}　$c=\\cos\\dfrac\\phi2$ とおくと $\\cos\\phi=2c^2-1$ なので $I\\propto2(1-w)c^2+wc+w$．$\\phi$ で微分すると\n\\[ \\frac{dI}{d\\phi}\\propto-(1-w)\\sin\\phi-\\frac w2\\sin\\frac\\phi2=-\\sin\\frac\\phi2\\left\\{2(1-w)\\cos\\frac\\phi2+\\frac w2\\right\\} \\]\n$0<\\phi<2\\pi$ では $\\sin\\dfrac\\phi2>0$ で，$\\{\\ \\}$ 内は $\\phi$ とともに $2(1-w)+\\dfrac w2>0$ から $-2(1-w)+\\dfrac w2$ まで単調に減少する．\n\\begin{itemize}\n  \\item $-2(1-w)+\\dfrac w2<0$，すなわち $\\boldsymbol{w<\\dfrac45}$ のとき：$\\{\\ \\}$ はただ1回 $0$ になり，その前は $\\dfrac{dI}{d\\phi}<0$，後は $>0$．よってそこが初めての極小で\n  \\[ \\boldsymbol{\\cos\\frac{\\varphi^*}{2}=-\\frac{w}{4(1-w)}} \\]\n  \\item $w\\geqq\\dfrac45$ のとき：$0<\\phi<2\\pi$ で常に $\\dfrac{dI}{d\\phi}<0$ で，初めての極小は $\\phi=2\\pi$（$\\lambda_0$ の成分は強め合い，$\\frac{\\lambda_0}2$ の成分が完全に弱め合う所）になる．\n\\end{itemize}\n極小での計数は，$c=-\\dfrac{w}{4(1-w)}$ を代入して\n\\[ 2(1-w)c^2+wc+w=\\frac{w^2}{8(1-w)}-\\frac{w^2}{4(1-w)}+w=w-\\frac{w^2}{8(1-w)} \\]\n比は $\\boldsymbol{\\dfrac12\\left\\{w-\\dfrac{w^2}{8(1-w)}\\right\\}}$．$w=\\dfrac12$ では $\\cos\\dfrac{\\varphi^*}2=-\\dfrac14$，比 $\\dfrac12\\left(\\dfrac12-\\dfrac1{16}\\right)=\\dfrac7{32}$ である．$\\lambda_0$ だけ（$w\\to0$）なら $\\varphi^*=\\pi$ で計数は $0$ になるが，混入があると極小の位置は $\\pi$ より後ろにずれ，計数も $0$ まで下がらない．\n\n\\textbf{(ii)}　(2) より $\\Delta\\varphi_1=\\dfrac{2\\pi m^2g\\ell s\\sin\\alpha}{h^2}\\lambda_0$ で，位相差は「波長×$\\sin\\alpha$」に比例する．極小での角を $\\alpha^*$ とすると，実際には $\\varphi^*=\\dfrac{2\\pi m^2g\\ell s\\sin\\alpha^*}{h^2}\\lambda_0$．実験者は同じ $\\alpha^*$ に対して $\\pi=\\dfrac{2\\pi m^2g\\ell s\\sin\\alpha^*}{h^2}\\lambda'$ とおくので，辺々割って\n\\[ \\boldsymbol{\\frac{\\lambda'}{\\lambda_0}=\\frac{\\pi}{\\varphi^*}} \\]\n(i) より $w>0$ では $\\cos\\dfrac{\\varphi^*}{2}<0$，すなわち $\\varphi^*>\\pi$ なので $\\lambda'<\\lambda_0$：\\textbf{波長を小さく見積もる}．混入した短い波長の成分は位相差が半分しか進まず，極小が遅れて（大きな $\\alpha$ で）現れるため，「$\\pi$ に達するのに大きな角が必要だった＝位相の進みが遅い＝波長が短い」と誤って解釈されるからである．$w\\to0$ では $\\cos\\dfrac{\\varphi^*}{2}\\to0$，$\\varphi^*\\to\\pi$ で，比は $1$ に近づく．（$w=\\dfrac12$ では $\\dfrac{\\pi}{2\\cos^{-1}(-1/4)}\\fallingdotseq0.86$ で，約 $14\\,\\%$ も小さく見積もってしまう．）\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　ド・ブロイの関係 $\\lambda_0=\\dfrac{h}{mv_0}$ より $\\boldsymbol{v_0=\\dfrac{h}{m\\lambda_0}}$．RS は PQ より $H$ だけ高いので，力学的エネルギー保存則 $\\dfrac12mv_0^{\\,2}=\\dfrac12mv_H^{\\,2}+mgH$ より\n\\[ \\boldsymbol{v_H=\\sqrt{v_0^{\\,2}-2gH}} \\]\n\n\\textbf{(2)}　鉛直な辺の上の中性子の速さは高さだけで決まる．経路 II の PR と経路 I の QS は，どちらも高さ 0 から $H$ まで同じように上がる区間なので，同じ高さでの速さ・波長が等しく，辺の上の波数も等しい．したがって差には寄与せず，差は水平な辺だけから生じる．経路 I は低い辺 PQ（波長 $\\lambda_0$），経路 II は高い辺 RS（波長 $\\lambda_H=\\dfrac{h}{mv_H}$）を通るので\n\\[ \\Delta n=\\frac{L}{\\lambda_0}-\\frac{L}{\\lambda_H}=\\frac{mL}{h}(v_0-v_H) \\]\n$v_H=v_0\\sqrt{1-\\dfrac{2gH}{v_0^{\\,2}}}\\fallingdotseq v_0-\\dfrac{gH}{v_0}$ より\n\\[ \\Delta n=\\frac{mL}{h}\\cdot\\frac{gH}{v_0}=\\boldsymbol{\\frac{m^2gHL\\lambda_0}{h^2}} \\]\n（高い辺では中性子が遅く，波長が長いので，のる波の数が少ない．）\n\n\\textbf{(3)}　位相差は $2\\pi\\Delta n$ で，$\\Delta n$ が1増えるごとに計数は1周期変化する．$\\Delta n$ は $\\lambda_0$ に比例するので，$\\lambda_a$ から $\\lambda_b$ までの $\\Delta n$ の増加が $K$ に等しい．\n\\[ \\frac{m^2gHL}{h^2}(\\lambda_b-\\lambda_a)=K\\qquad\\therefore\\ \\boldsymbol{g=\\frac{Kh^2}{m^2HL(\\lambda_b-\\lambda_a)}} \\]\n（はじめの $\\Delta n$ の値（干渉の何番目の山か）がわからなくても，変化の周期の数だけで $g$ が求まる．）\n\n\\textbf{(4)}　$\\left(\\dfrac{m}{h}\\right)^2=6.25\\times10^{12}\\ \\mathrm{s^2/m^4}$ より\n\\[ g=\\frac{4.9}{6.25\\times10^{12}\\times8.0\\times10^{-4}\\times1.00\\times10^{-10}}=\\frac{4.9}{0.50}=\\boldsymbol{9.8\\ \\mathrm{m/s^2}} \\]\n\n\\textbf{(5)}　(i)　粒子の落下のしかた（加速度 $g$）や，高さ $H$ での速さの変化 $v_0-v_H\\fallingdotseq\\dfrac{gH}{v_0}$ は質量によらない．しかし，干渉で問題になるのは速さそのものではなく波数（長さ÷波長）で，ド・ブロイ波長 $\\dfrac{h}{mv}$ には $\\dfrac{m}{h}$ という組み合わせで質量が入る．同じ速さの変化でも，質量が大きいほど波数の変化 $\\dfrac{mL}{h}(v_0-v_H)$ が大きい．このため，量子力学的な干渉では，重力の効果に質量が $\\dfrac{m}{h}$ の形で残る．\n(ii)　$\\Delta n=\\dfrac{mgHL}{hv_0}=\\dfrac{m^2gHL\\lambda_0}{h^2}$ と書けるので，P での速さ $v_0$ が同じなら $\\Delta n\\propto m$ で $\\boldsymbol{4}$ \\textbf{倍}，P での波長 $\\lambda_0$ が同じなら $\\Delta n\\propto m^2$ で $\\boldsymbol{16}$ \\textbf{倍}．（波長が同じとき，重い粒子は遅いので，高さによる速さの変化の割合も大きくなる．）\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "重力場中の物質波は，振動数が一定のまま高い所で波長が伸びるので，高さの異なる2本の平行な経路を通った波には，（経路の長さ）×（高さの差）すなわち囲む面積に比例し，波長に比例する位相差 $2\\pi m^2g\\lambda A\\sin\\alpha/h^2$ が生じる．ブラッグ反射で単色化したビームには2次反射で波長 $\\lambda/2$ の成分が混じり，その成分は位相差が半分になるので，計数は $\\cos(\\Delta\\varphi/2)$ の2次式となり，もとの最大値に戻るのに必要な位相差が2倍（$4\\pi$）になり，極小の位置もずれて計数が0にならなくなる．"
+  "tex": "2つの経路の差は，高さの異なる水平な区間だけにある．高い区間では中性子が遅くド・ブロイ波長が長いので，波数が $\\dfrac{mL}{h}\\cdot\\dfrac{gH}{v_0}=\\dfrac{m^2gHL\\lambda_0}{h^2}$ だけ少ない．この差は波長に比例するので，波長を変えたときの干渉の強弱の周期の数から $g$ が求まる．落下のしかたは質量によらないが，波数には $\\dfrac{m}{h}$ の形で質量が入るため，干渉の結果は質量による．"
  },
  "concepts": [
-    "matter-wave",
-    "interference",
-    "mechanical-energy"
-  ],
- "laws": [],
+  "matter-wave",
+  "interference",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "de-broglie",
+  "energy-conservation",
+  "interference-condition"
+ ],
  "misconceptions": [],
  "tags": [
   "物質波",
   "ド・ブロイ波長",
-  "干渉",
-  "ブラッグ反射",
+  "中性子干渉",
   "重力",
-  "近似"
+  "位相差"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

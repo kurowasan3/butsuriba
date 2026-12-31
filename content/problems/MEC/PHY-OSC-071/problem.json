@@ -1,0 +1,147 @@
+{
+ "id": "PHY-OSC-071",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "ばね振り子に同じ撃力をくり返し加える（撃力のする仕事の符号と，間隔が固有周期からずれたときのエネルギーの増減）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 35,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "なめらかな水平面上で，ばね定数 $k$ のばねにつながれた質量 $m$ の小物体が，つり合いの位置に静止している．$\\omega_0=\\sqrt{\\dfrac km}$，$T_0=\\dfrac{2\\pi}{\\omega_0}$ とする．小物体をつり合いの位置から右へ $x$ だけ変位した位置にあるとし，速度 $v$ は右向きを正とする．小物体に，ハンマーで右向きの大きさ $J$ の力積（撃力）を加える．撃力は瞬間的で，その間に小物体の位置は変わらない．"
+   },
+   {
+    "type": "text",
+    "tex": "小物体の状態を，平面上の点 $(v,\\ \\omega_0x)$ で表す．撃力を受けない間，この点は原点を中心とする円周上を一定の角速度 $\\omega_0$ で反時計回りに回り，力学的エネルギーは $\\dfrac m2\\left(v^2+\\omega_0^2x^2\\right)$，すなわち原点からの距離の2乗の $\\dfrac m2$ 倍である．撃力を受けると，点は $v$ 軸の正の向きに $\\dfrac Jm$ だけ移る．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "時刻 $t=0$ に撃力を1回加えた．その後の振動の振幅 $A_1$ と力学的エネルギー $E_1$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1) に続けて，時刻 $t=\\tau$（$0<\\tau\\leqq T_0$）に同じ撃力をもう1回加えた．直後の力学的エネルギー $E$ を $J$，$m$，$\\tau$，$T_0$ で表せ．また，$E$ を最大にする $\\tau$ と，$E=0$ となる $\\tau$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "速度 $v$ で動いている小物体に撃力を加えたとき，撃力がした仕事 $W$ を $J$，$m$，$v$ で表せ．また，$W<0$ となる条件を $v$ について求め，(2) で $E=0$ となる場合に2回目の撃力がした仕事を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "撃力を時刻 $0,\\ \\tau,\\ 2\\tau,\\ \\cdots,\\ (N-1)\\tau$ に $N$ 回加える．(a) $\\tau=T_0$ のとき，$N$ 回目の撃力の直後の力学的エネルギー $E_N$ を求めよ．(b) $\\tau=T_0(1+\\delta)$（$\\delta$ は小さな正の数で，$\\dfrac1\\delta$ は整数）のとき，$N\\geqq2$ で $N$ 回目の撃力の直後に力学的エネルギーがはじめて $0$ になる $N$ を求めよ．また，その途中で $N$ 回目の撃力の直後の力学的エネルギーが最大になるときの値は $E_1$ の何倍か．$\\sin\\theta\\approx\\theta$ と近似して $\\delta$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "$\\delta=0.010$ のとき，(4)(b) の $N$ と，最大の力学的エネルギーが $E_1$ の何倍かを求めよ（$\\pi^2=9.87$ としてよい）．また，同じ撃力を同じ向きに加え続けているのに，エネルギーが増え続けずに $0$ にもどる理由を，(3) の結果を使って説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上：壁にばね定数kのばねでつながれた質量mの小物体に，右向きの力積Jの矢印．下：横軸v，縦軸ω0xの平面に，原点を中心とする破線の円と，その上の点，点からv軸の正の向きにJ/mだけ移る矢印が描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$A_1=\\dfrac{J}{m\\omega_0}$，$E_1=\\dfrac{J^2}{2m}$",
+    "grading": "A_1：J/(m ω_0) ; E_1：J^2/(2m)"
+   },
+   {
+    "id": "2",
+    "tex": "$E=\\dfrac{J^2}{m}\\left(1+\\cos\\dfrac{2\\pi\\tau}{T_0}\\right)$，最大：$\\tau=T_0$，$E=0$：$\\tau=\\dfrac{T_0}{2}$",
+    "grading": "E：(J^2/m)(1+cos(2π τ/T_0)) ; 最大となるτ：T_0 ; E=0となるτ：T_0/2"
+   },
+   {
+    "id": "3",
+    "tex": "$W=Jv+\\dfrac{J^2}{2m}$，$v<-\\dfrac{J}{2m}$，$-\\dfrac{J^2}{2m}$",
+    "grading": "W：J v+J^2/(2m) ; 条件：v<-J/(2m) ; 2回目の仕事：-J^2/(2m)"
+   },
+   {
+    "id": "4",
+    "tex": "(a) $E_N=\\dfrac{N^2J^2}{2m}$　(b) $N=\\dfrac1\\delta$，$\\dfrac{1}{\\pi^2\\delta^2}$ 倍",
+    "grading": "E_N：N^2 J^2/(2m) ; 0になるN：1/δ ; 最大の倍率：1/(π^2 δ^2)"
+   },
+   {
+    "id": "5",
+    "tex": "$N=100$，$1.01\\times10^3$ 倍（理由は解説）",
+    "grading": "Nの値：100 ; 倍率の値：1.01*10^3 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　撃力の直後，小物体は $x=0$ で速さ $\\dfrac Jm$ をもつ．状態を表す点は原点から距離 $\\dfrac Jm$ にあり，$\\omega_0A_1=\\dfrac Jm$ より $A_1=\\boldsymbol{\\dfrac{J}{m\\omega_0}}$，$E_1=\\dfrac m2\\left(\\dfrac Jm\\right)^2=\\boldsymbol{\\dfrac{J^2}{2m}}$．\n\n\\textbf{(2)}　時刻 $\\tau$ までに，点は半径 $\\dfrac Jm$ の円周上を角 $\\varphi=\\omega_0\\tau=\\dfrac{2\\pi\\tau}{T_0}$ だけ回り，$\\left(\\dfrac Jm\\cos\\varphi,\\ \\dfrac Jm\\sin\\varphi\\right)$ にある．撃力で $v$ 成分が $\\dfrac Jm$ 増えるので，直後の点は $\\left(\\dfrac Jm(1+\\cos\\varphi),\\ \\dfrac Jm\\sin\\varphi\\right)$ で，原点からの距離の2乗は $\\dfrac{J^2}{m^2}(2+2\\cos\\varphi)$．よって\n\\[ E=\\boldsymbol{\\frac{J^2}{m}\\left(1+\\cos\\frac{2\\pi\\tau}{T_0}\\right)}. \\]\n$E$ が最大（$\\dfrac{2J^2}{m}=4E_1$）になるのは $\\tau=\\boldsymbol{T_0}$，$E=0$ となるのは $\\tau=\\boldsymbol{\\dfrac{T_0}{2}}$ のときである．\n\n\\textbf{(3)}　撃力の直後の速度は $v+\\dfrac Jm$ なので\n\\[ W=\\frac12m\\left(v+\\frac Jm\\right)^2-\\frac12mv^2=\\boldsymbol{Jv+\\frac{J^2}{2m}}=J\\cdot\\frac{v+\\left(v+\\frac Jm\\right)}{2}. \\]\n撃力がする仕事は「力積 × 前後の速度の平均」である．$W<0$ となるのは $\\boldsymbol{v<-\\dfrac{J}{2m}}$，すなわち小物体が撃力と逆向きに十分速く動いているときである．\n(2) で $\\tau=\\dfrac{T_0}{2}$ のとき，2回目の撃力の直前の速度は $v=-\\dfrac Jm$（位置は $x=0$）なので，$W=-\\dfrac{J^2}{m}+\\dfrac{J^2}{2m}=\\boldsymbol{-\\dfrac{J^2}{2m}}$ で，1回目に与えたエネルギー $E_1$ をすべて取り去る．\n\n\\textbf{(4)}　撃力と撃力の間に点は角 $\\varphi=\\omega_0\\tau$ だけ回るので，$N$ 回目の直後の点は，長さ $\\dfrac Jm$ のベクトルを角 $\\varphi$ ずつ向きを変えながら $N$ 本つないだ先にある．\n(a) $\\tau=T_0$ では $\\varphi=2\\pi$ で，ベクトルはすべて同じ向きにそろう．原点からの距離は $\\dfrac{NJ}{m}$ なので\n\\[ E_N=\\boldsymbol{\\frac{N^2J^2}{2m}}=N^2E_1. \\]\n(b) $\\varphi=2\\pi(1+\\delta)$ なので，実質的に $\\theta=2\\pi\\delta$ ずつ向きが変わる．$N$ 本のベクトルは半径 $\\rho=\\dfrac{J/m}{2\\sin(\\theta/2)}$ の円に内接する正多角形の辺の一部となり，始点と終点を結ぶ弦の長さは $2\\rho\\sin\\dfrac{N\\theta}{2}$ である．したがって\n\\[ E_N=E_1\\,\\frac{\\sin^2(N\\pi\\delta)}{\\sin^2(\\pi\\delta)}. \\]\nはじめて $0$ になるのは $N\\pi\\delta=\\pi$，すなわち $N=\\boldsymbol{\\dfrac1\\delta}$ のときで，ベクトルの列がちょうど一周して始点にもどる．最大は $N\\pi\\delta=\\dfrac\\pi2$（$N=\\dfrac1{2\\delta}$，半周で直径の両端）のときで\n\\[ \\frac{E_{\\max}}{E_1}=\\frac{1}{\\sin^2(\\pi\\delta)}\\approx\\boldsymbol{\\frac{1}{\\pi^2\\delta^2}}. \\]\n\n\\textbf{(5)}　$N=\\dfrac1{0.010}=\\boldsymbol{100}$，$\\dfrac{E_{\\max}}{E_1}\\approx\\dfrac{1}{9.87\\times1.0\\times10^{-4}}=\\boldsymbol{1.01\\times10^3}$ 倍．\n撃力の間隔が $T_0$ からわずかにずれていると，撃力が振動のどの位相で加わるかが1回ごとに $2\\pi\\delta$ ずつずれていく．はじめのうちは撃力が「小物体が右向きに動いているとき」に加わり，(3) より $W>0$ でエネルギーが増える．ずれが積み重なって半周期（$N\\approx\\dfrac{1}{2\\delta}$ 回目）を過ぎると，撃力は小物体が左向きに速く動いているときに加わるようになり，$W<0$ となってエネルギーを取り去る．同じ向きの撃力でも，仕事の符号は撃力を加えたときの速度の向きで決まるので，エネルギーは増減をくり返し，$N=\\dfrac1\\delta$ 回目でちょうど $0$ にもどる．エネルギーを増やし続けるには，撃力の間隔を固有周期 $T_0$ に正確に合わせる（共振させる）必要がある．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "単振動の状態を $(v,\\ \\omega_0x)$ の平面上の点で表すと，自由な振動は等速円運動，撃力は $v$ 方向への平行移動になり，エネルギーは原点からの距離の2乗に比例する．撃力のする仕事は「力積 × 前後の速度の平均」で，速度の向きによっては負になる．撃力をくり返すと，各回の寄与はベクトルとして足し合わされ，間隔が固有周期にそろうときだけ足し算が同じ向きにそろって共振する．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "work-energy"
+ ],
+ "laws": [
+  "impulse-momentum",
+  "work-energy-theorem",
+  "shm-period"
+ ],
+ "misconceptions": [
+  "MC-SHM-PERIOD-AMPLITUDE"
+ ],
+ "tags": [
+  "撃力",
+  "単振動",
+  "共振",
+  "位相",
+  "参照円",
+  "仕事の符号"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：APhO 2026 T3（Magnetic Resonance）Part A）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

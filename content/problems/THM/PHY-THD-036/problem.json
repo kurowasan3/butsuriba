@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "THM",
  "unit": "THM-03",
- "topic": "定圧の気体中に浮かぶシャボン玉の気体の熱容量（表面エネルギーを含むエネルギー収支）",
+ "topic": "シャボン玉の中の圧力と，外の圧力を変えたときの半径の変化（等温・断熱）と2つのシャボン玉の不安定",
  "course": "物理",
  "level": 4,
  "minutes": 30,
@@ -15,34 +15,38 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，なめらかに動くピストンをもつ断熱シリンダーの中に，単原子分子理想気体 B（物質量 $n_{\\mathrm B}$）が入っている．ピストンの外から一定の力を加えて，B の圧力はつねに $P$ に保たれている．B の中には，単原子分子理想気体 A（物質量 $n_{\\mathrm A}$）を閉じこめた半径 $r$ の球形のシャボン玉が浮かんでいる．シャボン玉の膜は内側と外側の2つの表面をもち，それぞれの表面には単位長さあたり $\\sigma$ の表面張力がはたらく（$\\sigma$ は温度や面積によらない定数）．膜は気体を通さないが熱はよく通し，A と B の温度はつねに等しい．膜の質量・熱容量，重力の影響は無視し，シリンダーは十分大きいとする．気体定数を $R$ とする．シリンダー内のヒーターでゆっくり加熱する．"
+    "tex": "せっけん膜でできた球形のシャボン玉がある．膜は内側と外側の2つの表面をもち，それぞれの表面には単位長さあたり $\\sigma$ の表面張力がはたらく（$\\sigma$ は一定）．膜の質量・厚さと重力の影響は無視する．図1のように，半径 $r$ のシャボン玉を大きな密閉容器に入れる．シャボン玉の中には物質量 $n$ の空気が入っており，容器内の空気（シャボン玉の外）の圧力は $p_0$ で，ポンプで変えることができる．空気は理想気体とし，気体定数を $R$ とする．"
    },
    {
     "type": "figure",
     "ref": "q-fig"
    },
    {
+    "type": "text",
+    "tex": "必要なら，$|\\varepsilon|\\ll1$ のとき $(1+\\varepsilon)^k\\fallingdotseq1+k\\varepsilon$ を用いてよい．"
+   },
+   {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "シャボン玉を半分に切った半球部分の力のつり合いを考えて，A の圧力 $P_{\\mathrm A}$ を $P$，$\\sigma$，$r$ で表せ．"
+      "tex": "シャボン玉を半分に切った半球部分にはたらく力のつり合いを考えて，シャボン玉の中の空気の圧力 $p$ を $p_0$，$\\sigma$，$r$ で表せ．また，$\\sigma=2.5\\times10^{-2}\\ \\mathrm{N/m}$，$r=1.0\\times10^{-2}\\ \\mathrm m$ のとき，$p-p_0$ の値を求めよ．"
      },
      {
       "id": "2",
-      "tex": "膜の表面エネルギーを「表面積×表面張力」とする．半径が $r$ から $r+\\Delta r$ に変わるとき，A が膜にする仕事と膜が B にする仕事の差が，膜の表面エネルギーの増加に等しいことを示せ．"
+      "tex": "容器内の圧力を $p_0$ からゆっくりわずかに $\\Delta p_0$ だけ変えたところ，シャボン玉の半径が $\\Delta r$ だけ変わった．中の空気の温度は一定に保たれていたとする．$\\dfrac{\\Delta r}{\\Delta p_0}$ を $r$，$p_0$，$\\sigma$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "温度が $\\Delta T$ 上がるのに要する熱量を $\\Delta Q$ とし，シリンダー内の気体全体の熱容量 $C=\\dfrac{\\Delta Q}{\\Delta T}$ を $n_{\\mathrm A}$，$n_{\\mathrm B}$，$R$，$P$，$\\sigma$，$r$ で表せ．"
+      "tex": "こんどは容器内の圧力をすばやくわずかに $\\Delta p_0$ だけ変えたところ，中の空気は比熱比 $\\gamma$ の断熱変化（$pV^\\gamma=$ 一定）をした．このときの $\\dfrac{\\Delta r}{\\Delta p_0}$ を $r$，$p_0$，$\\sigma$，$\\gamma$ で表せ．"
      },
      {
       "id": "4",
-      "tex": "$C$ を $C=\\dfrac52n_{\\mathrm B}R+c_{\\mathrm A}n_{\\mathrm A}$ と書いたときの $c_{\\mathrm A}$（A の1 molあたりの実効的な熱容量）について，$\\sigma\\to0$ の極限と，$\\dfrac{\\sigma}{r}\\gg P$ の極限での値をそれぞれ求めよ．また，後者が $\\dfrac52R$ より大きくなる理由を，(2) の結果を用いて説明せよ．"
+      "tex": "中の空気の温度を一定に保ったまま，容器内の空気をゆっくり抜いて，外を真空にした（膜は破れないとする）．このときのシャボン玉の半径 $r_\\infty$ を，はじめの半径 $r$，はじめの外の圧力 $p_0$，$\\sigma$ で表せ．また，(1) の $\\sigma$，$r$ と $p_0=1.0\\times10^5\\ \\mathrm{Pa}$ のときの $r_\\infty$ の値を有効数字2桁で求めよ．"
      },
      {
       "id": "5",
-      "tex": "シリンダー内の気体 B をすべて抜き去ってシャボン玉の外を真空にし（$P=0$，膜の蒸発は考えない），A をゆっくり加熱する．\n  \\begin{enumerate}\n    \\item A の圧力 $P_{\\mathrm A}$ と体積 $V_{\\mathrm A}$ の間に $P_{\\mathrm A}V_{\\mathrm A}^{\\,k}=$ 一定 の関係が成り立つことを示し，定数 $k$ を求めよ．\n    \\item 一般に，$PV^{k}=$ 一定（$k\\neq1$）の関係を保ってゆっくり変化する単原子分子理想気体のモル比熱は $\\dfrac32R+\\dfrac{R}{1-k}$ であることを示せ．また，これを用いて (a) の場合の A のモル比熱を求め，(4) の $\\dfrac{\\sigma}{r}\\gg P$ の極限の値と一致することを確かめよ．\n  \\end{enumerate}"
+      "tex": "図2のように，大小2つのシャボン玉を，コックのついた細い管でつなぎ，コックを開いた．空気はどちらからどちらへ流れ，最後はどのような状態になるか．また，1つのシャボン玉では (2) のように外の圧力が少し変わっても半径が少し変わるだけで落ち着くのに，2つをつなぐとこのような変化が進んでしまう理由を説明せよ．"
      }
     ]
    }
@@ -55,7 +59,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "断熱シリンダーの上部をピストンがふさぎ，外から下向きに一定の力が加わっている．中には圧力 P の気体 B（n_B mol）があり，その中に，内側と外側の2つの面をもつ膜でできた半径 r のシャボン玉が浮かび，中に気体 A（n_A mol）が入っている．底にヒーターがある．",
+   "alt": "図1：ポンプにつながった密閉容器の中に，半径rのシャボン玉があり，中にn molの空気が入っている．外の空気の圧力はp₀．図2：小さいシャボン玉と大きいシャボン玉が，コックのついた細い管でつながれている．",
    "caption": ""
   }
  ],
@@ -63,28 +67,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$P_{\\mathrm A}=P+\\dfrac{4\\sigma}{r}$",
-    "grading": "P_A：P+4σ/r"
+    "tex": "$p=p_0+\\dfrac{4\\sigma}{r}$，$p-p_0=10\\ \\mathrm{Pa}$",
+    "grading": "p：p_0+4σ/r ; p-p_0の値：10 [Pa]"
    },
    {
     "id": "2",
-    "tex": "$(P_{\\mathrm A}-P)\\cdot4\\pi r^2\\Delta r=16\\pi\\sigma r\\Delta r=\\Delta(2\\cdot4\\pi r^2\\sigma)$",
-    "grading": "記述"
+    "tex": "$\\dfrac{\\Delta r}{\\Delta p_0}=-\\dfrac{r}{3p_0+\\dfrac{8\\sigma}{r}}$",
+    "grading": "Δr/Δp_0：-r/(3p_0+8σ/r)"
    },
    {
     "id": "3",
-    "tex": "$C=\\dfrac52n_{\\mathrm B}R+n_{\\mathrm A}R\\left(\\dfrac32+\\dfrac{3Pr+12\\sigma}{3Pr+8\\sigma}\\right)$",
-    "grading": "C：(5/2) n_B R+n_A R (3/2+(3 P r+12σ)/(3 P r+8σ))"
+    "tex": "$\\dfrac{\\Delta r}{\\Delta p_0}=-\\dfrac{r}{3\\gamma p_0+(12\\gamma-4)\\dfrac{\\sigma}{r}}$",
+    "grading": "Δr/Δp_0：-r/(3γ p_0+(12γ-4)σ/r)"
    },
    {
     "id": "4",
-    "tex": "$\\sigma\\to0$：$c_{\\mathrm A}=\\dfrac52R$，$\\sigma/r\\gg P$：$c_{\\mathrm A}=3R$（加えた熱の一部が膜の表面エネルギーとしてたくわえられるため）",
-    "grading": "σ→0 の極限：(5/2) R ; σ/r≫P の極限：3 R ; 記述"
+    "tex": "$r_\\infty=r\\sqrt{\\dfrac{p_0r+4\\sigma}{4\\sigma}}$，$1.0\\ \\mathrm m$",
+    "grading": "r_∞：r sqrt((p_0 r+4σ)/(4σ)) ; r_∞の値：1.0 [m]"
    },
    {
     "id": "5",
-    "tex": "(a) $P_{\\mathrm A}=\\dfrac{4\\sigma}{r}\\propto V_{\\mathrm A}^{-1/3}$ より $k=\\dfrac13$　(b) $\\Delta(PV)=(1-k)P\\Delta V$ から $Q=\\dfrac32nR\\Delta T+\\dfrac{nR\\Delta T}{1-k}$．$k=\\dfrac13$ で $3R$ となり，(4) の値 $3R$ と一致する",
-    "grading": "k：1/3 ; Aのモル比熱：3 R ; 記述"
+    "tex": "小さいほうから大きいほうへ流れる．小さいシャボン玉は縮み続け，管の口をふさぐ膜が大きいシャボン玉と同じ曲率半径になったところで止まる（大きいほうはさらに膨らむ）．シャボン玉の中の圧力 $p_0+\\dfrac{4\\sigma}{r}$ は小さいほど高く，空気を失って縮むとさらに圧力が上がって流出が進むから",
+    "grading": "記述"
    }
   ]
  },
@@ -95,31 +99,35 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)}　半球部分にはたらく力は，A が切り口の円（面積 $\\pi r^2$）を押す力 $P_{\\mathrm A}\\pi r^2$，B が外側から押す力の合力 $P\\pi r^2$（曲面にはたらく圧力の合力は射影面積で決まる），切り口の円周に沿って2つの表面が引く力 $2\\sigma\\cdot2\\pi r$ である．つり合いより\n\\[ (P_{\\mathrm A}-P)\\pi r^2=4\\pi r\\sigma\\qquad\\therefore\\quad P_{\\mathrm A}=\\boldsymbol{P+\\frac{4\\sigma}{r}}. \\]\n\n\\textbf{(2)}　体積の増加は $\\Delta V_{\\mathrm A}=4\\pi r^2\\Delta r$．A が膜にする仕事 $P_{\\mathrm A}\\Delta V_{\\mathrm A}$ と膜が B を押しのける仕事 $P\\Delta V_{\\mathrm A}$ の差は\n\\[ (P_{\\mathrm A}-P)\\cdot4\\pi r^2\\Delta r=\\frac{4\\sigma}{r}\\cdot4\\pi r^2\\Delta r=16\\pi\\sigma r\\Delta r. \\]\n一方，表面エネルギー $E=\\sigma\\cdot2\\cdot4\\pi r^2=8\\pi\\sigma r^2$ の増加は $16\\pi\\sigma r\\Delta r$ で，両者は等しい．膜は質量がなく運動エネルギーをもたないので，受けた仕事の差はすべて表面エネルギーになる．\n\n\\textbf{(3)}　シリンダー内の気体 A，B と膜をまとめて1つの系とみなす．外部とのやりとりは，ヒーターの熱 $\\Delta Q$ と，B がピストンを押す仕事 $P\\Delta V_{\\mathrm{tot}}$（$V_{\\mathrm{tot}}=V_{\\mathrm A}+V_{\\mathrm B}$）である．第一法則より\n\\[ \\Delta Q=\\frac32(n_{\\mathrm A}+n_{\\mathrm B})R\\Delta T+\\Delta E+P(\\Delta V_{\\mathrm A}+\\Delta V_{\\mathrm B}). \\]\n(2) より $\\Delta E+P\\Delta V_{\\mathrm A}=P_{\\mathrm A}\\Delta V_{\\mathrm A}$．また B は定圧なので $P\\Delta V_{\\mathrm B}=n_{\\mathrm B}R\\Delta T$．よって\n\\[ \\Delta Q=\\frac52n_{\\mathrm B}R\\Delta T+\\frac32n_{\\mathrm A}R\\Delta T+P_{\\mathrm A}\\Delta V_{\\mathrm A}. \\]\n最後の項を $\\Delta T$ で表す．A の状態方程式 $n_{\\mathrm A}RT=P_{\\mathrm A}V_{\\mathrm A}=\\left(P+\\dfrac{4\\sigma}r\\right)\\dfrac43\\pi r^3=\\dfrac43\\pi Pr^3+\\dfrac{16}{3}\\pi\\sigma r^2$ の変化をとると\n\\[ n_{\\mathrm A}R\\Delta T=\\left(4\\pi Pr^2+\\frac{32}{3}\\pi\\sigma r\\right)\\Delta r. \\]\n一方 $P_{\\mathrm A}\\Delta V_{\\mathrm A}=(4\\pi Pr^2+16\\pi\\sigma r)\\Delta r$．比をとって\n\\[ P_{\\mathrm A}\\Delta V_{\\mathrm A}=\\frac{3Pr+12\\sigma}{3Pr+8\\sigma}\\,n_{\\mathrm A}R\\Delta T. \\]\nしたがって\n\\[ C=\\boldsymbol{\\frac52n_{\\mathrm B}R+n_{\\mathrm A}R\\left(\\frac32+\\frac{3Pr+12\\sigma}{3Pr+8\\sigma}\\right)}. \\]\nA の圧力は一定ではない（温度が上がると $r$ が増え $P_{\\mathrm A}$ は下がる）ので，A について「定圧モル比熱」は使えない点に注意する．\n\n\\textbf{(4)}　$\\sigma\\to0$ では分数が $1$ になり $c_{\\mathrm A}=\\boldsymbol{\\dfrac52R}$（膜がなければ A も圧力 $P$ の定圧変化）．$\\sigma/r\\gg P$ では分数が $\\dfrac{12}{8}=\\dfrac32$ となり $c_{\\mathrm A}=\\boldsymbol{3R}$．\n\n理由：$P_{\\mathrm A}\\Delta V_{\\mathrm A}$ のうち $P\\Delta V_{\\mathrm A}$ は B を押しのける仕事，残り $(P_{\\mathrm A}-P)\\Delta V_{\\mathrm A}$ は (2) より膜の表面エネルギーの増加になる．加熱で玉がふくらむと表面積が増え，表面エネルギーとして熱の一部が蓄えられるので，同じ温度上昇に余分の熱が必要になる．しかも膨張とともに $P_{\\mathrm A}$ は下がるので，$n_{\\mathrm A}R\\Delta T=\\Delta(P_{\\mathrm A}V_{\\mathrm A})<P_{\\mathrm A}\\Delta V_{\\mathrm A}$ となり，A がする仕事は $n_{\\mathrm A}R\\Delta T$ を上回る．\n\n\\textbf{(5)}　(a)　$P=0$ なので (1) より $P_{\\mathrm A}=\\dfrac{4\\sigma}{r}$．$V_{\\mathrm A}=\\dfrac43\\pi r^3$ より $r\\propto V_{\\mathrm A}^{1/3}$ なので $P_{\\mathrm A}\\propto V_{\\mathrm A}^{-1/3}$，すなわち\n\\[ P_{\\mathrm A}V_{\\mathrm A}^{1/3}=\\text{一定},\\qquad \\boldsymbol{k=\\frac13}. \\]\n温度は $T\\propto P_{\\mathrm A}V_{\\mathrm A}\\propto r^2$ で，加熱すると玉はふくらみ，圧力は下がる．\n\n(b)　$PV^k=$ 一定 の微小変化では $\\dfrac{\\Delta P}{P}=-k\\dfrac{\\Delta V}{V}$ なので\n\\[ nR\\Delta T=\\Delta(PV)=P\\Delta V+V\\Delta P=(1-k)P\\Delta V. \\]\n気体がする仕事は $P\\Delta V=\\dfrac{nR\\Delta T}{1-k}$ だから，第一法則より\n\\[ Q=\\frac32nR\\Delta T+\\frac{nR\\Delta T}{1-k},\\qquad \\boldsymbol{\\text{モル比熱}=\\frac32R+\\frac{R}{1-k}}. \\]\n（$k=0$ の定圧変化で $\\dfrac52R$，$k\\to\\infty$ の定積変化で $\\dfrac32R$ となり，よく知られた値に合う．）\n\n$k=\\dfrac13$ を代入すると $\\dfrac32R+\\dfrac32R=\\boldsymbol{3R}$ で，(4) の $\\dfrac{\\sigma}{r}\\gg P$ の極限の値に一致する．外の圧力が膜の圧力差 $\\dfrac{4\\sigma}{r}$ に比べて無視できるときは，A は真空中のシャボン玉と同じく $k=\\dfrac13$ の変化をするからである．このとき A のした仕事 $P_{\\mathrm A}\\Delta V_{\\mathrm A}=\\dfrac32nR\\Delta T$ はすべて (2) より膜の表面エネルギーの増加になっている．一般の $P$ では $k$ は一定ではなく，(4) の $c_{\\mathrm A}$ は $k=0$（$\\frac52R$）と $k=\\frac13$（$3R$）の間の値をとる．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　膜の2つの表面の表面張力と，内外の圧力差による力のつり合いから中の圧力を求める．中の空気の状態方程式（等温なら $pV$ 一定，断熱なら $pV^\\gamma$ 一定）と組み合わせ，わずかな変化は1次の近似で扱う．\n\n\\textbf{(1)}　半球部分にはたらく力の，切り口に垂直な成分を考える．中の空気は $p\\cdot\\pi r^2$，外の空気は $p_0\\cdot\\pi r^2$ の力をおよぼし，切り口の円周（長さ $2\\pi r$）では2つの表面の表面張力が $2\\sigma\\cdot2\\pi r$ の力で引く．つり合いより\n\\[ p\\pi r^2=p_0\\pi r^2+4\\pi r\\sigma,\\qquad p=\\boldsymbol{p_0+\\frac{4\\sigma}{r}} \\]\n数値は $p-p_0=\\dfrac{4\\times2.5\\times10^{-2}}{1.0\\times10^{-2}}=\\boldsymbol{10\\ \\mathrm{Pa}}$．大気圧の $10^{-4}$ 倍ほどにすぎない．\n\n\\textbf{(2)}　等温なので $pV$ 一定，$V=\\dfrac43\\pi r^3$ より $\\left(p_0+\\dfrac{4\\sigma}{r}\\right)r^3$ が一定．$p_0\\to p_0+\\Delta p_0$，$r\\to r+\\Delta r$ として1次の近似をとると\n\\[ \\left(p_0+\\Delta p_0+\\frac{4\\sigma}{r}-\\frac{4\\sigma}{r^2}\\Delta r\\right)r^3\\left(1+\\frac{3\\Delta r}{r}\\right)=\\left(p_0+\\frac{4\\sigma}{r}\\right)r^3 \\]\n\\[ \\Delta p_0-\\frac{4\\sigma}{r^2}\\Delta r+\\left(p_0+\\frac{4\\sigma}{r}\\right)\\frac{3\\Delta r}{r}=0 \\]\n\\[ \\frac{\\Delta r}{\\Delta p_0}=\\boldsymbol{-\\frac{r}{3p_0+\\dfrac{8\\sigma}{r}}} \\]\n外の圧力を上げると縮み，下げると膨らむ．表面張力がないとき（$\\sigma\\to0$）の $-\\dfrac{r}{3p_0}$ に比べて変化が小さく，表面張力はシャボン玉を少し「かたく」する．\n\n\\textbf{(3)}　断熱なので $pV^\\gamma$ 一定，$\\left(p_0+\\dfrac{4\\sigma}{r}\\right)r^{3\\gamma}$ が一定．(2) と同様に\n\\[ \\Delta p_0-\\frac{4\\sigma}{r^2}\\Delta r+\\left(p_0+\\frac{4\\sigma}{r}\\right)\\frac{3\\gamma\\Delta r}{r}=0 \\]\n\\[ \\frac{\\Delta r}{\\Delta p_0}=\\boldsymbol{-\\frac{r}{3\\gamma p_0+(12\\gamma-4)\\dfrac{\\sigma}{r}}} \\]\n$\\gamma=1$ とすると (2) に一致する．$\\gamma>1$ なので，すばやく変えたときのほうが半径の変化は小さい．\n\n\\textbf{(4)}　外が真空になると中の圧力は $\\dfrac{4\\sigma}{r_\\infty}$．等温なので $pV$ 一定：\n\\[ \\frac{4\\sigma}{r_\\infty}\\cdot\\frac43\\pi r_\\infty^3=\\left(p_0+\\frac{4\\sigma}{r}\\right)\\frac43\\pi r^3,\\qquad r_\\infty^2=\\frac{(p_0r+4\\sigma)r^2}{4\\sigma} \\]\n\\[ r_\\infty=\\boldsymbol{r\\sqrt{\\frac{p_0r+4\\sigma}{4\\sigma}}} \\]\n数値は $\\dfrac{p_0r+4\\sigma}{4\\sigma}=\\dfrac{1.0\\times10^3+0.10}{0.10}\\fallingdotseq1.0\\times10^4$ なので $r_\\infty\\fallingdotseq1.0\\times10^{-2}\\times1.0\\times10^2=\\boldsymbol{1.0\\ \\mathrm m}$．外が真空でも，膨らむほど表面張力による圧力 $\\dfrac{4\\sigma}{r}$ は小さくなるが，中の空気の圧力は $\\dfrac{1}{r^3}$ に比例してそれより速く下がるので，有限の半径でつり合う．\n\n\\textbf{(5)}　中の圧力は $p_0+\\dfrac{4\\sigma}{r}$ で，\\textbf{半径が小さいほど高い}．したがってコックを開くと，空気は\\textbf{小さいシャボン玉から大きいシャボン玉へ流れる}．\n\n小さいほうは空気を失って縮むと，半径がさらに小さくなって中の圧力がさらに上がるので，流出は止まらない．大きいほうは空気を受け取って膨らむと圧力が下がるので，さらに流れ込みやすくなる．小さいほうの膜は縮み続け，最後は管の口をふさぐ球の一部（球冠）になり，その曲率半径が大きくなって大きいシャボン玉の半径と等しくなったところで，両方の圧力が等しくなって止まる．\n\n1つのシャボン玉では，中の空気の量が決まっているので，膨らむと中の空気の圧力が $\\dfrac1{r^3}$ に比例して（断熱なら $\\dfrac{1}{r^{3\\gamma}}$ に比例して）大きく下がり，表面張力の分 $\\dfrac{4\\sigma}{r}$ の減り方を上回るため，膨らみすぎを押し戻すはたらきがある．2つをつなぐと，空気は2つの間を行き来でき，それぞれの空気の量は決まっていない．このとき膜の側の「小さいほど圧力が高い」という性質だけが効いて，わずかな差がますます広がる（不安定である）．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "弾性膜（表面張力）で圧力差が保たれた気体を含む系では，加えた熱の一部が膜のエネルギー（表面エネルギー）として蓄えられ，そのエネルギーは「内外の圧力差×体積変化」に等しい．膜内の気体は定圧変化ではないので，状態方程式の変化 $\\Delta(P_{\\mathrm A}V_{\\mathrm A})$ と仕事 $P_{\\mathrm A}\\Delta V_{\\mathrm A}$ の比から実効的な熱容量を求める．"
+  "tex": "シャボン玉の中の圧力は表面張力によって外より $\\dfrac{4\\sigma}{r}$ だけ高く，半径が小さいほど高い．中の空気の量が決まっていれば，状態方程式（等温・断熱）との組み合わせで半径の変化が決まり，安定につり合う．2つをつなぐと空気が移れるので，「小さいほど圧力が高い」性質だけが効き，小さいほうがしぼむ不安定な変化が進む．"
  },
  "concepts": [
-  "first-law",
-  "work-energy",
-  "heat-temperature"
+  "ideal-gas",
+  "equilibrium",
+  "first-law"
  ],
- "laws": [],
+ "laws": [
+  "ideal-gas-law",
+  "adiabatic"
+ ],
  "misconceptions": [],
  "tags": [
-  "熱力学第一法則",
   "表面張力",
   "シャボン玉",
-  "熱容量",
-  "系の取り方"
+  "状態方程式",
+  "断熱変化",
+  "近似式",
+  "不安定"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

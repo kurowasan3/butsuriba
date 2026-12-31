@@ -110,11 +110,11 @@ try {
     const order = await page.evaluate(() => { const a = document.querySelector('#solbox'), b = document.querySelector('#self'); return !!(a && b && (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)); });
     ok(order, '自己採点の問題で、解答・解説が「どうだった？」より前に出る');
     await page.goto(U + '#sim'); await page.waitForTimeout(800);
-    ok(await page.locator('.sim-card').count() === 24, 'シミュレーション一覧（登録簿の24件）');
+    ok(await page.locator('.sim-card').count() === 43, "シミュレーション一覧（登録簿の43件）");
     await page.goto(U + '#concepts'); await page.waitForTimeout(800);
-    ok(await page.locator('details.concept').count() === 0 && await page.locator('.view a.law, #view a.law, a.law').count() === 68, '「概念」タブは法則の一覧だけ（68件）');
+    ok(await page.locator('details.concept').count() === 0 && await page.locator('.view a.law, #view a.law, a.law').count() === 103, "「概念」タブは定義・法則の一覧だけ（103件）");
     await page.goto(U + '#concept=normal-force'); await page.waitForTimeout(800);
-    ok(page.url().endsWith('#concepts') && await page.locator('a.law').count() === 68, '古い #concept= のリンクは法則の一覧へ');
+    ok(page.url().endsWith('#concepts') && await page.locator('a.law').count() === 103, "古い #concept= のリンクは定義・法則の一覧へ");
     await page.goto(U + '#drill'); await page.waitForTimeout(500);
     ok(await page.locator('.drill-card').count() === 0, '計算トレーニングは無い');
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
@@ -179,7 +179,7 @@ try {
     await page.evaluate("__celestia.open(['MEC-INC-001'])"); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.7.2'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.8.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('butsuriba-v0.4.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -200,7 +200,7 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#sim'); await page.waitForTimeout(1200);
-    ok(await page.locator('a.sim-card').count() === 24, 'シミュレーション一覧に24本（力学7・波動5・光3・電磁気5・熱2・原子2）');
+    ok(await page.locator('a.sim-card').count() === 43, "シミュレーション一覧に43本（力学11・波動7・光5・電磁気11・熱5・原子4）");
     for (const id of ['mech.projectile', 'mech.incline', 'mech.spring', 'mech.pendulum', 'mech.collision', 'mech.circular', 'mech.gravitation']) {
       await page.goto(U + '#sim=' + id); await page.waitForTimeout(900);
       const ok1 = await page.locator('.sp-canvas').count() === 1 && await page.locator('.timeplot canvas').count() >= 2;
@@ -392,10 +392,10 @@ try {
     ok((await P.locator('.integrity summary').innerText()).includes('記録の点検') && await P.locator('.snap-back').count() === 1, '設定：記録の点検と自動の控え');
     const [exp] = await Promise.all([P.waitForEvent('download'), P.click('#exp')]);
     const bk = JSON.parse(fs.readFileSync(await exp.path(), 'utf8'));
-    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.7.2' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
+    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.8.0' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
     await P.waitForTimeout(400);
-    ok((await P.locator('.toast').innerText()).includes('CELESTIA の学習記録のファイルではありません'), '読み込み：別のファイルは断る');
+    ok((await P.locator('.toast').innerText()).includes('ぶつりばの学習記録のファイルではありません'), '読み込み：別のファイルは断る');
     const tampered = JSON.parse(JSON.stringify(bk)); tampered.state.log.pop();
     await P.setInputFiles('#imp', { name: 't.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(tampered)) });
     await P.waitForTimeout(400);

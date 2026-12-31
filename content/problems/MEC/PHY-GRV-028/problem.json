@@ -1,0 +1,142 @@
+{
+ "id": "PHY-GRV-028",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "食連星の視線速度と食の時刻から，2つの星の質量と半径を決める（軌道面の傾きによる誤差）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "恒星 A（質量 $M_{\\rm A}$，半径 $R_{\\rm A}$）と，それより小さい恒星 B（質量 $M_{\\rm B}$，半径 $R_{\\rm B}$）が，共通重心のまわりを同じ周期 $P$ で等速円運動している連星がある．地球はこの連星の軌道面上の十分遠方にあり，連星の重心は地球に対して静止しているとする．\n\nA，B のスペクトル線のドップラー効果から，それぞれの星の視線方向の速度は周期 $P$ で正弦的に変化し，その振幅は A が $v_{\\rm A}$，B が $v_{\\rm B}$ であることがわかった．また，B が A の手前を通過するとき，連星の明るさは図のように変化した．時刻 $t_1$ に暗くなりはじめ，$t_2$ から $t_3$ まで一定の暗さが続き，$t_4$ にもとに戻る．食（星が隠される現象）の間，A に対する B の運動は，視線に垂直な一定の速度の直線運動とみなしてよい．星は一様な明るさの円板に見えるものとし，万有引力定数を $G$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "質量の比 $\\dfrac{M_{\\rm A}}{M_{\\rm B}}$ を $v_{\\rm A}$，$v_{\\rm B}$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "2つの星の中心間の距離 $a$ と，質量の和 $M_{\\rm A}+M_{\\rm B}$ を，$P$，$v_{\\rm A}$，$v_{\\rm B}$，$G$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$R_{\\rm B}$ と $R_{\\rm A}$ を，$v_{\\rm A}$，$v_{\\rm B}$ と時刻 $t_1$，$t_2$，$t_3$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$P=6.28\\times10^5\\,\\mathrm{s}$，$v_{\\rm A}=50\\,\\mathrm{km/s}$，$v_{\\rm B}=150\\,\\mathrm{km/s}$，$t_2-t_1=1.0\\times10^4\\,\\mathrm{s}$，$t_3-t_1=2.0\\times10^4\\,\\mathrm{s}$ であった．$G=6.7\\times10^{-11}\\,\\mathrm{N\\,m^2/kg^2}$，$\\pi=3.14$ として，$M_{\\rm A}$，$M_{\\rm B}$，$R_{\\rm A}$ を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "実際には，地球の方向が軌道面から角 $\\alpha$ だけ傾いていることもありうる．このとき (2) の式で求めた質量の和は，真の質量の和の $\\cos^3\\alpha$ 倍になる．その理由を述べよ．また，食が起こるための $\\sin\\alpha$ の条件を $a$，$R_{\\rm A}$，$R_{\\rm B}$ で表し，(4) の連星について，(2) の式で求めた質量の和は真の値の何倍以上であるかを有効数字2桁で求めよ．必要なら，$|\\varepsilon|\\ll1$ のとき $(1+\\varepsilon)^n\\approx1+n\\varepsilon$ を用いてよい．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "横軸が時刻，縦軸が連星の明るさのグラフ．明るさは一定値から時刻 t₁ に減りはじめ，t₂ で一定の低い値になり，t₃ から増えはじめて t₄ にもとの値に戻る．t₂−t₁ と t₄−t₃ は等しい．右上に，大きい星 A の円板の前を小さい星 B が横切る様子の小さな図がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac{M_{\\rm A}}{M_{\\rm B}}=\\dfrac{v_{\\rm B}}{v_{\\rm A}}$",
+    "grading": "M_A/M_B：v_B/v_A"
+   },
+   {
+    "id": "2",
+    "tex": "$a=\\dfrac{(v_{\\rm A}+v_{\\rm B})P}{2\\pi}$，$M_{\\rm A}+M_{\\rm B}=\\dfrac{(v_{\\rm A}+v_{\\rm B})^3P}{2\\pi G}$",
+    "grading": "a：(v_A+v_B)P/(2π) ; M_A+M_B：(v_A+v_B)^3 P/(2π G)"
+   },
+   {
+    "id": "3",
+    "tex": "$R_{\\rm B}=\\dfrac{(v_{\\rm A}+v_{\\rm B})(t_2-t_1)}{2}$，$R_{\\rm A}=\\dfrac{(v_{\\rm A}+v_{\\rm B})(t_3-t_1)}{2}$",
+    "grading": "R_B：(v_A+v_B)(t_2-t_1)/2 ; R_A：(v_A+v_B)(t_3-t_1)/2"
+   },
+   {
+    "id": "4",
+    "tex": "$M_{\\rm A}\\approx9.0\\times10^{30}\\,\\mathrm{kg}$，$M_{\\rm B}\\approx3.0\\times10^{30}\\,\\mathrm{kg}$，$R_{\\rm A}=2.0\\times10^9\\,\\mathrm{m}$",
+    "grading": "M_A：9.0*10^(30) [kg] ; M_B：3.0*10^(30) [kg] ; R_A：2.0*10^(9) [m]"
+   },
+   {
+    "id": "5",
+    "tex": "視線速度の振幅が $\\cos\\alpha$ 倍に小さく見え，質量の和はその3乗に比例するため．食の条件 $\\sin\\alpha<\\dfrac{R_{\\rm A}+R_{\\rm B}}{a}$，0.97 倍以上",
+    "grading": "記述 ; sinα の上限：(R_A+R_B)/a ; 何倍以上：0.97"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 質量の比}\n\nA，B は重心を挟んで一直線上にあり，同じ周期で回るので，軌道半径 $a_{\\rm A}$，$a_{\\rm B}$ は速さに比例する：$a_{\\rm A}:a_{\\rm B}=v_{\\rm A}:v_{\\rm B}$．地球は軌道面上にあるので，視線速度の振幅は軌道の速さそのものである．重心の定義 $M_{\\rm A}a_{\\rm A}=M_{\\rm B}a_{\\rm B}$ より\n\\[ \\boldsymbol{\\frac{M_{\\rm A}}{M_{\\rm B}}=\\frac{a_{\\rm B}}{a_{\\rm A}}=\\frac{v_{\\rm B}}{v_{\\rm A}}} \\]\n\n\\textbf{(2) 距離と質量の和}\n\n$a=a_{\\rm A}+a_{\\rm B}=\\dfrac{(v_{\\rm A}+v_{\\rm B})P}{2\\pi}$ より $\\boldsymbol{a=\\dfrac{(v_{\\rm A}+v_{\\rm B})P}{2\\pi}}$．B の運動方程式\n\\[ M_{\\rm B}\\frac{v_{\\rm B}^2}{a_{\\rm B}}=\\frac{GM_{\\rm A}M_{\\rm B}}{a^2} \\]\nと $a_{\\rm B}=\\dfrac{M_{\\rm A}}{M_{\\rm A}+M_{\\rm B}}a$，$v_{\\rm B}=\\dfrac{2\\pi a_{\\rm B}}{P}$ からケプラーの第3法則 $G(M_{\\rm A}+M_{\\rm B})=\\left(\\dfrac{2\\pi}{P}\\right)^2a^3$ が得られるので\n\\[ \\boldsymbol{M_{\\rm A}+M_{\\rm B}=\\frac{4\\pi^2a^3}{GP^2}=\\frac{(v_{\\rm A}+v_{\\rm B})^3P}{2\\pi G}} \\]\n\n\\textbf{(3) 半径}\n\nA に対する B の速さは $v=v_{\\rm A}+v_{\\rm B}$（食のとき2つの星の速度は視線に垂直で逆向き）．B の円板が A の円板の縁に外から触れるとき（$t_1$）から内から触れるとき（$t_2$）までに，B は直径 $2R_{\\rm B}$ だけ進む．A の中心から測った B の中心の位置は，$t_1$ で $-(R_{\\rm A}+R_{\\rm B})$，B が A の反対側の縁に内から触れる $t_3$ で $R_{\\rm A}-R_{\\rm B}$ なので，その間に $2R_{\\rm A}$ 進む．よって\n\\[ \\boldsymbol{R_{\\rm B}=\\frac{(v_{\\rm A}+v_{\\rm B})(t_2-t_1)}{2}},\\qquad \\boldsymbol{R_{\\rm A}=\\frac{(v_{\\rm A}+v_{\\rm B})(t_3-t_1)}{2}} \\]\n\n\\textbf{(4) 数値}\n\n$v_{\\rm A}+v_{\\rm B}=2.0\\times10^5\\,\\mathrm{m/s}$ より $a=\\dfrac{2.0\\times10^5\\times6.28\\times10^5}{6.28}=2.0\\times10^{10}\\,\\mathrm{m}$．\n\\[ M_{\\rm A}+M_{\\rm B}=\\frac{(v_{\\rm A}+v_{\\rm B})^2a}{G}=\\frac{4.0\\times10^{10}\\times2.0\\times10^{10}}{6.7\\times10^{-11}}\\approx1.19\\times10^{31}\\,\\mathrm{kg} \\]\n$M_{\\rm A}:M_{\\rm B}=3:1$ なので $\\boldsymbol{M_{\\rm A}\\approx9.0\\times10^{30}\\,\\mathrm{kg}}$，$\\boldsymbol{M_{\\rm B}\\approx3.0\\times10^{30}\\,\\mathrm{kg}}$．\n$R_{\\rm A}=\\dfrac{2.0\\times10^5\\times2.0\\times10^4}{2}=\\boldsymbol{2.0\\times10^9\\,\\mathrm{m}}$（$R_{\\rm B}=1.0\\times10^9\\,\\mathrm{m}$）．\n\n\\textbf{(5) 軌道面が傾いている場合}\n\n軌道の速度のうち視線方向の成分は最大でも $\\cos\\alpha$ 倍なので，観測される振幅は真の速さの $\\cos\\alpha$ 倍になる．(2) の質量の和は速さの3乗に比例するから，求めた値は真の値の $\\cos^3\\alpha$ 倍（質量比は打ち消し合って変わらない）．\n\n食が起こるのは，視線に垂直な面に投影したとき2つの円板が重なりうる場合である．食の瞬間の中心間の見かけの距離は $a\\sin\\alpha$ なので\n\\[ \\boldsymbol{\\sin\\alpha<\\frac{R_{\\rm A}+R_{\\rm B}}{a}} \\]\n(4) の連星では右辺は $\\dfrac{3.0\\times10^9}{2.0\\times10^{10}}=0.15$．\n\\[ \\cos^3\\alpha=(1-\\sin^2\\alpha)^{3/2}>(1-0.0225)^{3/2}\\approx1-\\frac32\\times0.0225\\approx0.97 \\]\nよって真の値の \\textbf{$\\boldsymbol{0.97}$ 倍以上}で，食が見えること自体が傾きを小さく限り，質量を 3\\% 以内で決められる．食を起こさない連星では $\\alpha$ がわからず，質量の下限しか得られない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "視線速度の振幅の比が質量の逆比を，和と周期がケプラーの第3法則を通して質量の和を与える．食の継続時間は，相対速度 $v_{\\rm A}+v_{\\rm B}$ で星の直径を横切る時間なので，半径がわかる．食が見えることが軌道面の傾きを小さく限るので，質量の不確かさも小さくなる．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "doppler",
+  "circular-motion"
+ ],
+ "laws": [
+  "kepler-3rd",
+  "universal-gravitation",
+  "center-of-mass",
+  "doppler"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "連星",
+  "食連星",
+  "視線速度",
+  "ケプラーの第3法則",
+  "重心",
+  "星の質量と半径"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2001 理論2（連星））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

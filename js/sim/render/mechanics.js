@@ -4,11 +4,22 @@ import { arrow, line, text, fmt } from './draw.js';
 import { LENGTH as INCLINE_L } from '../models/mechanics/incline.js';
 import { X1, X2, W as CART_W } from '../models/mechanics/collision.js';
 import { R as EARTH_R } from '../models/mechanics/gravitation.js';
+import { R as C2D_R, M1 as C2D_M1 } from '../models/mechanics/collision2d.js';
+import { GAP as GAP_C } from '../models/mechanics/coupled.js';
+import { L as RIGID_L, M as RIGID_M } from '../models/mechanics/rigid.js';
+import { ticks } from '../plot/ticks.js';
 export const FILE_VERSION = '0.7.2';
 
 const range = (a) => [Math.min(...a), Math.max(...a)];
 // 軌跡のうち時刻 t までの点
 const upto = (trace, t, fx, fy) => { const out = []; for (let i = 0; i < trace.t.length && trace.t[i] <= t; i++) out.push([fx(trace.states[i]), fy(trace.states[i])]); return out; };
+// ばね（画面の座標 x0 → x1、高さ y のジグザグ）
+const spring = (ctx, x0, x1, y, color, n = 10, amp = 6) => {
+  const pts = [[x0, y]], a = x0 + 4, b = x1 - 4;
+  for (let i = 1; i < 2 * n; i++) pts.push([a + (b - a) * i / (2 * n), y + (i % 2 ? -amp : amp)]);
+  pts.push([b, y], [x1, y]);
+  line(ctx, pts, color, { width: 1.5 });
+};
 
 export const RENDERERS = {
   'mech.projectile': {
@@ -135,6 +146,190 @@ export const RENDERERS = {
       arrow(ctx, X, Y, X - s.x * ka, Y + s.y * ka, C.force, { label: 'F' });
       ctx.beginPath(); ctx.arc(X, Y, 6, 0, 2 * Math.PI); ctx.fillStyle = C.ink; ctx.fill();
       text(ctx, `高さ ${fmt((r - EARTH_R) / 1000)} km`, 10, 18, C.ink2);
+    },
+  },
+  'mech.collision2d': {
+    bounds(p, tr) {
+      const xs = [...tr.obs.x1, ...tr.obs.x2], ys = [...tr.obs.y1, ...tr.obs.y2];
+      const x0 = Math.min(...xs) - C2D_R - 0.1, x1 = Math.max(...xs) + C2D_R + 0.1;
+      const y0 = Math.min(...ys) - C2D_R - 0.1, y1 = Math.max(...ys) + C2D_R + 0.1, h = Math.max(y1 - y0, 0.5 * (x1 - x0));
+      // 左下（球1は上へ、球2は右下へ進むので空いている）に運動量の図を置く場所
+      return { xmin: x0, xmax: x1, ymin: Math.min(y0, -C2D_R) - 0.28 * (x1 - x0), ymax: Math.max(y1, y0 + h * 0.6) };
+    },
+    draw(ctx, V, s, p, tr, C, model) {
+      const tc = model.collisionTime(p), hit = s.t > tc, R = C2D_R * V.s, k = 0.45 / p.v0 * V.s;
+      line(ctx, tr.states.map(q => [V.X(q.x1), V.Y(q.y1)]), C.ink3, { width: 1, dash: [3, 4] });
+      line(ctx, tr.states.map(q => [V.X(q.x2), V.Y(q.y2)]), C.ink3, { width: 1, dash: [3, 4] });
+      line(ctx, upto(tr, s.t, q => V.X(q.x1), q => V.Y(q.y1)), C.accent, { width: 1.6 });
+      if (hit) line(ctx, upto(tr, s.t, q => V.X(q.x2), q => V.Y(q.y2)), C.force, { width: 1.6 });
+      // 衝突の瞬間：接した位置（うすく）と、中心を結ぶ線・衝突後の向きのなす角
+      const cx = model.contactX(p), cy = 2 * C2D_R * p.b;
+      if (hit) {
+        ctx.save(); ctx.globalAlpha = 0.35;
+        for (const [x, y, col] of [[cx, cy, C.accent], [0, 0, C.force]]) { ctx.beginPath(); ctx.arc(V.X(x), V.Y(y), R, 0, 2 * Math.PI); ctx.strokeStyle = col; ctx.lineWidth = 1; ctx.setLineDash([3, 3]); ctx.stroke(); }
+        ctx.restore();
+        line(ctx, [[V.X(cx - 0.4 * (0 - cx)), V.Y(cy - 0.4 * (0 - cy))], [V.X(0 + 0.4 * (0 - cx)), V.Y(0 + 0.4 * (0 - cy))]], C.ink3, { width: 1, dash: [6, 3] });
+        const ms = model.measures(p);
+        if (ms.sep != null) {
+          const ox = V.X(cx / 2), oy = V.Y(cy / 2), a1 = -ms.th1 * Math.PI / 180, a2 = -ms.th2 * Math.PI / 180, r = 34;
+          for (const a of [a1, a2]) line(ctx, [[ox, oy], [ox + Math.cos(a) * r * 1.6, oy + Math.sin(a) * r * 1.6]], C.ink2, { width: 1, dash: [2, 3] });
+          let lo = Math.min(a1, a2), hi = Math.max(a1, a2); if (hi - lo > Math.PI) [lo, hi] = [hi, lo + 2 * Math.PI];
+          ctx.save(); ctx.beginPath(); ctx.arc(ox, oy, r * 0.7, lo, hi); ctx.strokeStyle = C.comp; ctx.lineWidth = 1.5; ctx.stroke(); ctx.restore();
+          const am = (lo + hi) / 2;
+          text(ctx, `${fmt(ms.sep)}°`, ox + Math.cos(am) * (r * 0.7 + 16), oy + Math.sin(am) * (r * 0.7 + 12), C.comp, { align: 'center', base: 'middle', font: 'bold 12px -apple-system, sans-serif' });
+        }
+      }
+      for (const [x, y, vx, vy, col, name] of [[s.x1, s.y1, s.v1x, s.v1y, C.accent, '1'], [s.x2, s.y2, s.v2x, s.v2y, C.force, '2']]) {
+        ctx.beginPath(); ctx.arc(V.X(x), V.Y(y), R, 0, 2 * Math.PI); ctx.fillStyle = C.card; ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
+        text(ctx, name, V.X(x), V.Y(y), col, { align: 'center', base: 'middle', font: 'bold 12px -apple-system, sans-serif' });
+        if (Math.hypot(vx, vy) > 1e-9) arrow(ctx, V.X(x), V.Y(y), V.X(x) + vx * k, V.Y(y) - vy * k, col, { width: 2, label: name === '1' ? 'v₁' : 'v₂' });
+      }
+      // 運動量のベクトル（右下）：衝突前 p = m₁v₀、衝突後 m₁v₁' + m₂v₂'（つなぐと同じベクトル）
+      const m2 = p.mr * C2D_M1, P0 = [C2D_M1 * p.v0, 0], P1 = [C2D_M1 * s.v1x, C2D_M1 * s.v1y], pts = [[0, 0], P0, P1];
+      const bw = Math.min(150, V.W * 0.42), bh = 74, bx = 8, by = V.H - bh - 8;
+      const xs = pts.map(q => q[0]), ys = pts.map(q => q[1]);
+      const sx = Math.min((bw - 24) / Math.max(1e-9, Math.max(...xs) - Math.min(...xs)), (bh - 28) / Math.max(1e-9, Math.max(...ys) - Math.min(...ys), 0.3 * P0[0]));
+      const ox = bx + 12 - Math.min(...xs) * sx, oy = by + 20 + Math.max(...ys) * sx;
+      ctx.save(); ctx.fillStyle = C.paper; ctx.globalAlpha = 0.85; ctx.fillRect(bx, by, bw, bh); ctx.restore();
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(bx, by, bw, bh);
+      text(ctx, hit ? '運動量：m₁v₁\' + m₂v₂\' = p' : '運動量 p = m₁v₀', bx + 6, by + 13, C.ink2, { font: '11px -apple-system, sans-serif' });
+      arrow(ctx, ox, oy, ox + P0[0] * sx, oy, C.ink3, { width: hit ? 1.2 : 2.2, dash: hit ? [3, 3] : null, head: 7 });
+      if (hit) {
+        arrow(ctx, ox, oy, ox + P1[0] * sx, oy - P1[1] * sx, C.accent, { width: 2, head: 7 });
+        arrow(ctx, ox + P1[0] * sx, oy - P1[1] * sx, ox + (P1[0] + m2 * s.v2x) * sx, oy - (P1[1] + m2 * s.v2y) * sx, C.force, { width: 2, head: 7 });
+      }
+      text(ctx, hit ? '衝突後' : '衝突前', 10, 18, C.ink2, { font: 'bold 12px -apple-system, sans-serif' });
+      if (hit) text(ctx, `K'/K = ${fmt(model.measures(p).Kratio)}`, 10, 34, C.ink2);
+    },
+  },
+  'mech.coupled': {
+    bounds(p, tr) {
+      const span = Math.max(...tr.obs.xc) - Math.min(...tr.obs.xc);
+      return { xmin: -1.62, xmax: 1.62, ymin: -0.3, ymax: 0.72, follow: span > 0.25 };
+    },
+    draw(ctx, V, s, p, tr, C, model) {
+      const off = V.b.follow ? s.xc : 0, X = (x) => V.X(x - off), bw = 0.3, bh = 0.24, y = bh / 2;
+      // 床（目盛りは床に固定。重心を追いかけるときも、床の目盛りで動きが分かる）
+      line(ctx, [[0, V.Y(0)], [V.W, V.Y(0)]], C.ink2, { width: 2 });
+      for (let g = Math.ceil((off - 1.8) / 0.25) * 0.25; g <= off + 1.8; g += 0.25) line(ctx, [[X(g), V.Y(0)], [X(g) - 6, V.Y(0) + 7]], C.ink3, { width: 1 });
+      const c1 = -GAP_C / 2 + s.x1, c2 = GAP_C / 2 + s.x2;   // 物体の中心
+      if (p.walls) {
+        for (const w of [-1.5, 1.5]) { line(ctx, [[X(w), V.Y(0)], [X(w), V.Y(0.42)]], C.ink2, { width: 3 }); for (let h = 0.04; h < 0.42; h += 0.07) line(ctx, [[X(w), V.Y(h)], [X(w) + Math.sign(w) * 7, V.Y(h + 0.05)]], C.ink3, { width: 1 }); }
+        spring(ctx, X(-1.5), X(c1 - bw / 2), V.Y(y), C.ink, 10);
+        spring(ctx, X(c2 + bw / 2), X(1.5), V.Y(y), C.ink, 10);
+      }
+      spring(ctx, X(c1 + bw / 2), X(c2 - bw / 2), V.Y(y), C.comp, 12);
+      for (const [c, col, name] of [[c1, C.accent, '1'], [c2, C.force, '2']]) {
+        ctx.fillStyle = C.card; ctx.strokeStyle = col; ctx.lineWidth = 2;
+        ctx.fillRect(X(c - bw / 2), V.Y(bh), bw * V.s, bh * V.s); ctx.strokeRect(X(c - bw / 2), V.Y(bh), bw * V.s, bh * V.s);
+        text(ctx, name, X(c), V.Y(bh / 2), col, { align: 'center', base: 'middle', font: 'bold 13px -apple-system, sans-serif' });
+      }
+      // つり合いの位置（点線）と重心の印
+      for (const e of [-GAP_C / 2, GAP_C / 2]) line(ctx, [[X(e), V.Y(bh + 0.06)], [X(e), V.Y(-0.02)]], C.ink3, { width: 1, dash: [3, 3] });
+      const gx = X(s.xc);
+      line(ctx, [[gx, V.Y(-0.03)], [gx - 7, V.Y(-0.03) + 11], [gx + 7, V.Y(-0.03) + 11]], C.good, { width: 1.5, close: true, fill: C.good });
+      text(ctx, '重心', gx, V.Y(-0.03) + 25, C.good, { align: 'center', font: 'bold 11px -apple-system, sans-serif' });
+      // エネルギーの分け前（棒）
+      const E = Math.max(s.E, 1e-12), bx = 10, bwid = Math.min(150, V.W * 0.38);
+      for (const [i, e, col, name] of [[0, s.E1, C.accent, '物体1'], [1, s.E2, C.force, '物体2']]) {
+        const yy = 30 + i * 15;
+        text(ctx, name, bx, yy + 9, C.ink2, { font: '11px -apple-system, sans-serif' });
+        ctx.fillStyle = C.line; ctx.fillRect(bx + 40, yy, bwid, 10);
+        ctx.fillStyle = col; ctx.fillRect(bx + 40, yy, bwid * Math.max(0, Math.min(1, e / E)), 10);
+      }
+      const ms = model.measures(p);
+      text(ctx, `エネルギーの分け前　f₁ = ${fmt(ms.f1)} Hz・f₂ = ${fmt(ms.f2)} Hz`, 10, 18, C.ink2);
+      if (V.b.follow) text(ctx, '重心とともに動く視点', V.W - 10, V.H - 8, C.ink3, { align: 'right', font: '11px -apple-system, sans-serif' });
+    },
+  },
+  'mech.rigid': {
+    bounds(p) { return p.setup ? { xmin: -0.45, xmax: RIGID_L + 0.45, ymin: -0.75, ymax: 1.0 } : { xmin: -0.75, xmax: 2.55, ymin: -0.35, ymax: 2.75 }; },
+    draw(ctx, V, s, p, tr, C, model) {
+      const failed = tr.events.length > 0 && s.t >= tr.events[0].t - 1e-9 || !s.ok, m = p.mr * RIGID_M, Wt = (RIGID_M + m) * 9.8;
+      const kF = (p.setup ? 0.55 : 0.9) / Wt * V.s, rodCol = failed ? C.force : C.ink2, sFr = s.xw / RIGID_L;
+      const lab = { font: '12px -apple-system, sans-serif' };
+      const hatch = (x0, y0, x1, y1, dx, dy) => { const n = Math.max(2, Math.round(Math.hypot(x1 - x0, y1 - y0) / 10)); for (let i = 0; i <= n; i++) { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n; line(ctx, [[x, y], [x + dx, y + dy]], C.ink3, { width: 1 }); } };
+      const weight = (x, y) => { const w = 0.16 * V.s; ctx.fillStyle = C.card; ctx.strokeStyle = C.comp; ctx.lineWidth = 2; ctx.fillRect(x - w / 2, y - w, w, w); ctx.strokeRect(x - w / 2, y - w, w, w); };
+      if (!p.setup) {
+        const th = p.theta, B = [RIGID_L * Math.cos(th), 0], T = [0, RIGID_L * Math.sin(th)];
+        line(ctx, [[V.X(-0.75), V.Y(0)], [V.X(2.55), V.Y(0)]], C.ink2, { width: 2 }); hatch(V.X(-0.75), V.Y(0), V.X(2.55), V.Y(0), -6, 7);
+        line(ctx, [[V.X(0), V.Y(0)], [V.X(0), V.Y(2.3)]], C.ink2, { width: 2 }); hatch(V.X(0), V.Y(0), V.X(0), V.Y(2.3), -7, 6);
+        if (failed) { const b2 = Math.min(B[0] + 0.25, RIGID_L * 0.995); ctx.save(); ctx.globalAlpha = 0.3; line(ctx, [[V.X(b2), V.Y(0)], [V.X(0), V.Y(Math.sqrt(RIGID_L ** 2 - b2 ** 2))]], C.force, { width: 6 }); ctx.restore(); arrow(ctx, V.X(B[0]) + 10, V.Y(0) + 12, V.X(B[0]) + 40, V.Y(0) + 12, C.force, { width: 1.8 }); }
+        line(ctx, [[V.X(B[0]), V.Y(B[1])], [V.X(T[0]), V.Y(T[1])]], rodCol, { width: 7 });
+        ctx.save(); ctx.strokeStyle = C.ink3; ctx.beginPath(); ctx.arc(V.X(B[0]), V.Y(0), 26, Math.PI, Math.PI + th); ctx.stroke(); ctx.restore();
+        text(ctx, `${fmt(th * 180 / Math.PI)}°`, V.X(B[0]) - 40 * Math.cos(th / 2), V.Y(0) - 40 * Math.sin(th / 2) + 4, C.ink2, { ...lab, align: 'center' });
+        const P = [B[0] + (T[0] - B[0]) * sFr, B[1] + (T[1] - B[1]) * sFr], G = [B[0] / 2, T[1] / 2];
+        if (m > 0) weight(V.X(P[0]), V.Y(P[1]) - 4);
+        // 重力の矢印：ラベルは Mg を右、mg を左に置く（おもりが重心の近くでも重ならないように）
+        const lf = 'italic 14px "Times New Roman", serif';
+        arrow(ctx, V.X(G[0]), V.Y(G[1]), V.X(G[0]), V.Y(G[1]) + RIGID_M * 9.8 * kF, C.force);
+        text(ctx, 'Mg', V.X(G[0]) + 6, V.Y(G[1]) + RIGID_M * 9.8 * kF + 2, C.force, { font: lf });
+        if (m > 0) { arrow(ctx, V.X(P[0]) - 3, V.Y(P[1]), V.X(P[0]) - 3, V.Y(P[1]) + m * 9.8 * kF, C.comp); text(ctx, 'mg', V.X(P[0]) - 8, V.Y(P[1]) + m * 9.8 * kF + 2, C.comp, { font: lf, align: 'right' }); }
+        arrow(ctx, V.X(B[0]), V.Y(0), V.X(B[0]), V.Y(0) - s.N1 * kF, C.vel, { label: 'N₁' });
+        arrow(ctx, V.X(B[0]), V.Y(0), V.X(B[0]) - s.f * kF, V.Y(0), failed ? C.force : C.good, { label: 'f' });
+        arrow(ctx, V.X(T[0]), V.Y(T[1]), V.X(T[0]) + s.N2 * kF, V.Y(T[1]), C.vel, { label: 'N₂' });
+        // 最大摩擦力 μN₁ の目盛り（f がここを超えるとすべる）
+        const fx = V.X(B[0]) - s.fmax * kF;
+        line(ctx, [[fx, V.Y(0) - 7], [fx, V.Y(0) + 7]], C.ink, { width: 2 });
+        text(ctx, 'μN₁', fx, V.Y(0) + 20, C.ink2, { align: 'center', font: '11px -apple-system, sans-serif' });
+        text(ctx, failed ? 'すべり出す！（f が最大摩擦力 μN₁ を超えた）' : `つり合っている：f = ${fmt(s.f)} N ≦ μN₁ = ${fmt(s.fmax)} N`, 10, 18, failed ? C.force : C.good, { font: 'bold 12px -apple-system, sans-serif' });
+      } else {
+        const L = RIGID_L, d = p.d * L, yb = 0, hb = 0.07, ground = -0.55, tilt = failed ? -0.12 : 0;
+        line(ctx, [[V.X(-0.45), V.Y(ground)], [V.X(L + 0.45), V.Y(ground)]], C.ink2, { width: 2 }); hatch(V.X(-0.45), V.Y(ground), V.X(L + 0.45), V.Y(ground), -6, 7);
+        for (const [x, name] of [[0, 'A'], [d, 'B']]) {
+          line(ctx, [[V.X(x), V.Y(yb)], [V.X(x - 0.13), V.Y(ground)], [V.X(x + 0.13), V.Y(ground)]], C.ink2, { width: 1.5, close: true, fill: C.line });
+          text(ctx, name, V.X(x), V.Y(ground) + 15, C.ink2, { align: 'center', font: 'bold 12px -apple-system, sans-serif' });
+        }
+        // 板（倒れるときは B を軸に少し回った姿をうすく）
+        const plank = (a, col, alpha) => {
+          ctx.save(); ctx.globalAlpha = alpha; ctx.translate(V.X(d), V.Y(yb)); ctx.rotate(-a);
+          ctx.fillStyle = C.card; ctx.strokeStyle = col; ctx.lineWidth = 2;
+          ctx.fillRect(-d * V.s, -hb * V.s, L * V.s, hb * V.s); ctx.strokeRect(-d * V.s, -hb * V.s, L * V.s, hb * V.s); ctx.restore();
+        };
+        if (failed) plank(tilt, C.force, 0.35);
+        plank(0, rodCol, 1);
+        const P = sFr * L;
+        if (m > 0) weight(V.X(P), V.Y(hb) - 1);
+        arrow(ctx, V.X(L / 2), V.Y(hb / 2), V.X(L / 2), V.Y(hb / 2) + RIGID_M * 9.8 * kF, C.force, { label: 'Mg' });
+        if (m > 0) arrow(ctx, V.X(P), V.Y(hb) - 0.08 * V.s, V.X(P), V.Y(hb) - 0.08 * V.s + m * 9.8 * kF, C.comp, { label: 'mg' });
+        if (Math.abs(s.N1) > 1e-9) arrow(ctx, V.X(0), V.Y(yb), V.X(0), V.Y(yb) - s.N1 * kF, s.N1 < 0 ? C.force : C.vel, { label: 'N₁' });
+        arrow(ctx, V.X(d), V.Y(yb), V.X(d), V.Y(yb) - s.N2 * kF, C.vel, { label: 'N₂' });
+        text(ctx, failed ? '倒れる！（N₁ < 0 が必要 → B を軸に回る）' : `つり合っている：N₁ = ${fmt(s.N1)} N ≧ 0`, 10, 18, failed ? C.force : C.good, { font: 'bold 12px -apple-system, sans-serif' });
+      }
+      text(ctx, `モーメント：倒そうとする ${fmt(s.tauTip)} ／ 支えの限界 ${fmt(s.tauHold)} N·m`, 10, 34, C.ink3, { font: '11px -apple-system, sans-serif' });
+    },
+  },
+  'mech.drag': {
+    bounds() { return { xmin: 0, xmax: 1, ymin: 0, ymax: 1 }; },
+    draw(ctx, V, s, p, tr, C, model) {
+      const W = V.W, H = V.H, top = 64, bot = H - 16, ylo = Math.min(0, ...tr.obs.y), yhi = Math.max(...tr.obs.y, 1e-9);
+      const Y = (y) => top + (bot - top) * (y - ylo) / (yhi - ylo || 1), cx = Math.min(70, W * 0.18);
+      // 左：落ちていく様子（縦の目盛り）
+      line(ctx, [[cx - 22, top], [cx - 22, bot]], C.line, { width: 1 });
+      for (const v of ticks(ylo, yhi, 4)) { line(ctx, [[cx - 26, Y(v)], [cx - 18, Y(v)]], C.ink3, { width: 1 }); text(ctx, `${fmt(v)}`, cx - 30, Y(v) + 4, C.ink3, { align: 'right', font: '10px -apple-system, sans-serif' }); }
+      text(ctx, 'y [m]', cx - 30, top - 8, C.ink3, { align: 'right', font: '10px -apple-system, sans-serif' });
+      line(ctx, upto(tr, s.t, () => cx, q => Y(q.y)), C.accent, { width: 1, dash: [2, 3] });
+      // 抵抗が無いときの球（比べる）
+      const yf = p.v0 * s.t + 0.5 * 9.8 * s.t * s.t;
+      if (Y(yf) <= bot) { ctx.beginPath(); ctx.arc(cx + 22, Y(yf), 7, 0, 2 * Math.PI); ctx.strokeStyle = C.ink3; ctx.setLineDash([3, 2]); ctx.stroke(); ctx.setLineDash([]); }
+      else text(ctx, '↓ 抵抗なしの球', cx + 16, bot - 16, C.ink3, { font: '10px -apple-system, sans-serif' });
+      ctx.beginPath(); ctx.arc(cx, Y(s.y), 8, 0, 2 * Math.PI); ctx.fillStyle = C.accent; ctx.fill();
+      // 中央：はたらく力（mg は一定、抵抗 kv は速さとともに大きくなる）
+      const bx = cx + 40 + (W - cx - 40) * 0.38, by = top + (bot - top) * 0.42, mg = p.m * 9.8, Lmg = Math.min((bot - by - 20) * 0.8, by - 30 - top, 90);
+      ctx.beginPath(); ctx.arc(bx, by, 14, 0, 2 * Math.PI); ctx.fillStyle = C.accent; ctx.fill();
+      arrow(ctx, bx, by + 14, bx, by + 14 + Lmg, C.force, { label: 'mg', width: 2.6 });
+      const cap = by - 30 - top, Rl = Math.max(-1, Math.min(1, s.R / mg * Lmg / cap)) * cap;
+      if (Math.abs(Rl) > 1) arrow(ctx, bx, by - Math.sign(Rl) * 14, bx, by - Math.sign(Rl) * 14 - Rl, C.comp, { label: 'kv', width: 2.6 });
+      // 右：速さのメーター（終端速度の目盛り）
+      const mx = W - 34, vmax = Math.max(model.vt(p) * 1.25, Math.abs(p.v0) * 1.05, ...tr.obs.v.map(Math.abs)), mh = bot - top;
+      const MY = (v) => bot - mh * (v / vmax);
+      ctx.strokeStyle = C.line; ctx.lineWidth = 1; ctx.strokeRect(mx - 8, top, 16, mh);
+      ctx.fillStyle = C.vel; ctx.globalAlpha = 0.75; const v0y = MY(Math.max(0, s.v)); ctx.fillRect(mx - 8, v0y, 16, bot - v0y); ctx.globalAlpha = 1;
+      line(ctx, [[mx - 14, MY(model.vt(p))], [mx + 14, MY(model.vt(p))]], C.force, { width: 2, dash: [4, 3] });
+      text(ctx, 'v_t', mx - 16, MY(model.vt(p)) + 4, C.force, { align: 'right', font: 'italic 12px "Times New Roman", serif' });
+      text(ctx, '速さ', mx, bot + 13, C.ink3, { align: 'center', font: '10px -apple-system, sans-serif' });
+      text(ctx, `v = ${fmt(s.v)} m/s（終端速度 ${fmt(model.vt(p))} m/s の ${fmt(100 * s.v / model.vt(p))}%）`, 10, 18, C.ink2);
+      text(ctx, `合力 mg − kv = ${fmt(mg - s.R)} N　時定数 τ = m/k = ${fmt(model.tau(p))} s`, 10, 34, C.ink3, { font: '11px -apple-system, sans-serif' });
     },
   },
 };

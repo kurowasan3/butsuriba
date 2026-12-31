@@ -1,0 +1,43 @@
+/* 問題と解答の PDF（A4・白地）。アプリの style.css の上に重ねる */
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+:root { color-scheme: light; --navy: #1b2a5a; --red: #b5452f; --line: #c9cfdc; }
+html, body.print { background: #fff !important; color: #1a1a1a !important; }
+body.print { font-family: "Noto Sans CJK JP", "Noto Sans JP", sans-serif; font-size: 10.5pt; line-height: 1.75; margin: 0; padding: 0; max-width: none; }
+body.print main { max-width: none; padding: 0; margin: 0; }
+.cover { break-after: page; padding-top: 70mm; }
+.cover .brand { color: var(--navy); font-size: 13pt; letter-spacing: .12em; }
+.cover-title { color: var(--navy); font-size: 30pt; margin: 14mm 0 4mm; font-weight: 800; }
+.cover-sub { color: #555; font-size: 12pt; font-family: "Noto Serif CJK JP", serif; }
+.cover-units { border-collapse: collapse; margin: 14mm 0 10mm; font-family: "Noto Serif CJK JP", serif; font-size: 10pt; }
+.cover-units td { border: 1px solid var(--line); padding: 2.2mm 4mm; }
+.cover-units td:last-child { text-align: right; min-width: 14mm; }
+.cover-note { color: #666; font-size: 9pt; font-family: "Noto Serif CJK JP", serif; }
+section.prob { break-before: page; }
+section.prob:first-child { break-before: auto; }
+h1.unit { color: var(--navy); font-size: 19pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 2px solid var(--navy); }
+.chips { display: flex; flex-wrap: wrap; gap: 2mm; margin: 2mm 0; align-items: center; }
+.chips span { font-size: 8.5pt; border: 1px solid #b9bfcc; border-radius: 99px; padding: .4mm 3mm; color: #333; }
+.chips .chip-id { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; }
+.chips .lv { background: #e6ebf6; }
+h2.ptitle { color: var(--navy); font-size: 13.5pt; margin: 2mm 0 4mm; }
+h2.ptitle .bm { position: absolute; left: -9999px; font-size: 1px; }
+.tag { display: inline-block; color: #fff; font-weight: 700; font-size: 9pt; border-radius: 3px; padding: .3mm 3mm; margin: 2mm 0 2mm; }
+.tag-q { background: var(--navy); }
+.tag-a { background: var(--red); }
+.qbox { border: 1.2px solid var(--navy); border-radius: 3mm; padding: 3mm 4mm; }
+hr.sep { border: 0; border-top: 1px dashed var(--red); margin: 5mm 0 3mm; }
+.abox { background: #f7efed; border-left: 3px solid var(--red); padding: 2mm 4mm; margin-bottom: 3mm; }
+.abox p { margin: 1mm 0; }
+.sbox { padding: 0; }
+.keypoint-p { background: #eef2fa; border-left: 3px solid var(--navy); padding: 2mm 4mm; margin-top: 4mm; font-size: 9.5pt; }
+.keypoint-p b { color: var(--navy); }
+/* 図：画面の幅の指定より、紙の幅に合わせる */
+figure.pfig { break-inside: avoid; margin: 3mm auto; max-width: min(var(--fig-w, 100%), 110mm); }
+figure.pfig .fig-body svg, figure.pfig .fig-body img { max-width: 100%; height: auto; }
+figure.pfig figcaption { font-size: 8.5pt; color: #555; text-align: center; }
+.katex-display { margin: 2mm 0; }
+.qhtml .solsec { break-inside: avoid; }
+.tag, h2.ptitle, .chips, h1.unit { break-after: avoid; }
+.abox, .keypoint-p { break-inside: avoid; }
+.akeep { break-inside: avoid; }
+.tag { display: block; width: fit-content; }

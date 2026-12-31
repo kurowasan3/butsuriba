@@ -1,0 +1,160 @@
+{
+ "id": "PHY-IND-061",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "角形のヒステリシスをもつ鉄心入りコイルと電池・抵抗の回路（磁化が反転する間の一定電流と，1往復で鉄心が失うエネルギー）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "鉄心を入れたコイル K（巻線の抵抗は無視）がある．K を貫く磁束（巻数をかけた全磁束）$\\Phi$ は，K を流れる電流 $I$ と，鉄心の磁化の状態を表す量 $s$（$-1\\le s\\le1$）を用いて\n\\[ \\Phi=LI+\\Lambda s \\]\nと表される（$L$，$\\Lambda$ は正の定数）．鉄心は理想的な角形のヒステリシスをもち，$s$ は次の規則にしたがう（図 1）．\n・$-I_{\\text c}<I<I_{\\text c}$ の間は $s$ は変化しない（$I_{\\text c}$ は正の定数）．\n・$s$ が増えることができるのは $I=I_{\\text c}$ のときだけ，減ることができるのは $I=-I_{\\text c}$ のときだけである．$s$ が変化している間，$I$ はその値に保たれる．\nK の両端の電圧は $\\dfrac{d\\Phi}{dt}$ である．\n\n図 2 のように，K，抵抗値 $R$ の抵抗，起電力 $E$（$E>RI_{\\text c}$）の電池，スイッチ S を直列につなぐ．はじめ $I=0$，$s=-1$ であった．時刻 $t=0$ に S を閉じる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "S を閉じてから，$s$ が変化し始めるまでの時間 $t_1$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$s$ が $-1$ から $+1$ まで変化する間の K の両端の電圧 $V_{\\text s}$ と，変化にかかる時間 $T_{\\text s}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$s$ が変化する間に K に流れこんだエネルギー $W_{\\text s}$ を求めよ．また，このエネルギーは K の磁場のエネルギー $\\dfrac12LI^2$ としてたくわえられるか，答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "S を閉じて十分時間がたった後，電池の向きだけを瞬間的に逆にする．逆にした直後の K の両端の電圧の大きさ $V'$ と，逆にしてから $s$ が再び変化し始めるまでの時間 $t_2$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "その後も，十分長い時間ごとに電池の向きを逆にすることをくり返す．電池が2回向きを変えて元にもどる1往復の間に，鉄心で熱として失われるエネルギー $W$ を求めよ．また，1往復の間に点 $(I,\\ \\Phi)$ がえがく図形を説明し，$W$ とこの図形の関係，および $W$ が $E$ や $R$ によらない理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "図1：横軸 I，縦軸 s のグラフ．s は −1 と +1 の間にあり，I が I_c に達すると s が −1 から +1 へ上がり，I が −I_c に達すると s が +1 から −1 へ下がる長方形の経路（矢印は反時計回り）．図2：鉄心入りのコイル K，抵抗 R，起電力 E の電池，スイッチ S を直列につないだ回路．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$t_1=\\dfrac{L}{R}\\log\\dfrac{E}{E-RI_{\\text c}}$",
+    "grading": "t_1：(L/R) log(E/(E-R I_c))"
+   },
+   {
+    "id": "2",
+    "tex": "$V_{\\text s}=E-RI_{\\text c}$，$T_{\\text s}=\\dfrac{2\\Lambda}{E-RI_{\\text c}}$",
+    "grading": "V_s：E-R I_c ; T_s：2Λ/(E-R I_c)"
+   },
+   {
+    "id": "3",
+    "tex": "$W_{\\text s}=2\\Lambda I_{\\text c}$．たくわえられない（$I$ が一定なので $\\frac12LI^2$ は変わらず，鉄心の熱になる）",
+    "grading": "W_s：2Λ I_c ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$V'=2E$，$t_2=\\dfrac{L}{R}\\log\\dfrac{2E}{E-RI_{\\text c}}$",
+    "grading": "V'：2E ; t_2：(L/R) log(2E/(E-R I_c))"
+   },
+   {
+    "id": "5",
+    "tex": "$W=4\\Lambda I_{\\text c}$．点 $(I,\\Phi)$ は，直線 $\\Phi=LI\\pm\\Lambda$ と，$I=\\pm I_{\\text c}$ の縦の線分で囲まれた平行四辺形を1周し，$W$ はその面積に等しい．図形が鉄心の性質（$\\Lambda$，$I_{\\text c}$）だけで決まるので，$E$，$R$ によらない",
+    "grading": "W：4Λ I_c ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　$s$ が変化しない間は，K はふつうの自己インダクタンス $L$ のコイルで，RL 回路の電流の変化になる．$s$ が変化する間は $I$ が一定なので，抵抗の電圧も一定で，K の電圧は $\\Lambda\\dfrac{ds}{dt}$ だけになる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　$s=-1$ のまま，$E=RI+L\\dfrac{dI}{dt}$ なので，$I=\\dfrac{E}{R}\\left(1-e^{-Rt/L}\\right)$．$I=I_{\\text c}$ となる時刻は\n\\[ t_1=\\boldsymbol{\\frac{L}{R}\\log\\frac{E}{E-RI_{\\text c}}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　$s$ が変化する間は $I=I_{\\text c}$ で一定なので，K の電圧は\n\\[ V_{\\text s}=E-RI_{\\text c}\\ (>0) \\]\n一方 $V_{\\text s}=\\dfrac{d\\Phi}{dt}=\\Lambda\\dfrac{ds}{dt}$ なので，$s$ は一定の割合で増える．$s$ が $2$ 増えるのにかかる時間は\n\\[ V_{\\text s}=\\boldsymbol{E-RI_{\\text c}},\\qquad T_{\\text s}=\\frac{2\\Lambda}{V_{\\text s}}=\\boldsymbol{\\frac{2\\Lambda}{E-RI_{\\text c}}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　K に流れこむ仕事率は $V_{\\text s}I_{\\text c}$ なので\n\\[ W_{\\text s}=V_{\\text s}I_{\\text c}T_{\\text s}=\\boldsymbol{2\\Lambda I_{\\text c}} \\]\nこの間 $I$ は一定なので $\\dfrac12LI^2$ は変わらない．$W_{\\text s}$ は磁場のエネルギーとしてはたくわえられず，鉄心の磁化を反転させるのに使われて\\textbf{熱として失われる}（ヒステリシス損）．$E-RI_{\\text c}$ の値によらないことに注意する．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　十分時間がたつと $s=+1$，$I=\\dfrac{E}{R}$ である．電池を逆にした直後も K の電流は $\\dfrac{E}{R}$ のまま（$|I|>I_{\\text c}$ なので $s$ も変わらない）なので，K の電圧は\n\\[ -E-R\\cdot\\frac{E}{R}=-2E\\qquad\\therefore\\quad V'=\\boldsymbol{2E} \\]\nその後 $I=-\\dfrac{E}{R}+\\dfrac{2E}{R}e^{-Rt/L}$ と変化し，$I=-I_{\\text c}$ となる時刻は\n\\[ t_2=\\boldsymbol{\\frac{L}{R}\\log\\frac{2E}{E-RI_{\\text c}}} \\]\n（$I$ が $+I_{\\text c}$ を通るときは $s$ は減れないので変化しない．）"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　1往復で，$s$ は $-1\\to+1$（$I=I_{\\text c}$ のとき）と $+1\\to-1$（$I=-I_{\\text c}$ のとき）の2回変化し，それぞれ (3) と同様に $2\\Lambda I_{\\text c}$ を受け取る．よって\n\\[ W=\\boldsymbol{4\\Lambda I_{\\text c}} \\]\n点 $(I,\\Phi)$ は，$s$ が一定の間は直線 $\\Phi=LI-\\Lambda$（$s=-1$）または $\\Phi=LI+\\Lambda$（$s=+1$）の上を動き，$s$ が変化する間は $I=\\pm I_{\\text c}$ の縦の線分の上を動く．1往復でこれらに囲まれた平行四辺形（縦の辺の長さ $2\\Lambda$，幅 $2I_{\\text c}$）を1周する．K が受け取る仕事は $\\displaystyle\\int VI\\,dt=\\oint I\\,d\\Phi$ で，直線の上を行って帰る部分は打ち消し合い，平行四辺形の\\textbf{面積} $2\\Lambda\\times2I_{\\text c}$ が残る．この図形は鉄心の性質 $\\Lambda$，$I_{\\text c}$ だけで決まり，$E$ や $R$ は「どれだけ速くこの図形を回るか」を変えるだけなので，$W$ は $E$，$R$ によらない（ただし $E>RI_{\\text c}$ でないと $s$ は反転しない）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "磁化が変化しない間はふつうの RL 回路．磁化が反転する間は電流が $\\pm I_{\\text c}$ に固定され，コイルの電圧は鉄心の磁束の変化だけを受けもつ．このとき流れこむエネルギー $2\\Lambda I_{\\text c}$ は磁場にたくわえられず熱になる．1往復の損失は $(I,\\Phi)$ 平面のヒステリシスの図形の面積 $4\\Lambda I_{\\text c}$ で，回路の $E$，$R$ によらない．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "electric-power"
+ ],
+ "laws": [
+  "faraday-law",
+  "kirchhoff-2nd",
+  "joule-heat"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ヒステリシス",
+  "鉄心",
+  "自己誘導",
+  "RL回路",
+  "ヒステリシス損",
+  "エネルギー収支"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：EuPhO 2026 T2 ヒステリシス）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

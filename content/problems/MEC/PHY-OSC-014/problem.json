@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "MEC",
  "unit": "MEC-06",
- "topic": "細い容器中の浮きの振動（水位上昇を含む単振動と完全水没後の等加速度運動）",
+ "topic": "水中から浮き上がる円柱（等加速度運動と単振動の切り替わり，水面から飛び出す条件）",
  "course": "物理",
  "level": 4,
- "minutes": 25,
+ "minutes": 30,
  "format": [
   "derivation"
  ],
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，鉛直に立てた断面積 $3S$ の円筒容器に密度 $\\rho$ の水が入っている．断面積 $S$，高さ $h$，密度 $\\dfrac{2}{3}\\rho$ の一様な円柱Bを，軸を鉛直に保ったまま，底面がちょうど水面に接する位置で静かに支え，時刻 $t=0$ に静かにはなした．Bは傾かず，容器の側面や底には触れないものとする（容器は十分深い）．水の抵抗や水の運動の影響は無視し，水面はつねに水平とする．重力加速度の大きさを $g$ とし，はなした位置から測ったBの鉛直下向きの変位を $y$ とする．"
+    "tex": "図のように，十分に広く深い水槽に密度 $\\rho$ の水が入っている．断面積 $S$，高さ $h$，密度 $\\dfrac34\\rho$ の一様な円柱Aを，軸を鉛直にして水中に沈め，上面が水面から深さ $a\\ (>0)$ の位置にくるように手で支えて静止させた．時刻 $t=0$ に手を静かにはなすと，Aは浮き上がり始めた．Aは傾かずに鉛直方向にだけ動き，水槽は広いので水面の高さは変わらないものとする．水の抵抗や水の運動の影響は無視する．重力加速度の大きさを $g$ とし，水面から測ったAの上面の高さを $x$（上向きを正）とする（はじめ $x=-a$）．"
    },
    {
     "type": "figure",
@@ -26,23 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "Bの上面が水面より上にあるとき，容器内の水面のはじめからの上昇量を $y$ で表せ．また，Bが受ける浮力の大きさを $y$ を用いて表せ．"
+      "tex": "Aの上面が水面より下にある間（$x<0$），Aの加速度の向きと大きさを求めよ．"
      },
      {
       "id": "2",
-      "tex": "Bのつり合いの位置 $y_0$ と，その位置のまわりのBの振動の周期 $T_0$ を求めよ．"
+      "tex": "$0<x<h$ のとき，Aにはたらく力の合力 $F$（上向きを正）を $x$ で表せ．また，この間のAの運動は単振動の一部であることを示し，振動の中心の位置 $x_0$ と周期 $T$ を求めよ．"
      },
      {
       "id": "3",
-      "tex": "Bの上面がちょうど水面と一致するときの $y$ の値と，そのときのBの速さ $v_1$ を求めよ．"
+      "tex": "$a=\\dfrac38h$ の場合を考える．Aの上面が水面に達するときの速さ $v_1$，上面が達する最高点の位置 $x_{\\rm m}$，およびはなしてから最高点に達するまでの時間 $t_1$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "Bが最も深く沈んだとき，Bの上面の水面からの深さ $d$ を求めよ．"
+      "tex": "Aの全体が水面より上に飛び出すための $a$ の条件を求めよ．"
      },
      {
       "id": "5",
-      "tex": "はなしてから，Bがはじめてはなした位置に戻るまでの時間 $T_1$ を求めよ．"
+      "tex": "Aの上面が達する最高点の位置 $H$ を，$0<a\\leqq h$ の場合と $a>h$ の場合に分けて $a$，$h$ で表せ．また，$a>h$ のとき $H$ が $a$ の1次式になる理由を，浮力がAにする仕事に注目して説明せよ．"
      }
     ]
    }
@@ -55,45 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "断面積 3S の円筒容器に密度 ρ の水が入っている．断面積 S，高さ h，密度 2ρ/3 の円柱 B が，軸を鉛直にし，底面がちょうど水面に接する位置で手で支えられている．変位 y は鉛直下向きが正で，重力 g も鉛直下向きである．",
+   "alt": "十分に広い水槽に密度 ρ の水が入っている．断面積 S，高さ h，密度 3ρ/4 の円柱 A が，軸を鉛直にして水中にあり，その上面は水面から深さ a の位置にある．水面を x=0 とし，上面の高さ x を鉛直上向きに測る．重力 g は鉛直下向き．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "(a) はなした瞬間は，B の底面がもとの水面に接している．(b) B が y だけ下がると，水面はもとの水面より y/2 だけ上がり，B の水中部分の深さは y と y/2 の和の 3y/2 になる．B の上面はまだ水面より上にある．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "上昇量 $\\dfrac{y}{2}$，浮力 $\\dfrac32\\rho Sgy$",
-    "grading": "上昇量：y/2 ; 浮力：(3/2)ρ S g y"
+    "tex": "上向きに $\\dfrac g3$",
+    "grading": "加速度の大きさ：g/3 ; 記述"
    },
    {
     "id": "2",
-    "tex": "$y_0=\\dfrac49h$，$T_0=\\dfrac{4\\pi}{3}\\sqrt{\\dfrac hg}$",
-    "grading": "y_0：(4/9)h ; T_0：(4π/3) sqrt(h/g)"
+    "tex": "$F=\\rho Sg\\left(\\dfrac h4-x\\right)$，$x_0=\\dfrac h4$，$T=\\pi\\sqrt{\\dfrac{3h}{g}}$",
+    "grading": "F：ρ S g (h/4-x) ; x_0：h/4 ; T：π sqrt(3h/g)"
    },
    {
     "id": "3",
-    "tex": "$y=\\dfrac23h$，$v_1=\\sqrt{\\dfrac{gh}{3}}$",
-    "grading": "y：(2/3)h ; v_1：sqrt(g h/3)"
+    "tex": "$v_1=\\dfrac12\\sqrt{gh}$，$x_{\\rm m}=\\dfrac34h$，$t_1=\\left(\\dfrac32+\\dfrac{\\sqrt3}{3}\\pi\\right)\\sqrt{\\dfrac hg}$",
+    "grading": "v_1：sqrt(g h)/2 ; x_m：3h/4 ; t_1：(3/2+sqrt(3)π/3) sqrt(h/g)"
    },
    {
     "id": "4",
-    "tex": "$d=\\dfrac h3$",
-    "grading": "d：h/3"
+    "tex": "$a>h$",
+    "grading": "a>h"
    },
    {
     "id": "5",
-    "tex": "$T_1=\\left(\\dfrac{8\\pi}{9}+\\dfrac{4\\sqrt3}{3}\\right)\\sqrt{\\dfrac hg}$",
-    "grading": "T_1：(8π/9+4sqrt(3)/3) sqrt(h/g)"
+    "tex": "$0<a\\leqq h$ のとき $H=\\dfrac h4+\\sqrt{\\dfrac{h^2}{16}+\\dfrac{ah}{2}}$，$a>h$ のとき $H=\\dfrac{a+2h}{3}$",
+    "grading": "a≦h のときの H：h/4+sqrt(h^2/16+a h/2) ; a>h のときの H：(a+2h)/3 ; 記述"
    }
   ]
  },
@@ -103,35 +94,35 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1)} 水面の上昇量を $\\delta$ とすると，Bの水中部分の深さは $y+\\delta$．新しい水面より下の容器内の体積は「水の体積」と「Bの水中部分の体積 $S(y+\\delta)$」の和である．はじめはBが水中になかったので，水の体積ははじめの水面より下の容器の体積に等しい．よって，はじめの水面と新しい水面の間の容器の体積 $3S\\delta$ が，Bの水中部分の体積に等しい（はじめの水面より上の層の水 $2S\\delta$ が，はじめの水面より下でBが押しのけた体積 $Sy$ に等しい，と考えても同じ）．\n\\[ 3S\\delta=S(y+\\delta)\\qquad\\therefore\\quad \\delta=\\boldsymbol{\\frac{y}{2}} \\]\n水中部分の深さは $\\dfrac32y$ なので，浮力は $\\boldsymbol{\\dfrac32\\rho Sgy}$．\n\n\\textbf{(2)} Bの質量は $m=\\dfrac23\\rho Sh$．運動方程式は\n\\[ m\\ddot y=mg-\\frac32\\rho Sg\\,y=-\\frac32\\rho Sg\\left(y-\\frac{2m}{3\\rho S}\\right) \\]\nつり合いの位置は $y_0=\\dfrac{2m}{3\\rho S}=\\boldsymbol{\\dfrac49h}$（このとき水中部分の深さ $\\dfrac23h$，上面は水面上にある）．復元力の比例定数は $K=\\dfrac32\\rho Sg$ で，容器が細いため水位上昇の分だけ $\\rho Sg$ より大きい．\n\\[ \\omega^2=\\frac{K}{m}=\\frac{9g}{4h},\\qquad T_0=\\frac{2\\pi}{\\omega}=\\boldsymbol{\\frac{4\\pi}{3}\\sqrt{\\frac hg}} \\]\n\n\\textbf{(3)} 上面が水面と一致するのは水中部分の深さが $h$，すなわち $\\dfrac32y=h$ のときで $\\boldsymbol{y=\\dfrac23h}$．\n$t=0$ で $y=0$，速度 $0$ なので，ここまでの運動は中心 $y_0=\\dfrac49h$，振幅 $\\dfrac49h$ の単振動である．単振動のエネルギー保存より\n\\[ v_1^2=\\omega^2\\left\\{\\left(\\frac49h\\right)^2-\\left(\\frac23h-\\frac49h\\right)^2\\right\\}=\\frac{9g}{4h}\\cdot\\frac{12h^2}{81}=\\frac{gh}{3} \\]\nよって $v_1=\\boldsymbol{\\sqrt{\\dfrac{gh}{3}}}$．\n（単振動を続けたとすると最下点は $y=\\dfrac89h>\\dfrac23h$ なので，Bは確かに完全に水没する．）\n\n\\textbf{(4)} 完全に水没すると，水中の体積は $Sh$ で一定となり，水面もそれ以上変化しない．浮力は $\\rho Shg$ で一定となり，運動は単振動から等加速度運動に切り替わる．加速度は\n\\[ m a=mg-\\rho Shg\\qquad\\therefore\\quad a=g-\\frac{3}{2}g=-\\frac g2 \\]\n水没後に沈む距離 $s$ は $0-v_1^2=2\\left(-\\dfrac g2\\right)s$ より $s=\\dfrac{v_1^2}{g}=\\dfrac h3$．水面は動かないので，上面の深さは $d=\\boldsymbol{\\dfrac h3}$．\n\n\\textbf{(5)} 単振動の部分：$y-y_0=-\\dfrac49h\\cos\\omega t$ が $+\\dfrac29h$ となるのは $\\cos\\omega t=-\\dfrac12$，$\\omega t=\\dfrac{2\\pi}{3}$ のときで，$t_a=\\dfrac{2\\pi}{3\\omega}=\\dfrac{4\\pi}{9}\\sqrt{\\dfrac hg}$．\n等加速度の部分：$t_b=\\dfrac{v_1}{g/2}=2\\sqrt{\\dfrac{h}{3g}}=\\dfrac{2\\sqrt3}{3}\\sqrt{\\dfrac hg}$．\n抵抗がなく，力は位置だけで決まるので，最深点から戻る運動は行きの逆再生であり，同じ時間で $y=0$ に戻る．\n\\[ T_1=2(t_a+t_b)=\\boldsymbol{\\left(\\frac{8\\pi}{9}+\\frac{4\\sqrt3}{3}\\right)\\sqrt{\\frac hg}} \\]\n\\hfill$\\square$"
+     "tex": "\\textbf{方針} 浮力は水中部分の体積に比例する．全体が水中にあるときは浮力が一定（等加速度運動），上面が水面から出ると浮力が $x$ とともに減る（単振動）．最後は仕事とエネルギーでまとめる．\n\n\\textbf{(1)} Aの質量は $m=\\dfrac34\\rho Sh$．全体が水中にあるとき浮力は $\\rho Shg$ で一定なので，上向きを正として\n\\[ ma=\\rho Shg-mg\\qquad\\therefore\\quad a=\\frac{\\rho Shg}{m}-g=\\frac43g-g=\\frac g3 \\]\n加速度は上向きに $\\boldsymbol{\\dfrac g3}$．\n\n\\textbf{(2)} 水中部分の高さは $h-x$ なので\n\\[ F=\\rho S(h-x)g-\\frac34\\rho Shg=\\boldsymbol{\\rho Sg\\left(\\frac h4-x\\right)} \\]\n$F$ は $x_0=\\dfrac h4$ からの変位に比例する復元力 $F=-\\rho Sg(x-x_0)$ なので，この間の運動は単振動の一部である．中心は $x_0=\\boldsymbol{\\dfrac h4}$，角振動数 $\\omega$ は\n\\[ \\omega^2=\\frac{\\rho Sg}{m}=\\frac{4g}{3h},\\qquad T=\\frac{2\\pi}{\\omega}=2\\pi\\sqrt{\\frac{3h}{4g}}=\\boldsymbol{\\pi\\sqrt{\\frac{3h}{g}}} \\]\n\n\\textbf{(3)} 水面に達するまでは加速度 $\\dfrac g3$ の等加速度運動で，距離 $a=\\dfrac38h$ 進むので\n\\[ v_1^2=2\\cdot\\frac g3\\cdot\\frac38h=\\frac{gh}{4}\\qquad\\therefore\\quad v_1=\\boldsymbol{\\frac12\\sqrt{gh}} \\]\nその後は中心 $x_0=\\dfrac h4$ の単振動で，$x=0$（中心から $-\\dfrac h4$）で速さ $v_1$ だから，振幅 $A_0$ は\n\\[ A_0^2=\\left(\\frac h4\\right)^2+\\frac{v_1^2}{\\omega^2}=\\frac{h^2}{16}+\\frac{gh}{4}\\cdot\\frac{3h}{4g}=\\frac{h^2}{4},\\qquad A_0=\\frac h2 \\]\nよって $x_{\\rm m}=\\dfrac h4+\\dfrac h2=\\boldsymbol{\\dfrac34h}$．これは $h$ より小さいので，Aの下面は水中に残り，単振動のまま最高点に達する．\n時間は，等加速度の部分が $\\dfrac{v_1}{g/3}=\\dfrac32\\sqrt{\\dfrac hg}$．単振動の部分は，中心からの変位 $-\\dfrac{A_0}{2}$（上向きに運動）から $+A_0$ までなので，参照円の回転角は $\\dfrac\\pi6+\\dfrac\\pi2=\\dfrac{2\\pi}{3}$ で，\n\\[ \\frac{2\\pi/3}{\\omega}=\\frac{2\\pi}{3}\\cdot\\frac{\\sqrt3}{2}\\sqrt{\\frac hg}=\\frac{\\sqrt3}{3}\\pi\\sqrt{\\frac hg} \\]\n\\[ t_1=\\boldsymbol{\\left(\\frac32+\\frac{\\sqrt3}{3}\\pi\\right)\\sqrt{\\frac hg}} \\]\n\n\\textbf{(4)} 一般の $a$ で，$x=0$ での速さは $v^2=\\dfrac23ga$，振幅は $A^2=\\dfrac{h^2}{16}+\\dfrac23ga\\cdot\\dfrac{3h}{4g}=\\dfrac{h^2}{16}+\\dfrac{ah}{2}$．Aの全体が水面から出る（$x=h$ に速さをもって達する）には，単振動の最高点 $x_0+A$ が $h$ を超えればよい．\n\\[ \\frac h4+A>h\\iff A^2>\\frac{9h^2}{16}\\iff \\frac{ah}{2}>\\frac{h^2}{2}\\iff \\boldsymbol{a>h} \\]\n\n\\textbf{(5)} (i) $0<a\\leqq h$ のとき，(4) より $H=x_0+A$ なので\n\\[ H=\\boldsymbol{\\frac h4+\\sqrt{\\frac{h^2}{16}+\\frac{ah}{2}}} \\]\n(ii) $a>h$ のとき，$x=h$ での速さ $u$ は単振動のエネルギーより\n\\[ u^2=\\omega^2\\left\\{A^2-\\left(\\frac34h\\right)^2\\right\\}=\\frac{4g}{3h}\\cdot\\frac{h(a-h)}{2}=\\frac23g(a-h) \\]\nその後は重力だけを受けて $\\dfrac{u^2}{2g}=\\dfrac{a-h}{3}$ だけ上がるので\n\\[ H=h+\\frac{a-h}{3}=\\boldsymbol{\\frac{a+2h}{3}} \\]\n（$a=h$ では (i)，(ii) とも $H=h$ となり，つながっている．）\n\\textbf{理由} はなしてから最高点までの運動エネルギーの変化は $0$ なので，浮力の仕事 $W$ と重力の仕事 $-mg(H+a)$ の和は $0$ である．浮力の仕事は，全体が水中にある区間で $\\rho Shg\\cdot a$，上面が出てから下面が出るまでの区間で $\\displaystyle\\int_0^h\\rho S(h-x)g\\,dx=\\frac12\\rho Sgh^2$ である．$a>h$ では最高点に達する前にAは水から完全に出るので，浮力の仕事は $W=\\rho Shg\\left(a+\\dfrac h2\\right)$ と，$a$ の1次式で決まり，それ以後は浮力が仕事をしない．よって\n\\[ \\frac34\\rho Shg\\,(H+a)=\\rho Shg\\left(a+\\frac h2\\right) \\]\nから $H$ は $a$ の1次式になる．$a\\leqq h$ では最高点でもAの一部が水中にあり，浮力の仕事が $H$ の2次式 $\\rho Shg\\,a+\\rho Sg\\left(hH-\\dfrac{H^2}{2}\\right)$ になるので，$H$ は $a$ の1次式にならない．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "浮力は水中の体積に比例するので，浮きの変位に対して線形な復元力となり単振動する．ただし容器が細いと水位上昇で水中部分が変位の $3/2$ 倍に増え，実効ばね定数が大きくなる．完全に水没した瞬間に浮力が一定になり，運動が単振動から等加速度運動に切り替わる．"
+  "tex": "全体が水中にある間は浮力が一定で等加速度運動，水面から出ている部分があると浮力が出た長さに比例して減るので単振動になる．運動の切り替わりを追い，最高点は「浮力の仕事＝重力に逆らう仕事」で求めると，水から完全に出るかどうかで浮力の仕事の形が変わることがわかる．"
  },
  "concepts": [
   "simple-harmonic-motion",
-  "uniform-acceleration"
+  "uniform-acceleration",
+  "work-energy"
  ],
- "laws": [],
+ "laws": [
+  "shm-period",
+  "work-energy-theorem"
+ ],
  "misconceptions": [],
  "tags": [
   "浮力",
   "単振動",
-  "水位変化",
+  "等加速度運動",
   "状態の切り替え",
-  "等加速度運動"
+  "浮力の仕事"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

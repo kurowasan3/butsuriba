@@ -18,7 +18,8 @@ export default {
     const I = (charge ? 1 : -1) * p.E / R * e;
     // 抵抗で出た熱（0 から t まで）：∫ I²R dt = (E²/R)(τ/2)(1 − e^(−2t/τ)) = ½CE² (1 − e^(−2t/τ))
     const heat = 0.5 * C * p.E * p.E * (1 - e * e);
-    return { t, q: q * 1e6, I: I * 1e3, Vc: q / C, VR: I * R, U: q * q / (2 * C), heat };
+    // lnVc：V_C を V で表した数の自然対数（片対数のグラフ用。v0.7.2 で追加。V_C = 0 のときは null）
+    return { t, q: q * 1e6, I: I * 1e3, Vc: q / C, VR: I * R, U: q * q / (2 * C), heat, lnVc: q > 0 ? Math.log(q / C) : null };
   },
   // 十分に時間がたったあと：充電なら Q = CE・½CE²、放電なら 0（v0.7。それまでは放電でも CE を返していた）
   measures(p) { const C = p.C * 1e-6, on = p.mode >= 0.5; return { tau: this.tau(p), Q: on ? C * p.E * 1e6 : 0, Uf: on ? 0.5 * C * p.E * p.E : 0 }; },

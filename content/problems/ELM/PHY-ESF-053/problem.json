@@ -1,0 +1,141 @@
+{
+ "id": "PHY-ESF-053",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "正方形の頂点の 4 つの点電荷がつくる中心の鞍点（軸方向に逃げる運動と面内の振動，ガウスの法則によるばね定数の関係）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "真空中で，1 辺 $2a$ の正方形の 4 つの頂点に，電気量 $Q\\,(>0)$ の点電荷が固定されている．正方形の中心を O とし，正方形のある平面内に $x$ 軸・$y$ 軸を各辺に平行にとり，O を通り平面に垂直に $z$ 軸をとる．質量 $m$，電気量 $q\\,(>0)$ の小さな粒子の運動を考える．クーロンの法則の比例定数を $k$ とし，重力は無視する．\n\n必要なら，次のことを用いてよい．\n・$\\dfrac{d^2z}{dt^2}=\\gamma^2z\\ (\\gamma>0)$ を満たす運動は，$z=z_0$ で静かに放すと $z=\\dfrac{z_0}2\\left(e^{\\gamma t}+e^{-\\gamma t}\\right)$ となり，時間とともに急速に大きくなる．\n・O の近くでは，電場の各成分は O からの変位の 1 次式で表せる．O を中心とする小さな立方体の表面を内側から外側へ貫く電気力線の本数（電場の面に垂直な成分と面積の積の合計）は，立方体の内部に電荷がなければ 0 である．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "粒子が $z$ 軸上の点 $(0,0,z)$ にあるとき，粒子が受ける静電気力の $z$ 成分 $F_z$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "粒子を $z$ 軸上の十分遠くから O に向けて打ち込む．粒子が O に達するための初速の最小値 $u_{\\min}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "粒子は O でつり合うが，$z$ 軸に沿ってわずかにずらして放すと O から離れていく．$|z|\\ll a$ での $F_z$ を $z$ の 1 次式で近似し，運動が $\\dfrac{d^2z}{dt^2}=\\gamma^2z$ の形になることを示して $\\gamma$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "粒子を O から $x$ 軸に沿ってわずかにずらして放すと，粒子は O を中心に単振動する．O の近くで粒子が受ける力を $(-K_xx,\\ -K_yy,\\ -K_zz)$ と表すと，(3) より $K_z=-m\\gamma^2$ である．問題文の電気力線の本数の性質と対称性を用いて $K_x$ を求め，単振動の角振動数 $\\omega$ を $\\gamma$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "粒子の代わりに，質量 $m$，電気量 $-q$ の粒子を考える．この粒子を $z$ 軸上の点 $(0,0,\\sqrt2\\,a)$ で静かに放したとき，O を通過するときの速さ $v$ を求めよ．また，この粒子を O で $x$ 軸に沿ってわずかにずらして放すとどうなるか，理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "斜めから見た正方形（1辺2a）の4つの頂点に電荷Qが置かれ，中心Oを通って正方形に垂直にz軸が上向きにのびている．正方形の辺に平行にx軸とy軸が描かれ，z軸上の点(0,0,z)に粒子（質量m，電気量q）がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$F_z=\\dfrac{4kQqz}{(2a^2+z^2)^{\\frac32}}$",
+    "grading": "F_z：4k Q q z/(2a^2+z^2)^(3/2)"
+   },
+   {
+    "id": "2",
+    "tex": "$u_{\\min}=2\\sqrt{\\dfrac{\\sqrt2\\,kQq}{ma}}$",
+    "grading": "u_min：2sqrt(sqrt(2)k Q q/(m a))"
+   },
+   {
+    "id": "3",
+    "tex": "$F_z\\fallingdotseq\\dfrac{\\sqrt2\\,kQq}{a^3}z$，$\\gamma=\\sqrt{\\dfrac{\\sqrt2\\,kQq}{ma^3}}$",
+    "grading": "γ：sqrt(sqrt(2)k Q q/(m a^3))"
+   },
+   {
+    "id": "4",
+    "tex": "$K_x=\\dfrac{m\\gamma^2}2$，$\\omega=\\dfrac{\\gamma}{\\sqrt2}$",
+    "grading": "K_x：m γ^2/2 ; ω：γ/sqrt(2)"
+   },
+   {
+    "id": "5",
+    "tex": "$v=2\\sqrt{\\dfrac{(\\sqrt2-1)kQq}{ma}}$．$x$ 方向の力の向きが (4) と逆になり O から遠ざける向きになるので，粒子は O から離れていく（O は $x$ 方向に不安定）",
+    "grading": "v：2sqrt((sqrt(2)-1)k Q q/(m a)) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　$z$ 軸上では 4 つの電荷までの距離が等しいので，位置エネルギーと力が簡単に書ける．O の近くの力は変位に比例し，電荷のない場所では「ばね定数」の 3 方向の和が 0 になる（ガウスの法則）．これを使うと，面内の振動を直接計算せずに求められる．\n\n\\textbf{(1)}　O から頂点までの距離は $\\sqrt2a$．点 $(0,0,z)$ から各頂点までの距離は $\\sqrt{2a^2+z^2}$ で，各電荷からの力の $z$ 成分は $\\frac{kQq}{2a^2+z^2}\\cdot\\frac{z}{\\sqrt{2a^2+z^2}}$．4 つ分を合わせて（$x,y$ 成分は打ち消し合う）\n\\[ F_z=\\boldsymbol{\\frac{4kQqz}{(2a^2+z^2)^{\\frac32}}} \\]\n\n\\textbf{(2)}　$z$ 軸上の位置エネルギーは $U(z)=\\frac{4kQq}{\\sqrt{2a^2+z^2}}$ で，O で最大 $U(0)=\\frac{4kQq}{\\sqrt2a}=\\frac{2\\sqrt2kQq}{a}$．O に達する条件は $\\frac12mu^2\\ge U(0)$ より\n\\[ u_{\\min}=\\sqrt{\\frac{4\\sqrt2kQq}{ma}}=\\boldsymbol{2\\sqrt{\\frac{\\sqrt2\\,kQq}{ma}}} \\]\n\n\\textbf{(3)}　$|z|\\ll a$ では $(2a^2+z^2)^{\\frac32}\\fallingdotseq(2a^2)^{\\frac32}=2\\sqrt2a^3$ なので\n\\[ F_z\\fallingdotseq\\frac{4kQq}{2\\sqrt2a^3}z=\\frac{\\sqrt2kQq}{a^3}z \\]\n運動方程式は $m\\frac{d^2z}{dt^2}=\\frac{\\sqrt2kQq}{a^3}z$，すなわち $\\frac{d^2z}{dt^2}=\\gamma^2z$ で\n\\[ \\gamma=\\boldsymbol{\\sqrt{\\frac{\\sqrt2\\,kQq}{ma^3}}} \\]\n力が変位と同じ向きなので，粒子は O から急速に離れていく（O は $z$ 方向に不安定）．\n\n\\textbf{(4)}　粒子が受ける力は $q\\vec E$ なので，O の近くの電場は $\\vec E=-\\frac1q(K_xx,K_yy,K_zz)$．1 辺 $2\\ell$ の立方体（中心 O）の 6 つの面を外向きに貫く電気力線の本数は，$x=\\pm\\ell$ の面で $-\\frac{K_x\\ell}{q}\\cdot4\\ell^2$ ずつ（$y,z$ も同様）だから\n\\[ -\\frac{8\\ell^3}{q}(K_x+K_y+K_z)=0\\quad\\Rightarrow\\quad K_x+K_y+K_z=0 \\]\n正方形の配置は O のまわりに $90^\\circ$ 回転しても変わらないので $K_x=K_y$．$K_z=-m\\gamma^2$ より\n\\[ K_x=\\boldsymbol{\\frac{m\\gamma^2}2} \\]\n$K_x>0$ なので $x$ 方向は復元力で，単振動の角振動数は\n\\[ \\omega=\\sqrt{\\frac{K_x}m}=\\boldsymbol{\\frac{\\gamma}{\\sqrt2}} \\]\n（$\\omega^2=\\frac{kQq}{\\sqrt2ma^3}$．O は面内では安定，$z$ 方向には不安定な「鞍点」である．）\n\n\\textbf{(5)}　電気量 $-q$ の粒子の位置エネルギーは $-U(z)$ で，O で最小になる．$z=\\sqrt2a$ では頂点までの距離が $\\sqrt{2a^2+2a^2}=2a$ なので，エネルギー保存則より\n\\[ \\frac12mv^2=4kQq\\left(\\frac1{\\sqrt2a}-\\frac1{2a}\\right)=\\frac{2(\\sqrt2-1)kQq}{a}\\quad\\Rightarrow\\quad v=\\boldsymbol{2\\sqrt{\\frac{(\\sqrt2-1)kQq}{ma}}} \\]\n電気量の符号が逆なので，O の近くの力は (3)(4) の力の向きがすべて逆になる．$z$ 方向は復元力（角振動数 $\\gamma$ の振動）になるが，$x$ 方向の力は O から遠ざける向き $+K_xx$ になり，粒子は O から離れていく（$x$ 方向の変位は $\\frac{\\gamma}{\\sqrt2}$ の割合で急速に大きくなる）．$K_x+K_y+K_z=0$ である以上，3 方向すべてで復元力になることはない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "正方形の中心は，電荷のつくる電位の鞍点である．$z$ 軸上の力は距離が等しいことから直接求まり，面内の力は「電荷のない場所では電場のわき出しが 0」という性質（ガウスの法則）から，3 方向のばね定数の和が 0 になることを使って求められる．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "simple-harmonic-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "coulomb-law",
+  "point-charge-potential",
+  "shm-period",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "点電荷",
+  "正方形",
+  "鞍点",
+  "つり合いの安定性",
+  "ガウスの法則",
+  "単振動"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2014 Charges on a Triangle）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

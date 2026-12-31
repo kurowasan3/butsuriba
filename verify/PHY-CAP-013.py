@@ -1,81 +1,52 @@
-# T20082-1 battery E - resistor R - capacitors A,B in series; neon lamp across A; flashes instantaneous
-import numpy as np
-from fractions import Fraction as Fr
+# ネオンランプの点滅：充電を微分方程式で数値積分し，点灯（V_on）・消灯（V_off）を事象として扱って周期・エネルギーを直接測る
+import numpy as np, sympy as sp
+from scipy.integrate import solve_ivp
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
 
-C = 1.0          # results in units of C (energies in C*V^2)
-CA, CB = 1*C, 2*C
-Von, Voff, E = 90.0, 60.0, 280.0
-Rres = 1.0
-dt = 1e-4
-
-# state: QA (charge on top plate of A), QB (charge on top plate of B)
-# node (A bottom + B top) charge q = QB - QA ; top terminal potential relative to bottom of B: Vt = QA/CA + QB/CB
-QA = QB = 0.0
-heat = 0.0; work = 0.0; lamp = 0.0; flashes = 0
-t = 0.0
-first_flash_VB = None
-while t < 60.0:   # RC_series = R*CA*CB/(CA+CB) = 2/3 ; 60 >> that
-    Vt = QA/CA + QB/CB
-    i = (E - Vt)/Rres
-    # RK2 for charge through R: same current charges QA and QB (series)
-    Vt_mid = (QA + i*dt/2)/CA + (QB + i*dt/2)/CB
-    i_mid = (E - Vt_mid)/Rres
-    QA += i_mid*dt; QB += i_mid*dt
-    heat += i_mid**2*Rres*dt; work += E*i_mid*dt
-    t += dt
-    if QA/CA >= Von:
-        if first_flash_VB is None:
-            first_flash_VB = QB/CB
-        # instantaneous flash: lamp moves charge from top plate of A to node until V_A = Voff ; B untouched
-        U_before = 0.5*QA**2/CA
-        QA = CA*Voff
-        lamp += U_before - 0.5*QA**2/CA
-        flashes += 1
-VA = QA/CA; VB = QB/CB
-stored = 0.5*CA*VA**2 + 0.5*CB*VB**2
-print('flashes', flashes, ' V_B at first flash', first_flash_VB)
-print('final VA, VB', VA, VB, ' QB final', QB)
-print('battery work', work, ' E*QB', E*QB)
-print('lamp total', lamp, ' per flash', lamp/flashes)
-print('stored', stored, ' heat sim', heat, ' heat from balance', work - stored - lamp)
-
-# exact (fractions)
-CA, CB, Von, Voff, E = Fr(1), Fr(2), Fr(90), Fr(60), Fr(280)
-dq = CA*(Von - Voff)
-N = 0
-while (CB*E - N*dq)/(CA + CB) > Von:
-    N += 1
-VAf = (CB*E - N*dq)/(CA + CB); VBf = E - VAf
-W = E*CB*VBf; St = CA*VAf**2/2 + CB*VBf**2/2; Lp = N*CA*(Von**2 - Voff**2)/2
-print('exact N', N, ' VAf', VAf, float(VAf), ' VBf', VBf, ' W', W, float(W), ' stored', St, float(St), ' lamp', Lp, ' heat', W - St - Lp, float(W - St - Lp))
-
-# ---- (5) rewritten: energy balance of each charging interval between flashes ----
-import sympy as sp
-CAs,CBs,Es,Von_s,Voff_s,k=sp.symbols('C_A C_B E V_on V_off k',positive=True)
-dV=Von_s-Voff_s; q=k*CAs*dV; QA=sp.symbols('Q_A')
-U=QA**2/(2*CAs)+(q+QA)**2/(2*CBs)
-dU=sp.simplify(U.subs(QA,CAs*Von_s)-U.subs(QA,CAs*Voff_s))
-W=Es*CAs*dV
-H=sp.simplify(W-dU)
-H_ans=CAs*dV*(Es-(CAs+CBs)*(Von_s+Voff_s)/(2*CBs)-k*CAs*dV/CBs)
-print('(5a) H_k - answer =',sp.simplify(H-H_ans))
-assert sp.simplify(H-H_ans)==0
-dec=sp.simplify(H_ans-H_ans.subs(k,k+1)); print('(5b) decrement',sp.factor(dec))
-assert sp.simplify(dec-CAs**2*dV**2/CBs)==0
-# numeric simulation (C=1, R=1): heat and battery work in each interval between flashes
-CA_, CB_, Von_, Voff_, E_ = 1.0, 2.0, 90.0, 60.0, 280.0
-QA_=QB_=0.0; h=w=0.0; t=0.0; dt=2e-5; marks=[]
-while t<40.0:
-    def cur(a,b): return (E_-(a/CA_+b/CB_))
-    k1=cur(QA_,QB_); k2=cur(QA_+k1*dt/2,QB_+k1*dt/2); k3=cur(QA_+k2*dt/2,QB_+k2*dt/2); k4=cur(QA_+k3*dt,QB_+k3*dt)
-    i=(k1+2*k2+2*k3+k4)/6
-    QA_+=i*dt; QB_+=i*dt; h+=((k1**2+4*k2**2+k4**2)/6)*dt; w+=E_*i*dt; t+=dt
-    if QA_/CA_>=Von_:
-        marks.append((h,w)); QA_=CA_*Voff_
-print('flashes',len(marks))
-for kk in range(1,len(marks)):
-    Hn=marks[kk][0]-marks[kk-1][0]; Wn=marks[kk][1]-marks[kk-1][1]
-    Hf=float(H_ans.subs({CAs:CA_,CBs:CB_,Es:E_,Von_s:Von_,Voff_s:Voff_,k:kk}))
-    print(f'  interval k={kk}: H num {Hn:.3f}  formula {Hf:.3f}   W num {Wn:.3f}  formula {E_*CA_*(Von_-Voff_):.1f}')
-    assert abs(Hn-Hf)<2e-3*Hf+1 and abs(Wn-E_*CA_*(Von_-Voff_))<1e-3*Wn
-print('CAP-013 (5) OK')
+def blink(E, Von, Voff, R, C, n=6, rN=None):
+    """rN を与えると，点灯中のランプを抵抗 rN とみなして放電も積分する（点灯時間が短い極限の確認）"""
+    V, t, times, WE, WN, WR = 0.0, 0.0, [], 0.0, 0.0, 0.0
+    for _ in range(n):
+        ev = lambda t, y: y[0] - Von; ev.terminal = True; ev.direction = 1
+        f = lambda t, y: [(E - y[0])/(R*C), E*(E - y[0])/R, (E - y[0])**2/R]
+        s = solve_ivp(f, (t, t + 100*R*C), [V, 0, 0], events=ev, rtol=1e-12, atol=1e-14)
+        t = s.t[-1]; V = Von; WE += s.y[1, -1]; WR += s.y[2, -1]; times.append(t)
+        if rN is None:
+            WN += 0.5*C*(Von**2 - Voff**2); V = Voff
+        else:
+            ev2 = lambda t, y: y[0] - Voff; ev2.terminal = True; ev2.direction = -1
+            g = lambda t, y: [((E - y[0])/R - y[0]/rN)/C, y[0]**2/rN, E*(E - y[0])/R, (E - y[0])**2/R]
+            s = solve_ivp(g, (t, t + 100*R*C), [Von, 0, 0, 0], events=ev2, rtol=1e-12, atol=1e-16)
+            t = s.t[-1]; V = Voff; WN += s.y[1, -1]; WE += s.y[2, -1]; WR += s.y[3, -1]
+    return np.array(times), WE, WN, WR
+E_, Von, Voff, R, C = 150.0, 100.0, 50.0, 5.0e5, 2.0e-6
+tm, WE, WN, WR = blink(E_, Von, Voff, R, C)
+T = np.diff(tm)
+assert np.allclose(T, R*C*np.log((E_ - Voff)/(E_ - Von)), rtol=1e-8)
+assert abs(tm[0] - R*C*np.log(E_/(E_ - Von))) < 1e-8
+# 1周期あたり（最初の充電を除く）：6回の点灯のうち2〜6回目の充電5回分を比べるため，n を変えた差をとる
+tm2, WE2, WN2, WR2 = blink(E_, Von, Voff, R, C, n=7)
+dWE, dWN, dWR = WE2 - WE, WN2 - WN, WR2 - WR
+assert abs(dWE - E_*C*(Von - Voff)) < 1e-9 and abs(dWN - 0.5*C*(Von**2 - Voff**2)) < 1e-12
+ratio = dWN/dWE
+# (5)(i) R を変えても割合は同じ
+for R2 in [1e4, 3e6]:
+    _, a, b, _ = blink(E_, Von, Voff, R2, C, n=6); _, a2, b2, _ = blink(E_, Von, Voff, R2, C, n=7)
+    assert abs((b2 - b)/(a2 - a) - ratio) < 1e-9
+# 点灯時間が短い極限（ランプの抵抗が小さい）でも同じになること
+_, a, b, _ = blink(E_, Von, Voff, R, C, n=3, rN=1.0); _, a2, b2, _ = blink(E_, Von, Voff, R, C, n=4, rN=1.0)
+assert abs((b2 - b) - 0.5*C*(Von**2 - Voff**2)) < 1e-4*0.5*C*(Von**2 - Voff**2)
+# (5)(ii) 点灯中の電圧 V_off で，C の放電が終わった後に N を流れる電流は (E - V_off)/R
+Im = 1.0e-4
+Rc = (E_ - Voff)/Im
+for R2, lit in [(0.5*Rc, True), (2*Rc, False)]:
+    assert ((E_ - Voff)/R2 >= Im) == lit
+Es, Vo, Vf, Rs, Cs = sp.symbols('E V_on V_off R C', positive=True)
+t = sp.symbols('t', positive=True)
+Vt = lambda Va: Es - (Es - Va)*sp.exp(-t/(Rs*Cs))
+t1 = sp.solve(sp.Eq(Vt(0), Vo), t)[0]; Ts = sp.solve(sp.Eq(Vt(Vf), Vo), t)[0]
+vals = [{Es: 3.0, Vo: 2.1, Vf: 0.8, Rs: 1.3, Cs: 0.7}, {Es: 5.2, Vo: 1.9, Vf: 1.1, Rs: 0.6, Cs: 2.4}]
+check(__file__, [('1', 't_1', t1), ('2', 'T', Ts), ('3', '電気量', Cs*(Vo - Vf)),
+                 ('3', 'W_N', sp.Rational(1, 2)*Cs*Vo**2 - sp.Rational(1, 2)*Cs*Vf**2), ('3', 'W_E', Es*Cs*(Vo - Vf)),
+                 ('4', 'T', R*C*0.69), ('4', 'W_N', dWN), ('4', '割合', ratio)], vals=vals, tol=1e-3)

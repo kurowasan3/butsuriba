@@ -1,0 +1,138 @@
+{
+ "id": "PHY-OPT-077",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "カメラのくっきり写る範囲から焦点距離を逆算する（ぼけの直径と1/xの対称性，回折とのかね合いで決まる最適なF値）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "焦点距離 $f$ の薄い凸レンズをもつカメラで，レンズから距離 $a$ の物体にピントを合わせて撮影する．レンズの有効な直径（絞りの直径）は $\\dfrac fF$ で，$F$ をF値という．ピントを合わせた距離と異なる距離 $x$ にある点から出た光は，撮像素子（センサー）の上で1点に集まらず，円形にぼける（図）．ぼけの円の直径が $c=30\\ \\mu\\text{m}$ 以下ならくっきり写っているとみなす．$a$，$x$ は $f$ より十分大きく，像の位置を求めるときは $\\dfrac{f}{a}$，$\\dfrac fx$ の2次以上の項を無視してよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ピントを合わせた物体より遠く（$x>a$）にある点のぼけの直径 $\\varepsilon$ を，$f$，$F$，$a$，$x$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "焦点距離のわからないカメラで，F値を $8$ にしてある距離にピントを合わせたところ，くっきり写るのはカメラから $2.0\\ \\text{m}$ から $6.0\\ \\text{m}$ までの範囲であった．ピントを合わせた距離 $a$ と焦点距離 $f$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) のカメラで，ピントの位置を変えずにF値を $4$ にした．くっきり写る範囲の最も近い距離と最も遠い距離を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "実際には，光の回折のために，ピントの合った点も直径およそ $2.5\\lambda F$ の円にぼける（$\\lambda$ は光の波長）．$\\lambda=0.60\\ \\mu\\text{m}$ とする．回折によるぼけだけで直径が $c$ に達するF値を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある人は「F値を大きくして絞るほど，くっきり写る範囲はいくらでも広がる」と考えた．そこで，ぼけの直径を (1) の幾何学的なぼけと (4) の回折によるぼけの和で見積もり，その和が $c$ 以下ならくっきり写るとする．(2) のカメラで $a=3.0\\ \\text{m}$ にピントを合わせたとき，くっきり写る範囲（$\\dfrac1x$ の幅）を最も広くするF値と，そのときのくっきり写る範囲の最も近い距離と最も遠い距離を求めよ．また，この人の考えの誤りを簡潔に述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "ray",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に距離 a の物体（ピントを合わせた物体）と，それより遠い距離 x の点がある．中央に焦点距離 f の凸レンズ（絞りの直径 f/F）があり，右にセンサーがある．物体からの光はセンサー上の1点に集まるが，距離 x の点からの光はセンサーの手前で集まったあと広がり，センサー上で直径 ε の円になる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\varepsilon=\\dfrac{f^2}{F}\\left(\\dfrac1a-\\dfrac1x\\right)$",
+    "grading": "ε：f^2 (1/a-1/x)/F"
+   },
+   {
+    "id": "2",
+    "tex": "$a=3.0\\ \\text{m}$，$f=3.8\\times10^{-2}\\ \\text{m}$（$38\\ \\text{mm}$）",
+    "grading": "a：3.0 [m] ; f：3.8*10^(-2) [m]"
+   },
+   {
+    "id": "3",
+    "tex": "最も近い距離 $2.4\\ \\text{m}$，最も遠い距離 $4.0\\ \\text{m}$",
+    "grading": "最も近い距離：2.4 [m] ; 最も遠い距離：4.0 [m]"
+   },
+   {
+    "id": "4",
+    "tex": "$20$",
+    "grading": "F値：20"
+   },
+   {
+    "id": "5",
+    "tex": "F値 $10$，最も近い距離 $2.3\\ \\text{m}$，最も遠い距離 $4.4\\ \\text{m}$．絞りすぎると回折によるぼけが増え，かえって範囲がせまくなる",
+    "grading": "F値：10 ; 最も近い距離：2.3 [m] ; 最も遠い距離：4.4 [m] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) ぼけの直径}　距離 $a$ の物体の像の位置 $b$ は $\\dfrac1a+\\dfrac1b=\\dfrac1f$ より $b=\\dfrac{af}{a-f}=\\dfrac{f}{1-f/a}\\fallingdotseq f+\\dfrac{f^2}{a}$．同様に，距離 $x$ の点の像は $b_x\\fallingdotseq f+\\dfrac{f^2}{x}$ にでき，$x>a$ ならセンサーより手前にできる．直径 $\\dfrac fF$ の光の円すいが $b_x$ で1点に集まったあと，センサーまで $b-b_x$ 進んで広がるので，相似の関係から\n\\[ \\varepsilon=\\frac fF\\cdot\\frac{b-b_x}{b_x}\\fallingdotseq\\frac fF\\cdot\\frac{f^2\\left(\\frac1a-\\frac1x\\right)}{f}=\\boldsymbol{\\frac{f^2}{F}\\left(\\frac1a-\\frac1x\\right)}. \\]\n$x<a$ でも同様に $\\dfrac{f^2}{F}\\left(\\dfrac1x-\\dfrac1a\\right)$ となり，ぼけは $\\dfrac1x$ と $\\dfrac1a$ の差に比例する．\n\n\\textbf{(2) ピントの距離と焦点距離}　くっきり写る条件は $\\left|\\dfrac1x-\\dfrac1a\\right|\\le\\dfrac{Fc}{f^2}$ なので，$\\dfrac1x$ の範囲は $\\dfrac1a$ を中心に左右対称である．\n\\[ \\frac1a=\\frac12\\left(\\frac1{2.0}+\\frac1{6.0}\\right)\\ \\text{m}^{-1}=\\frac13\\ \\text{m}^{-1},\\qquad \\boldsymbol{a=3.0\\ \\text{m}}. \\]\n幅の半分は $\\dfrac{Fc}{f^2}=\\dfrac1{2.0}-\\dfrac13=\\dfrac16\\ \\text{m}^{-1}$ なので\n\\[ f^2=6.0\\ \\text{m}\\times8\\times30\\times10^{-6}\\ \\text{m}=1.44\\times10^{-3}\\ \\text{m}^2,\\qquad \\boldsymbol{f=3.8\\times10^{-2}\\ \\text{m}}. \\]\n\n\\textbf{(3) F値を変える}　$\\dfrac{Fc}{f^2}$ は $F$ に比例するので $\\dfrac1{12}\\ \\text{m}^{-1}$ になる．\n\\[ \\frac1x=\\frac13\\pm\\frac1{12}=\\frac5{12},\\ \\frac14\\ \\text{m}^{-1}\\quad\\Rightarrow\\quad\\boldsymbol{2.4\\ \\text{m}}\\ \\text{から}\\ \\boldsymbol{4.0\\ \\text{m}}. \\]\n絞りを開けると，くっきり写る範囲はせまくなる．\n\n\\textbf{(4) 回折の限界}　$2.5\\lambda F=c$ より $F=\\dfrac{30}{2.5\\times0.60}=\\boldsymbol{20}$．これより絞ると，ピントの合った点さえくっきり写らない．\n\n\\textbf{(5) 最適なF値}　ぼけの和が $c$ 以下となる条件は\n\\[ \\frac{f^2}{F}\\left|\\frac1x-\\frac1a\\right|+2.5\\lambda F\\le c,\\qquad \\left|\\frac1x-\\frac1a\\right|\\le\\frac{(c-2.5\\lambda F)F}{f^2}. \\]\n右辺の分子 $(c-2.5\\lambda F)F=-2.5\\lambda\\left(F-\\dfrac{c}{5\\lambda}\\right)^2+\\dfrac{c^2}{10\\lambda}$ は $F=\\dfrac{c}{5\\lambda}=\\dfrac{30}{5\\times0.60}=\\boldsymbol{10}$ で最大になる．このとき幾何学的なぼけの許容量は $c-2.5\\lambda F=15\\ \\mu\\text{m}$ で，\n\\[ \\left|\\frac1x-\\frac13\\right|\\le\\frac{15\\times10^{-6}\\times10}{1.44\\times10^{-3}}\\ \\text{m}^{-1}=0.104\\ \\text{m}^{-1}. \\]\n$\\dfrac1x=0.4375,\\ 0.2292\\ \\text{m}^{-1}$ より，くっきり写るのは $\\boldsymbol{2.3\\ \\text{m}}$ から $\\boldsymbol{4.4\\ \\text{m}}$ まで．\n絞ると幾何学的なぼけは $\\dfrac1F$ に比例して小さくなるが，回折によるぼけは $F$ に比例して大きくなる．したがってくっきり写る範囲は $F=10$ で最も広く，それより絞るとかえってせまくなり，$F=20$ ではまったくなくなる．「絞るほど範囲はいくらでも広がる」という考えは，幾何学的なぼけだけを見て回折を無視している点が誤りである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ピントを外れた点のぼけは $\\dfrac{f^2}{F}\\left|\\dfrac1x-\\dfrac1a\\right|$ で，くっきり写る範囲は $\\dfrac1x$ について $\\dfrac1a$ を中心に対称に広がる．範囲の両端の測定からピント位置と焦点距離を逆算できる．絞ると幾何学的なぼけは減るが回折によるぼけが増えるので，くっきり写る範囲を最大にするF値がある．"
+ },
+ "concepts": [
+  "lens-imaging"
+ ],
+ "laws": [
+  "lens-equation",
+  "magnification-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "レンズの公式",
+  "被写界深度",
+  "F値",
+  "回折",
+  "最適化",
+  "逆問題"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2013 Problem 2 Cellphone Camera）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

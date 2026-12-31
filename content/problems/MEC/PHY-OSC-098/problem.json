@@ -1,0 +1,147 @@
+{
+ "id": "PHY-OSC-098",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "一端を閉じた U 字管の水銀柱の振動（空気ばねによる周期の変化から比熱比を求める）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "断面積が一様な細い U 字管を鉛直に立て，密度 $\\rho$ の水銀を入れる．水銀柱の全長（管に沿って測った長さ）は $l$ である．大気圧 $p_0$ は，高さ $h_0$ の水銀柱が底面におよぼす圧力に等しい（$p_0=\\rho gh_0$）．重力加速度の大きさを $g$ とする．管と水銀の間の摩擦や，水銀の粘性は無視できる．\n\n水銀柱の振動では，水銀全体が管に沿って同じ速さで動く．左の液面がつり合いの位置から $x$ だけ下がると，右の液面は $x$ だけ上がる．以下，$|x|$ は十分小さいとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\sqrt2=1.41$，$\\sqrt{3.8}=1.95$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "両端が開いているとき，水銀柱の微小振動の周期 $T_0$ を $l,\\ g$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "左右の液面がそろって静止している状態で右端を閉じると，右の管の液面の上に長さ $L$，圧力 $p_0$ の空気柱が閉じこめられた．この空気の状態変化は断熱変化で，比熱比を $\\gamma$ とすると，空気柱の長さが $L-x$ になったときの圧力は $p_0\\left(\\dfrac{L}{L-x}\\right)^{\\gamma}\\fallingdotseq p_0\\left(1+\\dfrac{\\gamma x}{L}\\right)$ と表せる．この状態での水銀柱の微小振動の周期 $T_1$ を，$l,\\ g,\\ h_0,\\ L,\\ \\gamma$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$l=0.43\\ {\\rm m}$，$h_0=0.75\\ {\\rm m}$，$L=0.375\\ {\\rm m}$ で実験したところ，$T_0=0.93\\ {\\rm s}$，$T_1=0.60\\ {\\rm s}$ であった．この結果から $\\gamma$ を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の状態で，さらに左端も，左の管の液面の上に長さ $L$，圧力 $p_0$ の空気柱を閉じこめるように閉じた（左右の液面はそろって静止している）．このときの微小振動の周期 $T_2$ を，(3) の結果を用いて有効数字2桁で求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) で，空気の変化を等温変化と考えて周期を予想すると，その値 $T_1'$ はいくらになるか．有効数字2桁で求めよ．また，実験の周期が $T_1'$ と異なり，断熱変化と考えるとよく合う理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "鉛直に立てた一様なU字管に全長lの水銀が入っている．右の管の液面の上には長さLの空気柱が閉じこめられ，左の管の上端は開いている．左の液面がx下がると右の液面がx上がる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_0=2\\pi\\sqrt{\\dfrac{l}{2g}}$",
+    "grading": "T_0：2π sqrt(l/(2g))"
+   },
+   {
+    "id": "2",
+    "tex": "$T_1=2\\pi\\sqrt{\\dfrac{l}{g\\left(2+\\dfrac{\\gamma h_0}{L}\\right)}}$",
+    "grading": "T_1：2π sqrt(l/(g (2+γ h_0/L)))"
+   },
+   {
+    "id": "3",
+    "tex": "$\\gamma\\fallingdotseq1.4$",
+    "grading": "γ：1.4"
+   },
+   {
+    "id": "4",
+    "tex": "$T_2\\fallingdotseq0.48\\ {\\rm s}$",
+    "grading": "T_2：0.48 [s]"
+   },
+   {
+    "id": "5",
+    "tex": "$T_1'\\fallingdotseq0.66\\ {\\rm s}$．理由は解説参照．",
+    "grading": "T_1'：0.66 [s] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　水銀全体（質量 $\\rho Sl$，$S$ は断面積）を1つの物体とみなし，変位 $x$ のときに管に沿ってはたらく力を $x$ の1次まで求める．力が $-Kx$ の形なら，周期は $2\\pi\\sqrt{\\rho Sl/K}$ である．閉じた空気は「空気ばね」として復元力を加える．\n\n\\textbf{(1)} 左の液面が $x$ 下がり右の液面が $x$ 上がると，液面の高さの差は $2x$．この差の分の水銀の重さ $\\rho S\\cdot2x\\cdot g$ が，水銀全体をもとにもどす向きにはたらく．\n\\[ \\rho Sl\\,\\ddot x=-2\\rho gS\\,x\\quad\\Longrightarrow\\quad T_0=\\boldsymbol{2\\pi\\sqrt{\\frac{l}{2g}}}. \\]\n\n\\textbf{(2)} 右の空気柱は長さ $L-x$ に縮み，圧力が $p_0\\dfrac{\\gamma x}{L}$ だけ増える．左の液面には大気圧 $p_0$ がかかったままなので，この圧力の増加分が水銀全体を押しもどす向きに $p_0\\dfrac{\\gamma x}{L}S$ の力を加える．\n\\[ \\rho Sl\\,\\ddot x=-\\left(2\\rho gS+\\frac{\\gamma p_0S}{L}\\right)x=-\\rho gS\\left(2+\\frac{\\gamma h_0}{L}\\right)x. \\]\nよって\n\\[ T_1=\\boldsymbol{2\\pi\\sqrt{\\frac{l}{g\\left(2+\\dfrac{\\gamma h_0}{L}\\right)}}}. \\]\n\n\\textbf{(3)} (1)，(2) より\n\\[ \\left(\\frac{T_0}{T_1}\\right)^2=\\frac{2+\\gamma h_0/L}{2}=1+\\frac{\\gamma h_0}{2L}. \\]\n$\\dfrac{h_0}{2L}=\\dfrac{0.75}{0.75}=1$ なので $\\gamma=\\left(\\dfrac{0.93}{0.60}\\right)^2-1=2.40-1\\fallingdotseq\\boldsymbol{1.4}$．（空気の比熱比 $\\frac75$ に近い．なお $T_0=2\\pi\\sqrt{0.43/19.6}\\fallingdotseq0.93\\ {\\rm s}$ で (1) とも合う．）\n\n\\textbf{(4)} 左の空気柱は，左の液面が $x$ 下がると長さ $L+x$ に伸び，圧力が $p_0\\dfrac{\\gamma x}{L}$ だけ減る．左の液面を下に押す力が減るので，これも水銀をもとにもどす向きにはたらく．よって復元力の係数は $\\rho gS\\left(2+\\dfrac{2\\gamma h_0}{L}\\right)$ で\n\\[ \\left(\\frac{T_0}{T_2}\\right)^2=1+\\frac{\\gamma h_0}{L}=1+2\\gamma=3.8,\\qquad T_2=\\frac{0.93}{\\sqrt{3.8}}=\\frac{0.93}{1.95}\\fallingdotseq\\boldsymbol{0.48\\ {\\rm s}}. \\]\n\n\\textbf{(5)} 等温変化なら圧力は $p_0\\dfrac{L}{L-x}\\fallingdotseq p_0\\left(1+\\dfrac xL\\right)$ で，(2) の $\\gamma$ を 1 にしたものになる．\n\\[ \\left(\\frac{T_0}{T_1'}\\right)^2=1+\\frac{h_0}{2L}=2,\\qquad T_1'=\\frac{0.93}{\\sqrt2}=\\frac{0.93}{1.41}\\fallingdotseq\\boldsymbol{0.66\\ {\\rm s}}. \\]\n実験の $0.60\\ {\\rm s}$ はこれより短く，空気ばねが等温の場合より「かたい」．空気は圧縮されると温度が上がり，膨張すると温度が下がるが，振動の周期（約 0.6 s）は，細い管の中の空気が管の壁や水銀と熱をやりとりして温度が元にもどるのにかかる時間に比べて短い．そのため，圧縮・膨張の間に熱の出入りがほとんどなく，断熱変化とみなせる．断熱変化では圧縮したときに温度上昇の分だけ圧力がさらに高くなる（$\\gamma>1$）ので，復元力が大きく周期が短くなる．逆に，ごくゆっくり振動する場合は熱が出入りして等温変化に近づく．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "水銀柱を1つの物体とみなし，液面の高さの差による重力と，閉じこめた空気の圧力変化を変位の1次まで求めると，どちらも復元力になる．空気ばねの強さは断熱なら $\\gamma p_0S/L$ で，周期の比から比熱比 $\\gamma$ を測ることができる．速い振動では熱の出入りが間に合わないので断熱変化になる．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "ideal-gas",
+  "first-law"
+ ],
+ "laws": [
+  "shm-period",
+  "adiabatic",
+  "newton-2nd"
+ ],
+ "misconceptions": [
+  "MC-ADIABATIC-TEMP"
+ ],
+ "tags": [
+  "U字管",
+  "液柱の振動",
+  "単振動",
+  "空気ばね",
+  "断熱変化",
+  "比熱比"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2021 理論1.1（U字管とピストン））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

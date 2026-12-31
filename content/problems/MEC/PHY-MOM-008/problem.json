@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "MEC",
  "unit": "MEC-05",
- "topic": "つり合った滑車系でとび上がる物体と1次元化した運動量保存",
+ "topic": "なめらかな床の上の台車からとび上がるおもちゃ：水平方向の運動量保存と台車から見た放物運動，最適な角度",
  "course": "物理",
  "level": 4,
  "minutes": 30,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，天井からつるした軽い滑車に軽い糸をかけ，両端に質量 $m$ の皿 A，B をつるす．皿 A には質量 $M$ のばね仕掛けのおもちゃ P を，皿 B には質量 $M$ のおもり W をのせ，全体を静止させておく．あるとき P は内部のばねを瞬間的に解放して鉛直上向きにとび上がった．とび上がった直後の，皿 A に対する P の相対速度の大きさは $u$ であった．滑車はなめらかに回り，糸はたるまず，皿が床や滑車にぶつかることはない．P は鉛直線上を運動し，その大きさは無視できる．重力加速度の大きさを $g$ とする．"
+    "tex": "なめらかな水平な床の上に，上面が水平で十分に長い質量 $M$ の台車 Q が静止している．Q の上面には質量 $m$ のばね仕掛けのおもちゃ P がのっている．P は内部のばねを瞬間的に解放して Q の上面からとび上がり，とび上がった直後の Q に対する P の速度は，大きさ $u$，向きは水平から角 $\\alpha$（$0<\\alpha<\\dfrac\\pi2$）だけ上向きで，図の右向きであった．P はやがて Q の上面に落ちる．P の大きさは無視でき，とび上がる間の重力の力積は無視できる．重力加速度の大きさを $g$ とする．"
    },
    {
     "type": "figure",
@@ -26,19 +26,19 @@
     "items": [
      {
       "id": "1",
-      "tex": "とび上がった直後の，床に対する P の速さ $V$ と皿 A の速さ $v$ を求めよ．"
+      "tex": "とび上がった直後の Q の速さ $V$ と，床に対する P の速度の水平成分・鉛直成分を求めよ．また，とび上がる間に床が Q に及ぼした力積の大きさを求めよ．"
      },
      {
       "id": "2",
-      "tex": "P が皿 A から最も離れたときの，P と皿 A の間の距離を求めよ．"
+      "tex": "P がとび上がってから Q の上面に落ちるまでの時間と，その間に P が Q の上を移動した距離（Q の上の，とび上がった点と落ちた点の距離）を求めよ．また，同じ間に P が床に対して水平に移動した距離を求めよ．"
      },
      {
       "id": "3",
-      "tex": "P がとび上がってから再び皿 A に落ちてくるまでの時間を求めよ．"
+      "tex": "P は Q の上面に落ちると，すぐに Q に対して静止した．その後の Q の速度を求めよ．また，この着地で失われた力学的エネルギーを求めよ．"
      },
      {
       "id": "4",
-      "tex": "P は皿 A に落ちると，はね返らずに皿と一体になった．その直後の皿 A の速度と，そのときの皿 A の高さ（はじめの高さとの関係）を求めよ．また，この着地で失われた力学的エネルギーを求めよ．"
+      "tex": "ばねにたくわえられていたエネルギー $E$ がすべて P と Q の運動エネルギーになるとする．$E$ を一定にして角 $\\alpha$ だけを変えられるとき，$u^2$ を $E$，$m$，$M$，$\\alpha$ で表せ．P が Q の上を移動する距離を最大にする $\\alpha$ について $\\tan\\alpha$ を求め，そのときの距離を求めよ．さらに，この $\\alpha$ が $45^\\circ$ より小さくなる理由を説明し，$M\\to\\infty$ でどうなるかを述べよ．"
      }
     ]
    }
@@ -51,7 +51,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "天井からつるした滑車に糸がかかり，左端に質量mの皿A，右端に質量mの皿Bが同じ高さにつり下がっている．皿Aには質量MのおもちゃP，皿Bには質量MのおもりWがのっている．Pの横に上向きの矢印uが描かれている．",
+   "alt": "なめらかな床の上の台車 Q（質量 M）の上面左寄りにおもちゃ P（質量 m）がある．P から右上向き，水平と角 α をなす向きに，台車に対する速度 u の矢印が描かれている．",
    "caption": ""
   }
  ],
@@ -59,23 +59,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$V=\\dfrac{(M+2m)u}{2(M+m)}$，$v=\\dfrac{Mu}{2(M+m)}$（皿 A は下向き）",
-    "grading": "V：(M+2m)u/(2(M+m)) ; v：M u/(2(M+m))"
+    "tex": "$V=\\dfrac{mu\\cos\\alpha}{M+m}$（左向き），P の水平成分 $\\dfrac{Mu\\cos\\alpha}{M+m}$（右向き），鉛直成分 $u\\sin\\alpha$（上向き），力積 $mu\\sin\\alpha$",
+    "grading": "V：m u cos(α)/(M+m) ; P の速度の水平成分：M u cos(α)/(M+m) ; P の速度の鉛直成分：u sin(α) ; 床からの力積：m u sin(α)"
    },
    {
     "id": "2",
-    "tex": "$\\dfrac{(M+2m)u^2}{4(M+m)g}$",
-    "grading": "距離：(M+2m)u^2/(4(M+m)g)"
+    "tex": "時間 $\\dfrac{2u\\sin\\alpha}{g}$，Q の上の距離 $\\dfrac{2u^2\\sin\\alpha\\cos\\alpha}{g}$，床に対して $\\dfrac{2Mu^2\\sin\\alpha\\cos\\alpha}{(M+m)g}$",
+    "grading": "時間：2u sin(α)/g ; Q の上の距離：2u^2 sin(α) cos(α)/g ; 床に対する P の水平移動距離：2M u^2 sin(α) cos(α)/((M+m)g)"
    },
    {
     "id": "3",
-    "tex": "$\\dfrac{(M+2m)u}{(M+m)g}$",
-    "grading": "時間：(M+2m)u/((M+m)g)"
+    "tex": "$0$（静止する），失われた力学的エネルギー $\\dfrac{Mmu^2\\cos^2\\alpha}{2(M+m)}+\\dfrac12mu^2\\sin^2\\alpha$",
+    "grading": "Q の速度：0 ; 失われた力学的エネルギー：M m u^2 cos(α)^2/(2(M+m))+m u^2 sin(α)^2/2"
    },
    {
     "id": "4",
-    "tex": "速度 $0$（全体が静止する），皿 A ははじめと同じ高さ．失われた力学的エネルギー $\\dfrac{M(M+2m)u^2}{4(M+m)}$",
-    "grading": "皿 A の速度：0 ; 失われた力学的エネルギー：M(M+2m)u^2/(4(M+m)) ; 記述"
+    "tex": "$u^2=\\dfrac{2E}{\\frac{Mm}{M+m}\\cos^2\\alpha+m\\sin^2\\alpha}$，$\\tan\\alpha=\\sqrt{\\dfrac{M}{M+m}}$，最大の距離 $\\dfrac{2E}{mg}\\sqrt{\\dfrac{M+m}{M}}$．水平方向の相対速度は Q の反動と分け合うので鉛直方向より少ないエネルギーで出せるため．$M\\to\\infty$ で $45^\\circ$ に近づく",
+    "grading": "u^2：2E/(M m cos(α)^2/(M+m)+m sin(α)^2) ; tan α：sqrt(M/(M+m)) ; 距離の最大値：2E sqrt(M+m)/(m g sqrt(M)) ; 記述"
    }
   ]
  },
@@ -86,32 +86,39 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{方針}　糸に沿って「A 側は上向き，B 側は下向き」を正とする U 字形の座標をとり，系を1次元化する．滑車がなめらかで糸が軽ければ，糸の張力は系の内力である．外力は重力だけで，正の向きの成分は\n\\[ \\text{P}:-Mg,\\quad \\text{皿A}:-mg,\\quad \\text{皿B}+\\text{W}:+(m+M)g \\]\nで，\\textbf{合計は $0$}．これは P が皿にのっているときだけでなく，\\textbf{P が空中にいる間も}成り立つ（P の重力 $Mg$ も系に含めているから）．したがって，この1次元化した運動量は常に保存し，はじめの値 $0$ のままである．\n\nP の上向きの変位を $y_{\\mathrm P}$，皿 A の上向きの変位を $y_{\\mathrm A}$（皿 B は $y_{\\mathrm A}$ だけ下がる）とすると，運動量 $0$ より常に\n\\[ M\\dot y_{\\mathrm P}+(2m+M)\\dot y_{\\mathrm A}=0,\\qquad M y_{\\mathrm P}+(2m+M)y_{\\mathrm A}=0 \\quad\\cdots(\\ast) \\]\n\n\\textbf{(1)}　P は上へ $V$，皿 A は下へ $v$ で動くから，$MV=(2m+M)v$．相対速度の条件 $V+v=u$ と連立して\n\\[ \\boldsymbol{V=\\frac{(M+2m)u}{2(M+m)}},\\qquad \\boldsymbol{v=\\frac{Mu}{2(M+m)}} \\]\n\n\\textbf{(2)}　P が離れた後，皿 A，B と W の系では B 側が $Mg$ だけ重いので，皿 A は上向きの加速度\n\\[ a=\\frac{Mg}{2m+M} \\]\nで動く（このとき張力 $m(g+a)>0$ で糸はたるまない）．P の加速度は下向き $g$ なので，皿 A に対する P の相対加速度は下向きに $g+a=\\dfrac{2(M+m)g}{M+2m}$，相対初速度は上向き $u$．最も離れるのは相対速度が $0$ のときで，\n\\[ 0-u^2=-2(g+a)d\\quad\\therefore\\quad \\boldsymbol{d=\\frac{(M+2m)u^2}{4(M+m)g}} \\]\n\n\\textbf{(3)}　相対運動は初速 $u$，加速度 $-(g+a)$ の等加速度運動だから，相対変位が再び $0$ になる時間は\n\\[ t=\\frac{2u}{g+a}=\\boldsymbol{\\frac{(M+2m)u}{(M+m)g}} \\]\n\n\\textbf{(4)}　着地の瞬間に大きな力（P と皿の間の力，糸の張力の急増）がはたらくが，すべて内力であり，重力の合力は $0$ なので，($\\ast$) の運動量保存は着地の前後でも成り立つ．一体となった後は P と皿 A の速度が等しいので，$(M+2m+M)\\dot y=0$ より\\textbf{全体が静止する}．皿 A の速度は $\\boldsymbol{0}$．\n\nさらに着地の瞬間は $y_{\\mathrm P}=y_{\\mathrm A}$ だから，($\\ast$) の第2式より $(2M+2m)y_{\\mathrm A}=0$，すなわち $\\boldsymbol{y_{\\mathrm A}=0}$：皿 A は\\textbf{はじめと同じ高さ}にある．\n\n失われた力学的エネルギー：最終状態は位置も速度もはじめと同じなので，P のばねが与えた運動エネルギーがすべて失われた．\n\\[ \\frac12MV^2+\\frac12(2m+M)v^2=\\boldsymbol{\\frac{M(M+2m)u^2}{4(M+m)}} \\]\n（直接に計算しても，着地直前の P と皿 A の速度は (1) の値の向きを逆にしたものになり，同じ結果になる．）\\hfill$\\square$"
+     "tex": "\\textbf{(1) とび上がった直後}\n床はなめらかなので，P と Q の全体には水平方向の外力がはたらかず，水平方向の運動量は 0 のまま保存する．Q の速度を右向き正で $-V$ とすると，P の水平成分は $u\\cos\\alpha-V$ で\n\\[ m(u\\cos\\alpha-V)-MV=0\\qquad\\therefore\\ V=\\boldsymbol{\\frac{mu\\cos\\alpha}{M+m}} \\]\n（Q は左向き）．P の水平成分は $u\\cos\\alpha-V=\\boldsymbol{\\dfrac{Mu\\cos\\alpha}{M+m}}$．Q は鉛直には動けないので，P の鉛直成分は相対速度の鉛直成分そのままで $\\boldsymbol{u\\sin\\alpha}$．\n鉛直方向は，P が上向きの運動量 $mu\\sin\\alpha$ を得る間に，Q は床に押しつけられ，床から上向きの撃力を受ける．Q の鉛直方向の運動量は 0 のままなので，全体の鉛直方向の運動量の変化は床からの力積に等しく，その大きさは $\\boldsymbol{mu\\sin\\alpha}$ である（鉛直方向の運動量は保存しない）．\n\n\\textbf{(2) 空中にいる間}\nP が空中にいる間，Q には水平な力がはたらかず，Q は等速度で動く．Q から見ると P は重力だけを受ける放物運動で，Q に対する初速度は大きさ $u$，仰角 $\\alpha$ である．したがって落ちるまでの時間は $\\boldsymbol{\\dfrac{2u\\sin\\alpha}{g}}$，Q の上の距離は\n\\[ u\\cos\\alpha\\cdot\\frac{2u\\sin\\alpha}{g}=\\boldsymbol{\\frac{2u^2\\sin\\alpha\\cos\\alpha}{g}} \\]\nで，質量 $m$，$M$ によらない．床に対しては P の水平成分 $\\dfrac{Mu\\cos\\alpha}{M+m}$ で同じ時間進むので $\\boldsymbol{\\dfrac{2Mu^2\\sin\\alpha\\cos\\alpha}{(M+m)g}}$ である（Q は逆向きに $\\frac{m}{M+m}$ の割合だけ動く）．\n\n\\textbf{(3) 着地}\n水平方向の運動量は全体で 0 のままなので，P が Q に対して静止すると，全体の水平方向の速度は $\\boldsymbol{0}$ で，Q は静止する．着地直前の運動エネルギーは，鉛直成分の大きさが $u\\sin\\alpha$ に戻っているので，とび上がった直後と同じである．それがすべて失われるので\n\\[ \\frac12m\\left(\\frac{Mu\\cos\\alpha}{M+m}\\right)^2+\\frac12M\\left(\\frac{mu\\cos\\alpha}{M+m}\\right)^2+\\frac12m(u\\sin\\alpha)^2=\\boldsymbol{\\frac{Mmu^2\\cos^2\\alpha}{2(M+m)}+\\frac12mu^2\\sin^2\\alpha} . \\]\n\n\\textbf{(4) ばねのエネルギーが一定のとき}\n(3) の式がとび上がった直後の運動エネルギーで，これが $E$ に等しい．$\\mu=\\dfrac{Mm}{M+m}$ とおくと\n\\[ E=\\frac12u^2(\\mu\\cos^2\\alpha+m\\sin^2\\alpha)\\qquad\\therefore\\ u^2=\\boldsymbol{\\frac{2E}{\\mu\\cos^2\\alpha+m\\sin^2\\alpha}} . \\]\nQ の上の距離は，$t=\\tan\\alpha$ として\n\\[ d=\\frac{2u^2\\sin\\alpha\\cos\\alpha}{g}=\\frac{4E}{g}\\cdot\\frac{\\sin\\alpha\\cos\\alpha}{\\mu\\cos^2\\alpha+m\\sin^2\\alpha}=\\frac{4E}{g}\\cdot\\frac{t}{\\mu+mt^2}=\\frac{4E}{g}\\cdot\\frac{1}{\\frac\\mu t+mt} . \\]\n相加平均と相乗平均の関係より $\\frac\\mu t+mt\\geqq2\\sqrt{\\mu m}$ で，等号は $t^2=\\frac\\mu m$ のときなので\n\\[ \\tan\\alpha=\\boldsymbol{\\sqrt{\\frac{M}{M+m}}},\\qquad d_{\\max}=\\frac{2E}{g\\sqrt{\\mu m}}=\\boldsymbol{\\frac{2E}{mg}\\sqrt{\\frac{M+m}{M}}} . \\]\n鉛直方向の相対速度 $u\\sin\\alpha$ はすべて P の運動になるので，エネルギーは $\\frac12m(u\\sin\\alpha)^2$ 必要である．一方，水平方向の相対速度 $u\\cos\\alpha$ は P と Q が逆向きに分け合うので，必要なエネルギーは $\\frac12\\mu(u\\cos\\alpha)^2$ で，$\\mu<m$ だから少なくてすむ．同じエネルギーなら水平方向の相対速度を大きくする方が得なので，最適な角度は $45^\\circ$ より小さくなる．$M\\to\\infty$ では $\\mu\\to m$，$\\tan\\alpha\\to1$ となり，固定された床からとぶ場合と同じ $45^\\circ$ に近づく．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "滑車でつながった系をU字形の座標で1次元化すると，重力の合力が0になり，物体が空中にいる間も運動量が保存する．その結果，1次元の重心は動かず，完全非弾性の着地で全体が元の位置で静止する．"
+  "tex": "なめらかな床の上では水平方向の運動量だけが保存し，鉛直方向は床からの撃力のために保存しない．P が空中にいる間は台車が等速度で動くので，台車から見れば P は普通の放物運動をする．エネルギーを一定にすると，水平方向の相対運動は換算質量 $\\frac{Mm}{M+m}$ ぶんのエネルギーですむため，最適な角度は $45^\\circ$ より小さい．"
  },
  "concepts": [
   "momentum-conservation",
+  "projectile-motion",
   "kinematics-components",
-  "restitution"
+  "work-energy"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "momentum-conservation",
+  "impulse-momentum"
+ ],
+ "misconceptions": [
+  "MC-KE-ALWAYS-CONSERVED"
+ ],
  "tags": [
   "運動量保存",
-  "滑車",
-  "1次元化",
-  "相対運動",
-  "重心",
-  "完全非弾性衝突"
+  "相対速度",
+  "台車",
+  "放物運動",
+  "撃力",
+  "換算質量",
+  "最大値"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

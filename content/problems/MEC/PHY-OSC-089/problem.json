@@ -1,0 +1,141 @@
+{
+ "id": "PHY-OSC-089",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "円すい形の容器の内面を回る小球（面積速度一定による安定な振動と軌道の形，溝の中で回すと不安定になる理由）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 35,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，頂点 O を下にして軸を鉛直に固定した円すい形の容器がある．容器の内面はなめらかで，母線（O から縁へ引いた直線）は水平と角 $\\beta$（$0<\\beta<\\dfrac{\\pi}{2}$）をなす．内面上を質量 $m$ の小球が運動する．小球の位置を，O から母線に沿って測った距離 $s$ と，上から見た向きの角 $\\varphi$ で表す．小球の鉛直な軸からの距離は $s\\cos\\beta$ である．重力加速度の大きさを $g$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "小球が $s=s_0$ の高さで水平な等速円運動をするときの速さ $v_{\\rm c}$ と角速度 $\\Omega$ を，$g,\\ s_0,\\ \\beta$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "小球が一般の運動をするとき，小球の運動を水平面に射影した運動の，軸のまわりの面積速度 $A=\\dfrac12(s\\cos\\beta)^2\\dfrac{d\\varphi}{dt}$ は一定に保たれる．その理由を説明せよ．このことを用いると，母線方向の運動は，母線に沿って外向きに $F(s)=\\dfrac{4mA^2}{s^3\\cos^2\\beta}-mg\\sin\\beta$ の力を受ける直線上の運動と同じになる（示さなくてよい）．(1) の円運動からわずかにずれた運動で，$s$ が $s_0$ のまわりに単振動するときの角振動数 $\\omega_s$ を，$g,\\ s_0,\\ \\beta$ で表せ．必要なら $|x|\\ll1$ のとき $(1+x)^{-3}\\fallingdotseq1-3x$ を用いてよい．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\dfrac{\\omega_s}{\\Omega}$ を $\\beta$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\beta=30^\\circ$ とする．(2) の運動で，小球が O から最も遠くなる点を上から見ると，その向きは，ある最も遠い点から次の最も遠い点までに，回転の向きに何度進むか．また，小球の軌道が閉じる（はじめの状態に戻る）のは，小球が軸のまわりを何周したときか．"
+     },
+     {
+      "id": "5",
+      "tex": "次に，円すい面の母線に沿って細いまっすぐな溝を掘り，溝の中に小球を入れて，容器全体を軸のまわりに一定の角速度 $\\Omega$ で回す．小球は溝の中をなめらかに動き，溝とともに回る．このとき，小球は (1) と同じ $s=s_0$ で溝に対して静止できるが，そこから溝に沿ってわずかにずらすと，つり合いの位置にもどらずに離れていく．このことを示し，(2) の運動では $s_0$ のまわりで振動する（安定である）のに，溝の中では不安定になる理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "頂点Oを下にした円すい形の容器の断面．母線は水平と角βをなす．内面上の小球（質量m）はOから母線に沿って距離sの位置にあり，水平な円（破線）を回る．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v_{\\rm c}=\\sqrt{gs_0\\sin\\beta}$，$\\Omega=\\dfrac{1}{\\cos\\beta}\\sqrt{\\dfrac{g\\sin\\beta}{s_0}}$",
+    "grading": "v_c：sqrt(g s_0 sin(β)) ; Ω：sqrt(g sin(β)/s_0)/cos(β)"
+   },
+   {
+    "id": "2",
+    "tex": "理由は解説参照．$\\omega_s=\\sqrt{\\dfrac{3g\\sin\\beta}{s_0}}$",
+    "grading": "記述 ; ω_s：sqrt(3g sin(β)/s_0)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\dfrac{\\omega_s}{\\Omega}=\\sqrt3\\cos\\beta$",
+    "grading": "ω_s/Ω：sqrt(3) cos(β)"
+   },
+   {
+    "id": "4",
+    "tex": "$240^\\circ$，2周",
+    "grading": "角：240 [°] ; 周回数：2"
+   },
+   {
+    "id": "5",
+    "tex": "解説参照",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　なめらかな面からの垂直抗力は，小球の位置と軸を含む鉛直な平面内にあるので，軸のまわりの回転を変えない．この「面積速度一定」によって，母線方向の運動は1次元の運動になり，ずれに対する復元力から振動の角振動数がわかる．回転の角速度と振動の角振動数の比が，上から見た軌道の形を決める．\n\n\\textbf{(1)} 円運動の半径は $r_0=s_0\\cos\\beta$．垂直抗力 $N$ は面に垂直で，鉛直から角 $\\beta$ だけ軸の側に傾く．\n\\[ N\\cos\\beta=mg,\\qquad N\\sin\\beta=m\\frac{v_{\\rm c}^2}{r_0}. \\]\nよって $v_{\\rm c}^2=gr_0\\tan\\beta=gs_0\\sin\\beta$，$v_{\\rm c}=\\boldsymbol{\\sqrt{gs_0\\sin\\beta}}$．角速度は\n\\[ \\Omega=\\frac{v_{\\rm c}}{s_0\\cos\\beta}=\\boldsymbol{\\frac{1}{\\cos\\beta}\\sqrt{\\frac{g\\sin\\beta}{s_0}}}. \\]\n\n\\textbf{(2)} 小球にはたらく力は重力（鉛直）と垂直抗力である．垂直抗力は面に垂直で，小球の位置と軸を含む鉛直な平面（子午面）の中にある．したがって，どちらの力も水平面に射影すると，軸に向かう向きか 0 であり，軸のまわりに回そうとするはたらき（力のモーメント）をもたない．水平面に射影した運動は，軸に向かう力だけを受ける運動になるので，面積速度 $A$ は一定に保たれる．\n\n円運動では $F(s_0)=0$ だから $\\dfrac{4mA^2}{s_0^3\\cos^2\\beta}=mg\\sin\\beta$．$s=s_0+x$（$|x|\\ll s_0$）とすると\n\\[ F=mg\\sin\\beta\\left(1+\\frac{x}{s_0}\\right)^{-3}-mg\\sin\\beta\\fallingdotseq-\\frac{3mg\\sin\\beta}{s_0}\\,x. \\]\n復元力なので $s$ は単振動し，\n\\[ \\omega_s=\\boldsymbol{\\sqrt{\\frac{3g\\sin\\beta}{s_0}}}. \\]\n\n\\textbf{(3)}\n\\[ \\frac{\\omega_s}{\\Omega}=\\sqrt{\\frac{3g\\sin\\beta}{s_0}}\\cdot\\cos\\beta\\sqrt{\\frac{s_0}{g\\sin\\beta}}=\\boldsymbol{\\sqrt3\\cos\\beta}. \\]\n\n\\textbf{(4)} $\\beta=30^\\circ$ では $\\dfrac{\\omega_s}{\\Omega}=\\sqrt3\\cdot\\dfrac{\\sqrt3}{2}=\\dfrac32$．最も遠い点から次の最も遠い点までの時間は $s$ の振動の1周期 $\\dfrac{2\\pi}{\\omega_s}$ で，その間に小球は軸のまわりに角\n\\[ \\Omega\\cdot\\frac{2\\pi}{\\omega_s}=\\frac{2\\pi}{3/2}=\\frac{4\\pi}{3}=\\boldsymbol{240^\\circ} \\]\nだけ回る．$s$ の振動3回の間に軸のまわりをちょうど2周（$3\\times240^\\circ=720^\\circ$）するので，軌道は\\textbf{2周}で閉じる．上から見ると，最も遠い点が $120^\\circ$ おきの3か所に並ぶ形をくり返しなぞる．（$\\varphi$ の進み方は厳密には一定でないが，ずれが小さいときは一定とみなせる．）\n\n\\textbf{(5)} 溝とともに回る観測者から見ると，小球には母線に沿って外向きに，遠心力 $m\\Omega^2(s\\cos\\beta)$ の母線方向成分 $m\\Omega^2s\\cos^2\\beta$ と，重力の母線方向成分 $-mg\\sin\\beta$ がはたらく（溝の側壁の力とコリオリの力は母線に垂直）．\n\\[ F_{\\text{溝}}(s)=m\\Omega^2\\cos^2\\beta\\,s-mg\\sin\\beta. \\]\n$s_0$ では (1) の $\\Omega$ により $F_{\\text{溝}}=0$ でつり合うが，$s=s_0+x$ とすると $F_{\\text{溝}}=m\\Omega^2\\cos^2\\beta\\,x$ で，ずれと同じ向きの力がはたらく．このため小球は $s_0$ から離れていき，不安定である．\n\n違いは，外に出たときに回転の速さがどうなるかにある．溝の中では角速度が $\\Omega$ に固定されるので，外に出ると軸からの距離に比例して遠心力が大きくなり，ずれと同じ向きの力が重力の成分にまさる．一方，(2) の自由な運動では面積速度が一定なので，外に出ると角速度が $s^{-2}$ に比例して小さくなり，遠心力にあたる項は $s^{-3}$ に比例して小さくなる．重力の成分は一定なので，外にずれると内向きの力が残り，もとにもどされる．溝の側壁は小球を回転の向きに押して（または引き止めて）角運動量を変えるので，このちがいが生まれる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "なめらかな軸対称の面の上では，垂直抗力と重力は軸のまわりのモーメントをもたず，水平面に射影した面積速度が保たれる．円すい面では母線方向の有効な力が $s^{-3}$ の項と一定の項の和になり，振動の角振動数は $\\sqrt3\\cos\\beta\\,\\Omega$ となる．この比が有理数のときだけ軌道は閉じる．角速度を固定すると（溝の中），同じつり合いは不安定になる．"
+ },
+ "concepts": [
+  "circular-motion",
+  "simple-harmonic-motion",
+  "force-decomposition"
+ ],
+ "laws": [
+  "centripetal-acceleration",
+  "kepler-2nd",
+  "newton-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "円すい面",
+  "等速円運動",
+  "面積速度一定",
+  "微小振動",
+  "安定と不安定",
+  "回転座標系"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2011 B2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

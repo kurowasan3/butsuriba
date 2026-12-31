@@ -1,0 +1,143 @@
+{
+ "id": "PHY-ESF-058",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "帯電した導線に引き寄せられる帯電していないちり（誘導電荷にはたらく力と電気集じん器でちりが集まる時間）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "煙突の排気からちりを取り除く電気集じん器では，高い電圧をかけた細い導線のまわりの電場でちりを集める．これを単純化して，次のように考える．\n\n空気中に十分に長い細い直線の導線があり，正の電荷が一定の線密度 $\\lambda$ で一様に分布している．導線から距離 $r$ の点の電場は導線から遠ざかる向きで，大きさは $E(r)=\\dfrac{\\lambda}{2\\pi\\varepsilon_0r}$ である（$\\varepsilon_0$ は誘電率で，空気の値は真空と同じとする）．ちりは半径 $b$ の小さな導体球で，はじめは帯電していないとする．\n\n半径 $b$ の帯電していない導体球を強さ $E$ の一様な電場の中に置くと，球の表面に誘導電荷が現れ，球の外への影響は，電場の向きに距離 $\\delta$ だけ離れた 2 つの点電荷 $+\\Delta q$（電場の向きの側）と $-\\Delta q$ の組で表せる．ここで $\\Delta q\\,\\delta=4\\pi\\varepsilon_0b^3E$ である．導線のまわりの電場は球の大きさの範囲ではほぼ一様とみなし，この関係を用いてよい．重力は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$|x|\\ll1$ のとき $\\dfrac1{1+x}\\fallingdotseq1-x$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ちりの中心が導線から距離 $r\\,(\\gg b)$ の位置にあるとき，ちりが受ける静電気力の大きさ $F$ を $\\lambda,\\ b,\\ r,\\ \\varepsilon_0$ で表し，その向きを答えよ．ただし $\\delta\\ll r$ とし，2 つの点電荷はそれぞれ距離 $r+\\dfrac\\delta2$，$r-\\dfrac\\delta2$ にあるとする．"
+     },
+     {
+      "id": "2",
+      "tex": "空気中では，速さ $v$ で動くちりは大きさ $6\\pi\\eta bv$ の抵抗力を受ける（$\\eta$ は定数）．ちりの質量は十分小さく，ちりはつねに静電気力と抵抗力がつり合う速さで動くものとする．距離 $r$ でのちりの速さ $v$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "ちりが距離 $r_0$ の位置から導線に達するまでの時間 $t_0$ を求めよ．導線の太さは無視してよい．必要なら，$\\displaystyle\\int_0^{r_0}r^3dr=\\frac{r_0^4}4$ を用いてよい．"
+     },
+     {
+      "id": "4",
+      "tex": "実際の集じん器では，ちりに負の電荷 $-q\\,(q>0)$ を与えてから集める．このちりが距離 $r$ で受ける力のうち，電荷 $-q$ が受ける力の大きさと，(1) の誘導電荷による力の大きさが等しくなる距離 $r_1$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "帯電していないちりについて，導線の電荷を $-\\lambda$ に変えると，ちりが受ける力の向きはどうなるか，理由とともに答えよ．また，導線の線密度を $\\lambda_0\\sin\\omega t$ のように速く振動させたとき，(3) の時間は $\\lambda=\\lambda_0$ で一定のときの何倍になるか．ちりの速さは力の時間平均で決まるとしてよい．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "紙面に垂直な細い導線（正電荷，線密度λ）が中心に描かれ，そこから外向きに電場の矢印がのびている．導線から距離rの位置に半径bのちり（導体球）があり，導線に近い側に−Δq，遠い側に+Δqの誘導電荷が描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$F=\\dfrac{b^3\\lambda^2}{\\pi\\varepsilon_0r^3}$，導線に向かう向き",
+    "grading": "F：b^3 λ^2/(π ε_0 r^3) ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$v=\\dfrac{b^2\\lambda^2}{6\\pi^2\\varepsilon_0\\eta r^3}$",
+    "grading": "v：b^2 λ^2/(6π^2 ε_0 η r^3)"
+   },
+   {
+    "id": "3",
+    "tex": "$t_0=\\dfrac{3\\pi^2\\varepsilon_0\\eta r_0^4}{2b^2\\lambda^2}$",
+    "grading": "t_0：3π^2 ε_0 η r_0^4/(2b^2 λ^2)"
+   },
+   {
+    "id": "4",
+    "tex": "$r_1=\\sqrt{\\dfrac{2b^3\\lambda}{q}}$",
+    "grading": "r_1：sqrt(2b^3 λ/q)"
+   },
+   {
+    "id": "5",
+    "tex": "向きは変わらず導線に向かう（誘導電荷の向きも逆になり，力は $\\lambda^2$ に比例するため）．時間は $2$ 倍",
+    "grading": "記述 ; 倍：2"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　帯電していない導体には，正負の誘導電荷が同じ量だけ現れる．一様な電場ならその力は打ち消し合うが，導線のまわりの電場は導線に近いほど強いので，導線に近い側の誘導電荷が受ける力が勝ち，ちりは導線に引き寄せられる．\n\n\\textbf{(1)}　電場は導線から遠ざかる向きなので，$+\\Delta q$ は外側（距離 $r+\\frac\\delta2$），$-\\Delta q$ は内側（距離 $r-\\frac\\delta2$）にある．外向きを正として\n\\[ F_r=\\Delta q\\,E\\!\\left(r+\\tfrac\\delta2\\right)-\\Delta q\\,E\\!\\left(r-\\tfrac\\delta2\\right)=\\frac{\\lambda\\Delta q}{2\\pi\\varepsilon_0r}\\left(\\frac1{1+\\frac\\delta{2r}}-\\frac1{1-\\frac\\delta{2r}}\\right)\\fallingdotseq-\\frac{\\lambda\\Delta q\\,\\delta}{2\\pi\\varepsilon_0r^2} \\]\n$\\Delta q\\,\\delta=4\\pi\\varepsilon_0b^3E(r)=\\frac{2b^3\\lambda}{r}$ を代入して\n\\[ F_r=-\\frac{\\lambda}{2\\pi\\varepsilon_0r^2}\\cdot\\frac{2b^3\\lambda}r=-\\frac{b^3\\lambda^2}{\\pi\\varepsilon_0r^3} \\]\nよって $F=\\boldsymbol{\\frac{b^3\\lambda^2}{\\pi\\varepsilon_0r^3}}$，向きは導線に向かう向き．\n\n\\textbf{(2)}　$F=6\\pi\\eta bv$ より\n\\[ v=\\frac{F}{6\\pi\\eta b}=\\boldsymbol{\\frac{b^2\\lambda^2}{6\\pi^2\\varepsilon_0\\eta r^3}} \\]\n\n\\textbf{(3)}　$v=\\frac{C}{r^3}$（$C=\\frac{b^2\\lambda^2}{6\\pi^2\\varepsilon_0\\eta}$）とおくと，距離 $\\Delta r$ を進む時間は $\\frac{\\Delta r}{v}=\\frac{r^3\\Delta r}{C}$．$r_0$ から 0 まで足し合わせて\n\\[ t_0=\\frac1C\\int_0^{r_0}r^3dr=\\frac{r_0^4}{4C}=\\boldsymbol{\\frac{3\\pi^2\\varepsilon_0\\eta r_0^4}{2b^2\\lambda^2}} \\]\n（大きいちりほど速く集まり，$t_0\\propto b^{-2}$．遠くのちりは $r_0^4$ に比例して時間がかかる．）\n\n\\textbf{(4)}　電荷 $-q$ が受ける力の大きさは $qE=\\frac{q\\lambda}{2\\pi\\varepsilon_0r}$．これが (1) の $F$ と等しいとき\n\\[ \\frac{q\\lambda}{2\\pi\\varepsilon_0r_1}=\\frac{b^3\\lambda^2}{\\pi\\varepsilon_0r_1^3}\\quad\\Rightarrow\\quad r_1=\\boldsymbol{\\sqrt{\\frac{2b^3\\lambda}{q}}} \\]\n$r>r_1$ では電荷による力が勝つ．誘導電荷による力は $r^{-3}$ で急に弱まるので，遠くのちりを集めるには帯電させるのが有効である．\n\n\\textbf{(5)}　導線の電荷を $-\\lambda$ にすると電場の向きが逆になり，誘導電荷の正負も入れかわる（導線に近い側に $+\\Delta q$ が現れる）．このとき近い側の $+\\Delta q$ は導線に引かれ，その力が遠い側の $-\\Delta q$ が受ける反発力より強いので，やはり導線に向かう向きの力になる．式の上でも $F\\propto\\lambda^2$ で，$\\lambda$ の符号によらない．向きは変わらず，導線に向かう．\n$\\lambda=\\lambda_0\\sin\\omega t$ のとき，力は $\\lambda_0^2\\sin^2\\omega t$ に比例し，その時間平均は $\\frac{\\lambda_0^2}2$ に比例する．速さも平均して半分になるので，(3) の時間は $\\boldsymbol{2}$ 倍になる．（交流でも，帯電していないちりは集められる．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "帯電していない導体も電場の中では正負の誘導電荷をもち，電場の強さが場所によって違うと，強い側にある誘導電荷の力が勝って電場の強い方へ引き寄せられる．この力は電場の 2 乗に比例するので，電荷の符号によらず導線に向かう．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "force-concept",
+  "equilibrium"
+ ],
+ "laws": [
+  "point-charge-field",
+  "newton-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "静電誘導",
+  "不均一な電場",
+  "導体球",
+  "電気集じん器",
+  "終端速度",
+  "近似計算"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2019 T2 Conductors in an electric field）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

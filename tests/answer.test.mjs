@@ -126,8 +126,11 @@ if (!fieldTeX(P(7)[0]).includes('cases')) { console.log('FAIL fieldTeX'); proces
     if (!fs.existsSync(file) || !body[id]) continue;
     const parts = JSON.parse(fs.readFileSync(file)).answer.parts;
     if (!parts.some(p => p.grading)) continue;
-    const got = splitAnswerHTML(body[id].a, parts.map(p => p.id === 'main' ? '' : p.id));
+    // 答え欄（a）は v0.7.4 から補足を外した「答えだけ」。問題データのとおりの表記は af（外したものがあるときだけ）に残る
+    const got = splitAnswerHTML(body[id].af || body[id].a, parts.map(p => p.id === 'main' ? '' : p.id));
     eq(got && got.map(ja), parts.map(p => ja(p.tex)), id); n++;
+    const short = splitAnswerHTML(body[id].a, parts.map(p => p.id === 'main' ? '' : p.id));
+    eq(!!short && short.length === parts.length, true, id + '（答えだけの答え欄も小問ごとに分けられる）');
   }
   eq(n > 800, true, `調べた問題 ${n}`);
 }

@@ -1,0 +1,281 @@
+{
+ "format": "butsuriba.proposal/1",
+ "id": "ELM-ACC-204",
+ "author": "ai",
+ "status": "shown",
+ "created": "2026-12-21",
+ "basis": "d5d5702be9892f33",
+ "note": "Phase 2-4 第2段階：理想 LC 回路（elm.lc）のグラフ4枚。電気量・電流・エネルギー・電圧を同じモデルから。人の確認はまだ",
+ "blocks": [
+  {
+   "type": "plot",
+   "part": "2",
+   "ref": "ai-lc-phase",
+   "tex": "向きの約束：$q$ は C$_1$ の電気量，$i$ は C$_1$ が放電する向きを正とした電流（このとき $i=-\\dfrac{\\Delta q}{\\Delta t}$）．電気量が最大（$t=0$）のとき電流は $0$，電流が最大（$t=\\dfrac T4$）のとき電気量は $0$．電流の波形は，電気量の波形を $\\dfrac14$ 周期遅らせた形になる．"
+  },
+  {
+   "type": "plot",
+   "part": "2",
+   "ref": "ai-lc-energy",
+   "tex": "エネルギーは，コンデンサーの静電エネルギーとコイルの磁気エネルギーの間を行き来し，和はいつも $\\dfrac12CV_0^2$ で一定（抵抗の無い理想回路なので減衰しない）．電流が最大のときエネルギーはすべてコイルにあるので $\\dfrac12LI_{\\max}^2=\\dfrac12CV_0^2$．静電エネルギーと磁気エネルギーは，それぞれ周期 $\\dfrac T2$ で変化する．"
+  },
+  {
+   "type": "plot",
+   "part": "3",
+   "ref": "ai-lc-t1",
+   "tex": "電圧 $V=\\dfrac qC=V_0\\cos\\omega t$ が初めて $\\dfrac{V_0}2$ になるのは $\\omega t=\\dfrac\\pi3$，つまり $t=\\dfrac T6$（①）．このとき静電エネルギーは $\\left(\\dfrac12\\right)^2=\\dfrac14$ になり，残りの $\\dfrac34$ がコイルの磁気エネルギー：(4) の $I_1=\\dfrac{\\sqrt3}2I_{\\max}$．"
+  },
+  {
+   "type": "plot",
+   "part": "5",
+   "ref": "ai-lc-switch",
+   "tex": "電流が最大の瞬間（$t=\\dfrac T4$）は C$_1$ の電圧が $0$ なので，帯電していない C$_2$ をつないでも電荷は移動せず，エネルギーも失われない．その後は合成容量 $2C$ で振動し，周期は $\\sqrt2$ 倍の $T'=2\\pi\\sqrt{2LC}$，電圧の最大値はエネルギー保存から $V'=\\dfrac{V_0}{\\sqrt2}$（(6)）．横軸は，つなぐ前の周期 $T$ を単位にしている．"
+  }
+ ],
+ "figures": [
+  {
+   "id": "ai-lc-phase",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "電気量と電流（それぞれ最大値に対する比）と時刻 t/T のグラフ。電気量は 1 から始まる余弦の形、電流は 0 から始まる正弦の形で、電流は電気量より 1/4 周期遅れる",
+   "caption": "電気量 $q$（C$_1$）と電流 $i$（放電の向きが正）",
+   "sim": {
+    "id": "elm.lc",
+    "preset": {
+     "L": 10,
+     "C": 10,
+     "V0": 10,
+     "I0": 0,
+     "sw": 0
+    }
+   },
+   "plot": {
+    "x": "ph",
+    "y": [
+     "qr",
+     "ir"
+    ]
+   },
+   "example": "L・C・V₀ は文字式の問題のため、数値は例（L = 10 mH、C = 10 μF、V₀ = 10 V）。グラフの横軸は周期 T = 2π√(LC) を単位にした時刻なので、形は L・C・V₀ の値によらない",
+   "matches": [
+    {
+     "param": "L",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "C",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "V0",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "I0",
+     "value": 0,
+     "source": "statement",
+     "quote": "電圧 $V_0$ に充電し，時刻 $t=0$ にスイッチを閉じて",
+     "note": "スイッチを閉じる前は電流が流れていない",
+     "numeric": false
+    },
+    {
+     "param": "sw",
+     "value": 0,
+     "source": "statement",
+     "quote": "時刻 $t=0$ にスイッチを閉じて",
+     "note": "(1)〜(4) は C₂ をつなぐ前",
+     "numeric": false
+    }
+   ]
+  },
+  {
+   "id": "ai-lc-energy",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "静電エネルギー・磁気エネルギー・その和と時刻 t/T のグラフ。静電エネルギーと磁気エネルギーが入れかわり、和は一定",
+   "caption": "静電エネルギー・磁気エネルギーと，その和",
+   "sim": {
+    "id": "elm.lc",
+    "preset": {
+     "L": 10,
+     "C": 10,
+     "V0": 10,
+     "I0": 0,
+     "sw": 0
+    }
+   },
+   "plot": {
+    "x": "ph",
+    "y": [
+     "UC",
+     "UL",
+     "U"
+    ]
+   },
+   "example": "L・C・V₀ は文字式の問題のため、数値は例（L = 10 mH、C = 10 μF、V₀ = 10 V）。グラフの横軸は周期 T = 2π√(LC) を単位にした時刻なので、形は L・C・V₀ の値によらない",
+   "matches": [
+    {
+     "param": "L",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "C",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "V0",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "I0",
+     "value": 0,
+     "source": "statement",
+     "quote": "電圧 $V_0$ に充電し，時刻 $t=0$ にスイッチを閉じて",
+     "note": "スイッチを閉じる前は電流が流れていない",
+     "numeric": false
+    },
+    {
+     "param": "sw",
+     "value": 0,
+     "source": "statement",
+     "quote": "時刻 $t=0$ にスイッチを閉じて",
+     "note": "(1)〜(4) は C₂ をつなぐ前",
+     "numeric": false
+    }
+   ]
+  },
+  {
+   "id": "ai-lc-t1",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "コンデンサーの電圧と時刻 t/T のグラフ。t = T/6 で電圧が V₀/2",
+   "caption": "(3)：電圧が初めて $\\dfrac{V_0}2$ になる時刻",
+   "sim": {
+    "id": "elm.lc",
+    "preset": {
+     "L": 10,
+     "C": 10,
+     "V0": 10,
+     "I0": 0,
+     "sw": 0
+    }
+   },
+   "plot": {
+    "x": "ph",
+    "y": [
+     "V"
+    ],
+    "annotate": [
+     {
+      "kind": "point",
+      "at": [
+       0.16666666666666666
+      ]
+     }
+    ]
+   },
+   "example": "L・C・V₀ は文字式の問題のため、数値は例（L = 10 mH、C = 10 μF、V₀ = 10 V）。グラフの横軸は周期 T = 2π√(LC) を単位にした時刻なので、形は L・C・V₀ の値によらない",
+   "matches": [
+    {
+     "param": "L",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "C",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "V0",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "I0",
+     "value": 0,
+     "source": "statement",
+     "quote": "電圧 $V_0$ に充電し，時刻 $t=0$ にスイッチを閉じて",
+     "note": "スイッチを閉じる前は電流が流れていない",
+     "numeric": false
+    },
+    {
+     "param": "sw",
+     "value": 0,
+     "source": "statement",
+     "quote": "時刻 $t=0$ にスイッチを閉じて",
+     "note": "(1)〜(4) は C₂ をつなぐ前",
+     "numeric": false
+    }
+   ]
+  },
+  {
+   "id": "ai-lc-switch",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "C₂ をつなぐ前後のコンデンサーの電圧と時刻 t/T のグラフ。t = T/4 でつないだ後、周期が √2 倍、電圧の最大値が 1/√2 倍になる",
+   "caption": "(5)(6)：電流が最大の瞬間に C$_2$ をつないだ後",
+   "sim": {
+    "id": "elm.lc",
+    "preset": {
+     "L": 10,
+     "C": 10,
+     "V0": 10,
+     "I0": 0,
+     "sw": 1,
+     "k": 1
+    }
+   },
+   "plot": {
+    "x": "ph",
+    "y": [
+     "V"
+    ]
+   },
+   "example": "L・C・V₀ は文字式の問題のため、数値は例（L = 10 mH、C = 10 μF、V₀ = 10 V）。グラフの横軸は周期 T = 2π√(LC) を単位にした時刻なので、形は L・C・V₀ の値によらない",
+   "matches": [
+    {
+     "param": "L",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "C",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "V0",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "I0",
+     "value": 0,
+     "source": "statement",
+     "quote": "電圧 $V_0$ に充電し，時刻 $t=0$ にスイッチを閉じて",
+     "note": "スイッチを閉じる前は電流が流れていない",
+     "numeric": false
+    },
+    {
+     "param": "sw",
+     "value": 1,
+     "source": "statement",
+     "quote": "電流が初めて最大になった瞬間に"
+    },
+    {
+     "param": "k",
+     "value": 1,
+     "source": "statement",
+     "quote": "帯電していない電気容量 $C$ のコンデンサー C$_2$"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,139 @@
+{
+ "id": "PHY-MAG-050",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-04",
+ "topic": "一様磁場中で平らな壁に沿って跳ねる荷電粒子（くり返す弧と平均の速度，正負の粒子がつくる電流の向き）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "真空中で，図のように紙面内に $x$ 軸と $y$ 軸をとる．$x$ 軸に沿って，紙面に垂直な十分に広く滑らかな平らな壁があり，粒子は $y>0$ の側だけを運動できる．空間には紙面の裏から表へ向かう磁束密度 $B$ の一様な磁場がかかっている．質量 $m$，電荷 $q\\ (q>0)$ の小さな粒子を，壁の上の点 O から，紙面内で $x$ 軸の正の向きと角 $\\alpha\\ (0<\\alpha<\\pi)$ をなす向きに速さ $v$ で打ち出す．粒子は壁と弾性衝突し，衝突の時間は無視できる．重力は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "壁がないとしたときの粒子の円運動の半径 $R$ と周期 $T$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\alpha=30^\\circ$ とする．粒子が O を出てから最初に壁に当たる点を $\\mathrm{P_1}$ とする．距離 $\\mathrm{OP_1}$ と，O から $\\mathrm{P_1}$ までにかかる時間 $t_1$ を求めよ．また，$\\mathrm{P_1}$ ではね返った後の運動を考え，粒子が壁に沿って進む平均の速さ $\\bar v$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\alpha=150^\\circ$ とする．粒子が最初に壁に当たる点の $x$ 座標 $x_1$ と，粒子が壁に沿って進む平均の速さ $\\bar v'$ を求めよ．また，粒子が壁から最も離れるときの壁からの距離 $h$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "一般の $\\alpha$ について，粒子が壁に沿って進む平均の速度の $x$ 成分 $\\bar v_x$ を $v,\\ \\alpha$ で表せ．また，$\\alpha$ をどう選んでも，粒子が壁に沿って進む向きは変わらないことを説明せよ．"
+     },
+     {
+      "id": "5",
+      "tex": "同じ質量で電荷 $-q$ の粒子を，O から $x$ 軸の負の向きと角 $\\alpha$ をなす向き（$y>0$ の側）に速さ $v$ で打ち出す．この粒子の平均の速度の $x$ 成分 $\\bar v_x'$ を求めよ．また，「正の粒子と負の粒子が壁に沿って逆向きに進むので，両方が同じ数だけあれば壁に沿った電流は打ち消し合う」という考えは正しいか．理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "x軸に沿った平らな壁（下側に斜線），その上側y>0の領域に紙面の裏から表へ向かう一様な磁場B（⊙）．壁の上の点Oから，x軸の正の向きと角αをなす向きに速さvで粒子（質量m，電荷q）を打ち出す．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$R=\\dfrac{mv}{qB}$，$T=\\dfrac{2\\pi m}{qB}$",
+    "grading": "R：m v/(q B) ; T：2π m/(q B)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\mathrm{OP_1}=\\dfrac{mv}{qB}$，$t_1=\\dfrac{\\pi m}{3qB}$，$\\bar v=\\dfrac{3v}{\\pi}$",
+    "grading": "OP_1：m v/(q B) ; t_1：π m/(3q B) ; v̄：3v/π"
+   },
+   {
+    "id": "3",
+    "tex": "$x_1=\\dfrac{mv}{qB}$，$\\bar v'=\\dfrac{3v}{5\\pi}$，$h=\\dfrac{(2+\\sqrt3)mv}{2qB}$",
+    "grading": "x_1：m v/(q B) ; v̄'：3v/(5π) ; h：(2+sqrt(3)) m v/(2q B)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\bar v_x=\\dfrac{v\\sin\\alpha}{\\alpha}$，説明は解説",
+    "grading": "v̄_x：v sin(α)/α ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$\\bar v_x'=-\\dfrac{v\\sin\\alpha}{\\alpha}$，正しくない（どちらも $+x$ 向きの電流をつくる）",
+    "grading": "v̄_x'：-v sin(α)/α ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　壁から離れている間は等速円運動の一部（弧）を描き，壁に当たるたびに速度の $y$ 成分だけが反転する．弧が壁について対称なので，はね返った直後の速度は打ち出したときと同じになり，同じ弧がくり返される（壁に沿って跳ねる軌道）．1回の跳躍で進む距離（弦）とかかる時間（弧の中心角）から平均の速度を求める．\n\n\\textbf{(1)}　$m\\dfrac{v^2}{R}=qvB$ より\n\\[ R=\\boldsymbol{\\frac{mv}{qB}},\\qquad T=\\frac{2\\pi R}{v}=\\boldsymbol{\\frac{2\\pi m}{qB}} \\]\n速度が $+x$ 向きのときローレンツ力は $\\hat x\\times\\hat z=-\\hat y$ の向きなので，正の粒子は進む向きに対して右に曲がる（紙面の表から見て時計回り）．\n\n\\textbf{(2)}　打ち出した向きを $(\\cos\\alpha,\\ \\sin\\alpha)$ とすると，円の中心は進む向きの右側 $R$ の点\n\\[ \\mathrm C=(R\\sin\\alpha,\\ -R\\cos\\alpha) \\]\nにある．円と $x$ 軸の交点は $x=R\\sin\\alpha\\pm R\\sin\\alpha$，つまり O と $x=2R\\sin\\alpha$ である．弧は中心を通る鉛直線について対称なので，$\\mathrm{P_1}$ に入るときの速度は $(v\\cos\\alpha,\\ -v\\sin\\alpha)$ で，弾性衝突の後は $(v\\cos\\alpha,\\ v\\sin\\alpha)$ となり，O で打ち出したときと同じになる．以後は同じ弧を $x$ 方向に $2R\\sin\\alpha$ ずつずらしてくり返す．\n弧の中心角は，速度の向きが $+\\alpha$ から $-\\alpha$ まで時計回りに回る角なので $2\\alpha$ である．$\\alpha=30^\\circ$ では\n\\[ \\mathrm{OP_1}=2R\\sin30^\\circ=R=\\boldsymbol{\\frac{mv}{qB}},\\qquad t_1=\\frac{2\\alpha}{2\\pi}T=\\frac{T}6=\\boldsymbol{\\frac{\\pi m}{3qB}} \\]\n平均の速さは\n\\[ \\bar v=\\frac{\\mathrm{OP_1}}{t_1}=\\frac{mv/(qB)}{\\pi m/(3qB)}=\\boldsymbol{\\frac{3v}{\\pi}} \\]\n\n\\textbf{(3)}　$\\alpha=150^\\circ$ のとき中心は $\\mathrm C=(R\\sin150^\\circ,\\ -R\\cos150^\\circ)=\\left(\\dfrac R2,\\ \\dfrac{\\sqrt3}2R\\right)$ で，壁より上にある．粒子ははじめ左上へ進むが，右に曲がり続けて大きな弧を描き，$x=2R\\sin150^\\circ$ に戻る．\n\\[ x_1=R=\\boldsymbol{\\frac{mv}{qB}} \\]\n中心角は (2) と同じく速度の向きが $150^\\circ$ から $-150^\\circ$ まで時計回りに回る角で $300^\\circ$ なので，1回の跳躍の時間は $\\dfrac56T=\\dfrac{5\\pi m}{3qB}$．\n\\[ \\bar v'=\\frac{R}{5\\pi m/(3qB)}=\\boldsymbol{\\frac{3v}{5\\pi}} \\]\n壁から最も離れるのは円の最上点で\n\\[ h=\\frac{\\sqrt3}2R+R=\\boldsymbol{\\frac{(2+\\sqrt3)mv}{2qB}} \\]\n1回に進む距離は $\\alpha=30^\\circ$ と同じだが，時間が5倍かかる．\n\n\\textbf{(4)}　(2) と同じく，1回の跳躍で $x$ 方向に $2R\\sin\\alpha$ 進み，かかる時間は中心角 $2\\alpha$ に対応する $\\dfrac{2\\alpha}{\\omega}$（$\\omega=\\dfrac{qB}m=\\dfrac vR$）である．これは中心が壁の下にある場合（$\\alpha<90^\\circ$）も上にある場合（$\\alpha>90^\\circ$）も同じである．\n\\[ \\bar v_x=\\frac{2R\\sin\\alpha}{2\\alpha/\\omega}=\\boldsymbol{\\frac{v\\sin\\alpha}{\\alpha}} \\]\n$0<\\alpha<\\pi$ では $\\sin\\alpha>0$ なので $\\bar v_x>0$ であり，粒子はつねに $+x$ 向きに進む．正の粒子はつねに右に曲がるので，壁の手前で必ず右回りに向きを変えて壁に戻り，壁を左手に見る向き（$+x$ 向き）にしか移れない．$\\alpha\\to0$ では壁すれすれに進んで $\\bar v_x\\to v$，$\\alpha\\to\\pi$ では1周近く回ってほとんど進まず $\\bar v_x\\to0$ となる．\n\n\\textbf{(5)}　電荷 $-q$ の粒子は左に曲がる（反時計回り）．この運動は，正の粒子の運動を $y$ 軸に関して折り返したもの（鏡に映したもの）になっている：打ち出す向きも，曲がる向きも，壁での反射も左右が入れかわるだけである．よって\n\\[ \\bar v_x'=\\boldsymbol{-\\frac{v\\sin\\alpha}{\\alpha}} \\]\nで，負の粒子は $-x$ 向きに進む．しかし電流は（電荷）$\\times$（速度）で決まる．正の粒子は $q\\times(+\\bar v_x)$，負の粒子は $(-q)\\times(-\\bar v_x)$ で，どちらも $+x$ 向きの電流をつくる．したがって，電流は打ち消し合わず強め合う．この考えは\\textbf{正しくない}．（磁場中に閉じ込められた荷電粒子の集団の縁に，粒子の符号によらず決まった向きの電流が流れるのはこのためである．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "壁に沿って跳ねる荷電粒子は，弧が壁について対称なため同じ弧をくり返す．1回の跳躍で進む距離は弦 $2R\\sin\\alpha$，時間は中心角 $2\\alpha$ で決まり，平均の速度は $v\\sin\\alpha/\\alpha$．進む向きは曲がる向き（電荷の符号）だけで決まり，正負の粒子は逆向きに進むが，つくる電流は同じ向きになる．"
+ },
+ "concepts": [
+  "lorentz-force",
+  "circular-motion",
+  "restitution"
+ ],
+ "laws": [
+  "lorentz-force",
+  "cyclotron-motion"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ローレンツ力",
+  "等速円運動",
+  "弾性衝突",
+  "平均の速度",
+  "跳ねる軌道",
+  "電流の向き"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPHO 2018 5 Magnetic Billiard）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -2,10 +2,10 @@
 //   コード用  … VERSION（アプリを更新したら上げる）。古い版は activate で消す
 //   データ用  … celestia-data-<dataVersion>（data/ の中身の版。data/index.json を取り直して版が変わったら、古い問題データを捨てる）
 // どちらも「まずネットワーク、つながらなければキャッシュ」なので、更新はすぐ反映される。
-// キャッシュ名は必ず celestia- で始める。同じドメイン（mythos0217.github.io）の Lemma・ぶつりばと
+// キャッシュ名は必ず celestia- で始める。同じドメイン（mythos0217.github.io）の Lemma・SPINOZA（旧名ぶつりば）と
 // キャッシュ置き場を共有しているので、消すときは自分の接頭辞のものだけを消す。
 const PREFIX = 'celestia-';
-const VERSION = PREFIX + 'v0.7.2';
+const VERSION = PREFIX + 'v0.8.0';
 const FILES = [
   "./",
   "index.html",
@@ -25,6 +25,7 @@ const FILES = [
   "js/views/experiment.js",
   "js/sim/experiment.js",
   "js/problem/figures.js",
+  "js/problem/solution.js",
   "js/sim/models/atomic/decay.js",
   "js/sim/models/atomic/photoelectric.js",
   "js/sim/models/electromagnetism/charges.js",
@@ -60,6 +61,20 @@ const FILES = [
   "js/sim/models/mechanics/pendulum.js",
   "js/sim/models/mechanics/projectile.js",
   "js/sim/plot/timeplot.js",
+  "js/sim/scene.js",
+  "js/sim/plot/ticks.js",
+  "js/sim/plot/analysis.js",
+  "js/sim/plot/data.js",
+  "js/sim/plot/svgplot.js",
+  "js/figs/index.js",
+  "js/figs/svg.js",
+  "js/figs/check.js",
+  "js/figs/spring.js",
+  "js/figs/incline.js",
+  "js/figs/wave.js",
+  "js/figs/lens.js",
+  "js/figs/circuit.js",
+  "js/figs/pv.js",
   "js/sim/render/draw.js",
   "js/sim/render/mechanics.js",
   "js/sim/ui/player.js",
@@ -92,6 +107,31 @@ const FILES = [
   "vendor/fonts/KaTeX_Size3-Regular.woff2",
   "vendor/fonts/KaTeX_Size4-Regular.woff2",
   "vendor/fonts/KaTeX_Typewriter-Regular.woff2",
+  "js/figs/cycle.js",
+  "js/figs/doppler2d.js",
+  "js/figs/field-motion.js",
+  "js/figs/levels.js",
+  "js/figs/trajectory.js",
+  "js/sim/core/constants.js",
+  "js/sim/models/atomic/hydrogen.js",
+  "js/sim/models/atomic/xray.js",
+  "js/sim/models/electromagnetism/capacitor.js",
+  "js/sim/models/electromagnetism/generator.js",
+  "js/sim/models/electromagnetism/hall.js",
+  "js/sim/models/electromagnetism/lc.js",
+  "js/sim/models/electromagnetism/transformer.js",
+  "js/sim/models/electromagnetism/wheatstone.js",
+  "js/sim/models/mechanics/collision2d.js",
+  "js/sim/models/mechanics/coupled.js",
+  "js/sim/models/mechanics/drag.js",
+  "js/sim/models/mechanics/rigid.js",
+  "js/sim/models/optics/grating.js",
+  "js/sim/models/optics/thinfilm.js",
+  "js/sim/models/thermo/adiabatic.js",
+  "js/sim/models/thermo/cycle.js",
+  "js/sim/models/thermo/maxwell.js",
+  "js/sim/models/waves/doppler2d.js",
+  "js/sim/models/waves/reflection.js",
 ];
 
 const DATA_PREFIX = PREFIX + 'data-';

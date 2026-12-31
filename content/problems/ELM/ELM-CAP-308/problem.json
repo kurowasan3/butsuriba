@@ -85,6 +85,173 @@
    "src": "q-graph.svg",
    "alt": "図2：ln V と時刻 t [s] のグラフ。t=0 で 1.79、t=20 s で 0.79 を通る右下がりの直線（t=30 s まで）",
    "caption": ""
+  },
+  {
+   "id": "a-circuit",
+   "role": "answer",
+   "kind": "circuit",
+   "format": "sim-figure",
+   "alt": "放電中（時刻 10 s）の回路：電流の向きと極板の電荷",
+   "sim": {
+    "id": "elm.rc",
+    "preset": {
+     "E": 6,
+     "R": 100,
+     "C": 200,
+     "mode": 0
+    },
+    "t": 10
+   },
+   "figure": {
+    "type": "circuit"
+   },
+   "matches": [
+    {
+     "param": "E",
+     "value": 6,
+     "quote": "6.0"
+    },
+    {
+     "param": "R",
+     "value": 100,
+     "quote": "1.0\\\\times10^{5}",
+     "note": "R = 1.0×10⁵ Ω = 100 kΩ"
+    },
+    {
+     "param": "C",
+     "value": 200,
+     "note": "(3) の答え C = 2.0×10⁻⁴ F = 200 μF（電圧計を理想的とみなしたとき）"
+    },
+    {
+     "param": "mode",
+     "value": 0,
+     "quote": "放電"
+    }
+   ]
+  },
+  {
+   "id": "a-ln",
+   "role": "answer",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "ln V と時刻のグラフ（傾きと t = 0 の値）",
+   "sim": {
+    "id": "elm.rc",
+    "preset": {
+     "E": 6,
+     "R": 100,
+     "C": 200,
+     "mode": 0
+    },
+    "t": 0
+   },
+   "plot": {
+    "x": "t",
+    "y": [
+     "lnVc"
+    ],
+    "view": {
+     "x": [
+      0,
+      60
+     ],
+     "y": [
+      -1.5,
+      2
+     ]
+    },
+    "annotate": [
+     {
+      "kind": "slope",
+      "at": [
+       20
+      ]
+     },
+     {
+      "kind": "point",
+      "at": [
+       0
+      ]
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "E",
+     "value": 6,
+     "quote": "6.0"
+    },
+    {
+     "param": "R",
+     "value": 100,
+     "quote": "1.0\\\\times10^{5}",
+     "note": "R = 1.0×10⁵ Ω = 100 kΩ"
+    },
+    {
+     "param": "C",
+     "value": 200,
+     "note": "(3) の答え C = 2.0×10⁻⁴ F = 200 μF（電圧計を理想的とみなしたとき）"
+    },
+    {
+     "param": "mode",
+     "value": 0,
+     "quote": "放電"
+    }
+   ]
+  },
+  {
+   "id": "a-energy",
+   "role": "answer",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "コンデンサーの静電エネルギーと抵抗で出た熱の時間変化",
+   "sim": {
+    "id": "elm.rc",
+    "preset": {
+     "E": 6,
+     "R": 100,
+     "C": 200,
+     "mode": 0
+    },
+    "t": 0
+   },
+   "plot": {
+    "x": "t",
+    "y": [
+     "U",
+     "heat"
+    ],
+    "annotate": [
+     {
+      "kind": "point",
+      "which": "max",
+      "y": "heat"
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "E",
+     "value": 6,
+     "quote": "6.0"
+    },
+    {
+     "param": "R",
+     "value": 100,
+     "quote": "1.0\\\\times10^{5}",
+     "note": "R = 1.0×10⁵ Ω = 100 kΩ"
+    },
+    {
+     "param": "C",
+     "value": 200,
+     "note": "(3) の答え C = 2.0×10⁻⁴ F = 200 μF（電圧計を理想的とみなしたとき）"
+    },
+    {
+     "param": "mode",
+     "value": 0,
+     "quote": "放電"
+    }
+   ]
   }
  ],
  "answer": {
@@ -134,6 +301,36 @@
     {
      "type": "text",
      "tex": "(1) C の電気量 $q=CV$ が，抵抗を流れる電流 $\\dfrac VR$ の分だけ減る：$C\\Delta V=-\\dfrac VR\\Delta t$．よって $\\dfrac{\\Delta V}{\\Delta t}=-\\dfrac{V}{RC}$．\n\n(2) $\\dfrac{\\Delta V}{V}=-\\dfrac{\\Delta t}{RC}$ は「一定時間ごとに電圧が一定の割合で減る」ことを表し，$V=6.0\\,e^{-t/RC}$，すなわち $\\ln V=\\ln6.0-\\dfrac{t}{RC}$．図2の傾きは $\\dfrac{0.79-1.79}{20}=-0.050\\,\\mathrm{s^{-1}}$ なので $RC=20\\,\\mathrm s$．（$t=0$ の値 $1.79$ は $\\ln6.0$ に一致し，$t=RC$ で $V$ は $\\dfrac1e$ 倍の約 $2.2\\,\\mathrm V$．）\n\n(3) $C=\\dfrac{20}{1.0\\times10^5}=2.0\\times10^{-4}\\,\\mathrm F$．\n\n(4) C の静電エネルギーがすべて抵抗で熱になる：$\\dfrac12CV_0^2=\\dfrac12\\times2.0\\times10^{-4}\\times6.0^2=3.6\\times10^{-3}\\,\\mathrm J$．\n\n(5) 放電中は R と電圧計（抵抗 $r_V$）が並列に C につながっている．合成抵抗 $R'=\\dfrac{Rr_V}{R+r_V}=\\dfrac{1.0\\times10^{5}\\times1.0\\times10^{6}}{1.1\\times10^{6}}=9.09\\times10^{4}\\,\\Omega$．測った時定数 $20\\,\\mathrm s$ は $R'C$ なので\n\\[C=\\frac{20}{9.09\\times10^{4}}=2.2\\times10^{-4}\\,\\mathrm F．\\]\n(3) は約 $10\\,\\%$ 小さく見積もっていた．\n\n(6) C のエネルギー $\\dfrac12CV_0^2=\\dfrac12\\times2.2\\times10^{-4}\\times36=3.96\\times10^{-3}\\,\\mathrm J$ が，並列の R と電圧計で電流（電力 $\\dfrac{V^2}{R}$，$\\dfrac{V^2}{r_V}$）に比例して，$r_V:R=10:1$ に分かれる．R の発熱は $\\dfrac{10}{11}\\times3.96\\times10^{-3}=3.6\\times10^{-3}\\,\\mathrm J$．\n(4) と一致するのは，R の発熱が各瞬間の $\\dfrac{V^2}{R}$ の和で，$V(t)$ は実測のグラフそのもの（どちらの考え方でも同じ曲線）だからである．式で書くと $\\dfrac{V_0^2}{R}\\cdot\\dfrac{\\tau}{2}$（$\\tau$ は測った時定数）となり，C を使わずに表せる．\n\n(7) 電圧計だけなら時定数は $Cr_V=2.2\\times10^{-4}\\times1.0\\times10^{6}=2.2\\times10^{2}\\,\\mathrm s$．\n電圧計の影響は $R'=\\dfrac{R}{1+R/r_V}$ を通して現れるので，$\\dfrac R{r_V}$ が十分小さい，すなわち $r_V\\gg R$ のとき無視できる．（今回は $\\dfrac R{r_V}=0.1$ で，$10\\,\\%$ のずれになった．）"
+    },
+    {
+     "type": "diagram",
+     "part": "1",
+     "ref": "a-circuit",
+     "tex": "スイッチを b 側にすると電池は外れ，C と R だけの閉回路になる．電流は上の極板（＋）から R を通って流れ出す（図の矢印．充電のときと逆向き）．一周の電位の変化は $0$（$V_R=V_C$）なので，$I=\\dfrac VR$ で電気量が減っていく．"
+    },
+    {
+     "type": "plot",
+     "part": "2",
+     "ref": "a-ln",
+     "tex": "$\\ln V$ と $t$ のグラフは直線で，傾き ① は $-\\dfrac1{RC}=-0.050\\,\\mathrm{s^{-1}}$，$t=0$ の値 ② は $\\ln6.0\\fallingdotseq1.79$．「一定時間ごとに一定の割合で減る」量の対数をとると直線になるので，傾きから時定数 $RC=20\\,\\mathrm s$ が読める．"
+    },
+    {
+     "type": "plot",
+     "part": "4",
+     "ref": "a-energy",
+     "tex": "C の静電エネルギー（減る曲線）と R で出た熱（増える曲線）の和はいつも $\\dfrac12CV_0^2$．十分時間がたつと，熱 ① は $3.6\\times10^{-3}\\,\\mathrm J$ に近づき，静電エネルギーはすべて熱になる．"
+    },
+    {
+     "type": "warning",
+     "part": "5",
+     "tex": "このグラフは電圧計を理想的とみなしたときの条件（$C=200\\,\\mu\\mathrm F$）で描いた．実際の測定では，R と電圧計の合成抵抗 $R\\prime$ で放電するので，同じ時定数 $20\\,\\mathrm s$ でも C は $2.2\\times10^{-4}\\,\\mathrm F$ になる．"
+    },
+    {
+     "type": "summary",
+     "points": [
+      "放電：$V=V_0e^{-t/RC}$，$\\ln V$ は傾き $-\\dfrac1{RC}$ の直線",
+      "放電の間に，C の静電エネルギーがすべて抵抗の熱になる"
+     ]
     }
    ]
   }

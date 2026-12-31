@@ -1,64 +1,37 @@
-# PHY-MAG-025 交流電圧で2回加減速する周回型質量分析と同位体の除去率
+# 180°扇形磁場型の質量分析器：イオンの軌道を数値積分し，到達点・広がり・検出点のずれを小さいパラメータの極限で読み取る
 import numpy as np, sympy as sp
-q=1.60e-19; u=1.66e-27; B=0.50; v0=2.0e5; V0=100.0; d=1.0e-3; eps=0.01
-m=100*u
-T=2*np.pi*m/(q*B)
-def top_dev(mass,f,t0):
-    """exact: enter X center at t0 with speed v0; return top-point deviation after 2 crossings"""
-    Tm=2*np.pi*mass/(q*B)
-    r0=mass*v0/(q*B)
-    K=0.5*mass*v0**2
-    t=t0+Tm/2           # first crossing (half turn)
-    K+=q*V0*np.cos(2*np.pi*f*t)
-    t+=Tm
-    K+=q*V0*np.cos(2*np.pi*f*t)
-    v=np.sqrt(2*K/mass); r=mass*v/(q*B)
-    return 2*(r-r0)
-# (2) for species m, f_n = (n+1/2)/T : all phases return
-for n in [0,3,8]:
-    f=(n+0.5)/T
-    devs=[abs(top_dev(m,f,t0)) for t0 in np.random.rand(2000)*10*T]
-    print('n',n,'f=%.4e'%f,'max dev for m =',max(devs))
-# (4) fraction for m'=m(1+eps)
-def frac_num(n,N=200000):
-    f=(n+0.5)/T
-    t0=np.random.rand(N)*1/f*50
-    devs=np.abs(np.array([top_dev(m*(1+eps),f,t) for t in t0[:20000]]))
-    return np.mean(devs<=d/2)
-def frac_th(n):
-    a=np.pi*(2*n+1)*eps
-    s=d*B*v0/(8*V0*np.sin(a/2))
-    return 1.0 if s>=1 else 2/np.pi*np.arcsin(s)
-for n in [0,4,7,8,10]:
-    print('n',n,'num',frac_num(n),'theory',frac_th(n))
-print(' K0(eV)=',0.5*m*v0**2/q,' (>> qV0 = 100 eV)')
-# symbolic check of exact sum
-ph,al=sp.symbols('phi alpha')
-print(sp.simplify(sp.cos(ph)-sp.cos(ph+al) - 2*sp.sin(al/2)*sp.sin(ph+al/2)))
-
-# (6) new: P = (2/pi) asin(min(1, sigma/|sin(alpha/2)|)), sigma = d B v0/(8 V0)
-sigma=d*B*v0/(8*V0); print('sigma=',sigma)
-rng=np.random.default_rng(0)
-def frac_num_e(n,e_,N=20000):
-    f=(n+0.5)/T
-    t0=rng.random(N)*50/f
-    devs=np.abs(np.array([top_dev(m*(1+e_),f,t) for t in t0]))
-    return np.mean(devs<=d/2)
-def frac_th_e(n,e_):
-    a=np.pi*(2*n+1)*e_
-    return 2/np.pi*np.arcsin(min(1.0,sigma/abs(np.sin(a/2))))
-n=4
-for e_,label in [(1/9,'(2n+1)eps=1 (odd): minimum'),(3/9,'(2n+1)eps=3 (odd): minimum'),(2/9,'(2n+1)eps=2 (even): P=1'),(0.05,'generic'),(0.2,'generic')]:
-    pn=frac_num_e(n,e_); pt=frac_th_e(n,e_)
-    print(f'eps={e_:.4f} {label}: num P={pn:.4f} theory P={pt:.4f}  Pmin=(2/pi)asin(sigma)={2/np.pi*np.arcsin(sigma):.4f}')
-    assert abs(pn-pt)<0.02
-# P not monotone in n (fixed eps)
-e_=0.03
-Ps=[frac_th_e(k,e_) for k in range(0,60)]
-print('P(n) for eps=0.03, n=0..59 (theory):',np.round(Ps,3))
-assert not np.all(np.diff(Ps)<=0)
-# coincidence: (2n+1)eps=2k  => f_n(m) = f_{n+k}(m')
-nn,kk=4,1; e_=2*kk/(2*nn+1)
-fn_m=(2*nn+1)/(2*T); Tm2=T*(1+e_); fiso=(2*(nn+kk)+1)/(2*Tm2)
-print('f_n(m)=',fn_m,' f_{n+k}(m\')=',fiso); assert abs(fn_m/fiso-1)<1e-12
-print('max |dev| of isotope at that f:',max(abs(top_dev(m*(1+e_),fn_m,t)) for t in rng.random(2000)*50/fn_m))
+from scipy.integrate import solve_ivp
+from scipy.optimize import brentq
+q,m,V,B,eps,d0,dl=sp.symbols('q m V B ε δ_0 δ',positive=True)
+def fly(qn,mn,Vn,Bn,de):
+    v=np.sqrt(2*qn*Vn/mn)                             # 加速：エネルギー保存
+    f=lambda t,Y:[Y[2],Y[3],*(qn*np.cross([Y[2],Y[3],0],[0,0,Bn])[:2]/mn)]
+    hit=lambda t,Y:Y[1] if t>1e-9 else 1.0; hit.terminal=True; hit.direction=-1
+    return solve_ivp(f,[0,10*mn/(qn*Bn)],[0,0,v*np.sin(de),v*np.cos(de)],events=hit,rtol=1e-13,atol=1e-15,dense_output=True)
+D=lambda qn,mn,Vn,Bn,de=0.0: fly(qn,mn,Vn,Bn,de).y_events[0][0][0]
+def ycross(qn,mn,Vn,Bn,de,xr):                         # x=xr の垂線を（上向きの側で）横切るときの y
+    s=fly(qn,mn,Vn,Bn,de); tt=np.linspace(0,s.t_events[0][0],4001); X=s.sol(tt)[0]; i=np.flatnonzero((X[:-1]-xr)*(X[1:]-xr)<0)[0]
+    t=brentq(lambda t:s.sol(t)[0]-xr,tt[i],tt[i+1],xtol=1e-15); return s.sol(t)[1]
+vals=[{q:1.3,m:0.8,V:2.1,B:0.6,eps:0.01,d0:0.03,dl:0.02},{q:0.5,m:2.4,V:0.7,B:1.7,eps:0.002,d0:0.05,dl:0.04}]
+R=[]
+for s in vals:
+    qn,mn,Vn,Bn=s[q],s[m],s[V],s[B]
+    so=fly(qn,mn,Vn,Bn,0.0); v=np.hypot(*so.sol(0)[2:]); D0=so.y_events[0][0][0]
+    r=np.max(so.sol(np.linspace(0,so.t_events[0][0],20001))[1])   # 半円の最高点の高さ＝半径
+    h=1e-6; dD=(D(qn,mn*(1+h),Vn,Bn)-D0)/h                         # dD/dε
+    a=1e-3; w2=(D0-D(qn,mn,Vn,Bn,a))/a**2                          # (D(0)-D(δ))/δ^2 の極限
+    # (3) D(δ) は vals の δ で
+    Dd=D(qn,mn,Vn,Bn,s[dl])
+    # (4) 重ならない ε の境目（数値）と η+δ0^2 を小さい値で比べる
+    for eta,dz in [(1e-4,1e-2),(4e-5,2e-3)]:
+        top=D(qn,mn,Vn*(1+eta),Bn); f=lambda e: D(qn,mn*(1+e),Vn,Bn,dz)-top
+        ec=brentq(f,1e-9,0.1,xtol=1e-16); assert abs(ec/(eta+dz**2)-1)<2e-2, (ec,eta+dz**2)
+    # (5) x=r の垂線上のずれ：δ の1次の係数
+    b=1e-6; sh=(ycross(qn,mn,Vn,Bn,0.0,r)-ycross(qn,mn,Vn,Bn,b,r))/b
+    R.append(dict(v=v,r=r,D=D0,dD=dD,w2=w2,Dd=Dd,sh=sh))
+    print({k:round(float(x),7) for k,x in R[-1].items()})
+at=lambda k,f=1:(lambda s: R[vals.index(s)][k]*(s[f] if f!=1 else 1))
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+check(__file__, [('1','v',at('v')),('1','r',at('r')),('1','D',at('D')),('2','ΔD',at('dD',eps)),('3','D(δ)',at('Dd')),('3','w',lambda s: R[vals.index(s)]['w2']*s[d0]**2),
+                 ('5','ずれ',at('sh',dl))], vals=vals, tol=2e-5)

@@ -1,0 +1,164 @@
+{
+ "id": "PHY-IND-062",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "直線電流のそばの三角形の回路：電流を切る間に受ける力積が切り方によらないこと（電流を反転させると力積は 0）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "十分長い直線導線 $\\ell$ に電流 $I$ が流れている．$\\ell$ と同じ平面内に，抵抗 $R$ の導線でできた二等辺三角形の回路 PQS が固定されている．底辺 PQ（長さ $b$）は $\\ell$ と平行で $\\ell$ から距離 $d$ の所にあり，頂点 S は $\\ell$ から距離 $2d$ の所にある．回路の自己インダクタンスは無視し，真空の透磁率を $\\mu_0$ とする．直線電流 $I$ が距離 $x$ の所につくる磁場の強さは $\\dfrac{\\mu_0I}{2\\pi x}$ である．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\ell$ の電流が $I$ のとき，回路 PQS を貫く磁束 $\\Phi$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\ell$ の電流を，時間 $T$ の間に $I_0$ から $0$ まで一定の割合で減らす．その間に回路を流れる電流の大きさ $J$ を求めよ．また，底辺 PQ を流れる電流の向きは，$\\ell$ の電流と同じ向きか逆向きか．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) で，$\\ell$ の電流が $I$ である瞬間に回路が受ける力の大きさ $F$ を，$J$，$I$ などを用いて表せ．また，力の向きは $\\ell$ に近づく向きか遠ざかる向きか．"
+     },
+     {
+      "id": "4",
+      "tex": "(2) の時間 $T$ の間に回路が受ける力積の大きさ $P$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$\\ell$ の電流を $I_0$ から $0$ まで減らすとき，減らし方（途中で速さを変える，一時的に増やすなど）を変えても，回路が受ける力積は (4) と同じになることを示せ．また，電流を $I_0$ から $-I_0$ まで（どのような変え方でもよい）変えるときに回路が受ける力積 $P'$ を求め，その理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "鉛直な直線導線 ℓ に上向きの電流 I が流れている．その右側の同じ平面内に，底辺 PQ（長さ b）が ℓ と平行で距離 d の所にあり，頂点 S が ℓ から距離 2d の所にある二等辺三角形の回路 PQS（抵抗 R）がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\Phi=\\dfrac{\\mu_0Ib}{2\\pi}(2\\log2-1)$",
+    "grading": "Φ：μ_0 I b(2log(2)-1)/(2π)"
+   },
+   {
+    "id": "2",
+    "tex": "$J=\\dfrac{\\mu_0I_0b(2\\log2-1)}{2\\pi RT}$，同じ向き",
+    "grading": "J：μ_0 I_0 b(2log(2)-1)/(2π R T) ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$F=\\dfrac{\\mu_0JIb(1-\\log2)}{2\\pi d}$，$\\ell$ に近づく向き",
+    "grading": "F：μ_0 J I b(1-log(2))/(2π d) ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$P=\\dfrac{\\mu_0^2I_0^2b^2(2\\log2-1)(1-\\log2)}{8\\pi^2Rd}$",
+    "grading": "P：μ_0^2 I_0^2 b^2(2log(2)-1)(1-log(2))/(8π^2 R d)"
+   },
+   {
+    "id": "5",
+    "tex": "力積は $\\dfrac{kG}{2R}(I_{\\text{初}}^2-I_{\\text{終}}^2)$（$k$，$G$ は回路の形で決まる定数）と書けて途中の変え方によらない．$P'=0$（$I^2$ が初めと終わりで同じ．電流の向きが変わると力も引力から斥力に変わり，打ち消し合う）",
+    "grading": "P'：0 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　回路を貫く磁束は $\\Phi=kI$，回路が受ける力は $F=GJI$（$k$，$G$ は回路の形だけで決まる定数）と書ける．$J=-\\dfrac{k}{R}\\dfrac{dI}{dt}$ なので，力積 $\\displaystyle\\int F\\,dt$ は $\\displaystyle\\int I\\,dI$ の形になる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　$\\ell$ から距離 $x$（$d\\le x\\le2d$）の所で，三角形の幅（$\\ell$ に平行な長さ）は $\\dfrac{b(2d-x)}{d}$．よって\n\\[ \\Phi=\\int_d^{2d}\\frac{\\mu_0I}{2\\pi x}\\cdot\\frac{b(2d-x)}{d}\\,dx=\\frac{\\mu_0Ib}{2\\pi d}\\bigl(2d\\log2-d\\bigr)=\\boldsymbol{\\frac{\\mu_0Ib}{2\\pi}(2\\log2-1)} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　磁束は一定の割合で減るので\n\\[ J=\\frac{1}{R}\\cdot\\frac{\\Phi(I_0)}{T}=\\boldsymbol{\\frac{\\mu_0I_0b(2\\log2-1)}{2\\pi RT}} \\]\nレンツの法則より，誘導電流は減っていく磁束をおぎなう向きに流れる．回路の中の磁場は $\\ell$ の電流がつくるものと同じ向きにしたいので，$\\ell$ に近い底辺 PQ では \\textbf{$\\ell$ の電流と同じ向き}に流れる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　底辺 PQ は $\\ell$ と同じ向きの電流なので引力 $\\dfrac{\\mu_0IJb}{2\\pi d}$ を受ける．斜めの2辺については，力の $\\ell$ に垂直な成分だけが残る（平行な成分は2辺で打ち消し合う）．斜辺の長さ $ds$ の部分にはたらく力の $\\ell$ に垂直な成分は，その部分の $\\ell$ 方向の長さを $dy$ として $JB\\,dy$ で，向きは遠ざかる向き．2辺あわせて $dy=\\dfrac{b}{2d}dx$ が2本分なので\n\\[ \\frac{b}{d}\\int_d^{2d}J\\frac{\\mu_0I}{2\\pi x}dx=\\frac{\\mu_0IJb}{2\\pi d}\\log2 \\]\n差し引いて\n\\[ F=\\boldsymbol{\\frac{\\mu_0JIb(1-\\log2)}{2\\pi d}} \\]\n$1-\\log2>0$ なので，向きは \\textbf{$\\ell$ に近づく向き}（引力）．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　$J$ は一定で，$I$ は時間とともに一定の割合で $I_0$ から $0$ まで減るので，$\\displaystyle\\int_0^TI\\,dt=\\frac{I_0T}{2}$．よって\n\\[ P=\\frac{\\mu_0Jb(1-\\log2)}{2\\pi d}\\cdot\\frac{I_0T}{2}=\\boldsymbol{\\frac{\\mu_0^2I_0^2b^2(2\\log2-1)(1-\\log2)}{8\\pi^2Rd}} \\]\n$T$ によらないことに注意する．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　$\\Phi=kI$，$F=GJI$（$k=\\dfrac{\\mu_0b(2\\log2-1)}{2\\pi}$，$G=\\dfrac{\\mu_0b(1-\\log2)}{2\\pi d}$）とおく．どのような変え方でも，引力の向きを正として $J=-\\dfrac{k}{R}\\dfrac{dI}{dt}$ だから\n\\[ \\int F\\,dt=-\\frac{kG}{R}\\int I\\frac{dI}{dt}dt=\\frac{kG}{2R}\\left(I_{\\text{初}}^2-I_{\\text{終}}^2\\right) \\]\nこれは初めと終わりの電流だけで決まり，途中の変え方によらない．$I_0\\to0$ では (4) と同じ $\\dfrac{kGI_0^2}{2R}$ になる．\n\n$I_0\\to-I_0$ では $I^2$ が初めと終わりで等しいので\n\\[ P'=\\boldsymbol{0} \\]\n$I>0$ の間は引力を受けるが，$I$ が $0$ を過ぎて向きが変わると，誘導電流 $J$ の向きは変わらないのに磁場の向きが逆になるので，力は斥力になる．前半の引力の力積と後半の斥力の力積がちょうど打ち消し合う．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "回路を貫く磁束も回路が受ける力も，直線電流 $I$ に比例する（$\\Phi=kI$，$F=GJI$）．誘導電流は $J\\propto-dI/dt$ なので，力積は $\\int I\\,dI$ になり，初めと終わりの $I^2$ の差だけで決まる．電流の切り方によらず，電流を反転させると力積は $0$ になる．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "lorentz-force",
+  "momentum-conservation"
+ ],
+ "laws": [
+  "faraday-law",
+  "straight-current-field",
+  "current-force",
+  "impulse-momentum"
+ ],
+ "misconceptions": [
+  "MC-INDUCTION-FLUX"
+ ],
+ "tags": [
+  "直線電流の磁場",
+  "三角形の回路",
+  "磁束",
+  "力積",
+  "レンツの法則",
+  "電流の反転"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2004 問8 導線のループ）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

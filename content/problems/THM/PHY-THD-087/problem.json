@@ -1,0 +1,148 @@
+{
+ "id": "PHY-THD-087",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "等温大気の中で上下に振動する空気塊（断熱的な空気塊・変形しない容器・まわりと同じ温度を保つ空気塊の復元力の比較）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "温度がどの高さでも $T_0$ の静止した大気（等温大気）を考える．大気はモル質量 $M$ の2原子分子の理想気体（比熱比 $\\dfrac75$）とし，重力加速度の大きさ $g$ は高さによらないとする．気体定数を $R$ とする．高さ $z$ の圧力を $p(z)$，基準とする高さ $z=0$（地表から十分に上）の圧力を $p_0$ とする．\n\nこの大気の中で，まわりの空気と混ざらずにひとかたまりで動く空気（空気塊）の上下の運動を考える．空気塊の圧力はつねにその高さのまわりの圧力に等しく，空気塊にはたらく力は重力と浮力だけとする（まわりの空気を押しのける運動や空気の抵抗は無視する）．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，ある量 $x$，$y$ の微小な変化の間に $\\dfrac{\\delta y}{y}=-\\dfrac{\\delta x}{H}$（$H$ は定数）がつねに成り立つならば $y\\propto e^{-x/H}$ であること，$|x|\\ll1$ のとき $e^{x}\\fallingdotseq1+x$，$(1+x)^a\\fallingdotseq1+ax$ であることを用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "高さ $z$ から $z+\\delta z$ までの薄い層のつり合いを考えて，$p(z)=p_0e^{-z/H}$ と表せることを示し，$H$ を $R$，$T_0$，$M$，$g$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$z=0$ でまわりと同じ温度 $T_0$ の空気塊を，熱のやりとりなしにゆっくり高さ $\\zeta$（$|\\zeta|\\ll H$）まで持ち上げた．このときの空気塊の温度 $T$ を，$\\zeta$ の1次までの近似で $T_0$，$\\zeta$，$H$ を用いて表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2)の位置で静かに放した直後の空気塊の加速度（上向きを正）を，$\\zeta$ の1次までの近似で $g$，$\\zeta$，$H$ で表せ．これから，空気塊は $z=0$ のまわりで単振動をすることを示し，その角振動数 $\\omega_1$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$H=8.0\\times10^3$ m，$g=9.8\\ \\mathrm{m/s^2}$ のとき，(3)の振動の周期を有効数字2桁で求めよ．必要なら，$\\sqrt{3.5}=1.87$，$\\pi=3.14$ を用いてよい．また，空気塊の代わりに，変形しない密閉容器（平均の密度が $z=0$ の空気の密度に等しく，体積が変わらない）を $z=0$ のまわりで上下に振動させると，その角振動数 $\\omega_2$ はいくらか．さらに，空気塊の振動の周期は容器の振動の周期の何倍か．"
+     },
+     {
+      "id": "5",
+      "tex": "空気塊が，動いている間にまわりと十分に熱をやりとりして，つねにまわりと同じ温度 $T_0$ を保つ場合，持ち上げた空気塊はどう運動するか．これをもとに，「上空ほど空気は薄いので，持ち上げた空気のかたまりは必ず浮力で押しもどされる」という考えの誤りを指摘せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "温度 T_0 の等温大気．地表 z=0（圧力 p_0）の破線から高さ ζ だけ持ち上げた空気塊（破線の楕円）に，上向きの浮力と下向きの重力がはたらく．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$H=\\dfrac{RT_0}{Mg}$",
+    "grading": "H：R T_0/(M g)"
+   },
+   {
+    "id": "2",
+    "tex": "$T=T_0\\left(1-\\dfrac{2\\zeta}{7H}\\right)$",
+    "grading": "T：T_0 (1-2ζ/(7H))"
+   },
+   {
+    "id": "3",
+    "tex": "$-\\dfrac{2g\\zeta}{7H}$，$\\omega_1=\\sqrt{\\dfrac{2g}{7H}}$",
+    "grading": "加速度：-2g ζ/(7H) ; ω_1：sqrt(2g/(7H))"
+   },
+   {
+    "id": "4",
+    "tex": "$3.4\\times10^2$ s；$\\omega_2=\\sqrt{\\dfrac gH}$；$\\sqrt{\\dfrac72}$ 倍",
+    "grading": "周期：3.4×10^2 [s] ; ω_2：sqrt(g/H) ; 周期の比：sqrt(7/2)"
+   },
+   {
+    "id": "5",
+    "tex": "空気塊はどの高さでもまわりと同じ密度になり，力を受けずにその位置にとどまる（中立）．押しもどす力は「上空の空気が薄いこと」ではなく，持ち上げた空気塊の密度がまわりより大きくなることから生じ，それは断熱膨張で空気塊が冷えるためである",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 等温大気の圧力}\n\n断面積 $S$，厚さ $\\delta z$ の層のつり合いから $\\delta p=-\\rho g\\,\\delta z$．状態方程式より $\\rho=\\dfrac{pM}{RT_0}$ なので\n\\[ \\frac{\\delta p}{p}=-\\frac{Mg}{RT_0}\\delta z \\]\n$T_0$ は一定なので，与えられた関係より $p\\propto e^{-z/H}$，すなわち $p(z)=p_0e^{-z/H}$ で\n\\[ \\boldsymbol{H=\\frac{RT_0}{Mg}} \\]\n\n\\textbf{(2) 持ち上げた空気塊の温度}\n\n空気塊の圧力は $p_0$ から $p(\\zeta)=p_0e^{-\\zeta/H}\\fallingdotseq p_0\\left(1-\\dfrac\\zeta H\\right)$ になる．断熱変化では $T\\propto p^{(\\gamma-1)/\\gamma}=p^{2/7}$ なので\n\\[ T=T_0\\left(1-\\frac\\zeta H\\right)^{2/7}\\fallingdotseq\\boldsymbol{T_0\\left(1-\\frac{2\\zeta}{7H}\\right)} \\]\n\n\\textbf{(3) 加速度と角振動数}\n\n空気塊とまわりの空気は同じ圧力なので，密度は温度に反比例する：$\\dfrac{\\rho_{\\rm a}}{\\rho_{\\rm p}}=\\dfrac{T}{T_0}$（$\\rho_{\\rm a}$ はまわり，$\\rho_{\\rm p}$ は空気塊の密度）．空気塊の体積を $V$ とすると，運動方程式は $\\rho_{\\rm p}Va=\\rho_{\\rm a}Vg-\\rho_{\\rm p}Vg$ なので\n\\[ a=g\\left(\\frac{\\rho_{\\rm a}}{\\rho_{\\rm p}}-1\\right)=g\\left(\\frac{T}{T_0}-1\\right)=\\boldsymbol{-\\frac{2g\\zeta}{7H}} \\]\n加速度が変位 $\\zeta$ に比例し逆向きなので，空気塊は $z=0$ を中心に単振動をし\n\\[ \\boldsymbol{\\omega_1=\\sqrt{\\frac{2g}{7H}}} \\]\n\n\\textbf{(4) 周期と密閉容器との比較}\n\n\\[ \\omega_1^2=\\frac{2\\times9.8}{7\\times8.0\\times10^3}=3.5\\times10^{-4}\\ \\mathrm{s^{-2}},\\qquad \\omega_1=1.87\\times10^{-2}\\ \\mathrm{s^{-1}} \\]\n\\[ \\frac{2\\pi}{\\omega_1}=\\frac{2\\times3.14}{1.87\\times10^{-2}}\\fallingdotseq\\boldsymbol{3.4\\times10^2\\ \\text{s}} \\]\n密閉容器の密度は $\\rho_0$（$z=0$ の空気の密度）のまま変わらない．高さ $\\zeta$ のまわりの空気の密度は，温度一定で圧力に比例するので $\\rho_0e^{-\\zeta/H}\\fallingdotseq\\rho_0\\left(1-\\dfrac\\zeta H\\right)$．加速度は\n\\[ a=g\\left(\\frac{\\rho_0(1-\\zeta/H)}{\\rho_0}-1\\right)=-\\frac{g}{H}\\zeta\\qquad\\therefore\\ \\boldsymbol{\\omega_2=\\sqrt{\\frac gH}} \\]\n周期の比は\n\\[ \\frac{\\omega_2}{\\omega_1}=\\boldsymbol{\\sqrt{\\frac72}}\\ (\\fallingdotseq1.87)\\ \\text{倍} \\]\n空気塊は持ち上げると膨張して密度が下がるので，まわりとの密度の差が容器より小さく，復元力が弱い．\n\n\\textbf{(5) まわりと同じ温度を保つ空気塊}\n\n空気塊の温度も圧力もまわりと同じなので，密度もどの高さでもまわりと同じである．重力と浮力がつり合い，持ち上げた空気塊は\\textbf{その位置にとどまる}（中立のつり合い）．\n\n誤り：上空ほど空気が薄いのは事実だが，持ち上げた空気塊も膨張して薄くなる．押しもどされるかどうかは，空気塊の密度がまわりより大きくなるかどうかで決まる．(3)で押しもどされたのは，断熱膨張で空気塊の温度がまわりより下がり，同じ圧力でまわりより密度が大きくなったからである．空気塊の温度がまわりと同じなら押しもどす力ははたらかない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "大気中で上下に動く物体の復元力は，持ち上げたときの物体の密度とまわりの密度の差で決まる．等温大気では，断熱的に動く空気塊は冷えて重くなり $\\omega^2=\\dfrac{\\gamma-1}{\\gamma}\\dfrac gH$ で振動するが，変形しない容器は $\\dfrac gH$，まわりと同じ温度を保つ空気塊は復元力を受けない．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "ideal-gas",
+  "first-law"
+ ],
+ "laws": [
+  "adiabatic",
+  "ideal-gas-law",
+  "shm-period"
+ ],
+ "misconceptions": [
+  "MC-ADIABATIC-TEMP"
+ ],
+ "tags": [
+  "等温大気",
+  "浮力",
+  "断熱変化",
+  "単振動",
+  "大気の安定性",
+  "誤概念"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2013 問7）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

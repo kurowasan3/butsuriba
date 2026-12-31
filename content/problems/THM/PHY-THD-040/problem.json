@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "THM",
  "unit": "THM-03",
- "topic": "断熱シリンダーの3部屋を順に加熱する操作と，加熱の順序によるヒーターの熱量の違い",
+ "topic": "断熱ピストンで仕切った2部屋を順に加熱する（加熱の順序で各電熱線の熱量が変わる理由と p–V 図の面積）",
  "course": "物理",
  "level": 5,
  "minutes": 30,
@@ -15,34 +15,38 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，断熱材で覆われた水平なシリンダーが固定されており，内部はなめらかに動く2つのピストン1，2によって，左から部屋A，B，Cに仕切られている．シリンダーとピストンは熱を通さず，装置の熱容量は無視できる．部屋A，Cにはそれぞれヒーター $\\mathrm{H_A}$，$\\mathrm{H_C}$ があり，その部屋の気体だけを加熱できる．各部屋には同じ理想気体が 1 モルずつ入っており，その定積モル比熱を $C_V$，比熱比を $\\gamma$，気体定数を $R$ とする．はじめ，3つの部屋の気体はいずれも体積 $V_0$，温度 $T_0$ であった．加熱はすべて十分ゆっくり行い，ピストンは常につり合っているものとする．また，熱の出入りのない準静的な変化では，気体の圧力 $p$ と体積 $V$ の間に $pV^{\\gamma}=$ 一定 が成り立つことを用いてよい．"
+    "tex": "図のように，両端の閉じた水平なシリンダーの内部が，なめらかに動くピストンで左の部屋 A と右の部屋 B に仕切られている．シリンダーとピストンは熱を通さず，それらと電熱線の熱容量は無視できる．A，B にはそれぞれ電熱線 $\\mathrm{H_A}$，$\\mathrm{H_B}$ があり，その部屋の気体だけを加熱できる．A，B には単原子分子理想気体が 1 mol ずつ入っていて，はじめはどちらも体積 $V_0$，温度 $T_0$，圧力 $p_0$ である．気体定数を $R$ とする．加熱はゆっくり行い，ピストンはつねにつり合っているとする．熱の出入りのない変化では，気体の圧力 $p$ と体積 $V$ について $pV^{\\frac53}$ が一定に保たれる．\n\nはじめの状態から，次の2通りの順序で加熱する．\n\n順序 I：$\\mathrm{H_A}$ で加熱し，A の体積が $\\dfrac32V_0$ になったところで止める（このときの状態を M とする）．次に $\\mathrm{H_B}$ で加熱し，A の体積が $V_0$ に戻ったところで止める．\n\n順序 II：$\\mathrm{H_B}$ で加熱し，B の体積が $\\dfrac32V_0$ になったところで止める．次に $\\mathrm{H_A}$ で加熱し，B の体積が $V_0$ に戻ったところで止める．"
    },
    {
     "type": "figure",
     "ref": "q-fig"
    },
    {
+    "type": "text",
+    "tex": "必要なら，$2^{\\frac23}\\approx1.59$，$3^{\\frac23}\\approx2.08$ を用いてよい．"
+   },
+   {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "はじめの状態から $\\mathrm{H_A}$ だけで加熱し，部屋Aの体積が $2V_0$ になったところで加熱をやめた．このときの部屋Bの体積 $V_\\mathrm{B}$ と温度 $T_\\mathrm{B}$，および $\\mathrm{H_A}$ が与えた熱量 $Q_1$ を求めよ．"
+      "tex": "状態 M での圧力 $p_{\\rm M}$ と，A，B の温度 $T_{\\rm AM}$，$T_{\\rm BM}$ を求めよ．"
      },
      {
       "id": "2",
-      "tex": "はじめの状態から2つのヒーターを使って，部屋A，B，Cの体積の比が $6:1:2$ である状態Fにしたい．ヒーターは一度に1つずつ，それぞれ1回だけ使う．経路I：「$\\mathrm{H_A}$ で加熱してやめ，次に $\\mathrm{H_C}$ で加熱する」，経路II：「$\\mathrm{H_C}$ で加熱してやめ，次に $\\mathrm{H_A}$ で加熱する」のそれぞれについて，第1段階の加熱をやめるべきときの，経路Iでは部屋Aの体積，経路IIでは部屋Cの体積を求めよ．"
+      "tex": "どちらの電熱線で加熱している間も，電熱線が与えた熱量は A と B の内部エネルギーの増加の和に等しいことを示せ．これを用いて，順序 I で $\\mathrm{H_A}$ が与えた熱量 $Q_{\\rm A}$ を求めよ．"
      },
      {
       "id": "3",
-      "tex": "状態Fでの部屋Bの温度 $T_\\mathrm{F}$ と，2つのヒーターが与えた熱量の合計 $Q$ を求めよ．"
+      "tex": "順序 I の加熱がすべて終わったときの圧力 $p_{\\rm F}$ を求め，A と B の温度が等しくなることを示してその温度 $T_{\\rm F}$ を求めよ．また，順序 I で $\\mathrm{H_B}$ が与えた熱量 $Q_{\\rm B}$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "1つの部屋の気体が微小な熱量 $\\Delta Q$ を受け取って，その温度が $T$，圧力と体積が $p$，$V$ から $p+\\Delta p$，$V+\\Delta V$ に変化したとする．$K=pV^{\\gamma}$ の変化を $\\Delta K$ とするとき，2次の微小量を無視して $\\Delta Q = C_V T\\,\\dfrac{\\Delta K}{K}$ が成り立つことを示せ．"
+      "tex": "順序 II の加熱が終わったときの状態は，順序 I の最後の状態と同じであることを説明せよ．順序 II で $\\mathrm{H_A}$ が与える熱量 $Q_{\\rm A}'$ を求め，$Q_{\\rm A}$，$Q_{\\rm A}'$ がそれぞれ $RT_0$ の何倍かを有効数字2桁で答えよ．"
      },
      {
       "id": "5",
-      "tex": "状態Fに至るまでに $\\mathrm{H_A}$ が与える熱量を，経路Iでは $Q_\\mathrm{A}^{\\mathrm{I}}$，経路IIでは $Q_\\mathrm{A}^{\\mathrm{II}}$ とする．これらを $C_V$，$T_0$，$\\gamma$ で表せ．また，単原子分子理想気体（$C_V=\\frac32R$，$\\gamma=\\frac53$）の場合にそれぞれ $RT_0$ の何倍かを有効数字3桁で求め，どちらが大きいかを (4) の結果を用いて説明せよ．"
+      "tex": "どちらの順序でも，2つの電熱線が与えた熱量の合計は等しい．それにもかかわらず，1つの電熱線に注目すると，後から使うときの方が多くの熱量を与えることになる．部屋 B の気体が順序 I，II でたどる2つの経路を $p$–$V$ 図にかき，B が受け取る熱量の差がこの2つの経路で囲まれた部分の面積に等しいことを示して，この理由を説明せよ．"
      }
     ]
    }
@@ -55,7 +59,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "断熱材で覆われた水平なシリンダーの内部が，左のピストン1と右のピストン2で，左から部屋A，B，Cの同じ大きさの3部屋に仕切られている．各部屋に気体が1 molずつ入っている．部屋AにはヒーターH_A，部屋CにはヒーターH_Cがあり，部屋Bにはヒーターがない．",
+   "alt": "両端の閉じた断熱シリンダーが，中央の断熱ピストンで左の部屋 A と右の部屋 B に仕切られている．A，B にはそれぞれ電熱線 H_A，H_B があり，どちらの部屋にもはじめ 1 mol，体積 V₀，温度 T₀ の気体が入っている．",
    "caption": ""
   },
   {
@@ -64,7 +68,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "a-fig.svg",
-   "alt": "3部屋の体積をV₀単位で示した帯．経路Iは，はじめA，B，Cが1，1，1，Aの加熱後が9/4，3/8，3/8，状態Fが2，1/3，2/3．経路IIは，はじめ1，1，1，Cの加熱後が3/4，3/4，3/2，状態Fが2，1/3，2/3．第1段階で加熱した部屋が赤枠で，加熱しない部屋どうしの体積比は変わらない．",
+   "alt": "部屋 B の気体の p–V 図．順序 I（実線）は P（V₀，p₀）から断熱圧縮で Q（V₀/2，2^{5/3}p₀）へ上がり，加熱されながら F（V₀，3^{5/3}p₀）へ進む．順序 II（破線）は P から加熱されながら R（3V₀/2，2^{5/3}p₀）へ進み，断熱圧縮で F へ進む．2つの経路が閉じた図形をつくる．",
    "caption": "解答図"
   }
  ],
@@ -72,28 +76,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$V_\\mathrm{B}=\\dfrac{V_0}{2}$，$T_\\mathrm{B}=2^{\\gamma-1}T_0$，$Q_1=3\\left(2^{\\gamma}-1\\right)C_VT_0$",
-    "grading": "V_B：V_0/2 ; T_B：2^(γ-1) T_0 ; 記述"
+    "tex": "$p_{\\rm M}=2^{\\frac53}p_0$，$T_{\\rm AM}=3\\cdot2^{\\frac23}T_0$，$T_{\\rm BM}=2^{\\frac23}T_0$",
+    "grading": "p_M：2^(5/3) p_0 ; T_AM：3*2^(2/3) T_0 ; T_BM：2^(2/3) T_0"
    },
    {
     "id": "2",
-    "tex": "経路I：部屋Aの体積 $\\dfrac94V_0$，経路II：部屋Cの体積 $\\dfrac32V_0$",
-    "grading": "経路I：(9/4) V_0 ; 経路II：(3/2) V_0"
+    "tex": "$Q_{\\rm A}=3\\big(2\\cdot2^{\\frac23}-1\\big)RT_0$",
+    "grading": "記述 ; Q_A：3 (2*2^(2/3)-1) R T_0"
    },
    {
     "id": "3",
-    "tex": "$T_\\mathrm{F}=3^{\\gamma-1}T_0$，$Q=3\\left(3^{\\gamma}-1\\right)C_VT_0$（経路によらない）",
-    "grading": "T_F：3^(γ-1) T_0 ; 記述"
+    "tex": "$p_{\\rm F}=3^{\\frac53}p_0$，$T_{\\rm F}=3^{\\frac53}T_0$，$Q_{\\rm B}=3\\big(3^{\\frac53}-2\\cdot2^{\\frac23}\\big)RT_0$",
+    "grading": "p_F：3^(5/3) p_0 ; T_F：3^(5/3) T_0 ; Q_B：3 (3^(5/3)-2*2^(2/3)) R T_0"
    },
    {
     "id": "4",
-    "tex": "解説参照",
-    "grading": "記述"
+    "tex": "$Q_{\\rm A}'=3\\big(3^{\\frac53}-2\\cdot2^{\\frac23}\\big)RT_0$．$Q_{\\rm A}\\approx6.5RT_0$，$Q_{\\rm A}'\\approx9.2RT_0$",
+    "grading": "記述 ; Q_A'：3 (3^(5/3)-2*2^(2/3)) R T_0 ; Q_A/(RT_0)：6.5 ; Q_A'/(RT_0)：9.2"
    },
    {
     "id": "5",
-    "tex": "$Q_\\mathrm{A}^{\\mathrm{I}}=3\\left\\{\\left(\\frac83\\right)^{\\gamma}-1\\right\\}C_VT_0$，$Q_\\mathrm{A}^{\\mathrm{II}}=\\dfrac{9^{\\gamma}-4^{\\gamma}}{3^{\\gamma-1}}C_VT_0$；単原子分子では $Q_\\mathrm{A}^{\\mathrm{I}}\\approx 18.6RT_0$，$Q_\\mathrm{A}^{\\mathrm{II}}\\approx 20.8RT_0$ で，経路IIの方が大きい",
-    "grading": "経路Iの熱量：3 ((8/3)^γ-1) C_V T_0 ; 経路IIの熱量：(9^γ-4^γ) C_V T_0/3^(γ-1) ; 経路I（RT_0の何倍か）：18.6 ; 経路II（RT_0の何倍か）：20.8 ; 記述"
+    "tex": "証明．後から加熱される気体は高い圧力のもとで膨張して多くの仕事をするため，同じ状態変化でも多くの熱を要する",
+    "grading": "記述"
    }
   ]
  },
@@ -103,35 +107,44 @@
    "kind": "main",
    "blocks": [
     {
+     "type": "text",
+     "tex": "\\textbf{方針}\\quad 加熱していない側の気体は断熱変化（$pV^{\\frac53}$ 一定）をする．シリンダー全体の体積は変わらないので，電熱線の熱は全体の内部エネルギーになる．\n\n\\textbf{(1)}\\quad B は断熱変化で $V_0\\to\\dfrac12V_0$ となるので\n\\[ p_{\\rm M}=p_0\\Big(\\frac{V_0}{V_0/2}\\Big)^{\\frac53}=\\boldsymbol{2^{\\frac53}p_0}. \\]\n1 mol の気体では $T=\\dfrac{pV}{R}$，$p_0V_0=RT_0$ なので\n\\[ T_{\\rm AM}=\\frac{2^{\\frac53}p_0\\cdot\\frac32V_0}{R}=\\boldsymbol{3\\cdot2^{\\frac23}T_0},\\qquad T_{\\rm BM}=\\frac{2^{\\frac53}p_0\\cdot\\frac12V_0}{R}=\\boldsymbol{2^{\\frac23}T_0}. \\]\n\n\\textbf{(2)}\\quad $\\mathrm{H_A}$ で加熱している間，A が B にする仕事を $W$ とすると，A について $Q=\\Delta U_{\\rm A}+W$，熱の出入りのない B について $0=\\Delta U_{\\rm B}-W$．辺々加えて $Q=\\Delta U_{\\rm A}+\\Delta U_{\\rm B}$（シリンダー全体の体積が一定で，外へ仕事をしないため）．$\\mathrm{H_B}$ のときも同様である．よって\n\\[ Q_{\\rm A}=\\frac32R\\big\\{(T_{\\rm AM}-T_0)+(T_{\\rm BM}-T_0)\\big\\}=\\frac32RT_0\\big(4\\cdot2^{\\frac23}-2\\big)=\\boldsymbol{3\\big(2\\cdot2^{\\frac23}-1\\big)RT_0}. \\]\n\n\\textbf{(3)}\\quad 後半は A が断熱変化で $\\dfrac32V_0\\to V_0$ となるので\n\\[ p_{\\rm F}=2^{\\frac53}p_0\\Big(\\frac32\\Big)^{\\frac53}=\\boldsymbol{3^{\\frac53}p_0}. \\]\nA，B はともに体積 $V_0$，圧力 $p_{\\rm F}$ の 1 mol なので温度は等しく，$T_{\\rm F}=\\dfrac{p_{\\rm F}V_0}{R}=\\boldsymbol{3^{\\frac53}T_0}$．\n(2) より $Q_{\\rm B}$ は後半の内部エネルギーの増加の和で\n\\[ Q_{\\rm B}=\\frac32R\\big(2T_{\\rm F}-T_{\\rm AM}-T_{\\rm BM}\\big)=\\frac32RT_0\\big(2\\cdot3^{\\frac53}-4\\cdot2^{\\frac23}\\big)=\\boldsymbol{3\\big(3^{\\frac53}-2\\cdot2^{\\frac23}\\big)RT_0}. \\]\n\n\\textbf{(4)}\\quad 順序 II は，順序 I で A と B の役割を入れかえた操作である．順序 I の最後の状態は A，B とも体積 $V_0$，圧力 $3^{\\frac53}p_0$ で左右対称なので，入れかえても同じ状態になる．\n順序 II で $\\mathrm{H_A}$ は後から使われ，順序 I での $\\mathrm{H_B}$ と同じ役割をするので\n\\[ Q_{\\rm A}'=\\boldsymbol{3\\big(3^{\\frac53}-2\\cdot2^{\\frac23}\\big)RT_0}. \\]\n数値は $3^{\\frac53}=3\\cdot3^{\\frac23}\\approx6.24$，$2\\cdot2^{\\frac23}\\approx3.18$ より\n\\[ Q_{\\rm A}\\approx3(3.18-1)RT_0\\approx\\boldsymbol{6.5\\,RT_0},\\qquad Q_{\\rm A}'\\approx3(6.24-3.18)RT_0\\approx\\boldsymbol{9.2\\,RT_0}. \\]\n（合計 $Q_{\\rm A}+Q_{\\rm B}=3\\big(3^{\\frac53}-1\\big)RT_0$ はどちらの順序でも同じで，最後の状態の内部エネルギーで決まる．）"
+    },
+    {
      "type": "figure",
      "ref": "a-fig"
     },
     {
      "type": "text",
-     "tex": "\\textbf{方針}　ピストンは熱を通さないので，加熱していない部屋の気体は準静的な断熱変化をする．すなわち各部屋の $K=pV^{\\gamma}$ は，その部屋を加熱している間しか変わらない．さらにピストンがつり合っているので3部屋の圧力 $p$ は常に共通である．したがって\n\\[ V_i=\\left(\\frac{K_i}{p}\\right)^{1/\\gamma} \\]\nであり，\\textbf{加熱していない2つの部屋の体積の比 $(K_i/K_j)^{1/\\gamma}$ は変わらない}．また，シリンダーは固定されているので気体全体は外部に仕事をせず，ヒーターの熱量の合計は3部屋の内部エネルギーの増加の合計に等しい．1モルの理想気体の内部エネルギーは $C_VT=\\dfrac{C_V}{R}pV$ である．\n\n\\textbf{(1)}　B，Cはともに加熱されず，はじめの状態（$p_0=RT_0/V_0$，体積 $V_0$）が同じなので $K_\\mathrm{B}=K_\\mathrm{C}$，よって常に $V_\\mathrm{B}=V_\\mathrm{C}$．全体積 $3V_0$ から $2V_0+2V_\\mathrm{B}=3V_0$ で $\\boldsymbol{V_\\mathrm{B}=\\frac{V_0}{2}}$．Bの断熱変化 $TV^{\\gamma-1}=$ 一定 より $\\boldsymbol{T_\\mathrm{B}=2^{\\gamma-1}T_0}$．このとき圧力は $p=p_0\\cdot2^{\\gamma}$ なので，Aの温度は $T_\\mathrm{A}=\\dfrac{p\\cdot2V_0}{R}=2^{\\gamma+1}T_0$，Cの温度は $T_\\mathrm{B}$ と同じ．よって\n\\[ Q_1=C_V\\left(2^{\\gamma+1}T_0+2\\cdot2^{\\gamma-1}T_0-3T_0\\right)=\\boldsymbol{3\\left(2^{\\gamma}-1\\right)C_VT_0}. \\]\n\n\\textbf{(2)}　状態Fでは $V_\\mathrm{A}=2V_0$，$V_\\mathrm{B}=\\dfrac{V_0}{3}$，$V_\\mathrm{C}=\\dfrac{2V_0}{3}$．\n\n経路I：第2段階（$\\mathrm{H_C}$ での加熱）の間，AとBは加熱されないので $V_\\mathrm{A}:V_\\mathrm{B}$ は状態Fの値 $6:1$ のまま変わらない．一方，第1段階の終わりには（(1)と同様に）$V_\\mathrm{B}=V_\\mathrm{C}$ である．よって第1段階の終わりの体積を $6v,\\ v,\\ v$ とおくと $8v=3V_0$ より $v=\\frac38V_0$，部屋Aの体積は $\\boldsymbol{\\frac94V_0}$．\n\n経路II：第2段階（$\\mathrm{H_A}$ での加熱）の間，BとCの比は状態Fの $1:2$ のまま．第1段階の終わりには $V_\\mathrm{A}=V_\\mathrm{B}$ なので，体積を $u,\\ u,\\ 2u$ とおくと $4u=3V_0$，部屋Cの体積は $\\boldsymbol{\\frac32V_0}$．\n\n\\textbf{(3)}　Bは一度も加熱されないので，$V_0\\to\\dfrac{V_0}{3}$ の断熱変化をする：$\\boldsymbol{T_\\mathrm{F}=3^{\\gamma-1}T_0}$．圧力が共通なので温度は体積に比例し，$T_\\mathrm{A}=6T_\\mathrm{F}$，$T_\\mathrm{C}=2T_\\mathrm{F}$．気体全体が外部にする仕事は0なので\n\\[ Q=C_V\\left(9T_\\mathrm{F}-3T_0\\right)=\\boldsymbol{3\\left(3^{\\gamma}-1\\right)C_VT_0}. \\]\nこれは状態Fだけで決まり，経路I，IIのどちらでも同じである．\n\n\\textbf{(4)}　第1法則より $\\Delta Q=\\Delta U+p\\Delta V$．$U=\\dfrac{C_V}{R}pV$ なので $\\Delta U=\\dfrac{C_V}{R}(V\\Delta p+p\\Delta V)$．$C_V+R=\\gamma C_V$ を使うと\n\\[ \\Delta Q=\\frac{C_V}{R}\\left(V\\Delta p+\\gamma p\\Delta V\\right)=\\frac{C_V}{R}pV\\left(\\frac{\\Delta p}{p}+\\gamma\\frac{\\Delta V}{V}\\right). \\]\n一方 $K=pV^{\\gamma}$ の変化は $\\dfrac{\\Delta K}{K}=\\dfrac{\\Delta p}{p}+\\gamma\\dfrac{\\Delta V}{V}$（2次の微小量を無視）．$pV=RT$ と合わせて $\\Delta Q=C_VT\\,\\dfrac{\\Delta K}{K}$．\\hfill（証明終）\n\n\\textbf{(5)}　1つのヒーターだけが働いている間は，そのヒーターの熱量が全体の内部エネルギーの増加に等しい．\n\n経路I：第1段階の終わりは体積 $\\frac94V_0,\\ \\frac38V_0,\\ \\frac38V_0$，圧力 $p_0\\left(\\frac83\\right)^{\\gamma}$．全内部エネルギーは $\\dfrac{C_V}{R}p\\cdot3V_0=3\\left(\\frac83\\right)^{\\gamma}C_VT_0$ なので\n\\[ Q_\\mathrm{A}^{\\mathrm{I}}=\\boldsymbol{3\\left\\{\\left(\\tfrac83\\right)^{\\gamma}-1\\right\\}C_VT_0}. \\]\n経路II：第1段階（Cの加熱）の終わりは体積 $\\frac34V_0,\\ \\frac34V_0,\\ \\frac32V_0$，圧力 $p_0\\left(\\frac43\\right)^{\\gamma}$．$Q_\\mathrm{C}^{\\mathrm{II}}=3\\left\\{\\left(\\frac43\\right)^{\\gamma}-1\\right\\}C_VT_0$ で，$Q_\\mathrm{A}^{\\mathrm{II}}=Q-Q_\\mathrm{C}^{\\mathrm{II}}$ より\n\\[ Q_\\mathrm{A}^{\\mathrm{II}}=3\\left\\{3^{\\gamma}-\\left(\\tfrac43\\right)^{\\gamma}\\right\\}C_VT_0=\\boldsymbol{\\frac{9^{\\gamma}-4^{\\gamma}}{3^{\\gamma-1}}C_VT_0}. \\]\n単原子分子では $\\left(\\frac83\\right)^{5/3}\\approx5.128$，$3^{5/3}\\approx6.240$，$\\left(\\frac43\\right)^{5/3}\\approx1.615$ より\n\\[ Q_\\mathrm{A}^{\\mathrm{I}}\\approx\\boldsymbol{18.6RT_0},\\qquad Q_\\mathrm{A}^{\\mathrm{II}}\\approx\\boldsymbol{20.8RT_0}, \\]\nで，\\textbf{経路IIの方が大きい}（その分 $Q_\\mathrm{C}$ は小さく，合計は $23.6RT_0$ で等しい）．\n\n理由：どちらの経路でも部屋Aの $K_\\mathrm{A}$ は同じ初期値から同じ最終値まで増えるので，(4) より $Q_\\mathrm{A}=\\sum C_VT_\\mathrm{A}\\dfrac{\\Delta K_\\mathrm{A}}{K_\\mathrm{A}}$ は「$K_\\mathrm{A}$ を同じ割合だけ増やすときのAの温度」で決まる．経路IIでは，Aは先にCの膨張によって断熱圧縮され，温度が上がった状態から加熱されるので，同じ $K_\\mathrm{A}$ の増加により多くの熱を要する．逆にCは経路IIでは低温のうちに加熱されるので $Q_\\mathrm{C}$ が少なくて済む．\\hfill$\\square$"
+     "tex": "\\textbf{(5)}\\quad B は，順序 I では P（$V_0$，$p_0$）から断熱圧縮で Q（$\\frac12V_0$，$2^{\\frac53}p_0$）へ，次に加熱されながら膨張して F（$V_0$，$3^{\\frac53}p_0$）へ進む（実線）．順序 II では P から加熱されながら膨張して R（$\\frac32V_0$，$2^{\\frac53}p_0$）へ，次に断熱圧縮で F へ進む（破線）．\nB の始めと終わりの状態は同じなので，内部エネルギーの増加 $\\Delta U_{\\rm B}$ は共通である．B の受け取る熱量は $Q=\\Delta U_{\\rm B}+(\\text{B がした仕事})$ で，B がした仕事は $p$–$V$ 図で経路の下の面積（体積が増える向きを正）なので，\n\\[ (\\text{順序 I で B が受け取る熱})-(\\text{順序 II で B が受け取る熱})=(\\text{実線の下の面積})-(\\text{破線の下の面積}), \\]\nこれは P→Q→F→R→P と回る閉じた曲線（実線と破線）で囲まれた部分の面積に等しい．実線の経路は高い圧力のもとで膨張し，破線の経路は低い圧力で膨張して高い圧力で圧縮されるので，この面積は正である（実際，差は $Q_{\\rm A}'-Q_{\\rm A}=3\\big(3^{\\frac53}-4\\cdot2^{\\frac23}+1\\big)RT_0\\approx2.7RT_0$）．\nつまり，後から加熱される気体は，先に加熱された気体によって圧力が高められた状態で膨張するため，同じ状態変化をするのにより多くの仕事をし，その分だけ多くの熱を必要とする．先に加熱される側は，低い圧力で膨張したあと，後の加熱で相手から仕事をされて（断熱圧縮で）温度が上がるので，少ない熱で済む．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "自由なピストンで仕切られた断熱の部屋では圧力が共通で，加熱しない部屋の $pV^{\\gamma}$ は不変なので，加熱していない部屋どうしの体積比は保たれる．これから途中の状態が逆算でき，熱量の合計は終状態の内部エネルギーだけで決まるが，$\\Delta Q=C_VT\\,\\Delta(pV^{\\gamma})/(pV^{\\gamma})$ により，各ヒーターの熱量は加熱時の温度，すなわち加熱の順序に依存する．"
+  "tex": "加熱していない側は断熱変化をし，全体の体積が一定なので，電熱線の熱量はその間の全体の内部エネルギーの増加に等しい．1つの気体に注目すると，始めと終わりが同じでも経路によって仕事が違い，その差（$p$–$V$ 図の囲む面積）だけ必要な熱量が変わる．"
  },
  "concepts": [
   "first-law",
   "heat-temperature"
  ],
- "laws": [],
+ "laws": [
+  "first-law",
+  "adiabatic",
+  "internal-energy"
+ ],
  "misconceptions": [],
  "tags": [
   "断熱変化",
   "自由ピストン",
-  "第1法則",
+  "熱力学第一法則",
   "加熱の順序",
-  "ポアソンの式"
+  "p-V図",
+  "経路による仕事の違い"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

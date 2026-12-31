@@ -1,54 +1,51 @@
-# N69-1: recoil-distance method with unknown zero offset; Doppler at 60 deg
+# 薄い箔を通したイオンの流れ：個々のイオンの崩壊を乱数でまねた「実験」と，崩壊の連鎖の微分方程式の数値積分で答えを確かめる
 import numpy as np, sympy as sp
-c=3.0e8; E0=1.4340; E60=1.4388
-v=c*(E60/E0-1)/np.cos(np.pi/3); print('v=',v)
-# exact formula E = E0/(1 - v cos/c)
-print('v exact-formula',c*(1-E0/E60)/0.5)
-x1,x2,f1,f2=0.10e-3,0.26e-3,0.25,0.0625
-x0,L=sp.symbols('x0 L',positive=True)   # L = vT
-s=sp.solve([sp.Eq(sp.Rational(1,4),2**(-(sp.Rational(1,10)+x0)/L)), sp.Eq(sp.Rational(1,16),2**(-(sp.Rational(26,100)+x0)/L))],[x0,L],dict=True)
-print(s)
-L=0.08e-3; print('T=',L/2.0e6, ' with v computed',L/v)
-# Monte Carlo
-rng=np.random.default_rng(1); T=4.0e-11; vv=2.0e6; tau=T/np.log(2)
-t=rng.exponential(tau,1000000)
-for x in [0.10e-3,0.26e-3]:
-    d=x+0.06e-3; print(x*1e3,'mm -> unshifted frac',np.mean(t>d/vv))
-
-# ---- new (4): optimal stopper distance for precision of T ----
-u,df,Ts,vs,ds=sp.symbols('u delta_f T v d',positive=True)
-f=sp.exp(-ds*sp.log(2)/(vs*Ts))
-dfdT=sp.diff(f,Ts)
-rel=sp.simplify(df/(sp.Abs(dfdT)*Ts))   # deltaT/T
-rel_u=sp.simplify(rel.subs(ds,u*vs*Ts/sp.log(2)))
-print('deltaT/T =',rel_u,'  target delta_f*e^u/u ->',sp.simplify(rel_u-df*sp.exp(u)/u))
-g=u*sp.exp(-u); crit=sp.solve(sp.diff(g,u),u); print('critical u:',crit,' g max',g.subs(u,1))
-print('optimal d = v T/log2; f there =',sp.exp(-1),' min rel err = e*df')
-# Monte Carlo: simulate counting with binomial noise of fixed size not needed; numeric scan of rel error
-us=np.linspace(0.05,6,2000); r=np.exp(us)/us; print('numeric argmin u =',us[np.argmin(r)],' min=',r.min(),' e=',np.e)
-print('optimal d for vT=0.080mm:',0.080/np.log(2),'mm')
-
-# 登録した答えとの照合
+from scipy.integrate import solve_ivp
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_sig=lambda x,n: float(f'{float(x):.{n-1}e}')
-_lam,_t,_F,_dl=sp.symbols('lambda t f δ',positive=True)
-_sv=sp.simplify(sp.integrate(_lam*sp.exp(-_lam*_t),(_t,ds/vs,sp.oo)).subs(_lam,sp.log(2)/Ts))    # 板に着くまで崩壊しない割合
-_tau=sp.integrate(_t*_lam*sp.exp(-_lam*_t),(_t,0,sp.oo)).subs(_lam,sp.log(2)/Ts)                 # 平均寿命
-_re=sp.simplify(_dl*_F/(Ts*sp.diff(_sv,Ts)))                        # δf=|df/dT|δT。採点器は δf を δ×f と読む
-_reu=sp.simplify(_re.subs(ds,u*vs*Ts/sp.log(2)))
-_do=sp.solve(sp.diff(sp.log(_re),ds),ds); assert len(_do)==1; _do=_do[0]
-_vv=c*(E60/E0-1)/np.cos(np.pi/3)
-_Lm=float((.26-.10)/(np.log(.25/.0625)/np.log(2))); _x0=float(_Lm*np.log(1/.25)/np.log(2)-.10)          # mm。割合の比と値から
-_Tv,_Tr=_Lm*1e-3/_vv,_Lm*1e-3/2.0e6; assert _sig(_Tv,2)==_sig(_Tr,2)     # v を丸めても丸めなくても同じ
-check(__file__, [('1','v',_sig(_vv,2)), ('3','T',_sig(_Tv,2)), ('3','x_0',_sig(_x0,2)), ('4','(i) δT/T',_reu), ('4','(ii) d',_do)],
-      vals=[{_dl:.013,_F:.37,u:.7,vs:1.9,Ts:2.3}, {_dl:.021,_F:.52,u:2.4,vs:3.7,Ts:.81}])
-_tex=[('4 u',sp.log(2)*_do/(vs*Ts),1), ('4 f',_sv.subs(ds,_do),sp.exp(-1)), ('4 最小値/δf',_re.subs(ds,_do)/(_dl*_F),sp.E), ('4 τ',_tau,Ts/sp.log(2)),
-      ('4 vτ',vs*_tau,_do)]                                         # 名前、計算、答え
-for _n,_c,_a in _tex:
-    for _s in ({vs:1.9,Ts:2.3},{vs:3.7,Ts:.81}): assert abs(float(sp.sympify(_c/_a).subs(_s))-1)<1e-9, _n
-_g=sp.lambdify(u,_reu/(_dl*_F)); _y=_g(np.linspace(.01,12,2000)); _i=np.argmin(_y)       # d が小さすぎても大きすぎても誤差は大きい
-assert 0<_i<1999 and np.all(np.diff(_y[:_i+1])<0) and np.all(np.diff(_y[_i:])>0) and abs(_y[_i]/np.e-1)<1e-4 and _y[0]>50 and _y[-1]>5000
-assert abs(E0*(1+_vv/c*np.cos(np.pi/2))-E0)<1e-12 and E60>E0        # P では同じエネルギー、Q では飛行中の線が高い
-for _x,_f in ((.10,.25),(.26,.0625)): assert abs(np.mean(t>(_x+_x0)*1e-3/2.0e6)-_f)<.002     # モンテカルロ（T=4.0e-11 s）
-print('PHY-NUC-009：答えの式',len(_tex),'個と一致','  v,T,x0 =',_vv,_Tv,'(v を丸めると',_Tr,')',_x0)
+rng = np.random.default_rng(1)
+
+# (1) 加速：エネルギー保存
+m, q, V0 = 1.6e-26, 1.6e-19, 4.5e5
+v = np.sqrt(2*q*V0/m)
+# (3) 個々のイオンの崩壊時刻を指数分布でつくり，放出位置 x = v t をスリットで数える
+T_true = 1.0e-9; N = 4_000_000
+xs = v*rng.exponential(T_true/np.log(2), N)
+w = 0.2e-3
+cnt = lambda x: np.count_nonzero((xs >= x) & (xs < x + w))
+r = cnt(3.0e-3)/cnt(12.0e-3)
+print('ratio', r)
+T_est = (12.0e-3 - 3.0e-3)/(v*np.log2(8.0))      # 比 8.0 から
+assert abs(np.log2(r) - 3) < 0.05
+
+# (2) 区間で毎秒出る光子数：正確な差 n0(2^{-x/vT} - 2^{-(x+w)/vT}) と答えの近似式を w→0 で比べる
+n0, wv, xv, vv, Tv = sp.symbols('n_0 w x v T', positive=True)
+exact = n0*(2**(-xv/(vv*Tv)) - 2**(-(xv + wv)/(vv*Tv)))
+approx = sp.diff(exact, wv).subs(wv, 0)*wv          # w について1次
+# (4) 連鎖 B→A→(放出)：微分方程式を数値積分し，遠方の2点での見かけの半減期と途中の値を調べる
+def chain(TA, TB, nA, nB, x):
+    lA, lB = np.log(2)/TA, np.log(2)/TB
+    s = solve_ivp(lambda t, y: [-lB*y[0], lB*y[0] - lA*y[1]], (0, x[-1]/v), [nB, nA], t_eval=x/v, rtol=1e-11, atol=1e-22)
+    return lA*s.y[1]                                 # 単位時間に A から出る光子（距離あたりに直すと同じ比）
+xg = np.linspace(0, 60*v*T_true, 6001)
+for TB, nA, nB in [(3e-9, 1.0, 0.4), (1.7e-9, 1.0, 0.3)]:
+    R = chain(T_true, TB, nA, nB, xg)
+    # 遠い2点
+    i, j = 4000, 5000
+    Tfar = (xg[j] - xg[i])/(v*np.log2(R[i]/R[j]))
+    assert abs(Tfar/TB - 1) < 1e-3, Tfar
+    # 近い2点（(3) と同じ 3 mm と 12 mm）での見かけの半減期は T と TB の間
+    Rn = chain(T_true, TB, nA, nB, np.array([0, 3.0e-3, 12.0e-3]))
+    Tn = 9.0e-3/(v*np.log2(Rn[1]/Rn[2]))
+    assert T_true < Tn < TB, Tn
+    # 形 a 2^{-x/vT} + b 2^{-x/vTB} で b>0
+    b = Rn[0]*0 + (np.log(2)/T_true)*(np.log(2)/TB)*nB/((np.log(2)/T_true) - np.log(2)/TB)
+    a = (np.log(2)/T_true)*nA - b
+    assert b > 0 and a > 0                           # 問題文の「a, b は正」の場合
+    print('TB', TB, 'far', Tfar, 'near', Tn)
+
+TB_ = sp.symbols('T_B', positive=True)
+vals = [{n0: 2.3, wv: 0.4, xv: 1.7, vv: 1.3, Tv: 0.9, TB_: 2.6}, {n0: 0.8, wv: 1.1, xv: 0.3, vv: 2.2, Tv: 1.6, TB_: 4.1}]
+check(__file__, [('1', 'v', sp.sqrt(2*sp.Symbol('q')*sp.Symbol('V_0')/sp.Symbol('m'))), ('1', 'v の値', v),
+                 ('2', 'R(x)', approx), ('3', 'T', T_est), ('4', '(i) 半減期', TB_)],
+      vals=[dict(s, q=1.7, V_0=2.1, m=0.6) for s in vals], tol=1e-6)

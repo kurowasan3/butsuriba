@@ -1,0 +1,142 @@
+{
+ "id": "PHY-WAV-026",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-01",
+ "topic": "地球の核の表面で反射するP波（反射点の位置，直達波との到着時刻の比較，核の半径とP波の速さの決定）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "地球を半径 $R$ の球とし，その中心に半径 $r$ の液体の核があり，そのまわりのマントルは一様で，P波（縦波）の速さはどこでも $v$ であるとする．マントルの中では地震波は直進する．地表の点 E で起きた地震の波を，E から地球の中心角（角距離）で $\\Delta$ だけ離れた地表の観測点 S で観測する．\n\nS に届くP波のうち，図のようにマントルの中を直進して届く波を「直達波」，核の表面の点 C で反射して届く波を「反射波」とよぶ．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\sqrt3=1.73$，$\\sqrt{1.54}=1.24$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "直達波が地震の発生から S に届くまでの時間 $t_{\\mathrm P}$ を求めよ．また，直達波が核にさえぎられずに届く角距離の最大値を $\\Delta_{\\mathrm m}$ とする．$\\cos\\dfrac{\\Delta_{\\mathrm m}}{2}$ を $R$，$r$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "反射点 C は，E と S のちょうど中間（E から角距離 $\\dfrac\\Delta2$）の真下にある．その理由を反射の法則をもとに説明せよ．また，反射波が S に届くまでの時間 $t_{\\mathrm c}$ を，$R$，$r$，$v$，$\\Delta$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$0\\leqq\\Delta<\\Delta_{\\mathrm m}$ では反射波は直達波より遅れて届くが，$\\Delta=\\Delta_{\\mathrm m}$ では2つの波が同時に届くことを，図形的に説明せよ．"
+     },
+     {
+      "id": "4",
+      "tex": "震央 E のすぐそばの観測点（$\\Delta\\fallingdotseq0$）では，反射波は地震の発生から $640$ s 後に届いた．また，直達波は $\\Delta_{\\mathrm m}=120^\\circ$ より遠い観測点には届かなかった．$R=6.4\\times10^3$ km として，核の半径 $r$ とP波の速さ $v$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4)の地球で，$\\Delta=60^\\circ$ の観測点に反射波が直達波より何 s 遅れて届くかを求めよ．また，液体の核の中はS波（横波）が伝わらないが，核の表面で反射したS波は観測される．その理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "ray",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "半径 R の地球の断面．中心 O に半径 r の液体の核がある．地表の震央 E と，E から中心角 Δ の観測点 S．E から S へ直進する直達波（弦）と，E と S の中間の真下にある核の表面の点 C で反射して S に届く反射波が描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$t_{\\mathrm P}=\\dfrac{2R}{v}\\sin\\dfrac\\Delta2$，$\\cos\\dfrac{\\Delta_{\\mathrm m}}{2}=\\dfrac rR$",
+    "grading": "t_P：2R sin(Δ/2)/v ; cos(Δ_m/2)：r/R"
+   },
+   {
+    "id": "2",
+    "tex": "E と S が中心 O を通る直線について対称な位置にあるとき，C での法線（半径 OC）に対して入射角と反射角が等しくなるから；$t_{\\mathrm c}=\\dfrac2v\\sqrt{R^2+r^2-2Rr\\cos\\dfrac\\Delta2}$",
+    "grading": "記述 ; t_c：2 sqrt(R^2+r^2-2R r cos(Δ/2))/v"
+   },
+   {
+    "id": "3",
+    "tex": "折れ線 E→C→S は2点を結ぶ線分 ES より長い（三角形の2辺の和は他の1辺より大きい）．$\\Delta=\\Delta_{\\mathrm m}$ では線分 ES が核の表面に接し，その接点が中間点の真下の C と一致するので，2つの経路は同じになる",
+    "grading": "記述"
+   },
+   {
+    "id": "4",
+    "tex": "$r=3.2\\times10^3$ km，$v=10$ km/s",
+    "grading": "r：3.2*10^3 [km] ; v：10 [km/s]"
+   },
+   {
+    "id": "5",
+    "tex": "$1.5\\times10^2$ s；反射は境界面で起こるので，波が核の中を伝わる必要はない．液体はずれ（横向きの変形）に逆らう力を及ぼさないので，S波は核の表面でほぼすべて反射される",
+    "grading": "遅れ：1.5*10^2 [s] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 直達波}\n\nE と S を結ぶ弦の長さは $2R\\sin\\dfrac\\Delta2$ なので\n\\[ \\boldsymbol{t_{\\mathrm P}=\\frac{2R}{v}\\sin\\frac\\Delta2} \\]\n弦と中心 O との距離は $R\\cos\\dfrac\\Delta2$．これが $r$ 以上なら弦は核を通らない．$\\Delta$ が大きくなるとこの距離は小さくなり，$r$ に等しくなるときが最大なので\n\\[ \\boldsymbol{\\cos\\frac{\\Delta_{\\mathrm m}}{2}=\\frac rR} \\]\n\n\\textbf{(2) 反射点と反射波の時間}\n\n反射点 C での面の法線は半径 OC の方向である．C を E と S の中間の真下にとると，図は直線 OC について左右対称になり，入射する線分 EC と反射する線分 CS が法線 OC となす角は等しい．よって反射の法則（入射角＝反射角）を満たす．（核の表面は外に凸な球面で，ほかの点では入射角と反射角が等しくならない．）\n\n三角形 OEC で $\\mathrm{OE}=R$，$\\mathrm{OC}=r$，$\\angle\\mathrm{EOC}=\\dfrac\\Delta2$ だから，余弦定理より $\\mathrm{EC}=\\sqrt{R^2+r^2-2Rr\\cos\\dfrac\\Delta2}$．経路の長さは $2\\mathrm{EC}$ なので\n\\[ \\boldsymbol{t_{\\mathrm c}=\\frac2v\\sqrt{R^2+r^2-2Rr\\cos\\frac\\Delta2}} \\]\n\n\\textbf{(3) 2つの波の到着時刻の比較}\n\nマントルの中の速さはどこでも $v$ なので，到着時刻は経路の長さで比べられる．三角形 ECS で $\\mathrm{EC}+\\mathrm{CS}>\\mathrm{ES}$（2辺の和は他の1辺より大きい）だから，C が線分 ES 上にない限り，反射波は直達波より遅れる．$\\Delta<\\Delta_{\\mathrm m}$ では弦 ES は核から離れていて，C は弦上にない．\n\n$\\Delta=\\Delta_{\\mathrm m}$ では弦 ES と O との距離がちょうど $r$ になり，弦は核の表面に接する．接点は O から弦に下ろした垂線の足，すなわち弦の中点で，これは E と S の中間の真下の点 C そのものである．よって折れ線 E→C→S は弦 ES と一致し，2つの波は同時に届く．実際，$\\cos\\dfrac{\\Delta_{\\mathrm m}}2=\\dfrac rR$ を(2)の式に入れると $\\mathrm{EC}=\\sqrt{R^2-r^2}=R\\sin\\dfrac{\\Delta_{\\mathrm m}}{2}$ となり，$t_{\\mathrm c}=t_{\\mathrm P}$ が確かめられる．\n\n\\textbf{(4) 核の半径とP波の速さ}\n\n$\\Delta_{\\mathrm m}=120^\\circ$ より $\\dfrac rR=\\cos60^\\circ=\\dfrac12$，\n\\[ r=\\frac{6.4\\times10^3}{2}=\\boldsymbol{3.2\\times10^3\\ \\mathrm{km}} \\]\n$\\Delta=0$ では，反射波は鉛直に往復するので $t_{\\mathrm c}=\\dfrac{2(R-r)}{v}$．\n\\[ v=\\frac{2(R-r)}{640}=\\frac{2\\times3.2\\times10^3}{640}=\\boldsymbol{10\\ \\mathrm{km/s}} \\]\n\n\\textbf{(5) $\\Delta=60^\\circ$ での遅れと，S波の反射}\n\n$t_{\\mathrm P}=\\dfrac{2\\times6.4\\times10^3}{10}\\sin30^\\circ=640$ s．\n\\[ \\mathrm{EC}=\\sqrt{6.4^2+3.2^2-2\\times6.4\\times3.2\\cos30^\\circ}\\times10^3=3.2\\times10^3\\sqrt{5-2\\sqrt3}\\ \\mathrm{km} \\]\n$5-2\\sqrt3=5-3.46=1.54$ なので $\\mathrm{EC}=3.2\\times10^3\\times1.24=3.97\\times10^3$ km，$t_{\\mathrm c}=\\dfrac{2\\times3.97\\times10^3}{10}=794$ s．遅れは\n\\[ 794-640=154\\ \\mathrm s\\fallingdotseq\\boldsymbol{1.5\\times10^2\\ \\mathrm s} \\]\n\nS波の反射：反射は境界面での現象で，入射してきた波は境界面ではね返されるので，波が核の中を伝わる必要はない．液体はずれ（横向きの変形）に逆らう力を及ぼさないため，核の中ではS波は伝わらないが，そのぶん核の表面はS波にとって「自由に動ける端」のようにはたらき，S波はほぼすべて反射されてマントルにもどる．このためマントルを往復するS波の反射波は観測される．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "一様なマントルでは波は直進し，到着時刻は経路の長さで決まる．核の表面での反射点は対称性から中間点の真下にあり，余弦定理で経路が求まる．反射波と直達波は，直達波が核に接する角距離で一致する．"
+ },
+ "concepts": [
+  "wave-basics"
+ ],
+ "laws": [
+  "wave-speed"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "地震波",
+  "反射",
+  "走時",
+  "余弦定理",
+  "液体の核",
+  "横波"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1986 第2問 Seismic Waves）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

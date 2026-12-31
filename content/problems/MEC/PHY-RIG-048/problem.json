@@ -1,0 +1,140 @@
+{
+ "id": "PHY-RIG-048",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-08",
+ "topic": "開いた曲線レールの上で転がる双円錐のつり合いの位置と，そのまわりの小さな往復の周期（接点の半径による実効的な質量）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "2 つの同じ直円錐を底面で貼り合わせた形の一様な剛体（双円錐）がある．質量は $M$，中央の最も太いところの半径は $R$，先端から先端までの長さは $2\\ell$ で，中央の断面から軸方向に距離 $y$（$0\\le y\\le\\ell$）の位置での断面の半径は $R\\left(1-\\dfrac y\\ell\\right)$ である．双円錐の中心軸のまわりの慣性モーメントは $\\dfrac{3}{10}MR^2$ で，回転の運動エネルギーは角速度を $\\omega$ として $\\dfrac12\\cdot\\dfrac{3}{10}MR^2\\omega^2$ である．\n\n図のように，2 本の細いレールが，上から見ると点 O から $x$ 軸に対して左右に角 $\\beta$ ずつ開いた直線になっており，横から見るとどちらも高さが $z=\\dfrac{x^2}{2D}$（$D$ は正の定数）の曲線になっている（O が最も低い）．双円錐を，中心軸を水平にして $x$ 軸に垂直に向け，中央の断面が $x$ 軸の真上にくるように 2 本のレールにのせる．双円錐はつねに $x$ 軸に垂直な向きを保ち，レールの上を滑らずに転がる．重力加速度の大きさを $g$ とする．\n\nレールの傾きや $\\beta$ は小さいとして，次の近似を用いてよい．位置 $x$ にあるとき，双円錐は中央の断面から軸方向に $x\\tan\\beta$ 離れた 2 点でレールに接し，中心軸の高さはその接点でのレールの高さに接点での断面の半径 $\\rho$ を加えたものである．また，中心の速さは $x$ 方向の速さ $v=\\left|\\dfrac{dx}{dt}\\right|$ に等しく，$v=\\rho\\omega$ が成り立つ．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "双円錐が位置 $x$（$0<x\\tan\\beta<\\ell$）にあるときの中心軸の高さ $H$ を求めよ．また，レールが水平な直線である場合（$D\\to\\infty$）には，双円錐は $x$ が増す向きと減る向きのどちらに転がり出すか．"
+     },
+     {
+      "id": "2",
+      "tex": "双円錐がレールの上で静止していられる位置 $x_0$ を求めよ．また，この位置で双円錐がレールに接していられる（$x_0\\tan\\beta<\\ell$）ための $D$ の条件を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "位置 $x$ で速さ $v$ で転がっているときの，双円錐の運動エネルギー $K$ を $M,v,R$ と $\\rho$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "双円錐を $x_0$ から少しずらして静かに放すと，$x_0$ のまわりで小さく往復する．$\\rho_0=R\\left(1-\\dfrac{DR\\tan^2\\beta}{\\ell^2}\\right)$ とおいて，往復の周期 $T$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$\\rho_0=\\dfrac R2$ のとき，$T$ は，同じ形のレールの上をなめらかに滑る小物体の小さな往復の周期 $2\\pi\\sqrt{\\dfrac Dg}$ の何倍か．また，$\\rho_0$ を $0$ に近づけると $T$ がどうなるかを，その理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左は上から見た図．点Oから，x軸に対して左右に角βずつ開いた2本の直線のレールがのびている．その上に，長さ2ℓ，最大の半径Rの双円錐が，軸をx軸に垂直にしてOから距離xの位置にのっており，2本のレールとの接点が黒丸で示されている．右は横から見た図．レールは高さ z=x²/(2D) の曲線で，x=0 の点Oが最も低い．接点の真上に双円錐の中心軸があり，接点での半径ρの円（実線）と最大の半径Rの円（破線）が描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$H=\\dfrac{x^2}{2D}+R-\\dfrac{R\\tan\\beta}{\\ell}x$，$x$ が増す向き",
+    "grading": "H：x^2/(2D)+R-R x tan(β)/ℓ ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$x_0=\\dfrac{DR\\tan\\beta}{\\ell}$，$D<\\dfrac{\\ell^2}{R\\tan^2\\beta}$",
+    "grading": "x_0：D R tan(β)/ℓ ; 条件：D<ℓ^2/(R tan(β)^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$K=\\dfrac12Mv^2\\left(1+\\dfrac{3R^2}{10\\rho^2}\\right)$",
+    "grading": "K：M v^2(1+3R^2/(10ρ^2))/2"
+   },
+   {
+    "id": "4",
+    "tex": "$T=2\\pi\\sqrt{\\dfrac Dg\\left(1+\\dfrac{3R^2}{10\\rho_0^{\\,2}}\\right)}$",
+    "grading": "T：2π sqrt(D(1+3R^2/(10ρ_0^2))/g)"
+   },
+   {
+    "id": "5",
+    "tex": "$\\sqrt{\\dfrac{11}{5}}\\fallingdotseq1.48$ 倍．$\\rho_0\\to0$ で $T\\to\\infty$．接点の半径が小さいと，中心を同じ速さで動かすのに大きな角速度が要り，運動エネルギーの大部分が回転に使われる（実効的な質量 $M\\left(1+\\frac{3R^2}{10\\rho_0^2}\\right)$ が限りなく大きくなる）一方，復元の力 $Mg(x-x_0)/D$ は変わらないから",
+    "grading": "倍：sqrt(11/5) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　位置 $x$ での接点は中央の断面から $y=x\\tan\\beta$ 離れているので，接点での半径は\n\\[ \\rho=R\\left(1-\\frac{x\\tan\\beta}{\\ell}\\right). \\]\n中心軸の高さはレールの高さ $\\frac{x^2}{2D}$ に $\\rho$ を加えて\n\\[ H=\\boldsymbol{\\frac{x^2}{2D}+R-\\frac{R\\tan\\beta}{\\ell}x}. \\]\n$D\\to\\infty$ では $H=R-\\frac{R\\tan\\beta}{\\ell}x$ で，$x$ が増すほど中心（重心）が下がる．したがって双円錐は \\textbf{$x$ が増す向き}（レールが開いていく向き）に転がり出す．レールが開くと細い部分で支えられるようになり，レールが水平でも重心は下がるからである．\n\n\\textbf{(2)}　重心の高さ $H$ が最小になる位置で静止できる．$H$ は $x$ の 2 次関数で\n\\[ H=\\frac{1}{2D}\\left(x-\\frac{DR\\tan\\beta}{\\ell}\\right)^2+(\\text{定数}) \\]\nと変形できるから\n\\[ x_0=\\boldsymbol{\\frac{DR\\tan\\beta}{\\ell}}. \\]\n$x_0\\tan\\beta<\\ell$ より $\\boldsymbol{D<\\dfrac{\\ell^2}{R\\tan^2\\beta}}$．この位置は $H$ の最小なので，安定なつり合いの位置である．\n\n\\textbf{(3)}　$v=\\rho\\omega$ より $\\omega=v/\\rho$．並進と回転の運動エネルギーを加えて\n\\[ K=\\frac12Mv^2+\\frac12\\cdot\\frac{3}{10}MR^2\\frac{v^2}{\\rho^2}=\\boldsymbol{\\frac12Mv^2\\left(1+\\frac{3R^2}{10\\rho^2}\\right)}. \\]\n\n\\textbf{(4)}　$x=x_0+X$（$|X|$ は小さい）とおくと，(2) の変形より位置エネルギーは $MgH=\\frac{Mg}{2D}X^2+(\\text{定数})$ である．$x_0$ の近くでは $\\rho\\fallingdotseq\\rho(x_0)=R\\left(1-\\frac{x_0\\tan\\beta}{\\ell}\\right)=\\rho_0$ としてよいので，力学的エネルギー保存は\n\\[ \\frac12M\\left(1+\\frac{3R^2}{10\\rho_0^2}\\right)v^2+\\frac12\\cdot\\frac{Mg}{D}X^2=\\text{一定} \\]\nとなる．これは質量 $M_{\\text{e}}=M\\left(1+\\frac{3R^2}{10\\rho_0^2}\\right)$，ばね定数 $k=\\frac{Mg}{D}$ の単振動のエネルギーと同じ形だから\n\\[ T=2\\pi\\sqrt{\\frac{M_{\\text e}}{k}}=\\boldsymbol{2\\pi\\sqrt{\\frac Dg\\left(1+\\frac{3R^2}{10\\rho_0^{\\,2}}\\right)}}. \\]\n\n\\textbf{(5)}　$\\rho_0=\\frac R2$ なら $1+\\frac{3}{10}\\cdot4=\\frac{11}{5}$ なので，$T$ は小物体の周期の $\\boldsymbol{\\sqrt{\\dfrac{11}{5}}\\fallingdotseq1.48}$ \\textbf{倍}．\n$\\rho_0\\to0$ では $M_{\\text e}\\to\\infty$ なので $T\\to\\infty$ となる（往復が限りなくゆっくりになる）．接点の半径が小さいと，中心をわずかな速さで動かすだけでも大きな角速度で回らなければならず，運動エネルギーのほとんどが回転のエネルギーになる．位置エネルギーの曲がり方（復元の力 $Mg X/D$）は $\\rho_0$ によらないので，動きにくさだけが増えて周期が長くなる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "転がる剛体のつり合いと振動は，重心の高さ $H(x)$ と運動エネルギーを位置の関数として書けば決まる．開いたレールでは接点の半径 $\\rho$ が $x$ とともに小さくなるので，重心の高さはレールの高さより下がり方が加わり，最小の位置がつり合いの位置になる．小さな振動は $H$ の 2 次の項を「ばね」，$M(1+\\frac{3R^2}{10\\rho_0^2})$ を「実効的な質量」とした単振動になる．"
+ },
+ "concepts": [
+  "torque",
+  "mechanical-energy",
+  "simple-harmonic-motion"
+ ],
+ "laws": [
+  "energy-conservation",
+  "shm-period",
+  "center-of-mass"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "剛体の回転",
+  "転がり",
+  "重心",
+  "つり合いの安定",
+  "単振動",
+  "実効的な質量"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2024 T1.1 双円錐）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

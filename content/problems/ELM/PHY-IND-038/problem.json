@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "ELM",
  "unit": "ELM-05",
- "topic": "コンデンサーの充電電流がつくる磁場による隣のコイルの誘導電流（電気容量の2階微分）",
+ "topic": "回転する可変コンデンサーの充電電流と，ソレノイド内の小さなコイルの誘導電流",
  "course": "物理",
  "level": 4,
- "minutes": 25,
+ "minutes": 30,
  "format": [
   "derivation"
  ],
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，真空中に半径 $R_\\mathrm{A}$ の1巻きの円形コイルAと，半径 $R_\\mathrm{B}$ の1巻きの円形コイルBが，同一平面内に中心をそろえて置かれている．コイルAには起電力 $V$ の電池と平行板コンデンサー（極板P，Q）が，コイルBには抵抗値 $r$ の抵抗が接続されている．極板は横 $a$，奥行き $b$ の長方形で，はじめの極板間隔は $d$ であり，$d$ は $a$，$b$ に比べて十分小さい．極板の端の効果は無視する．真空の誘電率を $\\varepsilon_0$，透磁率を $\\mu_0$ とする．\n\n$R_\\mathrm{B}$ は $R_\\mathrm{A}$ に比べて十分小さく，コイルBの内部の磁場は一様でコイルAの中心での値に等しいとしてよい．コイルAの抵抗と自己誘導，コイルBの電流がつくる磁場，コンデンサー・電池・抵抗の大きさはすべて無視し，コイルAは円電流として磁場を計算してよい．電流は両コイルとも図の反時計回りを正とし，電池は，コイルAに正の電流が流れると極板Pが正に帯電する向きにつながれている．"
+    "tex": "同じ軸のまわりに，半径 $a$ の半円形の金属板2枚が間隔 $d$ で平行に向かい合っている．一方の板は固定され，もう一方の板は軸のまわりに一定の角速度 $\\omega$ で回される．2枚の板が重なっている部分の中心角を $\\varphi$（$0\\le\\varphi\\le\\pi$）とすると，この「可変コンデンサー」の電気容量は $\\dfrac{\\varepsilon_0a^2\\varphi}{2d}$ である（$\\varepsilon_0$ は真空の誘電率．端の効果は無視する）．時刻 $t=0$ に $\\varphi=0$ で，$0\\le t\\le\\dfrac{\\pi}{\\omega}$ では $\\varphi=\\omega t$，$\\dfrac\\pi\\omega\\le t\\le\\dfrac{2\\pi}{\\omega}$ では $\\varphi=2\\pi-\\omega t$ のように変わり，これをくり返す．\n\nこの可変コンデンサーを，起電力 $V$ の電池と，単位長さあたり $n$ 回巻きの長いソレノイドに直列につなぐ．ソレノイドの内部には，面積 $s$ の1巻きの小さなコイルが，ソレノイドと軸をそろえて置かれており，小さなコイルには抵抗値 $r$ の抵抗がつながれている．真空の透磁率を $\\mu_0$ とする．回路の抵抗は無視し，(5) 以外では，ソレノイドと小さなコイルの自己インダクタンスも無視する．"
    },
    {
     "type": "figure",
@@ -26,19 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "厚さ $d$，奥行き $b$，比誘電率 $\\varepsilon_\\mathrm{r}\\,(>1)$ の誘電体板を，図のように極板間に挿入していく．挿入長 $s\\ (0<s<a)$ が時間 $t$ とともに変わるとき，コイルAの電流 $I_\\mathrm{A}$ とコイルBの電流 $I_\\mathrm{B}$ を，$\\dfrac{ds}{dt}$，$\\dfrac{d^2s}{dt^2}$ などを用いて表せ．また，誘電体を一定の速さで挿入している間は $I_\\mathrm{B}=0$ となることを確かめよ．"
+      "tex": "$0<t<\\dfrac\\pi\\omega$ でソレノイドを流れる電流の大きさ $I_0$ と，ソレノイド内部の磁束密度の大きさ $B_0$ を求めよ．また，この間に小さなコイルを流れる電流はいくらか．"
      },
      {
       "id": "2",
-      "tex": "誘電体板をばねにつないで，$s=\\dfrac a2+s_0\\sin\\omega t\\ \\left(0<s_0<\\dfrac a2\\right)$ のように振動させた．$I_\\mathrm{B}$ の振幅と，抵抗で消費される電力の時間平均を求めよ．"
+      "tex": "$0<t<\\dfrac\\pi\\omega$ の間，板を一定の角速度で回し続けるために外から加える力のモーメントの大きさ $M$ を求め，その向きが回転の向きと同じか逆かを答えよ．また，この間に電池がする仕事 $W$ を求めよ．"
      },
      {
       "id": "3",
-      "tex": "誘電体板を取り除いて極板間隔を $d$ に戻したのち，極板Qを固定したまま，極板Pを平行に保って一定の速さ $u$ で遠ざける．極板間隔が $d+ut$ である時刻 $t\\ (t>0)$ の $I_\\mathrm{B}$ を符号を含めて求めよ．また，極板間隔が $d$ から $2d$ になるまでに抵抗で発生するジュール熱 $W$ を求めよ．ただし，動かし始めの瞬間の影響は考えなくてよい．"
+      "tex": "$t=\\dfrac\\pi\\omega$ の前後のごく短い時間に，ソレノイドの電流の向きが入れかわる．この間に小さなコイルの抵抗を通過する電気量の大きさ $q$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "極板Pの動かし方を変えて，極板間隔が $d$ の時刻 $t=0$ に速さ $u$ で遠ざかり始め，その後コイルBに電流がまったく流れないようにしたい．極板間隔 $g$ を時刻 $t$ の関数として求めよ．また，極板間隔が $2d$ になる時刻と，そのときの極板Pの速さを求めよ．"
+      "tex": "板の形を変えて，電気容量が $C(t)=\\dfrac{C_0}{2}(1-\\cos\\omega t)$（$C_0$ は定数）と変わるようにした．小さなコイルを流れる電流の振幅 $i_{\\text m}$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) の入れかわりに時間 $\\tau$ かかり，その間ソレノイドの電流が時間に比例して変わるとする．小さなコイルで発生するジュール熱 $J$ を求めよ．$\\tau\\to0$ とすると $J$ はどうなるか．実際には小さなコイルにも自己インダクタンス $L_{\\text c}$ がある．$\\tau$ が $\\dfrac{L_{\\text c}}{r}$ に比べて十分短いときのジュール熱 $J_0$ を求め，(3) の $q$ についてはどうなるかも述べよ．"
      }
     ]
    }
@@ -51,7 +55,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "左は半径 R_A の円形コイル A で，右側に起電力 V の電池（上が正極），左側に上が極板 P，下が極板 Q のコンデンサーが入る．中心に抵抗 r をもつ半径 R_B の小さな円形コイル B がある．正の向きは反時計回り．右は横 a，間隔 d のコンデンサーの側面で，上が P，下が Q．比誘電率 ε_r の板が左から長さ s だけ入り，右へ動く．",
+   "alt": "左：起電力 V の電池，単位長さあたり n 回巻きのソレノイド，可変コンデンサーを直列につないだ回路．ソレノイドの内部に面積 s の小さな1巻きコイルが同軸に置かれ，抵抗 r につながっている．右：可変コンデンサーの極板を軸の方向から見た図．半径 a の半円形の固定板（実線）と回転する板（破線）が中心角 φ だけ重なっている．",
    "caption": ""
   }
  ],
@@ -59,23 +63,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$I_\\mathrm{A}=\\dfrac{\\varepsilon_0(\\varepsilon_\\mathrm{r}-1)bV}{d}\\dfrac{ds}{dt}$，$I_\\mathrm{B}=-\\dfrac{\\pi\\mu_0\\varepsilon_0(\\varepsilon_\\mathrm{r}-1)bVR_\\mathrm{B}^2}{2R_\\mathrm{A}dr}\\dfrac{d^2s}{dt^2}$（一定の速さなら $\\dfrac{d^2s}{dt^2}=0$ で $I_\\mathrm{B}=0$）",
-    "grading": "記述"
+    "tex": "$I_0=\\dfrac{\\varepsilon_0a^2\\omega V}{2d}$，$B_0=\\dfrac{\\mu_0n\\varepsilon_0a^2\\omega V}{2d}$，小さなコイルの電流は $0$",
+    "grading": "I_0：ε_0 a^2 ω V/(2d) ; B_0：μ_0 n ε_0 a^2 ω V/(2d) ; 小さなコイルの電流：0"
    },
    {
     "id": "2",
-    "tex": "振幅 $\\dfrac{\\pi\\mu_0\\varepsilon_0(\\varepsilon_\\mathrm{r}-1)bVR_\\mathrm{B}^2\\omega^2s_0}{2R_\\mathrm{A}dr}$，平均電力 $\\dfrac{\\pi^2\\mu_0^2\\varepsilon_0^2(\\varepsilon_\\mathrm{r}-1)^2b^2V^2R_\\mathrm{B}^4\\omega^4s_0^2}{8R_\\mathrm{A}^2d^2r}$",
-    "grading": "I_Bの振幅：π μ_0 ε_0(ε_r-1)b V R_B^2 ω^2 s_0/(2R_A d r) ; 消費電力の時間平均：π^2 μ_0^2 ε_0^2(ε_r-1)^2 b^2 V^2 R_B^4 ω^4 s_0^2/(8R_A^2 d^2 r)"
+    "tex": "$M=\\dfrac{\\varepsilon_0a^2V^2}{4d}$（回転と逆向き），$W=\\dfrac{\\pi\\varepsilon_0a^2V^2}{2d}$",
+    "grading": "M：ε_0 a^2 V^2/(4d) ; W：π ε_0 a^2 V^2/(2d) ; 記述"
    },
    {
     "id": "3",
-    "tex": "$I_\\mathrm{B}=-\\dfrac{\\pi\\mu_0\\varepsilon_0abVR_\\mathrm{B}^2u^2}{R_\\mathrm{A}r(d+ut)^3}$（時計回り），$W=\\dfrac{31\\pi^2\\mu_0^2\\varepsilon_0^2a^2b^2V^2R_\\mathrm{B}^4u^3}{160R_\\mathrm{A}^2rd^5}$",
-    "grading": "I_B：-π μ_0 ε_0 a b V R_B^2 u^2/(R_A r(d+u t)^3) ; W：31π^2 μ_0^2 ε_0^2 a^2 b^2 V^2 R_B^4 u^3/(160R_A^2 r d^5)"
+    "tex": "$q=\\dfrac{\\mu_0ns\\,\\varepsilon_0a^2\\omega V}{dr}$",
+    "grading": "q：μ_0 n s ε_0 a^2 ω V/(d r)"
    },
    {
     "id": "4",
-    "tex": "$g=\\dfrac{d^2}{d-ut}\\ \\left(0\\le t<\\dfrac du\\right)$，時刻 $\\dfrac{d}{2u}$，速さ $4u$",
-    "grading": "g：d^2/(d-u t) ; 2dになる時刻：d/(2u) ; そのときの速さ：4u"
+    "tex": "$i_{\\text m}=\\dfrac{\\mu_0nsC_0V\\omega^2}{2r}$",
+    "grading": "i_m：μ_0 n s C_0 V ω^2/(2r)"
+   },
+   {
+    "id": "5",
+    "tex": "$J=\\dfrac{1}{r\\tau}\\left(\\dfrac{\\mu_0ns\\,\\varepsilon_0a^2\\omega V}{d}\\right)^2$，$\\tau\\to0$ で限りなく大きくなる．$J_0=\\dfrac{1}{2L_{\\text c}}\\left(\\dfrac{\\mu_0ns\\,\\varepsilon_0a^2\\omega V}{d}\\right)^2$，$q$ は変わらない",
+    "grading": "J：(μ_0 n s ε_0 a^2 ω V/d)^2/(r τ) ; J_0：(μ_0 n s ε_0 a^2 ω V/d)^2/(2L_c) ; 記述"
    }
   ]
  },
@@ -86,31 +95,60 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{全体の構造}　コイルAの抵抗と自己誘導を無視するので，コンデンサーの電圧は常に $V$ で，電気量は $Q=CV$．コイルAの電流は $I_\\mathrm{A}=\\dfrac{dQ}{dt}=V\\dfrac{dC}{dt}$（正の向きは極板Pを正に充電する向き）．$I_\\mathrm{A}$ がコイルBの位置につくる磁場は $\\dfrac{\\mu_0I_\\mathrm{A}}{2R_\\mathrm{A}}$ なので，コイルBを貫く磁束は $\\Phi=\\dfrac{\\pi\\mu_0R_\\mathrm{B}^2}{2R_\\mathrm{A}}I_\\mathrm{A}$（反時計回りの電流がつくる紙面手前向きを正）．ファラデーの法則より，コイルBの起電力（反時計回り正）は $-\\dfrac{d\\Phi}{dt}$ で\n\\[ I_\\mathrm{B}=-\\frac{\\pi\\mu_0R_\\mathrm{B}^2}{2R_\\mathrm{A}r}\\frac{dI_\\mathrm{A}}{dt}=-\\frac{\\pi\\mu_0R_\\mathrm{B}^2V}{2R_\\mathrm{A}r}\\frac{d^2C}{dt^2}. \\]\nつまり \\textbf{コイルBの電流は電気容量の2階微分（「容量の加速度」）で決まる}．\n\n\\textbf{(1)}　挿入部分と残りの部分の並列で $C=\\dfrac{\\varepsilon_0b}{d}\\{(a-s)+\\varepsilon_\\mathrm{r}s\\}=\\dfrac{\\varepsilon_0ab}{d}+\\dfrac{\\varepsilon_0(\\varepsilon_\\mathrm{r}-1)b}{d}s$．$C$ は $s$ の1次式なので\n\\[ \\boldsymbol{I_\\mathrm{A}=\\frac{\\varepsilon_0(\\varepsilon_\\mathrm{r}-1)bV}{d}\\frac{ds}{dt}},\\qquad \\boldsymbol{I_\\mathrm{B}=-\\frac{\\pi\\mu_0\\varepsilon_0(\\varepsilon_\\mathrm{r}-1)bVR_\\mathrm{B}^2}{2R_\\mathrm{A}dr}\\frac{d^2s}{dt^2}}. \\]\n一定の速さでは $I_\\mathrm{A}$ は一定（充電電流は流れ続ける）だが，磁束が変化しないので $I_\\mathrm{B}=0$ である．\n\n\\textbf{(2)}　$\\dfrac{d^2s}{dt^2}=-\\omega^2s_0\\sin\\omega t$ を代入すると $I_\\mathrm{B}=I_0\\sin\\omega t$，\n\\[ I_0=\\boldsymbol{\\frac{\\pi\\mu_0\\varepsilon_0(\\varepsilon_\\mathrm{r}-1)bVR_\\mathrm{B}^2\\omega^2s_0}{2R_\\mathrm{A}dr}}. \\]\n$\\sin^2$ の時間平均は $\\frac12$ なので平均電力は $\\dfrac{rI_0^2}{2}=\\boldsymbol{\\dfrac{\\pi^2\\mu_0^2\\varepsilon_0^2(\\varepsilon_\\mathrm{r}-1)^2b^2V^2R_\\mathrm{B}^4\\omega^4s_0^2}{8R_\\mathrm{A}^2d^2r}}$（$\\omega^4$ に比例）．\n\n\\textbf{(3)}　間隔 $g=d+ut$ で $C=\\dfrac{\\varepsilon_0ab}{g}$．$\\dfrac{dC}{dt}=-\\dfrac{\\varepsilon_0abu}{g^2}$，$\\dfrac{d^2C}{dt^2}=\\dfrac{2\\varepsilon_0abu^2}{g^3}$．$C$ が $g$ の1次式ではない（$1/g$ に比例する）ため，\\textbf{一定の速さでも $\\dfrac{d^2C}{dt^2}\\neq0$} であり，\n\\[ \\boldsymbol{I_\\mathrm{B}=-\\frac{\\pi\\mu_0\\varepsilon_0abVR_\\mathrm{B}^2u^2}{R_\\mathrm{A}r(d+ut)^3}}\\quad(\\text{負，すなわち時計回り}). \\]\n（向きの確認：$I_\\mathrm{A}<0$ で放電電流が時計回りに流れ，その大きさは減っていく．したがって紙面奥向きの磁束が減るので，それを補う時計回りの電流がBに流れる．）\n\nジュール熱は，$K=\\dfrac{\\pi\\mu_0\\varepsilon_0abVR_\\mathrm{B}^2}{R_\\mathrm{A}r}$ とおいて\n\\[ W=\\int_0^{d/u}r\\frac{K^2u^4}{(d+ut)^6}\\,dt=\\frac{rK^2u^3}{5}\\left(\\frac1{d^5}-\\frac1{(2d)^5}\\right)=\\boldsymbol{\\frac{31\\pi^2\\mu_0^2\\varepsilon_0^2a^2b^2V^2R_\\mathrm{B}^4u^3}{160R_\\mathrm{A}^2rd^5}}. \\]\n\n\\textbf{(4)}　すべての時刻で $I_\\mathrm{B}=0$ となるには $\\dfrac{d^2C}{dt^2}=0$，すなわち $C\\propto\\dfrac1g$ が時間の1次式であればよい：$\\dfrac1g=\\alpha+\\beta t$．$t=0$ で $g=d$ より $\\alpha=\\dfrac1d$．また $\\dfrac{d}{dt}\\left(\\dfrac1g\\right)=-\\dfrac1{g^2}\\dfrac{dg}{dt}$ に $t=0$ の値 $g=d$，$\\dfrac{dg}{dt}=u$ を入れて $\\beta=-\\dfrac{u}{d^2}$．よって\n\\[ \\frac1g=\\frac1d-\\frac{ut}{d^2}\\quad\\Longrightarrow\\quad \\boldsymbol{g=\\frac{d^2}{d-ut}}\\ \\left(0\\le t<\\frac du\\right). \\]\n$g=2d$ となるのは $\\boldsymbol{t=\\dfrac{d}{2u}}$．速さは $\\dfrac{dg}{dt}=\\dfrac{d^2u}{(d-ut)^2}=\\dfrac{u}{d^2}g^2$ で，$g=2d$ のとき $\\boldsymbol{4u}$．このとき $I_\\mathrm{A}=V\\dfrac{dC}{dt}=-\\dfrac{\\varepsilon_0abVu}{d^2}$ は一定に保たれている．極板Pは速さを間隔の2乗に比例させて加速し続けなければならず，$t\\to d/u$ で間隔は限りなく大きくなる．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　電池の電圧が一定なので，コンデンサーの電荷は $Q=CV$ で，ソレノイドの電流は $I=V\\dfrac{dC}{dt}$ となる．小さなコイルに電流が流れるのは，この電流が\\textbf{変化}するときだけである．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　$C=\\dfrac{\\varepsilon_0a^2\\omega t}{2d}$ が時間に比例して増えるので\n\\[ I_0=V\\frac{dC}{dt}=\\boldsymbol{\\frac{\\varepsilon_0a^2\\omega V}{2d}},\\qquad B_0=\\mu_0nI_0=\\boldsymbol{\\frac{\\mu_0n\\varepsilon_0a^2\\omega V}{2d}} \\]\nこの間は電流が一定なので，小さなコイルを貫く磁束 $B_0s$ も一定で，小さなコイルの電流は $\\boldsymbol{0}$ である．磁場があっても，磁束が変化しなければ誘導電流は流れない．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　板が角 $\\Delta\\varphi$ だけ回るとき，電荷を一定に保ったまま考えると静電エネルギー $\\dfrac{Q^2}{2C}$ の変化は $-\\dfrac{Q^2}{2C^2}\\Delta C=-\\dfrac12V^2\\Delta C$ である．したがって電気的な力は板を重なりが増える向きに回そうとし，その力のモーメントの大きさは\n\\[ \\frac12V^2\\frac{dC}{d\\varphi}=\\frac12V^2\\cdot\\frac{\\varepsilon_0a^2}{2d} \\]\nである．$0<t<\\dfrac\\pi\\omega$ では重なりが増える向きに回っているので，一定の角速度を保つには，外から\n\\[ M=\\boldsymbol{\\frac{\\varepsilon_0a^2V^2}{4d}} \\]\nの力のモーメントを\\textbf{回転と逆向き}に加える（板を引き留める）必要がある．\n\n電池が送り出す電気量は $C$ の増加分 $\\dfrac{\\pi\\varepsilon_0a^2}{2d}$ に $V$ をかけたものなので\n\\[ W=V\\cdot\\frac{\\pi\\varepsilon_0a^2}{2d}V=\\boldsymbol{\\frac{\\pi\\varepsilon_0a^2V^2}{2d}} \\]\nこのうち半分がコンデンサーの静電エネルギーになり，残りの半分 $M\\pi$ は板を引き留める外部が受け取る．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　$t>\\dfrac\\pi\\omega$ では $C$ が減るので電流は $-I_0$ になる．小さなコイルを貫く磁束は $\\mu_0nI_0s$ から $-\\mu_0nI_0s$ に変わり，その変化の大きさは $\\Delta\\Phi=2\\mu_0nsI_0$．コイルの起電力は $\\left|\\dfrac{d\\Phi}{dt}\\right|$，電流は $\\dfrac1r\\left|\\dfrac{d\\Phi}{dt}\\right|$ なので，通過する電気量は変化にかかる時間によらず\n\\[ q=\\frac{\\Delta\\Phi}{r}=\\frac{2\\mu_0nsI_0}{r}=\\boldsymbol{\\frac{\\mu_0ns\\,\\varepsilon_0a^2\\omega V}{dr}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　ソレノイドの電流は\n\\[ I=V\\frac{dC}{dt}=\\frac{C_0V\\omega}{2}\\sin\\omega t \\]\n小さなコイルの起電力は $\\mu_0ns\\dfrac{dI}{dt}=\\dfrac{\\mu_0nsC_0V\\omega^2}{2}\\cos\\omega t$ の大きさなので\n\\[ i_{\\text m}=\\boldsymbol{\\frac{\\mu_0nsC_0V\\omega^2}{2r}} \\]\n電気容量の時間変化の\\textbf{2階微分}が誘導電流を決めるので，$\\omega$ の2乗に比例する．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　時間 $\\tau$ の間，小さなコイルには一定の電流 $\\dfrac{\\Delta\\Phi}{r\\tau}$ が流れるので\n\\[ J=r\\left(\\frac{\\Delta\\Phi}{r\\tau}\\right)^2\\tau=\\frac{(\\Delta\\Phi)^2}{r\\tau}=\\boldsymbol{\\frac{1}{r\\tau}\\left(\\frac{\\mu_0ns\\,\\varepsilon_0a^2\\omega V}{d}\\right)^2} \\]\n$\\tau\\to0$ とすると $J$ は\\textbf{限りなく大きくなる}．これは，速い変化に対しても自己インダクタンスを無視したためである．\n\n実際には $L_{\\text c}\\dfrac{di}{dt}+ri=-\\dfrac{d\\Phi}{dt}$ が成り立つ．$\\tau\\ll\\dfrac{L_{\\text c}}{r}$ なら，入れかわりの間は $ri$ の項が効かず，電流は $\\dfrac{\\Delta\\Phi}{L_{\\text c}}$ まで一気に変わり，その後に時定数 $\\dfrac{L_{\\text c}}{r}$ で減っていく．このとき発生するジュール熱は，いったんコイルにたくわえられた磁気エネルギーに等しく\n\\[ J_0=\\frac12L_{\\text c}\\left(\\frac{\\Delta\\Phi}{L_{\\text c}}\\right)^2=\\boldsymbol{\\frac{1}{2L_{\\text c}}\\left(\\frac{\\mu_0ns\\,\\varepsilon_0a^2\\omega V}{d}\\right)^2} \\]\nで有限になる．一方，通過する電気量は $\\displaystyle\\int i\\,dt=\\frac{1}{r}\\left(\\Delta\\Phi-L_{\\text c}\\Delta i\\right)$ で，最後に $i=0$ に戻るので，\\textbf{(3) と同じ $q$ のまま変わらない}．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "電圧一定のコンデンサーの充電電流は $V\\,dC/dt$，それがつくる磁場の変化で隣のコイルに生じる誘導電流は $d^2C/dt^2$ に比例する．誘電体の挿入のように $C$ が変位の1次式なら等速運動では誘導電流が流れないが，極板間隔を変えると $C\\propto1/g$ のため等速でも流れ，逆に $1/g$ を時間の1次式にすれば（速さ $\\propto g^2$）流れない．"
+  "tex": "電圧一定のコンデンサーの電流は $I=V\\,dC/dt$ で，ソレノイドの磁場はこれに比例する．小さなコイルの誘導電流はその時間変化，つまり $C$ の2階微分で決まるので，$C$ が時間に比例して変わる間は流れず，電流の向きが入れかわる瞬間にだけ電気量 $\\Delta\\Phi/r$ が流れる．電気量は変化の速さによらないが，ジュール熱は速さにより，その上限は自己インダクタンスが決める．"
  },
  "concepts": [
   "electromagnetic-induction",
   "capacitor",
   "electric-power"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "faraday-law",
+  "capacitance",
+  "capacitor-energy",
+  "joule-heat"
+ ],
+ "misconceptions": [
+  "MC-INDUCTION-FLUX",
+  "MC-CAP-CURRENT"
+ ],
  "tags": [
   "相互誘導",
+  "可変コンデンサー",
   "充電電流",
-  "電気容量の変化",
-  "円電流の磁場",
-  "ジュール熱"
+  "ソレノイド",
+  "静電エネルギー",
+  "自己インダクタンス"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

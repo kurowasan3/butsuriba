@@ -1,50 +1,59 @@
-import sympy as sp, numpy as np
+# PHY-MOM-029 検算：命綱で結ばれた宇宙飛行士と宇宙船
+# 床（慣性系）で A，B の運動をそのまま数値で追う：たるんでいる間は等速，張る瞬間は撃力 I（未知数）を
+# 「命綱方向の相対速度 0」で決め，その後は拘束力（張力）を毎時刻求めながら積分する．
+import numpy as np, sympy as sp
 from scipy.integrate import solve_ivp
-m,V,L,J=sp.symbols('m V L J',positive=True)
-M=2*m
-t0=sp.sqrt(3)*L/V; B=sp.Matrix([L,V*t0]); print('B at taut',B.T,'dist',sp.sqrt(B.dot(B)))
-e=B/sp.sqrt(B.dot(B))
-vA=sp.Matrix([0,0])+J*e/m; vB=sp.Matrix([0,V])-J*e/M
-Jsol=sp.solve(sp.Eq((vB-vA).dot(e),0),J)[0]
-vA=sp.simplify(vA.subs(J,Jsol)); vB=sp.simplify(vB.subs(J,Jsol))
-print('vA',vA.T,'vB',vB.T)
-K0=M*V**2/2; K1=(m*vA.dot(vA)+M*vB.dot(vB))/2
-print('loss',sp.simplify(K0-K1))
-vrel=vB-vA; vt=sp.sqrt(vrel.dot(vrel)); mu=m*M/(m+M)
-print('T',sp.simplify(mu*vt**2/(2*L)),'omega',sp.simplify(vt/(2*L)))
-# numeric: stiff string after t0 (rigid rod model as string remains taut: check tension>0)
-mv,Vv,Lv=1.0,1.0,1.0
-k=2e5
-def rhs(t,s):
-    xa,ya,xb,yb,uxa,uya,uxb,uyb=s
-    d=np.array([xb-xa,yb-ya]); r=np.linalg.norm(d)
-    f=k*max(r-2*Lv,0)*d/r
-    return [uxa,uya,uxb,uyb,f[0]/mv,f[1]/mv,-f[0]/(2*mv),-f[1]/(2*mv)]
-vAn=np.array([float(x) for x in vA.subs({m:1,V:1,L:1})]); vBn=np.array([float(x) for x in vB.subs({m:1,V:1,L:1})])
-s0=[0,0,1,np.sqrt(3),*vAn,*vBn]
-Tend=8*np.pi
-sol=solve_ivp(rhs,[0,Tend],s0,rtol=1e-10,atol=1e-12,max_step=1e-3,dense_output=True)
-ts=np.linspace(0,Tend,200001); S=sol.sol(ts)
-sp_A=np.hypot(S[4],S[5]); sp_B=np.hypot(S[6],S[7])
-print('A speed min/max',sp_A.min(),sp_A.max(),' B',sp_B.min(),sp_B.max())
-print('first max of A at t-t0 =',ts[np.argmax(sp_A[:len(ts)//2+1])],'pred',8*np.pi/3)
-print('first min of A at t-t0 =',ts[np.argmin(sp_A)],'pred',20*np.pi/3)
-r=np.hypot(S[2]-S[0],S[3]-S[1]); print('string length range',r.min(),r.max())
+from scipy.optimize import brentq
+m, w, l = sp.symbols('m w l', positive=True)
 
-# 登録した答えとの照合
+def simulate(mv, wv, lv, phi=np.pi/4, mB_ratio=3.0):
+    mA, mB = mv, mB_ratio*mv
+    rA0, rB0 = np.array([lv/np.sqrt(2), 0.0]), np.array([0.0, 0.0])
+    rel = wv*np.array([np.cos(phi), np.sin(phi)])
+    # 押した直後：運動量 0，相対速度 rel
+    uA, uB = rel*mB/(mA+mB), -rel*mA/(mA+mB)
+    dist = lambda t: np.linalg.norm((rA0+uA*t) - (rB0+uB*t)) - lv
+    t0 = brentq(dist, 0, 100*lv/wv)
+    rA, rB = rA0+uA*t0, rB0+uB*t0
+    n = (rA-rB)/lv
+    I = sp.symbols('I')
+    Iv = float(sp.solve(sp.Eq(float((uA-uB)@n) - I/mA - I/mB, 0), I)[0])   # A に -I n，B に +I n
+    uA2, uB2 = uA - Iv*n/mA, uB + Iv*n/mB
+    K0 = 0.5*mA*uA@uA + 0.5*mB*uB@uB; K1 = 0.5*mA*uA2@uA2 + 0.5*mB*uB2@uB2
+    def rhs(t, y):
+        a, b, va, vb = y[0:2], y[2:4], y[4:6], y[6:8]
+        d = a-b; dd = va-vb
+        lam = dd@dd/(d@d*(1/mA+1/mB))
+        return np.r_[va, vb, -lam*d/mA, lam*d/mB]
+    sol = solve_ivp(rhs, [0, 60*lv/wv], np.r_[rA, rB, uA2, uB2], rtol=1e-11, atol=1e-12, dense_output=True, max_step=lv/wv/50)
+    ts = np.linspace(0, 60*lv/wv, 200001); Y = sol.sol(ts)
+    ang = np.unwrap(np.arctan2(Y[1]-Y[3], Y[0]-Y[2])); ang -= ang[0]
+    tau = np.interp(2*np.pi, np.abs(ang), ts)
+    d = Y[0:2]-Y[2:4]; dd = Y[4:6]-Y[6:8]
+    S = (np.sum(dd*dd, 0)/np.sum(d*d, 0)/(1/mA+1/mB))*np.sqrt(np.sum(d*d, 0))
+    wpar, wperp = abs((uA-uB)@n), abs((uA-uB)[0]*n[1]-(uA-uB)[1]*n[0])
+    return dict(vA=np.linalg.norm(uA), vB=np.linalg.norm(uB), t0=t0, wpar=wpar, wperp=wperp, I=Iv, dE=K0-K1, frac=(K0-K1)/K0, S=S.mean(), Sspread=S.std(), tau=tau)
+r = simulate(1.3, 0.8, 2.0)
+print(r)
+assert r['Sspread'] < 1e-6
+# 割合が質量比・w によらず，向きだけで決まること，最小値 1/2（垂直に押す）
+fr = [simulate(1.0, wv, 2.0, phi, q)['frac'] for wv, q in ((0.5, 3.0), (2.0, 7.0), (1.1, 0.4)) for phi in (np.pi/4,)]
+assert max(fr) - min(fr) < 1e-9 and abs(fr[0] - 0.75) < 1e-9
+phis = np.linspace(0.05, np.pi-0.05, 41)
+frs = [simulate(1.0, 1.0, 2.0, p)['frac'] for p in phis]
+print('min frac', min(frs), 'at', phis[int(np.argmin(frs))])
+assert abs(min(frs) - 0.5) < 1e-3 and abs(phis[int(np.argmin(frs))] - np.pi/2) < 0.03
+
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
-_G=(m*vA+M*vB)/(m+M); _r=vA-_G                       # 重心の速度と、重心から見た A の速度
-_g=sp.simplify(sp.sqrt(_G.dot(_G))); _q=sp.simplify(sp.sqrt(_r.dot(_r)))
-_om=(e[0]*vrel[1]-e[1]*vrel[0])/(2*L)                 # 反時計回りを正とする角速度
-assert _om.subs({V:1,L:1})>0
-_ang=lambda z: sp.atan2(sp.simplify(z[1]/V),sp.simplify(z[0]/V))
-_tm=sp.Mod(_ang(_G)-_ang(_r),2*sp.pi)/_om
-_t=[q for q in sp.solve(sp.Eq(L**2+(V*J)**2,(2*L)**2),J)][0]     # 糸の長さが 2L になる時刻
-check(__file__, [('1','t_0',_t), ('1','B の位置',[L,V*_t]), ('2','A の速度',list(vA)), ('2','B の速度',list(vB)), ('3',1,K0-K1),
-                 ('4','張力',mu*vt**2/(2*L)), ('5','最大値',_g+_q), ('5','最小値',_g-_q), ('5','時間',_tm)],
-      vals=[{m:1.7,V:2.3,L:.6}, {m:.45,V:3.1,L:1.9}])
-_n={m:mv,V:Vv,L:Lv}
-assert _ok(sp_A.max(),(_g+_q).subs(_n),1e-3) and _ok(sp_A.min(),(_g-_q).subs(_n),1e-3)
-assert _ok(ts[np.argmax(sp_A[:len(ts)//2+1])],_tm.subs(_n),5e-3) and abs(r-2*Lv).max()<1e-4
+sims = {}
+def S(key):
+    def f(vals):
+        k = (float(vals[m]), float(vals[w]), float(vals[l]))
+        if k not in sims: sims[k] = simulate(*k)
+        return sims[k][key]
+    return f
+_v = [{m: 1.3, w: 0.8, l: 2.0}, {m: 0.7, w: 2.3, l: 0.9}]
+check(__file__, [('1', 'v_A', S('vA')), ('1', 'v_B', S('vB')), ('2', 't_0', S('t0')), ('2', 'w_∥', S('wpar')), ('2', 'w_⊥', S('wperp')),
+                 ('3', 'I', S('I')), ('4', 'ΔE', S('dE')), ('4', '何倍か', S('frac')), ('5', 'S', S('S')), ('5', 'τ', S('tau')),
+                 ('6', '割合の最小値', 0.5)], vals=_v, tol=2e-5)

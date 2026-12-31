@@ -1,45 +1,44 @@
-# S0522-1 verification: massless rods + spring in B behave as inductor L=B^2 l^2/k
-import sympy as sp, numpy as np
-from scipy.integrate import solve_ivp, quad
-B,l,k,R,r,E,t,i=sp.symbols('B l k R r E t i',positive=True)
-L=B**2*l**2/k
-# (1) S2 open: E - B l x' = R i,  B l i = k x  (massless: force balance)
-x=sp.Function('x')
-ode=sp.Eq(B*l*(E-B*l*x(t).diff(t))/R, k*x(t))
-xs=sp.dsolve(ode,ics={x(0):0}).rhs; print('x(t)=',sp.simplify(xs))
-it=sp.simplify(k*xs/(B*l)); print('i(t)=',it,' check E=Ri+L di/dt:',sp.simplify(E-R*it-L*sp.diff(it,t)))
-print("x'(0+)=",sp.simplify(sp.diff(xs,t).subs(t,0)))
-# (2) S2 closed: N current B l x'/r gives force -B^2l^2x'/r
-ode2=sp.Eq(B*l*(E-B*l*x(t).diff(t))/R - B**2*l**2*x(t).diff(t)/r, k*x(t))
-xs2=sp.dsolve(ode2,ics={x(0):0}).rhs; xs2=sp.simplify(xs2); print('x2(t)=',xs2)
-v0=sp.simplify(sp.diff(xs2,t).subs(t,0)); print("x2'(0+)=",v0)
-i0=sp.simplify((E-B*l*v0)/R); ir0=sp.simplify(B*l*v0/r); print('i(0+)=',i0,' i_r(0+)=',ir0)
-tau=sp.simplify(L*(R+r)/(R*r)); print('tau check:',sp.simplify(xs2-(B*l*E/(k*R))*(1-sp.exp(-t/tau))))
-xinf=B*l*E/(k*R)
-# (3) S1 to b: B l(-B l x')/R - B^2 l^2 x'/r = k x  -> heats
-vals={B:0.5,l:0.4,k:3.0,R:2.0,r:5.0,E:6.0}
-Bn,ln,kn,Rn,rn,En=[vals[s] for s in (B,l,k,R,r,E)]
-xi=Bn*ln*En/(kn*Rn)
-f=lambda tt,s: [-kn*s[0]/(Bn**2*ln**2*(1/Rn+1/rn))]
-sol=solve_ivp(f,[0,60],[xi],rtol=1e-12,atol=1e-14,dense_output=True)
-ts=np.linspace(0,60,600001); xx=sol.sol(ts)[0]; vv=-kn*xx/(Bn**2*ln**2*(1/Rn+1/rn))
-Hr=np.trapezoid((Bn*ln*vv)**2/rn,ts); HR=np.trapezoid((Bn*ln*vv)**2/Rn,ts)
-U=0.5*kn*xi**2
-print('H_r num',Hr,' pred',U*Rn/(Rn+rn)); print('H_R num',HR,' pred',U*rn/(Rn+rn))
-print('U =',sp.simplify(sp.Rational(1,2)*k*xinf**2), ' = 1/2 L (E/R)^2 ?',sp.simplify(sp.Rational(1,2)*k*xinf**2-L*(E/R)**2/2))
+# PHY-IND-045: コンデンサーの放電で加速される導体棒．回路方程式と運動方程式を数値積分し，効率の最大を数値で探す
+import numpy as np, sympy as sp
+from scipy.integrate import solve_ivp
+from scipy.optimize import minimize_scalar
+m, B, l, C, V0, R = sp.symbols('m B l C V_0 R', positive=True)
 
-# 登録した答えとの照合
+def run(p, T=None):
+    mm, BB, ll, CC, VV, RR = p
+    tau_guess = RR*CC
+    def rhs(t, y):
+        Q, v, H = y
+        i = (Q/CC - BB*ll*v)/RR
+        return [-i, BB*i*ll/mm, i*i*RR]
+    s = solve_ivp(rhs, [0, 60*tau_guess], [CC*VV, 0, 0], rtol=1e-11, atol=1e-14, dense_output=True)
+    return s
+p = (0.2, 0.8, 0.5, 0.3, 10.0, 0.7)
+sub = dict(zip((m, B, l, C, V0, R), p))
+s = run(p)
+Qf, vf, Hn = s.y[:, -1]
+# 記号の答え
+vF = C*B*l*V0/(m + C*B**2*l**2); QF = C*B*l*vF; Cp = m/(B**2*l**2); tau = m*R*C/(m + C*B**2*l**2)
+H = m*C*V0**2/(2*(m + C*B**2*l**2)); eta = m*C*B**2*l**2/(m + C*B**2*l**2)**2
+assert abs(vf/float(vF.subs(sub)) - 1) < 1e-8 and abs(Qf/float(QF.subs(sub)) - 1) < 1e-8 and abs(Hn/float(H.subs(sub)) - 1) < 1e-7
+i_ = lambda t: (s.sol(t)[0]/p[3] - p[1]*p[2]*s.sol(t)[1])/p[5]
+t1 = 0.1*float(tau.subs(sub)); taun = -t1/np.log(i_(t1)/i_(0))
+assert abs(taun/float(tau.subs(sub)) - 1) < 1e-6
+assert abs(i_(0) - p[4]/p[5]) < 1e-12
+# (3)：流れた電気量と B l v の比が m/(B^2 l^2)
+t2 = 0.5*float(tau.subs(sub)); qflow = p[3]*p[4] - s.sol(t2)[0]
+assert abs(qflow/(p[1]*p[2]*s.sol(t2)[1])/float(Cp.subs(sub)) - 1) < 1e-8
+# (5)：C を変えて効率の最大を数値で探す（R を変えても同じことも確かめる）
+def eff(Cv, Rv=0.7):
+    q = (p[0], p[1], p[2], Cv, p[4], Rv); ss = run(q)
+    return 0.5*p[0]*ss.y[1, -1]**2/(0.5*Cv*p[4]**2)
+res = minimize_scalar(lambda c: -eff(c), bounds=(0.05, 5), method='bounded', options={'xatol': 1e-8})
+assert abs(res.x/float(Cp.subs(sub)) - 1) < 1e-4 and abs(-res.fun - 0.25) < 1e-8
+assert abs(eff(1.0, 0.01) - eff(1.0, 5.0)) < 1e-8
+
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))+1e-12
-_vals=[{B:1.3,l:.7,k:2.1,R:1.6,r:.9,E:2.7,t:.41}, {B:.8,l:1.9,k:.6,R:.75,r:2.2,E:1.1,t:1.3}]
-_Lq=sp.simplify((E-R*it)/sp.diff(it,t))                      # E = R i + L di/dt となる L
-_xi=sp.limit(xs2,t,sp.oo); _tau=sp.simplify(-(_xi-xs2)/sp.diff(_xi-xs2,t))
-check(__file__, [('1','u_0',sp.diff(xs,t).subs(t,0)), ('1','i',it), ('1','L',_Lq), ('2','i_0',i0), ('2','i_r0',ir0), ('2','x_∞',_xi)], vals=_vals)
-_v=sp.symbols('_v'); _y=sp.symbols('_y',positive=True)       # (3) 電池なし：棒の速度は力のつり合いで決まる
-_vy=sp.solve(sp.Eq(-(B*l)**2*_v*(1/R+1/r),k*_y),_v)[0]
-_Hr,_HR=[sp.simplify(sp.integrate((B*l*_vy)**2/_c/(-_vy),(_y,0,_xi))) for _c in (r,R)]     # 発熱率を x で積分（dt = dx/速度）
-_tex=[('2 tau',_tau,B**2*l**2*(R+r)/(k*R*r)), ('3 Hr',_Hr,B**2*l**2*E**2/(2*k*R*(R+r))), ('3 HR',_HR,B**2*l**2*E**2*r/(2*k*R**2*(R+r)))]
-for _n,_c,_f in _tex:                    # 記述欄の式（名前、計算、答え）
-    for _s in _vals: assert _ok(sp.sympify(_f).subs(_s),sp.sympify(_c).subs(_s)), _n
-assert _ok(Hr,_Hr.subs(vals),1e-4) and _ok(HR,_HR.subs(vals),1e-4)      # 数値積分（台形則の刻みの分だけずれる）
+vals = [dict(sub), {m: 1.3, B: .37, l: 1.9, C: 2.3, V0: .71, R: 3.3}]
+check(__file__, [('1', 'I_0', V0/R), ('1', 'a_0', B*l*V0/(m*R)), ('2', 'v_f', vF), ('2', 'Q_f', QF), ('3', "C'", Cp), ('3', 'τ', tau),
+                 ('4', 'H', H), ('5', 'η', eta), ('5', 'C', Cp), ('5', 'ηの最大値', sp.Rational(1, 4))], vals=vals)
+print('OK')

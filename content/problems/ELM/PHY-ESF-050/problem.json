@@ -1,0 +1,140 @@
+{
+ "id": "PHY-ESF-050",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "線電荷に垂直に張った針金に沿って動く帯電ビーズ（小振動の周期，対数の電位による速さ，振幅による周期の変化）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 20,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "真空中に，正の電荷が一定の線密度 $\\lambda$ で一様に分布した十分に長い直線（線電荷）が固定されている．線電荷から距離 $h$ のところに，線電荷と垂直な向きに，なめらかで細いまっすぐな絶縁体の針金を張る．針金に沿って $x$ 軸をとり，線電荷から針金に下ろした垂線の足 O を原点とする（図は線電荷に垂直な面で見たもの）．針金には質量 $m$，電気量 $-q\\,(q>0)$ の小さなビーズが通してあり，針金に沿ってなめらかに動く．真空の誘電率を $\\varepsilon_0$ とし，重力は無視する．\n\n線電荷から距離 $r$ の点の電場は線電荷から遠ざかる向きで，大きさは $E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0r}$ である．また，線電荷から距離 $r_1,\\ r_2$ の 2 点の電位の差は $V(r_1)-V(r_2)=\\dfrac{\\lambda}{2\\pi\\varepsilon_0}\\log\\dfrac{r_2}{r_1}$ である（$\\log$ は自然対数）．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ビーズが位置 $x$ にあるとき，ビーズが受ける静電気力の $x$ 成分 $F_x$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "ビーズを O の近くで放すと，ビーズは O を中心に単振動をする．その周期 $T_0$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "ビーズを $x=\\sqrt3\\,h$ の位置で静かに放した．O を通過するときの速さ $v$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "ビーズが受ける力の $x$ 成分の大きさ $|F_x|$ が最大になる位置 $x\\,(>0)$ と，その最大値を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある生徒は「ビーズにはつねに O に向かう力がはたらくので，ビーズは振幅によらず周期 $T_0$ の単振動をする」と考えた．この考えの誤りを指摘せよ．また，(3) のように $x=\\sqrt3\\,h$ から放したとき，ビーズが O に達するまでの時間は $\\dfrac{T_0}4$ より長いか短いか，理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "紙面に垂直な線電荷（線密度λ）が点Lで示されている．Lから距離hのところに水平な針金がありx軸とする．Lから針金に下ろした垂線の足が原点O．針金上の位置xにビーズ（質量m，電気量−q）があり，ビーズとLの距離はr．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$F_x=-\\dfrac{q\\lambda x}{2\\pi\\varepsilon_0(x^2+h^2)}$",
+    "grading": "F_x：-q λ x/(2π ε_0 (x^2+h^2))"
+   },
+   {
+    "id": "2",
+    "tex": "$T_0=2\\pi h\\sqrt{\\dfrac{2\\pi\\varepsilon_0m}{q\\lambda}}$",
+    "grading": "T_0：2π h sqrt(2π ε_0 m/(q λ))"
+   },
+   {
+    "id": "3",
+    "tex": "$v=\\sqrt{\\dfrac{q\\lambda\\log2}{\\pi\\varepsilon_0m}}$",
+    "grading": "v：sqrt(q λ log(2)/(π ε_0 m))"
+   },
+   {
+    "id": "4",
+    "tex": "$x=h$，最大値 $\\dfrac{q\\lambda}{4\\pi\\varepsilon_0h}$",
+    "grading": "x：h ; 最大値：q λ/(4π ε_0 h)"
+   },
+   {
+    "id": "5",
+    "tex": "力は O に向かうが，変位に比例しないので単振動ではない．$|x|$ が大きくなると力は比例するときより弱くなる（$|x|>h$ ではかえって減る）．そのため O に達するまでの時間は $\\dfrac{T_0}4$ より長い",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ビーズは線電荷に引かれるが，針金に沿った成分だけが運動に効く．その成分は O の近くでは変位に比例し（単振動），遠くでは比例より弱くなる．速さはエネルギー保存則で電位の差から求める．\n\n\\textbf{(1)}　ビーズと線電荷の距離は $r=\\sqrt{x^2+h^2}$．ビーズは負電荷なので線電荷に向かって大きさ $\\frac{q\\lambda}{2\\pi\\varepsilon_0r}$ の力を受ける．その $x$ 成分は，線電荷に向かう向きの $x$ 成分の割合 $-\\frac xr$ をかけて\n\\[ F_x=-\\frac{q\\lambda}{2\\pi\\varepsilon_0r}\\cdot\\frac xr=\\boldsymbol{-\\frac{q\\lambda x}{2\\pi\\varepsilon_0(x^2+h^2)}} \\]\n\n\\textbf{(2)}　$|x|\\ll h$ では $F_x\\fallingdotseq-\\frac{q\\lambda}{2\\pi\\varepsilon_0h^2}x$．ばね定数 $K=\\frac{q\\lambda}{2\\pi\\varepsilon_0h^2}$ の単振動だから\n\\[ T_0=2\\pi\\sqrt{\\frac mK}=\\boldsymbol{2\\pi h\\sqrt{\\frac{2\\pi\\varepsilon_0m}{q\\lambda}}} \\]\n\n\\textbf{(3)}　$x=\\sqrt3h$ では $r=2h$，O では $r=h$．ビーズ（電気量 $-q$）の静電気力による位置エネルギーは $-qV$ なので，エネルギー保存則より\n\\[ \\frac12mv^2=-qV(2h)-\\{-qV(h)\\}=q\\{V(h)-V(2h)\\}=\\frac{q\\lambda}{2\\pi\\varepsilon_0}\\log2 \\]\n\\[ v=\\boldsymbol{\\sqrt{\\frac{q\\lambda\\log2}{\\pi\\varepsilon_0m}}} \\]\n\n\\textbf{(4)}　$x>0$ で $|F_x|=\\frac{q\\lambda}{2\\pi\\varepsilon_0}\\cdot\\frac{x}{x^2+h^2}=\\frac{q\\lambda}{2\\pi\\varepsilon_0}\\cdot\\frac{1}{x+\\frac{h^2}x}$．相加平均と相乗平均の関係より $x+\\frac{h^2}x\\ge2h$（等号は $x=h$）．よって $|F_x|$ は $x=\\boldsymbol{h}$ で最大になり，最大値は\n\\[ \\frac{q\\lambda}{2\\pi\\varepsilon_0}\\cdot\\frac1{2h}=\\boldsymbol{\\frac{q\\lambda}{4\\pi\\varepsilon_0h}} \\]\n\n\\textbf{(5)}　単振動になるのは力が変位に比例するとき（$F_x=-Kx$）だけで，力が O に向かうことだけでは単振動にならない．$|F_x|=Kx\\cdot\\frac{h^2}{x^2+h^2}$ なので，どの位置でも力は比例する場合の $Kx$ より弱く，$|x|$ が大きいほどその差は大きい（$x>h$ では力そのものが減っていく）．力が弱いぶん加速が遅く，O に達するまでの時間は長くなる．$x=\\sqrt3h$ から放した場合は，全行程で $Kx$ より弱い力しか受けないので，O に達するまでの時間は $\\boldsymbol{\\frac{T_0}4\\ \\text{より長い}}$．振幅が大きいほど周期は長くなる．（実際，O を通る速さ $v$ は，同じ振幅の単振動の速さ $\\sqrt3h\\sqrt{K/m}=\\sqrt{\\frac{3q\\lambda}{2\\pi\\varepsilon_0m}}$ より小さい：$\\log2\\fallingdotseq0.69<\\frac32$．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "線電荷の電場は距離に反比例し，針金に沿った成分は $\\frac{x}{x^2+h^2}$ に比例する．O の近くでは変位に比例する復元力になって単振動をするが，振幅が大きくなると力は比例よりも弱くなるので，周期は振幅とともに長くなる．速さは電位の差（対数）とエネルギー保存則で求める．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "simple-harmonic-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "shm-period",
+  "energy-conservation",
+  "newton-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "線電荷",
+  "単振動",
+  "非線形な復元力",
+  "エネルギー保存",
+  "電位",
+  "近似"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2023 A2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

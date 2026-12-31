@@ -1,0 +1,143 @@
+{
+ "id": "PHY-FEQ-022",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-02",
+ "topic": "円錐にはめた輪のつり合いと摩擦（張力の合力と垂直抗力，静止できる張力の範囲，押し込む力と引き抜く力の違い）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，頂点を上にして，軸を鉛直にした円錐が固定されている．円錐の側面の母線と軸のなす角を $\\alpha$ とする．この側面に，細い輪を水平にはめる．輪が半径 $R$ の円をなし，張力が $T$ のとき，輪の長さ $\\Delta s$ の部分には，両隣から引かれる力の合力として，円の中心（軸）に向かう大きさ $\\dfrac{T\\Delta s}{R}$ の力がはたらく．重力加速度の大きさを $g$ とする．輪のどの部分も同じ条件にあるので，長さ $\\Delta s$ の小部分ごとに力のつり合いを考えればよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "側面がなめらかなとき，質量 $m$ の伸び縮みしない糸の輪が，ある高さで静止した．輪の張力 $T$ を $m,\\ g,\\ \\alpha$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "側面があらく，静止摩擦係数が $\\mu$（$\\mu<\\tan\\alpha$）のとき，質量 $m$ の輪が静止していられる張力 $T$ の範囲を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\mu>\\tan\\alpha$（ただし $\\mu\\tan\\alpha<1$）の側面に，質量の無視できるゴムの輪をはめた．輪の張力は $T$ である．輪の全体に一様に鉛直下向きの力を加えて押し下げ始めるのに必要な力の合計 $F_1$ と，輪の全体に一様に鉛直上向きの力を加えて引き上げ始めるのに必要な力の合計 $F_2$ を，$T,\\ \\mu,\\ \\alpha$ で表せ．ただし，輪が動き始める直前の張力は $T$ のままとする．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\tan\\alpha=0.10$，$\\mu=0.30$ のとき，$\\dfrac{F_1}{F_2}$ の値を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) で $\\alpha\\to0$ とすると，円錐は円柱に近づく．このとき $F_1,\\ F_2$ はどうなるか．その結果を，円柱にはめた輪が側面を押す力の合計を考えて説明せよ．また，$\\mu<\\tan\\alpha$ の側面にはめた張力 $T$ のゴムの輪は，手を放すとどうなるか．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "頂点を上にした円錐が軸を鉛直にして固定されている．母線と軸のなす角は α．側面に輪が水平にはまっており，輪は半径 R の円をなし，張力は T．輪の小部分には，軸に向かう向きに張力の合力 TΔs/R がはたらく．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T=\\dfrac{mg}{2\\pi\\tan\\alpha}$",
+    "grading": "T：m g/(2π tan(α))"
+   },
+   {
+    "id": "2",
+    "tex": "$\\dfrac{mg(1-\\mu\\tan\\alpha)}{2\\pi(\\tan\\alpha+\\mu)}\\le T\\le\\dfrac{mg(1+\\mu\\tan\\alpha)}{2\\pi(\\tan\\alpha-\\mu)}$",
+    "grading": "T_min：m g(1-μ tan(α))/(2π(tan(α)+μ)) ; T_max：m g(1+μ tan(α))/(2π(tan(α)-μ))"
+   },
+   {
+    "id": "3",
+    "tex": "$F_1=\\dfrac{2\\pi T(\\tan\\alpha+\\mu)}{1-\\mu\\tan\\alpha}$，$F_2=\\dfrac{2\\pi T(\\mu-\\tan\\alpha)}{1+\\mu\\tan\\alpha}$",
+    "grading": "F_1：2π T(tan(α)+μ)/(1-μ tan(α)) ; F_2：2π T(μ-tan(α))/(1+μ tan(α))"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{F_1}{F_2}=2.1$",
+    "grading": "F_1/F_2：2.1"
+   },
+   {
+    "id": "5",
+    "tex": "$F_1,\\ F_2$ はともに $2\\pi\\mu T$ に近づく（側面を押す力の合計 $2\\pi T$ に $\\mu$ をかけたもの）．$\\mu<\\tan\\alpha$ では，輪は手を放すと自然に上へ滑り出す（解説参照）",
+    "grading": "極限：2π μ T ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "長さ $\\Delta s$ の小部分を考える．軸から外へ向かう水平な向きを「外向き」とする．小部分にはたらく力は，張力の合力 $\\dfrac{T\\Delta s}{R}$（内向き），側面からの垂直抗力 $N$，摩擦力 $f$，そのほかの鉛直な力（重力や加えた力）で，鉛直下向きの力の合計を $w\\Delta s$ と書く．\n\n頂点が上なので，側面に垂直で外を向く向きは，水平な外向きから $\\alpha$ だけ上に傾いている（垂直抗力は外向きの成分 $N\\cos\\alpha$，上向きの成分 $N\\sin\\alpha$ をもつ）．母線に沿って上る向きを摩擦力の正の向きとすると，その成分は内向き $f\\sin\\alpha$，上向き $f\\cos\\alpha$ である．\n\\[ \\text{水平：}\\ N\\cos\\alpha-f\\sin\\alpha=\\frac{T\\Delta s}{R},\\qquad \\text{鉛直：}\\ N\\sin\\alpha+f\\cos\\alpha=w\\Delta s \\]\nこれを解くと\n\\[ N=\\frac{T\\Delta s}{R}\\cos\\alpha+w\\Delta s\\sin\\alpha,\\qquad f=w\\Delta s\\cos\\alpha-\\frac{T\\Delta s}{R}\\sin\\alpha \\]\n\n\\textbf{(1)}　なめらかなら $f=0$ なので $w\\cos\\alpha=\\dfrac{T}{R}\\sin\\alpha$．重力では $w=\\dfrac{mg}{2\\pi R}$ だから\n\\[ \\boldsymbol{T=\\frac{mg}{2\\pi\\tan\\alpha}} \\]\nで，輪の半径 $R$ によらない．\n\n\\textbf{(2)}　静止の条件は $|f|\\le\\mu N$ である．$w=\\dfrac{mg}{2\\pi R}$ として\n\n$f\\le\\mu N$（滑り下りない）：$\\dfrac{mg}{2\\pi R}\\cos\\alpha-\\dfrac TR\\sin\\alpha\\le\\mu\\left(\\dfrac TR\\cos\\alpha+\\dfrac{mg}{2\\pi R}\\sin\\alpha\\right)$ より\n\\[ T\\ge\\frac{mg(\\cos\\alpha-\\mu\\sin\\alpha)}{2\\pi(\\sin\\alpha+\\mu\\cos\\alpha)}=\\frac{mg(1-\\mu\\tan\\alpha)}{2\\pi(\\tan\\alpha+\\mu)} \\]\n$-f\\le\\mu N$（押し上げられて滑り上がらない）：$\\dfrac TR\\sin\\alpha-\\dfrac{mg}{2\\pi R}\\cos\\alpha\\le\\mu\\left(\\dfrac TR\\cos\\alpha+\\dfrac{mg}{2\\pi R}\\sin\\alpha\\right)$ より，$\\tan\\alpha>\\mu$ なので\n\\[ T\\le\\frac{mg(1+\\mu\\tan\\alpha)}{2\\pi(\\tan\\alpha-\\mu)} \\]\nよって\n\\[ \\boldsymbol{\\frac{mg(1-\\mu\\tan\\alpha)}{2\\pi(\\tan\\alpha+\\mu)}\\le T\\le\\frac{mg(1+\\mu\\tan\\alpha)}{2\\pi(\\tan\\alpha-\\mu)}} \\]\n張力が小さすぎると輪は重さで滑り下り，大きすぎると側面に押し返されて滑り上がる．摩擦角 $\\lambda$（$\\tan\\lambda=\\mu$）を使うと，範囲は $\\dfrac{mg}{2\\pi\\tan(\\alpha+\\lambda)}\\le T\\le\\dfrac{mg}{2\\pi\\tan(\\alpha-\\lambda)}$ とも書ける．\n\n\\textbf{(3)}　押し下げるとき：$w=\\dfrac{F_1}{2\\pi R}$ で，輪が滑り下りる直前は $f=\\mu N$（摩擦力は上向き）．\n\\[ w\\cos\\alpha-\\frac TR\\sin\\alpha=\\mu\\left(\\frac TR\\cos\\alpha+w\\sin\\alpha\\right)\\quad\\therefore\\quad w(1-\\mu\\tan\\alpha)=\\frac TR(\\tan\\alpha+\\mu) \\]\n\\[ \\boldsymbol{F_1=2\\pi Rw=\\frac{2\\pi T(\\tan\\alpha+\\mu)}{1-\\mu\\tan\\alpha}} \\]\n引き上げるとき：上向きの力なので $w=-\\dfrac{F_2}{2\\pi R}$ で，滑り上がる直前は $f=-\\mu N$（摩擦力は下向き）．\n\\[ w\\cos\\alpha-\\frac TR\\sin\\alpha=-\\mu\\left(\\frac TR\\cos\\alpha+w\\sin\\alpha\\right)\\quad\\therefore\\quad w(1+\\mu\\tan\\alpha)=\\frac TR(\\tan\\alpha-\\mu) \\]\n\\[ \\boldsymbol{F_2=-2\\pi Rw=\\frac{2\\pi T(\\mu-\\tan\\alpha)}{1+\\mu\\tan\\alpha}} \\]\n$\\mu>\\tan\\alpha$ なので $F_2>0$ で，引き上げるには力が必要である．\n\n\\textbf{(4)}\n\\[ \\frac{F_1}{F_2}=\\frac{(\\tan\\alpha+\\mu)(1+\\mu\\tan\\alpha)}{(1-\\mu\\tan\\alpha)(\\mu-\\tan\\alpha)}=\\frac{0.40\\times1.03}{0.97\\times0.20}=\\frac{0.412}{0.194}\\fallingdotseq\\boldsymbol{2.1} \\]\n押し込むほうが2倍以上の力が要る．押し込むときは，加えた力が垂直抗力も増やして摩擦力を強めるが，引き上げるときは垂直抗力を減らすからである．\n\n\\textbf{(5)}　$\\alpha\\to0$ で $\\tan\\alpha\\to0$ とすると\n\\[ F_1\\to2\\pi\\mu T,\\qquad F_2\\to2\\pi\\mu T \\]\nで，\\textbf{どちらも $2\\pi\\mu T$} になる．円柱にはめた輪では，張力の合力はすべて側面に垂直（水平）で，輪が側面を押す力の合計は $\\dfrac{T}{R}\\times2\\pi R=2\\pi T$ である．側面は鉛直なので，鉛直に加えた力は垂直抗力を変えず，押しても引いても必要な力は最大摩擦力の合計 $\\mu\\times2\\pi T$ に等しい．円錐では側面が傾いているため，押し込む力は垂直抗力を増やし，引き上げる力は減らすので，$F_1$ と $F_2$ に違いが生じる．\n\n$\\mu<\\tan\\alpha$ では，(3) の $F_2$ が負になる．これは，力を加えなくても輪が上へ滑り出し，止めておくには下向きに $\\dfrac{2\\pi T(\\tan\\alpha-\\mu)}{1+\\mu\\tan\\alpha}$ の力で押さえなければならないことを意味する．したがって，\\textbf{手を放すと，輪は側面に押し返されて自然に上へ（頂点の向きへ）滑り出し}，張力が減って (2) の範囲に入るところまで（ゴムが自然の長さに戻れば，さらに重さで止まる位置まで）上っていく．\\hfill$\\square$"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "輪の張力の合力は軸に向かう水平な力で，傾いた側面に対しては垂直抗力と，母線に沿って輪を押し上げる成分をもつ．なめらかな円錐では重さとのつり合いから $T=\\dfrac{mg}{2\\pi\\tan\\alpha}$，あらい円錐では $f\\le\\mu N$ から張力の範囲や，押し込む力・引き抜く力が決まる．鉛直に加える力は垂直抗力を増減させるので，円錐では押し込みと引き抜きに必要な力が異なり，円柱の極限では両方とも $2\\pi\\mu T$ になる．"
+ },
+ "concepts": [
+  "equilibrium",
+  "static-friction",
+  "force-decomposition",
+  "normal-force"
+ ],
+ "laws": [
+  "friction-law"
+ ],
+ "misconceptions": [
+  "MC-FRICTION-MAX"
+ ],
+ "tags": [
+  "静止摩擦",
+  "円錐",
+  "輪の張力",
+  "摩擦角",
+  "力の分解",
+  "極限・場合の確認"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：EuPhO 2021 T2 Thread around a cylinder）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

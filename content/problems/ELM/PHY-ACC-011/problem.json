@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "ELM",
  "unit": "ELM-06",
- "topic": "内部抵抗のある信号源につないだ並列共振回路（選択度の帯域幅と最大電力のトレードオフ）",
+ "topic": "直列共振回路による受信：共振で蓄えられるエネルギーと，電圧の増幅と応答の速さの兼ね合い",
  "course": "物理",
  "level": 4,
  "minutes": 30,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "ラジオの同調回路を，図のようなモデルで考える．起電力の最大値 $V_1$，角周波数 $\\omega$ の交流電源と抵抗値 $r$ の抵抗（アンテナ側の内部抵抗とみなす）を直列にし，その先に，自己インダクタンス $L$ のコイル，電気容量 $C$ を変えられるコンデンサー，抵抗値 $R$ の抵抗（イヤホンなど受信側の負荷）を並列につないだ部分（以下，並列部）を接続する．並列部の両端の交流電圧の最大値を $V_2$，並列部に流れ込む電流の最大値を $I_2$ とする．回路は定常状態にあり，コイルの抵抗は無視できる．"
+    "tex": "ラジオの受信回路を，図のように，アンテナが受けた信号を表す交流電源（電圧 $V_0\\sin\\omega t$）に，抵抗 $R$，自己インダクタンス $L$ のコイル，電気容量 $C$ のコンデンサーを直列につないだ回路で考える．受信部はコンデンサーの両端の電圧を読み取るが，受信部に電流は流れこまない．回路を流れる電流は，十分に時間がたった後の一定の振幅の振動だけを考える．"
    },
    {
     "type": "figure",
@@ -26,19 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "角周波数 $\\omega_1$ の電波を受けるとき，$V_2$ を最大にする $C$ の値と，そのときの $V_2$，および抵抗 $R$ で消費される電力の時間平均 $P$ を求めよ．"
+      "tex": "回路を流れる電流の振幅 $I_0$ を $V_0$，$R$，$L$，$C$，$\\omega$ で表せ．また，$I_0$ が最大になる角周波数 $\\omega_0$ を求めよ．"
      },
      {
       "id": "2",
-      "tex": "$C$ を (1) の値に固定して電源の角周波数 $\\omega$ を変える．$V_2$ が (1) の値の半分になる角周波数を $\\omega_2$，$\\omega_3$（$\\omega_2>\\omega_3$）とする．差 $\\Delta\\omega=\\omega_2-\\omega_3$ と積 $\\omega_2\\omega_3$ を求めよ．近似は用いないこと．"
+      "tex": "$\\omega=\\omega_0$ のとき，コイルに蓄えられたエネルギーとコンデンサーに蓄えられたエネルギーの和 $U$ は時間によらず一定であることを示し，$U$ を $V_0$，$R$，$L$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "比 $V_2/I_2$ が $\\omega=\\omega_1$ のときの値の半分になる2つの角周波数の差を $\\Delta\\omega'$ とする．$\\Delta\\omega/\\Delta\\omega'$ を求めよ．また，この結果から，電源側の抵抗 $r$ が同調の鋭さ（選択度）にどう影響するかを述べよ．"
+      "tex": "$\\omega=\\omega_0$ のとき，コンデンサーの両端の電圧の振幅 $V_C$ を $V_0$，$R$，$L$，$C$ で表せ．また，$L=1.0\\times10^{-4}\\ \\mathrm{H}$，$C=1.0\\times10^{-10}\\ \\mathrm{F}$，$R=10\\ \\Omega$ のとき，$\\omega_0$ の値と $\\dfrac{V_C}{V_0}$ の値を求めよ．"
      },
      {
       "id": "4",
-      "tex": "$r$，$L$ と (1) の $C$ は固定し，混信を避けるため $\\Delta\\omega$ が与えられた値 $D$ 以下でなければならないとする．$\\kappa=\\dfrac{rCD}{\\sqrt3}$ とおく．この条件のもとで $P$ を最大にする $R$ と，$P$ の最大値を求めよ．$\\kappa$ の値によって場合分けすること．"
+      "tex": "$\\omega=\\omega_0$ のとき，電源が回路に供給する電力の時間平均 $P_0$ を求めよ．また，$\\dfrac{U}{P_0}$ を $L$，$R$ で表し，(3) の数値の場合の値を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$\\dfrac{U}{P_0}$ は，信号が届き始めてから回路にエネルギーがたまり，振動が一定の振幅になるまでにかかる時間の目安になる．(3) の回路で抵抗だけを $R=0.10\\ \\Omega$ に小さくすると，$\\dfrac{V_C}{V_0}$ と $\\dfrac{U}{P_0}$ はそれぞれいくらになるか．また，放送の音声信号では，信号の振幅が $1\\times10^{-4}\\ \\mathrm{s}$ 程度の時間で変化する．「$R$ を小さくするほど受ける電圧が大きくなり，よい受信回路になる」という考えの問題点を述べよ．"
      }
     ]
    }
@@ -51,40 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "左に起電力の最大値 V₁，角周波数 ω の交流電源と抵抗 r が直列につながる．その右の並列部（破線の枠）では，コイル L，容量を変えられるコンデンサー C，抵抗 R が上下2本の導線の間に並列に入る．上の導線を右向きに電流 I₂ が流れ，並列部の両端の電圧は V₂ である．",
+   "alt": "交流電源 V0 sin ωt に，抵抗 R，コイル L，コンデンサー C が直列につながれた回路．コンデンサーの両端が受信部につながり，受信部はその電圧を読み取る．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸 ω，縦軸 V₂ の共振曲線．ω=0 で 0 から始まり，ω₁ で最大値 RV₁/(R+r) をとる山形で，左右は非対称．最大値の半分になるのは左の ω₃ と右の ω₂ で，その幅が Δω=√3/(CR∥)．ω₂ω₃=ω₁²，R∥=rR/(r+R) と記されている．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$C=\\dfrac{1}{\\omega_1^2L}$，$V_2=\\dfrac{R}{R+r}V_1$，$P=\\dfrac{RV_1^2}{2(R+r)^2}$",
-    "grading": "C：1/(ω_1^2 L) ; V_2：R V_1/(R+r) ; P：R V_1^2/(2(R+r)^2)"
+    "tex": "$I_0=\\dfrac{V_0}{\\sqrt{R^2+\\left(\\omega L-\\dfrac{1}{\\omega C}\\right)^2}}$，$\\omega_0=\\dfrac{1}{\\sqrt{LC}}$",
+    "grading": "I_0：V_0/sqrt(R^2+(ω L-1/(ω C))^2) ; ω_0：1/sqrt(L C)"
    },
    {
     "id": "2",
-    "tex": "$\\Delta\\omega=\\dfrac{\\sqrt3}{C}\\left(\\dfrac1r+\\dfrac1R\\right)=\\dfrac{\\sqrt3(R+r)}{rRC}$，$\\omega_2\\omega_3=\\omega_1^2=\\dfrac{1}{LC}$",
-    "grading": "記述"
+    "tex": "$U=\\dfrac{LV_0^{\\,2}}{2R^2}$（一定であることの証明は解説）",
+    "grading": "U：L V_0^2/(2R^2) ; 記述"
    },
    {
     "id": "3",
-    "tex": "$\\dfrac{\\Delta\\omega}{\\Delta\\omega'}=1+\\dfrac Rr$．$r$ は負荷 $R$ と並列にはたらいて共振を鈍らせ，$r$ が小さいほど選択度が下がる",
-    "grading": "Δω/Δω'：1+R/r ; 記述"
+    "tex": "$V_C=\\dfrac{V_0}{R}\\sqrt{\\dfrac{L}{C}}$；$\\omega_0=1.0\\times10^{7}\\ \\mathrm{rad/s}$，$\\dfrac{V_C}{V_0}=1.0\\times10^{2}$",
+    "grading": "V_C：V_0 sqrt(L/C)/R ; ω_0の値：1.0*10^7 [rad/s] ; V_C/V_0：100"
    },
    {
     "id": "4",
-    "tex": "$\\kappa\\le1$ のとき条件を満たす $R$ はない．$1<\\kappa<2$ のとき $R=\\dfrac{r}{\\kappa-1}$，$P_{\\max}=\\dfrac{(\\kappa-1)V_1^2}{2\\kappa^2r}$．$\\kappa\\ge2$ のとき $R=r$，$P_{\\max}=\\dfrac{V_1^2}{8r}$",
-    "grading": "記述"
+    "tex": "$P_0=\\dfrac{V_0^{\\,2}}{2R}$，$\\dfrac{U}{P_0}=\\dfrac{L}{R}=1.0\\times10^{-5}\\ \\mathrm{s}$",
+    "grading": "P_0：V_0^2/(2R) ; U/P_0：L/R ; U/P_0の値：1.0*10^(-5) [s]"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{V_C}{V_0}=1.0\\times10^{4}$，$\\dfrac{U}{P_0}=1.0\\times10^{-3}\\ \\mathrm{s}$；振動がたまるのに時間がかかりすぎ，音声の速い変化についていけない（解説参照）",
+    "grading": "V_C/V_0：1.0*10^4 ; U/P_0の値：1.0*10^(-3) [s] ; 記述"
    }
   ]
  },
@@ -94,36 +94,37 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{準備：並列部のアドミタンス}　並列部の電圧の最大値を $V_2$ とすると，各素子を流れる電流の最大値は $R$：$\\dfrac{V_2}{R}$（電圧と同位相），$C$：$\\omega CV_2$（$\\frac{\\pi}{2}$ 進む），$L$：$\\dfrac{V_2}{\\omega L}$（$\\frac{\\pi}{2}$ 遅れる）である．$C$ と $L$ の電流は逆位相なので打ち消し合い，並列部に流れ込む電流は，電圧と同位相の成分 $\\dfrac{V_2}{R}$ と，$\\frac{\\pi}{2}$ ずれた成分 $bV_2$（$b=\\omega C-\\dfrac{1}{\\omega L}$）の合成になる：\n\\[ I_2=V_2\\sqrt{\\frac1{R^2}+b^2}. \\]\n電源の起電力は，$r$ の電圧（$I_2$ と同位相）と $V_2$ の和である．位相図で $V_2$ の向きを基準にすると，$rI_2$ は $V_2$ と同じ向きの成分 $\\dfrac{r}{R}V_2$ と直交する成分 $rbV_2$ をもつので\n\\[ V_1=V_2\\sqrt{\\left(1+\\frac rR\\right)^2+r^2b^2}. \\tag{*} \\]\n\n\\textbf{(1)} (*) で $V_1$ が一定なので，$V_2$ が最大になるのは $b=0$，すなわち $\\omega_1C=\\dfrac{1}{\\omega_1L}$ のとき：\n\\[ \\boldsymbol{C=\\frac{1}{\\omega_1^2L}},\\qquad \\boldsymbol{V_2=\\frac{R}{R+r}V_1},\\qquad \\boldsymbol{P=\\frac{V_2^2}{2R}=\\frac{RV_1^2}{2(R+r)^2}}. \\]\nこのとき $L$ と $C$ の電流は打ち消し合い，電源から見ると $r$ と $R$ の直列回路になる．\n\n\\textbf{(2)} (*) より，$V_2$ が共振時の半分になるのは\n\\[ \\left(1+\\frac rR\\right)^2+r^2b^2=4\\left(1+\\frac rR\\right)^2 \\iff b=\\pm\\sqrt3\\left(\\frac1r+\\frac1R\\right)\\equiv\\pm b_0 \\]\nのときである．$\\omega_2$ では $\\omega_2C-\\dfrac1{\\omega_2L}=b_0$，$\\omega_3$ では $\\omega_3C-\\dfrac1{\\omega_3L}=-b_0$．両式を $\\omega$ の2次方程式 $LC\\omega^2\\mp b_0L\\omega-1=0$ とみると，正の解は\n\\[ \\omega_2=\\frac{b_0L+\\sqrt{b_0^2L^2+4LC}}{2LC},\\qquad \\omega_3=\\frac{-b_0L+\\sqrt{b_0^2L^2+4LC}}{2LC}. \\]\nしたがって，近似なしに\n\\[ \\boldsymbol{\\Delta\\omega=\\frac{b_0}{C}=\\frac{\\sqrt3}{C}\\left(\\frac1r+\\frac1R\\right)=\\frac{\\sqrt3(R+r)}{rRC}},\\qquad \\boldsymbol{\\omega_2\\omega_3=\\frac{1}{LC}=\\omega_1^2}. \\]\n帯域の幅は $L$ によらず，$C$ と「$r$ と $R$ の並列合成抵抗 $\\dfrac{rR}{r+R}$」だけで決まる．\n\n\\textbf{(3)} $\\dfrac{V_2}{I_2}=\\dfrac{1}{\\sqrt{1/R^2+b^2}}$ が共振時（$=R$）の半分になるのは $b=\\pm\\dfrac{\\sqrt3}{R}$ のときで，(2) と同じ計算で $\\Delta\\omega'=\\dfrac{\\sqrt3}{RC}$．よって\n\\[ \\boldsymbol{\\frac{\\Delta\\omega}{\\Delta\\omega'}=\\frac{R+r}{r}=1+\\frac Rr}. \\]\n並列部だけの性質（$V_2/I_2$）で見るより，実際に受信される電圧 $V_2$ の共振の幅は広い．電源の内部抵抗 $r$ は，共振回路から見ると負荷 $R$ と\\textbf{並列}にもう1つの抵抗がつながっているのと同じにはたらき，共振回路のエネルギーを逃がして共振を鈍らせる．$r$ が小さいほど（$R/r$ が大きいほど）帯域が広がり，選択度は下がる．\n\n\\textbf{(4)} 条件 $\\Delta\\omega\\le D$ は\n\\[ \\frac{\\sqrt3}{C}\\left(\\frac1r+\\frac1R\\right)\\le D \\iff 1+\\frac rR\\le\\kappa. \\]\n$\\kappa\\le1$ ならどんな $R$ でも満たせない．$\\kappa>1$ なら $\\boldsymbol{R\\ge\\dfrac{r}{\\kappa-1}}$ が許される範囲である．\n一方 $P(R)=\\dfrac{V_1^2}{2}\\cdot\\dfrac{R}{(R+r)^2}$ は $\\dfrac{dP}{dR}\\propto\\dfrac{r-R}{(R+r)^3}$ より $R=r$ で最大（整合）で，$R>r$ では減少する．\n・$\\kappa\\ge2$（$\\dfrac{r}{\\kappa-1}\\le r$）のとき，$R=r$ が許されるので $\\boldsymbol{R=r}$，$\\boldsymbol{P_{\\max}=\\dfrac{V_1^2}{8r}}$．\n\n・$1<\\kappa<2$ のとき，許される範囲はすべて $R>r$ の側にあり $P$ は減少関数なので，境界 $\\boldsymbol{R=\\dfrac{r}{\\kappa-1}}$ で最大：$R+r=\\dfrac{\\kappa r}{\\kappa-1}$ を代入して $\\boldsymbol{P_{\\max}=\\dfrac{(\\kappa-1)V_1^2}{2\\kappa^2r}}$．\n（$\\kappa=2$ で両者は一致する．）選択度を確保したいときは，負荷の抵抗をあえて整合値より大きくして，電力を少し犠牲にすることになる．\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　直列回路のインピーダンスは $Z=\\sqrt{R^2+\\left(\\omega L-\\dfrac{1}{\\omega C}\\right)^2}$ なので\n\\[ \\boldsymbol{I_0=\\frac{V_0}{\\sqrt{R^2+\\left(\\omega L-\\dfrac{1}{\\omega C}\\right)^2}}} \\]\n$I_0$ は $\\omega L=\\dfrac{1}{\\omega C}$ のとき最大で，$\\boldsymbol{\\omega_0=\\dfrac{1}{\\sqrt{LC}}}$．\n\n\\textbf{(2)}　$\\omega=\\omega_0$ ではコイルとコンデンサーの電圧が打ち消し合い，電流は電源の電圧と同位相で $i=\\dfrac{V_0}{R}\\sin\\omega_0t$．コンデンサーの電気量は $q=\\displaystyle\\int i\\,dt=-\\frac{V_0}{\\omega_0R}\\cos\\omega_0t$（直流成分はない）．\n\\[ U=\\frac12Li^2+\\frac{q^2}{2C}=\\frac{LV_0^{\\,2}}{2R^2}\\sin^2\\omega_0t+\\frac{V_0^{\\,2}}{2\\omega_0^{\\,2}R^2C}\\cos^2\\omega_0t \\]\n$\\dfrac{1}{\\omega_0^{\\,2}C}=L$ より\n\\[ U=\\frac{LV_0^{\\,2}}{2R^2}(\\sin^2\\omega_0t+\\cos^2\\omega_0t)=\\boldsymbol{\\frac{LV_0^{\\,2}}{2R^2}} \\]\nで，時間によらない．エネルギーはコイルとコンデンサーの間を行き来するだけで，電源は抵抗で失われる分だけを補っている．\n\n\\textbf{(3)}　$V_C=\\dfrac{I_0}{\\omega_0C}=\\dfrac{V_0}{R}\\cdot\\dfrac{\\sqrt{LC}}{C}=\\boldsymbol{\\dfrac{V_0}{R}\\sqrt{\\dfrac{L}{C}}}$．数値は\n\\[ \\omega_0=\\frac{1}{\\sqrt{1.0\\times10^{-4}\\times1.0\\times10^{-10}}}=\\boldsymbol{1.0\\times10^{7}\\ \\mathrm{rad/s}},\\qquad \\frac{V_C}{V_0}=\\frac{1}{10}\\sqrt{\\frac{1.0\\times10^{-4}}{1.0\\times10^{-10}}}=\\boldsymbol{1.0\\times10^{2}} \\]\n共振のとき，コンデンサーには電源の電圧の100倍もの電圧がかかる．\n\n\\textbf{(4)}　共振では電流の振幅が $\\dfrac{V_0}{R}$ で，電力はすべて抵抗で消費されるので\n\\[ \\boldsymbol{P_0=\\frac12\\cdot\\frac{V_0^{\\,2}}{R}=\\frac{V_0^{\\,2}}{2R}},\\qquad \\boldsymbol{\\frac{U}{P_0}=\\frac{L}{R}}=\\frac{1.0\\times10^{-4}}{10}=\\boldsymbol{1.0\\times10^{-5}\\ \\mathrm{s}} \\]\n\n\\textbf{(5)}　$R=0.10\\ \\Omega$ では\n\\[ \\frac{V_C}{V_0}=\\frac{1}{0.10}\\times10^{3}=\\boldsymbol{1.0\\times10^{4}},\\qquad \\frac{U}{P_0}=\\frac{1.0\\times10^{-4}}{0.10}=\\boldsymbol{1.0\\times10^{-3}\\ \\mathrm{s}} \\]\n$R$ を小さくすると，共振で受ける電圧は大きくなり，共振からずれた角周波数の信号との差も大きくなる（選択性がよくなる）．しかし，回路にたまるエネルギー $U$ は $\\dfrac{1}{R^2}$ に比例して増えるのに，それを供給する電力 $P_0$ は $\\dfrac1R$ にしか比例しないので，振動が一定の振幅に達するまでの時間 $\\dfrac{U}{P_0}=\\dfrac{L}{R}$ が長くなる．$R=0.10\\ \\Omega$ では約 $1\\times10^{-3}\\ \\mathrm{s}$ かかり，音声信号の振幅が変わる時間 $1\\times10^{-4}\\ \\mathrm{s}$ より長い．このため，コンデンサーの電圧の振幅は信号の速い変化についていけず，音声がなまってひずむ．受ける電圧の大きさ（選択性）と，信号の変化への追従の速さは両立しないので，$R$ はいくらでも小さくすればよいわけではない．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "並列共振回路の受信電圧が半分になる2つの角周波数は，近似なしで差が $\\sqrt3/(C\\,R_{\\parallel})$，積が共振角周波数の2乗になり，$R_{\\parallel}$ は負荷と信号源の内部抵抗の並列合成である．そのため信号源の内部抵抗も共振を鈍らせ，帯域幅の制約のもとでは最大電力の整合 $R=r$ が許されない場合があり，最適な負荷は制約の境界で決まる．"
+  "tex": "直列共振では電流が電源電圧と同位相になり，コイルとコンデンサーのエネルギーの和 $U=\\dfrac{LV_0^{\\,2}}{2R^2}$ が一定に保たれる．コンデンサーには電源の $\\dfrac1R\\sqrt{\\dfrac LC}$ 倍の電圧がかかるので，$R$ が小さいほど大きな電圧を受けられる．一方，蓄えるエネルギーを電源の平均電力で割った $\\dfrac{U}{P_0}=\\dfrac LR$ は振動が育つまでの時間の目安で，$R$ を小さくしすぎると信号の変化に追いつけない．"
  },
  "concepts": [
   "ac-circuit",
-  "wave-basics",
-  "electric-power"
+  "electric-power",
+  "capacitor"
  ],
- "laws": [],
+ "laws": [
+  "ac-reactance",
+  "resonance-frequency",
+  "capacitor-energy",
+  "joule-heat"
+ ],
  "misconceptions": [],
  "tags": [
-  "並列共振",
-  "選択度",
-  "帯域幅",
-  "インピーダンス整合",
-  "位相図"
+  "直列共振",
+  "インピーダンス",
+  "共振回路のエネルギー",
+  "Q値",
+  "受信回路"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

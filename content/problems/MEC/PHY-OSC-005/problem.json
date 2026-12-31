@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "MEC",
  "unit": "MEC-06",
- "topic": "一様電場のかかった斜面上の円運動と，見かけの重力の向きに傾いた「最高点」",
+ "topic": "水平な一様電場の中の鉛直面内の円運動（見かけの重力・つり合いのまわりの振動・張力が最小になる位置）",
  "course": "物理",
  "level": 5,
  "minutes": 30,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "水平面と角 $\\alpha$ をなすなめらかな絶縁体の斜面がある．図のように，斜面上の点 O を原点とし，斜面に沿って水平に $x$ 軸，斜面に沿って最大傾斜の上向きに $y$ 軸をとる．$x$ 軸の正の向きに強さ $E$ の一様な電場がかけられている．質量 $m$，電気量 $q\\,(q>0)$ の小球 P を長さ $r$ の軽い絶縁体の糸で O につなぎ，斜面上で O を中心として図の矢印の向き（$x$ 軸から $y$ 軸へ向かう向き）に円運動させる．P の位置を $x$ 軸から矢印の向きに測った角 $\\theta$ で表す．$qE=mg\\sin\\alpha$ であり，重力加速度の大きさを $g$ とする．P は斜面から離れないものとする．"
+    "tex": "図のように，鉛直面内の点 O に長さ $\\ell$ の軽い絶縁体の糸の一端を固定し，他端に質量 $m$，電気量 $q\\ (q>0)$ の小球 P を付ける．この鉛直面内には，水平右向きに強さ $E$ の一様な電場がかけられており，$qE=\\sqrt3\\,mg$ である．P は O を含むこの鉛直面内で運動する．重力加速度の大きさを $g$ とし，空気の抵抗は無視する．"
    },
    {
     "type": "figure",
@@ -26,15 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "$\\theta=0$ での P の速さを $v_0$ とする．糸の張力 $T$ を $\\theta$ の関数として表せ．"
+      "tex": "P が静止できる位置 A で，糸が鉛直下向きとなす角 $\\varphi$（$0<\\varphi<\\dfrac{\\pi}{2}$）と，糸の張力の大きさ $T_0$ を求めよ．"
      },
      {
       "id": "2",
-      "tex": "$T$ が最小となる $\\theta$（$0\\le\\theta<2\\pi$）を求めよ．また，糸がたるまずに P が円運動を続けるための $v_0$ の条件を求めよ．"
+      "tex": "P を A からわずかにずらして静かに放すと，P は A を中心に振動する．その周期 $\\tau$ を求めよ．"
      },
      {
       "id": "3",
-      "tex": "$v_0$ が (2) の条件を満たす最小値のとき，$T$ が最小となる位置で糸を切った．その後 P が直線 $y=x$ を横切る点の座標と，そのときの P の速さを求めよ．"
+      "tex": "A で P に，糸に垂直な向きに速さ $v_0$ を与えた．P が A から O のまわりに角 $\\psi$ だけ回った位置での糸の張力の大きさ $T$ を $\\psi$ の関数として表せ．また，糸がたるまずに P が一周するための $v_0$ の条件を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$v_0=2\\sqrt{3g\\ell}$ とする．P が一周する間の張力の最大値と最小値の比を求めよ．また，張力が最小になる位置は O より何だけ高いか．その位置は O の鉛直線の右側か左側かも答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "糸を同じ長さの軽い棒に替えると，P が一周するための $v_0$ の条件はどうなるか．また，張力（棒の場合は棒が P を引く力）が最も小さくなる位置が，O の真上の点ではない理由を説明せよ．"
      }
     ]
    }
@@ -47,35 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "斜面に垂直な方向から見た図で，Oを原点にx軸が右向き，y軸が最大傾斜の上向き．小球Pは長さrの糸でOにつながれ，x軸からの角θの位置にあり，反時計回りに円運動する．電場Eはx軸の正の向き．横から見た図では斜面の傾きの角がα．",
+   "alt": "鉛直面内の点Oに長さℓの糸で質量m，電気量qの小球Pがつながれている．水平右向きに一様な電場Eがかかっている．Pは糸が鉛直下向きから右へ角φだけ傾いた位置Aにある．Oを中心とする半径ℓの円が破線で描かれている．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "Oを中心とする円の左上，θ=135°の点Qで，速度v₁は左下向きで直線y=xに平行．見かけの重力加速度g′は右下向き．糸を切った後の小球は，円の外側へふくらむ放物線を描き，第3象限の点Sで直線y=xを横切る．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$T=\\dfrac{mv_0^2}{r}+mg\\sin\\alpha\\,(3\\cos\\theta-3\\sin\\theta-2)$",
-    "grading": "記述"
+    "tex": "$\\varphi=\\dfrac{\\pi}{3}$，$T_0=2mg$",
+    "grading": "φ：π/3 ; T_0：2m g"
    },
    {
     "id": "2",
-    "tex": "$\\theta=\\dfrac34\\pi$，$v_0\\ge\\sqrt{(2+3\\sqrt2)gr\\sin\\alpha}$",
-    "grading": "θ：3π/4 [rad] ; 記述"
+    "tex": "$\\tau=2\\pi\\sqrt{\\dfrac{\\ell}{2g}}$",
+    "grading": "τ：2π sqrt(l/(2g))"
    },
    {
     "id": "3",
-    "tex": "$(-r,\\,-r)$，$\\sqrt{3\\sqrt2\\,gr\\sin\\alpha}$",
-    "grading": "座標：(-r, -r) ; 記述"
+    "tex": "$T=\\dfrac{mv_0^2}{\\ell}+2mg(3\\cos\\psi-2)$，$v_0\\ge\\sqrt{10g\\ell}$",
+    "grading": "T：m v_0^2/l+2m g(3cos(ψ)-2) ; v_0 の条件：v_0≧sqrt(10g l)"
+   },
+   {
+    "id": "4",
+    "tex": "$7$，O より $\\dfrac\\ell2$ 高い，左側",
+    "grading": "比：7 ; 高さ：l/2 ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$v_0>\\sqrt{8g\\ell}$（理由は解説参照）",
+    "grading": "v_0 の条件：v_0>sqrt(8g l) ; 記述"
    }
   ]
  },
@@ -85,36 +94,37 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{斜面内の見かけの重力}\n斜面に垂直な方向では，重力の成分 $mg\\cos\\alpha$ と垂直抗力がつり合う（電場は斜面に平行なので関係しない）．斜面内で P にはたらく糸以外の力は，重力の斜面成分 $mg\\sin\\alpha$（$-y$ 向き）と静電気力 $qE=mg\\sin\\alpha$（$+x$ 向き）で，ともに一定である．その合力は\n\\[ \\vec F=mg\\sin\\alpha\\,(1,\\,-1),\\qquad |\\vec F|=\\sqrt2\\,mg\\sin\\alpha \\]\nこれは斜面内で一様な「見かけの重力」で，その加速度の大きさは $g'=\\sqrt2\\,g\\sin\\alpha$，向きは $x$ 軸から $-45^\\circ$ である（解答図）．したがって鉛直面内の円運動と同じ扱いができるが，「最高点」は $y$ 軸方向ではなく $\\vec F$ と逆向き，すなわち $\\theta=135^\\circ$ の点になる．\n\n\\textbf{(1)} $\\vec F$ は一定の力なので位置エネルギー $U=-\\vec F\\cdot\\vec r=mgr\\sin\\alpha(\\sin\\theta-\\cos\\theta)$ をもつ．$\\theta=0$ と $\\theta$ の間で力学的エネルギー保存則より\n\\[ \\frac12mv^2=\\frac12mv_0^2-mgr\\sin\\alpha(\\sin\\theta-\\cos\\theta+1) \\]\n半径方向の運動方程式は，$\\vec F$ の外向き（O から P 向き）成分 $F_r=mg\\sin\\alpha(\\cos\\theta-\\sin\\theta)$ を用いて\n\\[ m\\frac{v^2}{r}=T-F_r \\]\nよって\n\\[ T=\\frac{mv^2}{r}+F_r=\\boldsymbol{\\frac{mv_0^2}{r}+mg\\sin\\alpha\\,(3\\cos\\theta-3\\sin\\theta-2)} \\]\n\n\\textbf{(2)} $3\\cos\\theta-3\\sin\\theta=3\\sqrt2\\cos\\left(\\theta+\\dfrac\\pi4\\right)$ なので，$T$ は $\\theta+\\dfrac\\pi4=\\pi$，すなわち $\\boldsymbol{\\theta=\\dfrac34\\pi}$ で最小となり\n\\[ T_{\\min}=\\frac{mv_0^2}{r}-(2+3\\sqrt2)\\,mg\\sin\\alpha \\]\n円運動を続ける条件は $T_{\\min}\\ge0$ だから $\\boldsymbol{v_0\\ge\\sqrt{(2+3\\sqrt2)gr\\sin\\alpha}}$．\n（別解：見かけの最高点 $\\theta=135^\\circ$ で $m\\dfrac{v_1^2}{r}\\ge mg'$．$\\theta=0$ の点はそこから見かけの重力の向きに $r+\\dfrac{r}{\\sqrt2}$ だけ「低い」ので $v_0^2=v_1^2+2g'\\left(r+\\dfrac{r}{\\sqrt2}\\right)\\ge g'r(3+\\sqrt2)=(2+3\\sqrt2)gr\\sin\\alpha$ となり一致．）\n\n\\textbf{(3)} 糸を切る点 Q は $\\left(-\\dfrac{r}{\\sqrt2},\\,\\dfrac{r}{\\sqrt2}\\right)$ で，速さは $v_1=\\sqrt{g'r}$，速度の向きは円の接線方向で $-(1,1)/\\sqrt2$ の向き，すなわち直線 $y=x$ に平行である．糸を切った後は加速度 $\\vec g'$ の放物運動になる．$\\vec g'$ は直線 $y=x$ に垂直で，Q と直線 $y=x$ の距離は $r$ である．したがって，「見かけの水平投射」として\n\\[ \\text{$\\vec g'$ 方向：}\\ r=\\frac12g't^2\\quad\\therefore\\ t=\\sqrt{\\frac{2r}{g'}} \\]\n\\[ \\text{直線 $y=x$ に沿う方向：}\\ v_1t=\\sqrt{g'r}\\sqrt{\\frac{2r}{g'}}=\\sqrt2\\,r \\]\nQ を直線 $y=x$ に正射影した点は O なので，横切る点 S は O から $-(1,1)/\\sqrt2$ の向きに $\\sqrt2\\,r$ 進んだ点 $\\boldsymbol{(-r,\\,-r)}$．\n速さはエネルギー保存（見かけの重力の向きに $r$ 下がる）より\n\\[ v^2=v_1^2+2g'r=3g'r\\qquad\\therefore\\ v=\\boldsymbol{\\sqrt{3\\sqrt2\\,gr\\sin\\alpha}} \\]\n\\hfill$\\square$"
+     "tex": "\\textbf{方針}　重力 $mg$（下向き）と静電気力 $qE$（右向き）はどちらも一定の力なので，合わせて1つの一定の力 $m\\vec g'$ とみなせる（見かけの重力）．すると，見かけの重力の向きを「下」とする鉛直面内の円運動と同じになる．\n\n\\textbf{(1)}　見かけの重力の大きさは $mg'=\\sqrt{(mg)^2+(qE)^2}=2mg$，すなわち $g'=2g$．その向きは鉛直下向きから右へ $\\tan\\varphi=\\dfrac{qE}{mg}=\\sqrt3$ の角をなす．P が静止できるのは糸がこの向きのときで\n\\[ \\boldsymbol{\\varphi=\\frac{\\pi}{3}},\\qquad \\boldsymbol{T_0=mg'=2mg}. \\]\n\n\\textbf{(2)}　A は見かけの重力についての「最下点」なので，小さな振動は重力加速度を $g'$ とした単振り子と同じで\n\\[ \\boldsymbol{\\tau=2\\pi\\sqrt{\\frac{\\ell}{g'}}=2\\pi\\sqrt{\\frac{\\ell}{2g}}}. \\]\n\n\\textbf{(3)}　A から角 $\\psi$ 回った位置は，見かけの重力の向きについて A より $\\ell(1-\\cos\\psi)$ だけ「高い」．重力と静電気力による位置エネルギーの和を考えると，エネルギー保存より\n\\[ v^2=v_0^2-2g'\\ell(1-\\cos\\psi). \\]\n糸の方向の運動方程式（向心方向）は，見かけの重力の糸方向の成分が $-mg'\\cos\\psi$（外向き）なので\n\\[ m\\frac{v^2}{\\ell}=T-mg'\\cos\\psi. \\]\nよって\n\\[ \\boldsymbol{T=\\frac{mv_0^2}{\\ell}+2mg(3\\cos\\psi-2)}. \\]\n$T$ が最小になるのは $\\psi=\\pi$ で，$T_{\\min}=\\dfrac{mv_0^2}{\\ell}-10mg$．糸がたるまないためには $T_{\\min}\\ge0$ で\n\\[ \\boldsymbol{v_0\\ge\\sqrt{10g\\ell}}. \\]\n\n\\textbf{(4)}　$\\dfrac{mv_0^2}{\\ell}=12mg$ なので，$T_{\\max}=12mg+2mg=14mg$（$\\psi=0$），$T_{\\min}=12mg-10mg=2mg$（$\\psi=\\pi$）．比は\n\\[ \\boldsymbol{\\frac{T_{\\max}}{T_{\\min}}=7}. \\]\n$\\psi=\\pi$ の位置は A と O について反対側で，糸は鉛直上向きから左へ $\\dfrac{\\pi}{3}$ 傾いている．したがって O より $\\ell\\cos\\dfrac{\\pi}{3}=\\boldsymbol{\\dfrac{\\ell}{2}}$ だけ高く，O の鉛直線の\\textbf{左側}にある．\n\n\\textbf{(5)}　棒は押す力も出せるので，たるむことを考えなくてよい．一周するには，$\\psi=\\pi$ の位置で速さが $0$ にならなければよい：$v_0^2-4g'\\ell>0$ より\n\\[ \\boldsymbol{v_0>\\sqrt{8g\\ell}}. \\]\n（ちょうど $v_0=\\sqrt{8g\\ell}$ では，P は $\\psi=\\pi$ の不安定なつり合いの位置に限りなく近づくだけで，一周しない．）\n\n理由：張力の最小や速さの最小を決めるのは，P にはたらく一定の力の合力，すなわち見かけの重力 $m\\vec g'$ である．その向きは鉛直下向きではなく右下へ $\\dfrac{\\pi}{3}$ 傾いているので，円運動の「最高点」は見かけの重力と逆向きの点（O の左上）になる．O の真上の点は，見かけの重力について最高点ではないので，そこで張力が最小になるわけではない．「最高点で張力最小」は，一定の力が重力だけのときに限って成り立つ．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "斜面内で一定の力（重力の斜面成分と一様電場の静電気力）の合力を「見かけの重力」とみなすと，斜面上の円運動は鉛直面内の円運動と同じ構造になる．ただし張力が最小になる「最高点」は見かけの重力と逆向きの点であり，糸を切った後の運動も見かけの重力に対する水平投射として扱える．"
+  "tex": "一定の力である重力と静電気力をまとめて見かけの重力 $m\\vec g'$（大きさ $2mg$，鉛直から $60^\\circ$ 傾く）とみなすと，つり合いの位置・小さな振動の周期・円運動の張力は，ふつうの鉛直面内の円運動の $g$ を $g'$ に，鉛直方向を $\\vec g'$ の向きに置きかえて求まる．張力が最小になる「最高点」も $\\vec g'$ の逆向きの点になる．"
  },
  "concepts": [
-  "simple-harmonic-motion",
-  "projectile-motion",
-  "circular-motion"
+  "circular-motion",
+  "simple-pendulum",
+  "mechanical-energy",
+  "coulomb-field"
  ],
- "laws": [],
+ "laws": [
+  "pendulum-period",
+  "energy-conservation",
+  "centripetal-acceleration"
+ ],
  "misconceptions": [],
  "tags": [
   "見かけの重力",
-  "斜面上の円運動",
+  "鉛直面内の円運動",
   "一様電場",
   "張力最小",
-  "放物運動"
+  "単振り子"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

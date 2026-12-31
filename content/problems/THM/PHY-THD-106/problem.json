@@ -1,0 +1,138 @@
+{
+ "id": "PHY-THD-106",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "ベルテロの状態方程式の臨界点（3つの解が一致する条件，換算した状態方程式，ボイル温度，臨界点近くの圧縮率）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "実在気体の状態方程式として，ファンデルワールスの式のほかに，引力の効果が温度とともに弱まることを取り入れた次のベルテロの式がある（物質量 $1$ mol あたり）：\n\\[ \\left(p+\\frac{a}{TV^2}\\right)(V-b)=RT \\]\nここで $p$ は圧力，$V$ は $1$ mol あたりの体積，$T$ は絶対温度，$R$ は気体定数，$a$，$b$ は正の定数である．この式で表される気体の等温線（$p$–$V$ グラフ）は，臨界温度 $T_{\\mathrm c}$ より高温では $V$ とともに単調に下がり，低温では極大と極小をもつ．臨界温度の等温線上の臨界点 $(V_{\\mathrm c},\\ p_{\\mathrm c})$ では，$p=p_{\\mathrm c}$，$T=T_{\\mathrm c}$ を代入して得られる $V$ の3次方程式が，3つの等しい解 $V=V_{\\mathrm c}$ をもつ．\n\n必要なら，$|x|\\ll1$ のとき $\\dfrac1{1-x}\\fallingdotseq1+x$ と近似してよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$V_{\\mathrm c}$，$T_{\\mathrm c}$，$p_{\\mathrm c}$ を $a$，$b$，$R$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\dfrac{p_{\\mathrm c}V_{\\mathrm c}}{RT_{\\mathrm c}}$ の値を求めよ．また，$p_{\\mathrm r}=\\dfrac{p}{p_{\\mathrm c}}$，$t=\\dfrac{T}{T_{\\mathrm c}}$，$v=\\dfrac{V}{V_{\\mathrm c}}$ とおくと，状態方程式は $a$，$b$，$R$ を含まない形になる．$p_{\\mathrm r}$ を $t$，$v$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "気体が十分に薄い（$V\\gg b$）とき，$\\dfrac{pV}{RT}$ を $\\dfrac1V$ の1次まで求めよ．また，$\\dfrac1V$ の項が消えて，薄い気体が理想気体と同じようにふるまう温度（ボイル温度）$T_{\\mathrm B}$ を求め，$\\dfrac{T_{\\mathrm B}}{T_{\\mathrm c}}$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "体積を $V_{\\mathrm c}$ に保ったまま，温度を $T_{\\mathrm c}$ よりわずかに高い $T$ にした（$0<t-1\\ll1$）．この状態で，温度一定のまま圧力をわずかに $\\Delta p$ 増やしたときの体積の変化を $\\Delta V$ とし，等温圧縮率を $\\kappa=-\\dfrac{\\Delta V}{V\\Delta p}$ とする．$\\kappa$ を $p_{\\mathrm c}$ と $t-1$ を用いて，$t-1$ について最も低い次数で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "ファンデルワールスの式で同じ計算をすると $\\kappa=\\dfrac{1}{6p_{\\mathrm c}(t-1)}$ となり，係数は違うが，どちらも $\\kappa\\propto(t-1)^{-1}$ である．このように，2つの式で指数が同じ $-1$ になる理由を説明せよ．また，$T\\to T_{\\mathrm c}$ で $\\kappa$ が限りなく大きくなることは，臨界点近くの気体のどのようなふるまいを意味するか答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "graph",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "ベルテロの式で表される気体の p–V グラフに描いた3本の等温線．臨界温度より高温では単調に下がり，臨界温度の等温線は臨界点（Vc, pc）で水平な変曲点をもち，低温では極大と極小をもつ．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$V_{\\mathrm c}=3b$，$T_{\\mathrm c}=\\sqrt{\\dfrac{8a}{27Rb}}$，$p_{\\mathrm c}=\\sqrt{\\dfrac{aR}{216b^3}}$",
+    "grading": "V_c：3b ; T_c：sqrt(8a/(27R b)) ; p_c：sqrt(a R/(216b^3))"
+   },
+   {
+    "id": "2",
+    "tex": "$\\dfrac38$；$p_{\\mathrm r}=\\dfrac{8t}{3v-1}-\\dfrac{3}{tv^2}$",
+    "grading": "比：3/8 ; p_r：8t/(3v-1)-3/(t v^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\dfrac{pV}{RT}\\fallingdotseq1+\\left(b-\\dfrac{a}{RT^2}\\right)\\dfrac1V$；$T_{\\mathrm B}=\\sqrt{\\dfrac{a}{Rb}}$，$\\dfrac{T_{\\mathrm B}}{T_{\\mathrm c}}=\\dfrac{3\\sqrt6}{4}$",
+    "grading": "pV/(RT)：1+(b-a/(R T^2))/V ; T_B：sqrt(a/(R b)) ; T_B/T_c：3sqrt(6)/4"
+   },
+   {
+    "id": "4",
+    "tex": "$\\kappa=\\dfrac{1}{12p_{\\mathrm c}(t-1)}$",
+    "grading": "κ：1/(12p_c (t-1))"
+   },
+   {
+    "id": "5",
+    "tex": "どちらの式でも $p$ は $t$，$v$ のなめらかな関数で，臨界点では $\\dfrac{\\Delta p}{\\Delta v}=0$ だから，臨界点の近くでは $\\dfrac{\\Delta p}{\\Delta v}$ が $t-1$ に比例し，$\\kappa$ は $(t-1)^{-1}$ に比例する（指数は式の細かい形によらない）．$\\kappa$ が非常に大きいことは，わずかな圧力の変化（ゆらぎ）で密度が大きく変わることを意味し，臨界点近くでは気体の密度のゆらぎが大きくなる（光が強く散乱され白くにごって見える）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 臨界点}\n\n状態方程式を $V$ について整理すると\n\\[ pV^3-(pb+RT)V^2+\\frac aTV-\\frac{ab}{T}=0 \\]\n臨界点ではこれが $p_{\\mathrm c}(V-V_{\\mathrm c})^3=p_{\\mathrm c}(V^3-3V_{\\mathrm c}V^2+3V_{\\mathrm c}^2V-V_{\\mathrm c}^3)=0$ と一致するので，係数を比べて\n\\[ 3V_{\\mathrm c}=b+\\frac{RT_{\\mathrm c}}{p_{\\mathrm c}},\\qquad 3V_{\\mathrm c}^2=\\frac{a}{p_{\\mathrm c}T_{\\mathrm c}},\\qquad V_{\\mathrm c}^3=\\frac{ab}{p_{\\mathrm c}T_{\\mathrm c}} \\]\n2番目と3番目の比から $\\boldsymbol{V_{\\mathrm c}=3b}$．これより $p_{\\mathrm c}T_{\\mathrm c}=\\dfrac{a}{27b^2}$，1番目から $\\dfrac{RT_{\\mathrm c}}{p_{\\mathrm c}}=8b$．2式をかけ合わせて $RT_{\\mathrm c}^2=\\dfrac{8a}{27b}$ だから\n\\[ \\boldsymbol{T_{\\mathrm c}=\\sqrt{\\frac{8a}{27Rb}}},\\qquad \\boldsymbol{p_{\\mathrm c}=\\frac{RT_{\\mathrm c}}{8b}=\\sqrt{\\frac{aR}{216b^3}}} \\]\n\n\\textbf{(2) 臨界点での比と換算した状態方程式}\n\n\\[ \\frac{p_{\\mathrm c}V_{\\mathrm c}}{RT_{\\mathrm c}}=\\frac{3b}{8b}=\\boldsymbol{\\frac38} \\]\n（ファンデルワールスの式と同じ値．）状態方程式を $p=\\dfrac{RT}{V-b}-\\dfrac{a}{TV^2}$ と書き，$p=p_{\\mathrm c}p_{\\mathrm r}$，$T=T_{\\mathrm c}t$，$V=3bv$ を代入する．$\\dfrac{RT_{\\mathrm c}}{b}=8p_{\\mathrm c}$，$\\dfrac{a}{9b^2T_{\\mathrm c}}=\\dfrac{27b^2p_{\\mathrm c}T_{\\mathrm c}}{9b^2T_{\\mathrm c}}=3p_{\\mathrm c}$ を使うと\n\\[ p_{\\mathrm c}p_{\\mathrm r}=\\frac{8p_{\\mathrm c}t}{3v-1}-\\frac{3p_{\\mathrm c}}{tv^2}\\qquad\\therefore\\ \\boldsymbol{p_{\\mathrm r}=\\frac{8t}{3v-1}-\\frac{3}{tv^2}} \\]\n\n\\textbf{(3) 薄い気体とボイル温度}\n\n\\[ \\frac{pV}{RT}=\\frac{V}{V-b}-\\frac{a}{RT^2V}=\\frac{1}{1-b/V}-\\frac{a}{RT^2V}\\fallingdotseq\\boldsymbol{1+\\left(b-\\frac{a}{RT^2}\\right)\\frac1V} \\]\n$\\dfrac1V$ の係数が $0$ になるのは $b=\\dfrac{a}{RT^2}$ のときで\n\\[ \\boldsymbol{T_{\\mathrm B}=\\sqrt{\\frac{a}{Rb}}},\\qquad \\frac{T_{\\mathrm B}}{T_{\\mathrm c}}=\\sqrt{\\frac{a}{Rb}\\cdot\\frac{27Rb}{8a}}=\\sqrt{\\frac{27}{8}}=\\boldsymbol{\\frac{3\\sqrt6}{4}}\\ (\\fallingdotseq1.84) \\]\nこれより低温では引力の効果（$-\\dfrac{a}{RT^2}$）が勝って $pV<RT$，高温では分子の大きさの効果（$b$）が勝って $pV>RT$ となる．\n\n\\textbf{(4) 臨界点の近くの等温圧縮率}\n\n換算した式で，$t$ を一定にして $v=1$ から $v=1+\\Delta v$ に変えたときの $p_{\\mathrm r}$ の変化を調べる．$|\\Delta v|\\ll1$ として1次まで近似すると\n\\[ \\frac{8t}{3v-1}=\\frac{8t}{2+3\\Delta v}\\fallingdotseq4t\\left(1-\\frac32\\Delta v\\right),\\qquad \\frac{3}{tv^2}\\fallingdotseq\\frac3t(1-2\\Delta v) \\]\nだから\n\\[ \\Delta p_{\\mathrm r}=\\left(-6t+\\frac6t\\right)\\Delta v \\]\n$t=1+\\varepsilon$（$0<\\varepsilon\\ll1$）とすると $\\dfrac1t\\fallingdotseq1-\\varepsilon$ で，$-6t+\\dfrac6t\\fallingdotseq-12\\varepsilon$．$\\Delta p=p_{\\mathrm c}\\Delta p_{\\mathrm r}$，$\\dfrac{\\Delta V}{V}=\\Delta v$（$v=1$）なので\n\\[ \\kappa=-\\frac{\\Delta V}{V\\Delta p}=-\\frac{\\Delta v}{p_{\\mathrm c}\\Delta p_{\\mathrm r}}=\\frac{1}{12p_{\\mathrm c}\\varepsilon}\\qquad\\therefore\\ \\boldsymbol{\\kappa=\\frac{1}{12p_{\\mathrm c}(t-1)}} \\]\n\n\\textbf{(5) 指数が同じになる理由と意味}\n\nどちらの状態方程式でも，$p$ は $t$ と $v$ のなめらかな式で，臨界点（$t=1$，$v=1$）では等温線の傾き $\\dfrac{\\Delta p}{\\Delta v}$ が $0$ である．臨界点のすぐそばでは，この傾きは $t-1$ に比例する量（$(4)$ では $-12p_{\\mathrm c}(t-1)$，ファンデルワールスでは $-6p_{\\mathrm c}(t-1)$）で表され，その逆数である $\\kappa$ は $(t-1)^{-1}$ に比例する．比例係数は式によって違うが，「なめらかな式で，臨界点で傾きが $0$」という性質だけで指数 $-1$ が決まるので，式の細かい形によらず同じ指数になる．（実在の気体では指数は約 $-1.24$ で，このような式では説明できない．）\n\n$\\kappa$ が非常に大きいことは，わずかな圧力の変化で体積（密度）が大きく変わることを意味する．臨界点の近くでは，気体の中の場所ごとの小さな圧力のゆらぎによって密度が大きくゆらぎ，密度のむらが大きく広がる．このため光が強く散乱され，気体が白くにごって見える（臨界たんぱく光）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "臨界点では等温線が水平な変曲点をもち，$V$ の3次方程式の3つの解が一致する．臨界値で換算すると $a$，$b$ によらない式になる．臨界点の近くでは等温線の傾きが $T-T_{\\mathrm c}$ に比例するので，圧縮率は $(T-T_{\\mathrm c})^{-1}$ に比例して大きくなる．"
+ },
+ "concepts": [
+  "ideal-gas"
+ ],
+ "laws": [
+  "ideal-gas-law",
+  "pressure-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "実在気体",
+  "臨界点",
+  "状態方程式",
+  "ボイル温度",
+  "圧縮率",
+  "近似式"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：BrTST 2026 第3問 Expoentes Críticos e Transições de Fase）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

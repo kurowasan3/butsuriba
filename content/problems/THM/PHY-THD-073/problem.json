@@ -1,0 +1,135 @@
+{
+ "id": "PHY-THD-073",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "海風を表す空気のサイクル（定圧加熱・断熱上昇・定圧放熱・等温下降の熱効率と，温度差が小さいときにカルノー効率の半分になる理由）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "海岸では，晴れた日の昼に海から陸へ向かって風が吹く（海風）．この空気の流れを，一定量の空気（物質量 $n$）がたどる次のサイクルで表す．空気は2原子分子の理想気体（定圧モル比熱 $\\dfrac72R$，定積モル比熱 $\\dfrac52R$，$R$ は気体定数）とし，水蒸気の影響は考えない．\n\n$\\mathrm{A}\\to\\mathrm{B}$：海面近くの空気（圧力 $p_0$，温度 $T_{\\rm s}$）が地表に沿って陸の上へ移り，圧力 $p_0$ のまま地面から熱を受けて温度 $T_{\\rm L}$ になる．\n$\\mathrm{B}\\to\\mathrm{C}$：陸の上で上昇し，周囲と熱をやりとりせずに（断熱的に）膨張して，圧力 $p_1$，温度 $T_{\\rm C}$ になる．\n$\\mathrm{C}\\to\\mathrm{D}$：上空を海の上へ移る間に，圧力 $p_1$ のまま熱を放出して温度 $T_{\\rm s}$ になる．\n$\\mathrm{D}\\to\\mathrm{A}$：海の上でゆっくり下降し，海面と熱をやりとりして温度 $T_{\\rm s}$ を保ったまま圧縮され，$\\mathrm{A}$ にもどる．\n\nただし $T_{\\rm L}>T_{\\rm C}>T_{\\rm s}$ とする．各過程はゆっくり進み，空気の運動エネルギーや重力による位置エネルギーの変化は考えない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "圧力の比 $\\dfrac{p_0}{p_1}$ を $T_{\\rm L}$，$T_{\\rm C}$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "過程 $\\mathrm{A}\\to\\mathrm{B}$，$\\mathrm{C}\\to\\mathrm{D}$，$\\mathrm{D}\\to\\mathrm{A}$ で空気が吸収する熱量 $Q_{\\rm AB}$，$Q_{\\rm CD}$，$Q_{\\rm DA}$ を，$n$，$R$，$T_{\\rm s}$，$T_{\\rm L}$，$T_{\\rm C}$ を用いて表せ（放出するときは負とする）．"
+     },
+     {
+      "id": "3",
+      "tex": "このサイクルを熱機関とみなし，1周で空気が外にする正味の仕事を $W$ とする．熱効率を $\\eta=\\dfrac{W}{Q_{\\rm AB}}$ と定める．$T_{\\rm s}=290$ K，$T_{\\rm L}=330$ K，$T_{\\rm C}=300$ K のとき，$\\eta$ を有効数字2桁で求めよ．また，同じ最高温度 $T_{\\rm L}$ と最低温度 $T_{\\rm s}$ の間ではたらくカルノー機関の熱効率 $\\eta_{\\rm C}$ を有効数字2桁で求めよ．必要なら，$\\log_e 1.1=0.0953$ を用いてよい．"
+     },
+     {
+      "id": "4",
+      "tex": "上空での放熱が無く，上昇した空気が $T_{\\rm C}=T_{\\rm s}$ になっている場合を考える（$\\mathrm{C}$ と $\\mathrm{D}$ が一致する）．陸と海の温度差が小さく，$T_{\\rm L}=T_{\\rm s}(1+\\varepsilon)$（$0<\\varepsilon\\ll1$）と書けるとき，$\\eta$ を $\\varepsilon$ の1次までの近似で求めよ．必要なら，$|x|\\ll1$ のとき $\\log_e(1+x)\\fallingdotseq x-\\dfrac{x^2}2$ を用いてよい．また，このときの $\\eta$ がカルノー機関の熱効率 $\\eta_{\\rm C}\\fallingdotseq\\varepsilon$ のおよそ半分になる理由を，熱を吸収するときの空気の温度に注目して説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "海（左）と陸（右）の上の空気の循環．海面近くの点 A から地表に沿って陸の上の点 B へ定圧で加熱されながら移り，B から上空の C へ断熱上昇，上空を海の上の D へ定圧で放熱しながら移り，D から A へ等温で下降する．下の層の圧力は p_0，上空の圧力は p_1．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac{p_0}{p_1}=\\left(\\dfrac{T_{\\rm L}}{T_{\\rm C}}\\right)^{7/2}$",
+    "grading": "p_0/p_1：(T_L/T_C)^(7/2)"
+   },
+   {
+    "id": "2",
+    "tex": "$Q_{\\rm AB}=\\dfrac72nR(T_{\\rm L}-T_{\\rm s})$，$Q_{\\rm CD}=-\\dfrac72nR(T_{\\rm C}-T_{\\rm s})$，$Q_{\\rm DA}=-\\dfrac72nRT_{\\rm s}\\log_e\\dfrac{T_{\\rm L}}{T_{\\rm C}}$",
+    "grading": "Q_AB：(7/2) n R (T_L-T_s) ; Q_CD：-(7/2) n R (T_C-T_s) ; Q_DA：-(7/2) n R T_s ln(T_L/T_C)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\eta=0.059$，$\\eta_{\\rm C}=0.12$",
+    "grading": "η：0.059 ; η_C：0.12"
+   },
+   {
+    "id": "4",
+    "tex": "$\\eta\\fallingdotseq\\dfrac{\\varepsilon}{2}$；空気は $T_{\\rm s}$ から $T_{\\rm L}$ まで温度が上がりながら熱を吸収するので，平均すると中間の温度 $T_{\\rm s}\\left(1+\\dfrac\\varepsilon2\\right)$ 程度で熱を受け取り，温度 $T_{\\rm s}$ で熱を捨てる．はたらく温度差が実質 $\\dfrac{\\varepsilon}2T_{\\rm s}$ しかないから",
+    "grading": "η：ε/2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 圧力の比}\n\n$\\mathrm{B}\\to\\mathrm{C}$ は断熱変化で，比熱比は $\\gamma=\\dfrac{7/2}{5/2}=\\dfrac75$．$pV^\\gamma=$ 一定と $pV=nRT$ から $T^\\gamma p^{1-\\gamma}=$ 一定，すなわち $T\\propto p^{(\\gamma-1)/\\gamma}=p^{2/7}$．よって\n\\[ \\frac{T_{\\rm L}}{T_{\\rm C}}=\\left(\\frac{p_0}{p_1}\\right)^{2/7}\\qquad\\therefore\\ \\boldsymbol{\\frac{p_0}{p_1}=\\left(\\frac{T_{\\rm L}}{T_{\\rm C}}\\right)^{7/2}} \\]\n\n\\textbf{(2) 各過程の熱量}\n\n$\\mathrm{A}\\to\\mathrm{B}$，$\\mathrm{C}\\to\\mathrm{D}$ は定圧変化なので，定圧モル比熱を使って\n\\[ \\boldsymbol{Q_{\\rm AB}=\\frac72nR(T_{\\rm L}-T_{\\rm s})},\\qquad \\boldsymbol{Q_{\\rm CD}=\\frac72nR(T_{\\rm s}-T_{\\rm C})=-\\frac72nR(T_{\\rm C}-T_{\\rm s})} \\]\n$\\mathrm{D}\\to\\mathrm{A}$ は温度 $T_{\\rm s}$ の等温変化で，内部エネルギーは変わらない．圧力が $p_1$ から $p_0$ に上がるので体積は $\\dfrac{p_1}{p_0}$ 倍になり，空気がされる仕事は $nRT_{\\rm s}\\log_e\\dfrac{p_0}{p_1}$．これと同じ熱量を放出するので，(1)を用いて\n\\[ Q_{\\rm DA}=-nRT_{\\rm s}\\log_e\\frac{p_0}{p_1}=\\boldsymbol{-\\frac72nRT_{\\rm s}\\log_e\\frac{T_{\\rm L}}{T_{\\rm C}}} \\]\n\n\\textbf{(3) 熱効率の数値}\n\n1周で内部エネルギーはもとにもどるので，$W=Q_{\\rm AB}+Q_{\\rm CD}+Q_{\\rm DA}$（$\\mathrm{B}\\to\\mathrm{C}$ は断熱）．\n\\[ W=\\frac72nR\\left\\{(T_{\\rm L}-T_{\\rm C})-T_{\\rm s}\\log_e\\frac{T_{\\rm L}}{T_{\\rm C}}\\right\\},\\qquad \\eta=\\frac{(T_{\\rm L}-T_{\\rm C})-T_{\\rm s}\\log_e\\dfrac{T_{\\rm L}}{T_{\\rm C}}}{T_{\\rm L}-T_{\\rm s}} \\]\n$\\dfrac{T_{\\rm L}}{T_{\\rm C}}=1.1$ なので\n\\[ \\eta=\\frac{30-290\\times0.0953}{40}=\\frac{30-27.6}{40}\\fallingdotseq\\boldsymbol{0.059} \\]\nカルノー機関では\n\\[ \\eta_{\\rm C}=1-\\frac{T_{\\rm s}}{T_{\\rm L}}=\\frac{40}{330}\\fallingdotseq\\boldsymbol{0.12} \\]\n海風を起こす「熱機関」の効率は，カルノー機関の半分ほどにとどまる．\n\n\\textbf{(4) 温度差が小さい極限}\n\n$T_{\\rm C}=T_{\\rm s}$ では $Q_{\\rm CD}=0$ で，(3)の式より\n\\[ \\eta=1-\\frac{T_{\\rm s}\\log_e(1+\\varepsilon)}{T_{\\rm s}\\varepsilon}\\fallingdotseq1-\\frac{\\varepsilon-\\varepsilon^2/2}{\\varepsilon}=\\boldsymbol{\\frac{\\varepsilon}{2}} \\]\n一方 $\\eta_{\\rm C}=1-\\dfrac1{1+\\varepsilon}\\fallingdotseq\\varepsilon$ である．\n\n理由：カルノー機関は熱をすべて最高温度 $T_{\\rm L}$ で受け取る．このサイクルでは，空気は $\\mathrm{A}\\to\\mathrm{B}$ で温度が $T_{\\rm s}$ から $T_{\\rm L}$ まで一様に上がりながら熱を受け取るので，平均するとその中間の温度 $T_{\\rm s}\\left(1+\\dfrac\\varepsilon2\\right)$ 程度で熱を受け取ることになる．熱を捨てるのは温度 $T_{\\rm s}$ なので，熱機関としてはたらく温度差は実質 $\\dfrac\\varepsilon2T_{\\rm s}$ であり，効率もカルノー機関のおよそ半分になる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "大気の流れを，定圧加熱・断熱上昇・定圧冷却・等温下降からなるサイクルとみなす．断熱変化の $T\\propto p^{2/7}$ で圧力比を温度比に直せば，各過程の熱量と熱効率は温度だけで書ける．熱を受け取る温度が最高温度より低いことが，効率がカルノー機関に届かない原因である．"
+ },
+ "concepts": [
+  "heat-engine",
+  "first-law",
+  "ideal-gas"
+ ],
+ "laws": [
+  "thermal-efficiency",
+  "adiabatic",
+  "molar-heat",
+  "first-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱サイクル",
+  "熱効率",
+  "断熱変化",
+  "定圧変化",
+  "等温変化",
+  "大気",
+  "極限"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：APhO 2014 T1）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "id": "PHY-THD-078",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "飽和蒸気をピストンで断熱膨張させると液滴ができる条件（L>c_pT，エタノールとヘキサンの違い，大きな分子では圧縮で凝結すること）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "numeric",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，熱を通さないシリンダーとピストンの中に，ある物質の蒸気だけ（液体は無い）が，温度 $T$ で飽和した状態で入っている．蒸気はモル質量 $M$ の理想気体とみなし，その定圧比熱（単位質量あたり）を $c_p$，蒸発熱（単位質量あたり）を $L$ とする．$c_p$，$L$ は一定とみなし，気体定数を $R$ とする．\n\n飽和蒸気圧 $p_{\\rm s}$ は温度とともに増え，温度が $T$ から $T+\\delta T$ に微小に変わるとき，その変化 $\\delta p_{\\rm s}$ は\n\\[ \\frac{\\delta p_{\\rm s}}{p_{\\rm s}}=\\frac{ML}{RT^2}\\,\\delta T \\]\nで与えられる．\n\nいま，ピストンをゆっくり引いて，蒸気の圧力を $p$ から $p+\\delta p$（$\\delta p<0$，$|\\delta p|\\ll p$）に下げる．引く間，蒸気は可逆な断熱変化をするものとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "このときの蒸気の温度の変化 $\\delta T$ を，$T$，$\\dfrac{\\delta p}{p}$，$R$，$M$，$c_p$ で表せ．必要なら，単位質量あたりの定積比熱は $c_p-\\dfrac RM$ であることを用いよ．"
+     },
+     {
+      "id": "2",
+      "tex": "圧力 $p+\\delta p$ での飽和温度（その圧力が飽和蒸気圧となる温度）を $T+\\delta T_{\\rm s}$ とする．$\\delta T_{\\rm s}$ を，$T$，$\\dfrac{\\delta p}{p}$，$R$，$M$，$L$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "膨張した蒸気の温度が，その圧力での飽和温度より低くなると，蒸気は過飽和となり液滴ができる．どれほど小さく膨張させても液滴ができるための条件を，$L$，$c_p$，$T$ の不等式で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "沸点（大気圧での飽和温度）の蒸気について，次の2つの物質のそれぞれで $\\dfrac{L}{c_pT}$ を有効数字2桁で求め，ピストンを引いたときに液滴ができるかどうかを判定せよ．\nエタノール：$T=351$ K，$L=8.5\\times10^5$ J/kg，$c_p=1.6\\times10^3$ J/(kg·K)\nヘキサン：$T=342$ K，$L=3.4\\times10^5$ J/kg，$c_p=1.8\\times10^3$ J/(kg·K)"
+     },
+     {
+      "id": "5",
+      "tex": "(3)の条件を，1 mol あたりの蒸発熱 $L_{\\rm m}=ML$ と定圧モル比熱 $C_{p,\\rm m}=Mc_p$ で書き直せ．多くの液体では，沸点で $\\dfrac{L_{\\rm m}}{T}$ がおよそ $88$ J/(mol·K) になることが知られている．これを用いると，液滴ができるのは $C_{p,\\rm m}$ が $R$ のおよそ何倍より小さいときか．$R=8.3$ J/(mol·K) として有効数字2桁で答えよ．また，(4)で液滴ができなかった物質の飽和蒸気を，逆にピストンを押してゆっくり断熱圧縮すると液滴はできるか．理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "apparatus",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "熱を通さない壁のシリンダーとピストン．ピストンの下に，液体を含まない飽和蒸気（温度 T，圧力 p）が入っている．ピストンを上へ引く矢印がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\delta T=\\dfrac{RT}{Mc_p}\\cdot\\dfrac{\\delta p}{p}$",
+    "grading": "δT：R T δp/(M c_p p)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\delta T_{\\rm s}=\\dfrac{RT^2}{ML}\\cdot\\dfrac{\\delta p}{p}$",
+    "grading": "δT_s：R T^2 δp/(M L p)"
+   },
+   {
+    "id": "3",
+    "tex": "$L>c_pT$",
+    "grading": "条件：L>c_p T"
+   },
+   {
+    "id": "4",
+    "tex": "エタノール $1.5$（液滴ができる），ヘキサン $0.55$（液滴はできない）",
+    "grading": "エタノール：1.5 ; ヘキサン：0.55 ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$L_{\\rm m}>C_{p,\\rm m}T$；およそ $11$ 倍；できる．ヘキサンでは $L<c_pT$ なので，圧縮で上がる蒸気の温度 $\\dfrac{RT}{Mc_p}\\dfrac{\\delta p}{p}$ が飽和温度の上がり方 $\\dfrac{RT^2}{ML}\\dfrac{\\delta p}{p}$ より小さく，蒸気の温度が飽和温度を下回るから",
+    "grading": "倍率：11 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 断熱膨張での温度変化}\n\n単位質量あたりの定積比熱は $c_V=c_p-\\dfrac RM$ なので，比熱比 $\\gamma=\\dfrac{c_p}{c_V}$ について $\\dfrac{\\gamma-1}{\\gamma}=\\dfrac{c_p-c_V}{c_p}=\\dfrac{R}{Mc_p}$．断熱変化では $pV^\\gamma=$ 一定と $pV\\propto T$ から $T\\propto p^{(\\gamma-1)/\\gamma}$ なので，微小変化では\n\\[ \\frac{\\delta T}{T}=\\frac{\\gamma-1}{\\gamma}\\cdot\\frac{\\delta p}{p}\\qquad\\therefore\\ \\boldsymbol{\\delta T=\\frac{RT}{Mc_p}\\cdot\\frac{\\delta p}{p}} \\]\n（第1法則から直接：質量 $m$ の蒸気で $mc_V\\delta T=-p\\,\\delta V$，$pV=\\dfrac mMRT$ の変化 $p\\delta V+V\\delta p=\\dfrac mMR\\delta T$ から $p\\delta V$ を消しても同じ結果になる．）\n\n\\textbf{(2) 飽和温度の変化}\n\n与えられた関係で $\\delta p_{\\rm s}=\\delta p$，$p_{\\rm s}=p$ とおくと\n\\[ \\boldsymbol{\\delta T_{\\rm s}=\\frac{RT^2}{ML}\\cdot\\frac{\\delta p}{p}} \\]\n\n\\textbf{(3) 液滴ができる条件}\n\n$\\delta p<0$ では $\\delta T$，$\\delta T_{\\rm s}$ はともに負である．蒸気の温度 $T+\\delta T$ が飽和温度 $T+\\delta T_{\\rm s}$ より低くなる条件は $\\delta T<\\delta T_{\\rm s}$，すなわち $|\\delta T|>|\\delta T_{\\rm s}|$：\n\\[ \\frac{RT}{Mc_p}>\\frac{RT^2}{ML}\\qquad\\therefore\\ \\boldsymbol{L>c_pT} \\]\nこの条件は $\\delta p$ の大きさによらないので，どれほど小さな膨張でも液滴ができる．\n\n\\textbf{(4) 数値}\n\n\\[ \\text{エタノール：}\\frac{8.5\\times10^5}{1.6\\times10^3\\times351}=\\frac{8.5\\times10^5}{5.62\\times10^5}\\fallingdotseq\\boldsymbol{1.5},\\qquad \\text{ヘキサン：}\\frac{3.4\\times10^5}{1.8\\times10^3\\times342}=\\frac{3.4\\times10^5}{6.16\\times10^5}\\fallingdotseq\\boldsymbol{0.55} \\]\nエタノールは $L>c_pT$ なので\\textbf{液滴ができる}．ヘキサンは $L<c_pT$ なので，膨張した蒸気の温度は飽和温度より高く（過熱蒸気），\\textbf{液滴はできない}．\n\n\\textbf{(5) 1 mol あたりの条件と圧縮の場合}\n\n(3)の両辺に $M$ をかけて $\\boldsymbol{L_{\\rm m}>C_{p,\\rm m}T}$，すなわち $C_{p,\\rm m}<\\dfrac{L_{\\rm m}}{T}\\fallingdotseq88$ J/(mol·K)．\n\\[ \\frac{88}{8.3}\\fallingdotseq\\boldsymbol{11}\\ \\text{倍} \\]\n分子をつくる原子の数が多いほど，分子の回転や振動などの運動の仕方が多く，定圧モル比熱が大きい．ヘキサン（$\\mathrm{C_6H_{14}}$）のような大きな分子では $C_{p,\\rm m}$ が $11R$ を超え，膨張させても液滴ができない．\n\n圧縮（$\\delta p>0$）では，蒸気の温度は $\\delta T=\\dfrac{RT}{Mc_p}\\dfrac{\\delta p}{p}$ だけ上がり，飽和温度は $\\delta T_{\\rm s}=\\dfrac{RT^2}{ML}\\dfrac{\\delta p}{p}$ だけ上がる．ヘキサンでは $L<c_pT$ より $\\delta T<\\delta T_{\\rm s}$ なので，圧縮した蒸気の温度は飽和温度より低くなり，\\textbf{液滴ができる}．水やエタノールとは逆に，膨張ではなく圧縮で凝結する．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "飽和蒸気を断熱膨張させると，蒸気の温度も飽和温度も下がる．どちらが大きく下がるかを，断熱変化の $\\dfrac{\\delta T}{T}=\\dfrac{R}{Mc_p}\\dfrac{\\delta p}{p}$ と飽和蒸気圧の傾きから比べると，条件 $L>c_pT$ が得られる．分子が大きく比熱が大きい物質では逆になる．"
+ },
+ "concepts": [
+  "first-law",
+  "ideal-gas"
+ ],
+ "laws": [
+  "adiabatic",
+  "molar-heat"
+ ],
+ "misconceptions": [
+  "MC-ADIABATIC-TEMP"
+ ],
+ "tags": [
+  "飽和蒸気圧",
+  "断熱変化",
+  "蒸発熱",
+  "凝結",
+  "比熱",
+  "別の見方"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2026 問9）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

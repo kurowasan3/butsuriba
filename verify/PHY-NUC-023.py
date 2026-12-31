@@ -1,68 +1,44 @@
-# S0610-1 accretion vs fusion energy, species-dependent ejection
-import sympy as sp
-G,M,m,R,Q,x,N=sp.symbols('G M m R Q x N',positive=True)
-K=G*M*m/R
-eta=sp.simplify(N*K/(N/4*Q)); print("eta",eta)
-# energy per atom after burning fraction x of N H-atoms
-nH=N*(1-x); nHe=N*x/4; E=N*x/4*Q
-e=sp.simplify(E/(nH+nHe)); print("e(x)",e)
-k=sp.symbols('k',positive=True)
-xH=sp.solve(sp.Eq(e,k),x); print("x for e=k:",xH)
-print("de/dx",sp.simplify(sp.diff(e,x)))
-num=dict(G=6.67e-11,m=1.67e-27,Q=4.28e-12)
-def vals(Mv,Rv):
-    Kv=num['G']*Mv*num['m']/Rv
-    eta=4*Kv/num['Q']
-    xH=4*Kv/(num['Q']+3*Kv); xHe=4*(4*Kv)/(num['Q']+3*4*Kv)
-    return Kv,eta,xH,xHe
-print("NS",vals(2.8e30,1.2e4))
-print("WD",vals(1.2e30,7.0e6))
-print("K in MeV NS", vals(2.8e30,1.2e4)[0]/1.602e-13)
-# brute-force check: for WD, scan x, find minimal x where e>=K and e>=4K
-import numpy as np
-Kv=vals(1.2e30,7.0e6)[0]; xs=np.linspace(0,1,2000001); ev=xs*num['Q']/(4-3*xs)
-print("scan xH",xs[np.argmax(ev>=Kv)],"xHe",xs[np.argmax(ev>=4*Kv)])
-# check energy conservation of counting: total energy shared = per-atom e * atoms
-Nv=1000.;xv=0.3
-print(abs(xv*Nv/4*num['Q'] - (Nv*(1-xv)+Nv*xv/4)*xv*num['Q']/(4-3*xv))<1e-20)
-
-# ---- new (5): equal-speed sharing -> x_* = 4K/Q = eta ; ordering x_H < x_* < x_He ----
-u=sp.symbols('u',positive=True)
-mass_total=sp.simplify(nH*m+nHe*4*m); print("total mass after burning:",mass_total)
-half_mu2=sp.solve(sp.Eq(E,sp.Rational(1,2)*mass_total*u**2),u)[0]
-ke_per_m=sp.simplify(sp.Rational(1,2)*m*half_mu2**2); print("1/2 m u^2 =",ke_per_m)
-xstar=sp.solve(sp.Eq(ke_per_m,k),x)[0]; print("x_* =",xstar)
-xH_=4*k/(Q+3*k); xHe_=16*k/(Q+12*k)
-print("x_* - x_H =",sp.factor(sp.simplify(xstar-xH_)),"   x_He - x_* =",sp.factor(sp.simplify(xHe_-xstar)))
-# numeric sanity (WD values) and brute-force: for equal speed, both species escape iff x >= x_*
-Kv=vals(1.2e30,7.0e6)[0]
-print("WD x_H, x_*, x_He:",4*Kv/(num['Q']+3*Kv),4*Kv/num['Q'],16*Kv/(num['Q']+12*Kv))
-
-# 登録した答えとの照合
+# 降着円盤とエディントン光度：弱い抵抗を受けて渦巻き状に落ちるガスの小片の運動を数値積分し，抵抗で失われたエネルギー（＝光）を直接求める
+import numpy as np, sympy as sp
+from scipy.integrate import solve_ivp
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_sig=lambda q,d: float(f'{float(q):.{d-1}e}')                # 有効数字 d 桁に丸める
-_r,_K=sp.symbols('r K',positive=True)
-_Kg=sp.integrate(G*M*m/_r**2,(_r,R,sp.oo))                   # 万有引力がする仕事＝得る運動エネルギー
-_eta=(N*_K)/(N/4*Q)                                          # N 個の落下と、N/4 回の核融合
-_eps=(N*x/4*Q)/(N*(1-x)+N*x/4)
-_xm=lambda need: sp.solve(sp.Eq(_eps,need),x)[0]             # 脱出に必要なエネルギー（深さ）は質量に比例：H は K、He は 4K
-_xH,_xHe=_xm(_K),_xm(4*_K)
-_v2=sp.solve(sp.Eq(N*x/4*Q,(N*(1-x)*m+N*x/4*4*m)*u**2/2),u)[0]                         # 同じ速さ u
-_xs=[sp.solve(sp.Eq(mu*_v2**2/2,mu/m*_K),x)[0] for mu in (m,4*m)]; assert sp.simplify(_xs[0]-_xs[1])==0      # H と He で共通
-_need=sp.simplify(N*(1-x)*_K+N*x/4*4*_K)                     # 全原子の脱出に必要なエネルギーの和
-_c={G:6.67e-11,m:1.67e-27,Q:4.28e-12}; _WD={**_c,M:1.2e30,R:7.0e6}; _NS={**_c,M:2.8e30,R:1.2e4}
-_at=lambda f,s: float(f.subs(_K,_Kg).subs(s))
-check(__file__, [('1','K',_Kg), ('1','η',_eta), ('2','ε',_eps), ('3','x_H',_xH), ('3','x_He',_xHe),
-                 ('4','(a) η',_sig(_at(_eta,_WD),2)), ('4','(a) x_H',_sig(_at(_xH,_WD),2)), ('4','(a) x_He',_sig(_at(_xHe,_WD),2)), ('4','(b) η',_sig(_at(_eta,_NS),2)),
-                 ('5','(i) x の最小値',_xs[0]), ('5','(ii) エネルギーの最小値',_need)],
-      vals=[{G:1.3,M:2.7,m:.6,R:1.9,_K:.23,Q:1.7,x:.41,N:5.3}, {G:.7,M:5.1,m:1.4,R:.8,_K:.11,Q:.9,x:.87,N:2.9}])
-_tex=[('5(i) x_*=η',_xs[0],4*_K/Q), ('5(ii) x_*-x_H',_xs[0]-_xH,12*_K**2/(Q*(Q+3*_K))), ('5(ii) x_He-x_*',_xHe-_xs[0],12*_K*(Q-4*_K)/(Q*(Q+12*_K))), ('5(ii) 最小のエネルギーに対応する x',sp.solve(sp.Eq(N*x/4*Q,_need),x)[0],4*_K/Q)]
-for _n,_a,_f in _tex:                    # 記述欄の式（名前、計算、答え）
-    for _s in ({_K:.23,Q:1.7},{_K:.11,Q:.9}):
-        _p,_q=float(_a.subs(_s)),float(_f.subs(_s)); assert abs(_p-_q)<=1e-9*abs(_q), (_n,_p,_q)
-for _q in np.linspace(.001,.249,60):     # 4K<Q なら x_H<x_*<x_He≦1
-    _s={_K:float(_q),Q:1.0}; assert 0<float(_xH.subs(_s))<float(_xs[0].subs(_s))<float(_xHe.subs(_s))<1
-_g=np.linspace(0,1,2001); _e=_g*_c[Q]/(4-3*_g)               # (4)(b) どの x でも ε は K に届かない
-assert _at(_K,_NS)>_c[Q] and _e.max()<_at(_K,_NS) and _e.max()<=_c[Q]*(1+1e-12)
-assert abs(xs[np.argmax(ev>=Kv)]-_at(_xH,_WD))<1e-6 and abs(xs[np.argmax(ev>=4*Kv)]-_at(_xHe,_WD))<1e-6
+
+GM, m, r0, R = 2.3, 0.7, 15.0, 1.0
+k = 2e-5                                                   # 速度に比例する弱い抵抗（円盤の粘性のかわり）
+def rhs(t, y):
+    x, yy, vx, vy, W = y
+    r = np.hypot(x, yy)
+    ax = -GM*x/r**3 - k*vx; ay = -GM*yy/r**3 - k*vy
+    return [vx, vy, ax, ay, k*m*(vx*vx + vy*vy)]          # W：抵抗で失われた仕事（光になる）
+hit = lambda t, y: np.hypot(y[0], y[1]) - R; hit.terminal = True
+s = solve_ivp(rhs, (0, 1e8), [r0, 0, 0, np.sqrt(GM/r0), 0], events=hit, rtol=1e-10, atol=1e-12, max_step=20)
+y = s.y[:, -1]
+v2 = y[2]**2 + y[3]**2
+E1 = 0.5*m*v2 - GM*m/R; E0 = 0.5*m*GM/r0 - GM*m/r0
+print('円盤で失われた', y[4], ' 力学的エネルギーの差', E0 - E1, ' 表面での運動エネルギー', 0.5*m*v2, ' GMm/2R', GM*m/(2*R))
+assert abs(y[4] - (E0 - E1)) < 1e-6
+assert abs(0.5*m*v2 - GM*m/(2*R)) < 1.5e-2*GM*m/R         # ゆっくり落ちれば表面でも円軌道の速さ
+disk = GM*m/(2*R) - GM*m/(2*r0)                            # r0 → ∞ で GMm/(2R)
+total = disk + 0.5*m*GM/R
+assert abs(total - (GM*m/R - GM*m/(2*r0))) < 1e-12
+# (3) 数値
+eta = 2.1/10; ratio = eta/0.0070
+# (4) 光の力と引力の比を色々な r で
+Gs, Ms, mp, cs, sig, Lsym, Rs, mu = sp.symbols('G M m_p c σ L R μ', positive=True)
+r = sp.symbols('r', positive=True)
+Frad = Lsym/(4*sp.pi*r**2)*sig/cs
+Fg = Gs*Ms*mp/r**2
+LE = sp.solve(sp.Eq(Frad, Fg), Lsym)[0]
+assert sp.simplify(sp.diff(LE, r)) == 0                    # r によらない
+mumax = sp.solve(sp.Eq(Gs*Ms*mu/Rs, LE), mu)[0]
+assert sp.diff(mumax, Ms) == 0                             # M によらない
+LE_He = sp.solve(sp.Eq(2*Frad, Gs*Ms*4*mp/r**2), Lsym)[0]
+mm = sp.symbols('m', positive=True); rr = sp.symbols('r', positive=True)
+v_c = sp.sqrt(Gs*Ms/rr)
+Emech = sp.Rational(1, 2)*mm*v_c**2 - Gs*Ms*mm/rr
+vals = [{Gs: 1.3, Ms: 2.1, mp: 0.4, cs: 3.3, sig: 0.6, Rs: 0.9, mu: 0.25, mm: 0.8, rr: 1.7},
+        {Gs: 0.6, Ms: 0.9, mp: 1.7, cs: 2.2, sig: 1.4, Rs: 2.5, mu: 1.1, mm: 0.3, rr: 0.6}]
+check(__file__, [('1', 'E', Emech), ('2', 'L_d', Gs*Ms*mu/(2*Rs)), ('2', 'L', Gs*Ms*mu/Rs),
+                 ('3', 'η', (Gs*Ms*mu/Rs)/(mu*cs**2)), ('3', 'ηの値', eta), ('3', '倍', ratio),
+                 ('4', 'L_E', LE), ('5', '(i) μ_max', mumax), ('5', '(iii) 倍', LE_He/LE)], vals=vals)

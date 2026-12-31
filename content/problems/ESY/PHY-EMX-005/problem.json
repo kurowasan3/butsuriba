@@ -1,0 +1,149 @@
+{
+ "id": "PHY-EMX-005",
+ "schema": "celestia.problem/1",
+ "field": "ESY",
+ "unit": "ESY-01",
+ "topic": "晴天の大気電気：イオンの移動度から求める電流・地球の電荷が失われる時間，高さで増える電気伝導率と大気中の正の電荷",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "numeric",
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "晴れた日には，地表のすぐ上の空気中に鉛直下向きで大きさ $E_0=1.0\\times10^2\\ \\mathrm{V/m}$ の電場がある．地表は導体とみなし，地球は半径 $R=6.4\\times10^6\\ \\mathrm m$ の球として，地表の電荷は一様に分布しているとする．真空の誘電率を $\\varepsilon_0=8.9\\times10^{-12}\\ \\mathrm{F/m}$，電気素量を $e=1.6\\times10^{-19}\\ \\mathrm C$ とし，空気の誘電率は $\\varepsilon_0$ と同じとする．"
+   },
+   {
+    "type": "text",
+    "tex": "空気は宇宙線などによってわずかに電離しており，地表近くでは電気量 $+e$ の正イオンと $-e$ の負イオンが，それぞれ数密度 $n_0=5.0\\times10^8\\ \\mathrm{m^{-3}}$ ずつある．どちらのイオンも，電場 $E$ の中では電場から受ける力の向きに一定の速さ $\\mu E$（$\\mu=1.5\\times10^{-4}\\ \\mathrm{m^2/(V\\cdot s)}$）で動く．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\pi=3.14$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "地表の電荷の面密度 $\\sigma_s$ と，地球全体の電荷 $Q$ を求めよ（符号も含めて答えよ）．"
+     },
+     {
+      "id": "2",
+      "tex": "地表付近で下向きに流れる電流密度 $j$（単位面積あたりの電流）を $n_0$，$e$，$\\mu$，$E_0$ で表せ．また，地表全体に流れこむ電流 $I$ を求めよ．さらに，電荷を補うしくみが何もないとすると，地表の電荷は時定数 $\\tau$ で指数関数的に減っていく．$\\tau$ を求めよ．ただし，空気の電気伝導率は地表付近の値 $\\sigma_0=2n_0e\\mu$ で一定とし，(1) の $E_0$ と $Q$ の関係が各時刻で成り立つとしてよい．"
+     },
+     {
+      "id": "3",
+      "tex": "実際には，上空ほどイオンが多いので，空気の電気伝導率は高さ $z$ とともに $\\sigma(z)=\\sigma_0e^{z/h}$（$h=6.0\\ \\mathrm{km}$）のように増える．地表付近の狭い範囲を考えて地表を平面とみなし，電流が高さによらず一定の定常状態にあるとする．高さ $z$ での電場の大きさ $E(z)$ を $E_0$，$z$，$h$ で表し，上空（$z\\to\\infty$）と地表の電位差 $V$ を求めよ．必要なら $\\displaystyle\\int_0^\\infty e^{-z/h}dz=h$ を用いてよい．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) のとき，高さ $z$ の空気中の電荷密度（単位体積あたりの電気量）$\\rho(z)$ を $\\varepsilon_0$，$E_0$，$z$，$h$ で表せ．また，地表 $1\\ \\mathrm{m^2}$ の上にある空気の柱全体に含まれる電気量を $\\varepsilon_0$，$E_0$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "(2) の $\\tau$ の値から，晴天の電場が長い間ほぼ一定に保たれていることについてどのようなことがいえるか．電場を保つしくみとあわせて説明せよ．また，(4) の結果をもとに，「地球は負の電荷 $Q$ をもつので，宇宙から見ると負に帯電した球に見える」という考えの誤りを指摘せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "平らな地表（導体，負に帯電）の上に下向きの電場 E があり，空気中に正と負のイオンが散らばっている．高さ z の軸が上向きにとられ，電気伝導率は σ(z) = σ0 e^(z/h) で上空ほど大きい．上空は電気をよく通す電離層．電場の矢印は上空ほど短い．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\sigma_s=-8.9\\times10^{-10}\\ \\mathrm{C/m^2}$，$Q=-4.6\\times10^{5}\\ \\mathrm C$",
+    "grading": "σ_s：-8.9*10^(-10) [C/m^2] ; Q：-4.6*10^5 [C]"
+   },
+   {
+    "id": "2",
+    "tex": "$j=2n_0e\\mu E_0$，$I=1.2\\times10^{3}\\ \\mathrm A$，$\\tau=3.7\\times10^{2}\\ \\mathrm s$",
+    "grading": "j：2n_0 e μ E_0 ; I：1.2*10^3 [A] ; τ：3.7*10^2 [s]"
+   },
+   {
+    "id": "3",
+    "tex": "$E(z)=E_0e^{-z/h}$，$V=6.0\\times10^{5}\\ \\mathrm V$",
+    "grading": "E(z)：E_0 exp(-z/h) ; V：6.0*10^5 [V]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\rho(z)=\\dfrac{\\varepsilon_0E_0}{h}e^{-z/h}$，電気量は $\\varepsilon_0E_0$（正）",
+    "grading": "ρ(z)：ε_0 E_0 exp(-z/h)/h ; 電気量：ε_0 E_0"
+   },
+   {
+    "id": "5",
+    "tex": "解説参照",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　地表は導体で，その内部では電場が 0 である．地表のすぐ上の電場が下向きに $E_0$ なので，ガウスの法則から地表の電荷は負で，面密度は\n\\[ \\sigma_s=-\\varepsilon_0E_0=-8.9\\times10^{-12}\\times1.0\\times10^2=\\boldsymbol{-8.9\\times10^{-10}\\ \\mathrm{C/m^2}} \\]\n地球全体では\n\\[ Q=4\\pi R^2\\sigma_s=4\\times3.14\\times(6.4\\times10^6)^2\\times(-8.9\\times10^{-10})\\fallingdotseq\\boldsymbol{-4.6\\times10^{5}\\ \\mathrm C} \\]\n\n\\textbf{(2)}　正イオンは電場の向き（下向き）に速さ $\\mu E_0$，負イオンは上向きに速さ $\\mu E_0$ で動く．どちらも下向きの電流をつくるので，下向きの電流密度（単位面積を単位時間に通る電気量）は\n\\[ \\boldsymbol{j=n_0e\\mu E_0+n_0e\\mu E_0=2n_0e\\mu E_0} \\]\n$=2\\times5.0\\times10^8\\times1.6\\times10^{-19}\\times1.5\\times10^{-4}\\times1.0\\times10^2=2.4\\times10^{-12}\\ \\mathrm{A/m^2}$．地表全体に流れこむ電流は\n\\[ I=4\\pi R^2j=4\\times3.14\\times4.1\\times10^{13}\\times2.4\\times10^{-12}\\fallingdotseq\\boldsymbol{1.2\\times10^{3}\\ \\mathrm A} \\]\nこの電流は正の電気を地表に運び，負の電荷 $Q$ を打ち消す．$\\sigma_0=2n_0e\\mu$ とすると，地表の電場は $\\dfrac{|Q|}{4\\pi R^2\\varepsilon_0}$，電流は $4\\pi R^2\\sigma_0\\cdot\\dfrac{|Q|}{4\\pi R^2\\varepsilon_0}=\\dfrac{\\sigma_0}{\\varepsilon_0}|Q|$ なので\n\\[ \\frac{d|Q|}{dt}=-\\frac{\\sigma_0}{\\varepsilon_0}|Q| \\]\nで，$|Q|$ は時定数 $\\tau=\\dfrac{\\varepsilon_0}{\\sigma_0}$ で指数関数的に減る．\n\\[ \\tau=\\frac{8.9\\times10^{-12}}{2.4\\times10^{-14}}\\fallingdotseq\\boldsymbol{3.7\\times10^{2}\\ \\mathrm s} \\]\n（$=\\dfrac{|Q|}{I}$ とも一致する．）わずか6分ほどである．\n\n\\textbf{(3)}　定常状態では，どの高さでも電荷がたまらないので，下向きの電流密度 $j$ は高さによらない（どの高さの水平面を通る電流も同じ）．$j=\\sigma(z)E(z)$ より\n\\[ \\boldsymbol{E(z)=\\frac{j}{\\sigma(z)}=E_0e^{-z/h}} \\]\n（$j=\\sigma_0E_0$ を用いた）．上空と地表の電位差は\n\\[ V=\\int_0^\\infty E(z)\\,dz=E_0h=1.0\\times10^2\\times6.0\\times10^3=\\boldsymbol{6.0\\times10^{5}\\ \\mathrm V} \\]\n上空ほど電気を通しやすいので，電位差のほとんどは地表近くの数 $h$ の範囲でつく．\n\n\\textbf{(4)}　上向きを正とすると電場の $z$ 成分は $E_z=-E_0e^{-z/h}$．厚さ $\\Delta z$，底面積 $S$ の薄い直方体にガウスの法則を使うと $\\{E_z(z+\\Delta z)-E_z(z)\\}S=\\dfrac{\\rho S\\Delta z}{\\varepsilon_0}$ なので\n\\[ \\rho(z)=\\varepsilon_0\\frac{dE_z}{dz}=\\boldsymbol{\\frac{\\varepsilon_0E_0}{h}e^{-z/h}}\\ (>0) \\]\n大気には正の電荷が分布している．地表 $1\\ \\mathrm{m^2}$ の上の空気の柱に含まれる電荷は\n\\[ \\int_0^\\infty\\rho\\,dz=\\frac{\\varepsilon_0E_0}{h}\\cdot h=\\boldsymbol{\\varepsilon_0E_0} \\]\nで，地表の負の面密度 $-\\varepsilon_0E_0$ とちょうど打ち消し合う．\n\n\\textbf{(5)}　(2) のように，もし何も補わなければ地表の電荷は 6 分ほどで失われ，晴天の電場も消えるはずである．それでも電場が保たれているのは，雷雲（雷）が負の電荷を地表に，正の電荷を上空に運び続けているからである．世界のどこかで常に起きている多数の雷雲が「電池」となり，雷雲の外の晴天域では，(2) の約 $1\\times10^3\\ \\mathrm A$ の電流が上空から地表へ流れて回路が閉じている（全地球の電気回路）．雷雲の活動は1日のうちに変わるが，地球全体での合計はあまり大きく変わらないので，晴天の電場もほぼ一定に保たれる．\nまた，(4) より地表の負の電荷と大気中の正の電荷は等しいので，上空の外から見ると地球と大気を合わせた全体はほぼ電気的に中性である．「地球は $Q$ の負の電荷をもつので，宇宙から見ると負に帯電した球に見える」という考えは正しくない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "地表の電荷はガウスの法則で電場と結びつき（$\\sigma_s=-\\varepsilon_0E_0$），イオンの移動による電流 $j=\\sigma E$ がこれを打ち消す時定数は $\\dfrac{\\varepsilon_0}{\\sigma}$ である．定常状態では電流密度が高さによらないので $E\\propto\\dfrac1\\sigma$ となり，電場の変化から空気中の正の電荷の分布がわかる．大気の正の電荷と地表の負の電荷は等しく，雷雲が回路を回し続けている．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "ohm-law-use"
+ ],
+ "laws": [
+  "uniform-field-potential",
+  "ohm-law",
+  "coulomb-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "大気電気",
+  "ガウスの法則",
+  "電気伝導率",
+  "移動度",
+  "時定数",
+  "空間電荷"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1993 T1 Atmospheric Electricity）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -29,7 +29,7 @@ const unitText = (u) => (!u || u === '1') ? '' : u === 'deg' ? '°' : u.replace(
 export async function mountPlayer(host, sim, { values = {}, locked = [], maxPlots = 4, compact = false, onChange = () => {} } = {}) {
   const model = await loadModel(sim);
   const R = RENDERERS[sim.id];
-  let vals = merge(sim, values), trace = null, view = null, p = null;
+  let vals = merge(sim, values), trace = null, view = null, p = null, sc = null;
   const plots = sim.plots.slice(0, maxPlots);
   host.classList.add('sim-player');
   if (compact) host.classList.add('compact');
@@ -54,8 +54,22 @@ export async function mountPlayer(host, sim, { values = {}, locked = [], maxPlot
     <div class="sp-plots"></div>`;
   const $ = (s) => host.querySelector(s);
   const canvas = $('.sp-canvas');
-  const tp = new TimePlot($('.sp-plots'), { series: plots.map(sp => plotSeries(sim, sp)), onSeek: (t) => { clock.pause(); clock.seek(t); },
-    snapshot: (t) => (model.snapshot ? model.snapshot(p, t) : null) });
+  // 適用範囲（v0.7.5）：applicable(p) が ok でなければ、グラフと状態の数値をすべて止める。
+  //   発展の量（登録簿の advanced.observables）は、quantitative(p) が ok でなければ、その量のグラフ・数値を止める（解説の図と同じ規則：js/sim/plot/data.js）
+  const advKeys = new Set((sim.advanced && sim.advanced.observables) || []);
+  const keysOf = (sp) => { const o = Array.isArray(sp) ? { x: sp[0], ys: [sp[1]] } : { x: sp.x, ys: sp.ys || [sp.y] }; return [o.x, ...o.ys]; };
+  function scope() {
+    const ap = model.applicable ? model.applicable(p) : { ok: true };
+    const q = sim.advanced && model.quantitative ? model.quantitative(p) : { ok: true };
+    const stop = (k) => !ap.ok || (!q.ok && advKeys.has(k));
+    return { ap, q, stop, shown: plots.map((sp, i) => (keysOf(sp).some(stop) ? -1 : i)).filter(i => i >= 0) };
+  }
+  let tp = null, shownKey = null;
+  function makePlots(shown) {
+    tp = new TimePlot($('.sp-plots'), { series: shown.map(i => plotSeries(sim, plots[i])), onSeek: (t) => { clock.pause(); clock.seek(t); },
+      snapshot: (t) => (model.snapshot ? model.snapshot(p, t) : null) });
+    shownKey = shown.join(',');
+  }
   const rate = () => (model.playRate ? model.playRate(p) : 1);
   const clock = new Clock({ tEnd: 1, onFrame: (t) => frame(t), onEnd: () => { $('.sp-play').textContent = '▶'; } });
 
@@ -64,9 +78,15 @@ export async function mountPlayer(host, sim, { values = {}, locked = [], maxPlot
     trace = buildTrace(model, p);
     clock.tEnd = trace.tEnd; clock.speed = +$('.sp-speed').value * rate();
     view = null;
+    sc = scope();
+    if (!tp || shownKey !== sc.shown.join(',')) makePlots(sc.shown);
     tp.setTrace(trace);
-    const w = model.validity ? model.validity(p) : [];
-    $('.sp-warn').hidden = !w.length; $('.sp-warn').textContent = w.join(' ');
+    const blocked = plots.length - sc.shown.length;
+    const w = [...new Set([...(!sc.ap.ok && sc.ap.reason ? [sc.ap.reason] : []), ...(!sc.q.ok && sc.q.reason ? [sc.q.reason] : []), ...(model.validity ? model.validity(p) : [])])];
+    const adv = sim.advanced ? `<p class="sp-adv"><b>発展</b>　${esc(sim.advanced.notice.replace(/^発展：/, ''))}</p>` : '';
+    const stopped = blocked ? `<p class="sp-stopped">${!sc.ap.ok ? 'モデルの範囲外なので、グラフと数値は出しません。' : `この条件では近似を使えないので、${sc.shown.length ? 'グラフの一部' : '時間変化のグラフ'}と、その数値は出しません。`}</p>` : '';
+    $('.sp-warn').hidden = !(w.length || adv || stopped);
+    $('.sp-warn').innerHTML = `${adv}${w.map(x => `<p>${esc(x)}</p>`).join('')}${stopped}`;
     $('.sp-bar').hidden = !!trace.static;
     for (const [k, d] of Object.entries(sim.params)) $(`[data-v="${k}"]`).textContent = `${fmt(vals[k])} ${unitText(d.unit)}`;
     clock.seek(Math.min(clock.t, trace.tEnd));
@@ -87,8 +107,8 @@ export async function mountPlayer(host, sim, { values = {}, locked = [], maxPlot
   function readout(s) {
     const ms = { ...(model.measures ? model.measures(p) : {}), ...(model.measureTrace ? model.measureTrace(trace) : {}) };
     // 状態の数値だけを出す（分布の配列はグラフで見る）
-    const rows = Object.entries(sim.observables).filter(([k]) => typeof s[k] === 'number' || s[k] === null).map(([k, u]) => [(sim.labels || {})[k] || k, s[k], unitText(u)]);
-    const mrows = Object.entries(sim.measures || {}).map(([k, d]) => [d.label, ms[k], unitText(d.unit)]);
+    const rows = Object.entries(sim.observables).filter(([k]) => typeof s[k] === 'number' || s[k] === null).map(([k, u]) => [(sim.labels || {})[k] || k, sc && sc.stop(k) ? null : s[k], unitText(u)]);
+    const mrows = Object.entries(sim.measures || {}).map(([k, d]) => [d.label, sc && !sc.ap.ok ? null : ms[k], unitText(d.unit)]);
     $('.sp-readout').innerHTML = `<table><tbody>${rows.map(([l, v, u]) => `<tr><th>${esc(l)}</th><td>${fmt(v)} ${esc(u)}</td></tr>`).join('')}</tbody></table>
       ${mrows.length ? `<table class="sp-measures"><tbody>${mrows.map(([l, v, u]) => `<tr><th>${esc(l)}</th><td>${v == null ? '—' : `${fmt(v)} ${esc(u)}`}</td></tr>`).join('')}</tbody></table>` : ''}`;
   }

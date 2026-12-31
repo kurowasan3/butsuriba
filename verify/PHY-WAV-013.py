@@ -1,50 +1,71 @@
-# K20023-1 verification: radio reflection from moving sound-wave layers (RASS)
-import sympy as sp
-c,vs,fs,f,eps=sp.symbols('c v_s f_s f epsilon',positive=True)
-Lam=vs/fs
-# moving-frame: f' = f(1-vs/c); lambda'=c/f'; Bragg 2Lam = lambda' (n=1)
-f0_exact=sp.solve(sp.Eq(2*Lam, c/(f*(1-vs/c))),f)[0]
-print('f0 exact (layer frame):',sp.simplify(f0_exact))
-print('f0 - (c fs/(2vs)+fs/2) =',sp.simplify(f0_exact-(c*fs/(2*vs)+fs/2)),' relative order:',sp.simplify((f0_exact-(c*fs/(2*vs)+fs/2))/f0_exact))
-fr=f*(1-vs/c)/(1+vs/c)
-df=sp.series((f-fr).subs(vs,eps*c),eps,0,2).removeO().subs(eps,vs/c)
-print('Delta f first order:',sp.simplify(df))
-print('Delta f at f0 (first order expr):',sp.expand(df.subs(f,c*fs/(2*vs)+fs/2)))
-# photon-phonon
-fr2=sp.symbols('f_r')
-sol=sp.solve([sp.Eq(f,fr2+fs),sp.Eq(f/c,-fr2/c+fs/vs)],[f,fr2],dict=True)[0]
-print('photon-phonon f =',sp.simplify(sol[f]),' f_r =',sp.simplify(sol[fr2]))
-# numbers
-cn=3.00e8; fsn=1.000e3; f0n=461.5e6
-vsn=cn*fsn/(2*f0n-fsn); print('v_s =',vsn)
-T=273*(vsn/331.5)**2; print('T =',T,'K',T-273,'C')
-# (6) 新設問：下降する音波（反射面が近づく）
+# PHY-WAV-013 動く音響光学格子（数値：位相格子を通った光の場を FFT し、各次数の波数と時間変化を調べる）
+import sys, pathlib, math
 import numpy as np
-f0d_exact=sp.solve(sp.Eq(2*Lam, c/(f*(1+vs/c))),f)[0]
-print('f0 descending exact:',sp.simplify(f0d_exact))
-rel=sp.simplify((f0d_exact-(c*fs/(2*vs)-fs/2))/f0d_exact); print('  relative diff:',rel)
-assert sp.simplify(rel-vs**2/c**2)==0   # 差は (v_s/c)^2 の相対誤差＝2次
-frd=f*(1+vs/c)/(1-vs/c)
-dfd=sp.series((frd-f).subs(vs,eps*c),eps,0,2).removeO().subs(eps,vs/c)
-print('f_r - f first order:',sp.simplify(dfd),' at f0:',sp.expand(dfd.subs(f,c*fs/(2*vs)-fs/2)))
-assert sp.simplify(sp.expand(dfd.subs(f,c*fs/(2*vs)-fs/2))-fs+fs*vs/c)==0   # = fs - fs*vs/c（第2項は f0 自体の1次補正との積で2次の量）
-sold=sp.solve([sp.Eq(f+fs,fr2),sp.Eq(f/c-fs/vs,-fr2/c)],[f,fr2],dict=True)[0]
-print('photon absorbs phonon: f =',sp.simplify(sold[f]),' f_r =',sp.simplify(sold[fr2]))
-assert sp.simplify(sold[f]-(c*fs/(2*vs)-fs/2))==0 and sp.simplify(sold[fr2]-sold[f]-fs)==0
-# 数値：多数の反射面からの反射波を直接足し合わせ，強め合いの振動数を求める（下降・上昇の両方）
-cn_,vsn_,fsn_=3.0e8,330.0,1.0e3
-def refl_power(fr,sign,N=400,T=1.0e-5):
-    # 反射面 m の高さ z_m(t)=z0+m*Lam+sign*vs*t（sign=+1:上昇，-1:下降）。
-    # 地上で時刻 T に受ける反射波：反射時刻 t_r は z_m(t_r)=c(T-t_r)，発射時刻 t_e=2 t_r - T
-    Lam_=vsn_/fsn_; z0=1000.0
-    m=np.arange(N)
-    tr=(cn_*T-z0-m*Lam_)/(cn_+sign*vsn_)
-    te=2*tr-T
-    return abs(np.sum(np.exp(2j*np.pi*fr*te)))
-for sign,f0th in [(+1,cn_*fsn_/(2*vsn_)+fsn_/2),(-1,cn_*fsn_/(2*vsn_)-fsn_/2)]:
-    fsc=np.linspace(f0th-3*fsn_,f0th+3*fsn_,6001)
-    pw=[refl_power(x,sign) for x in fsc]
-    fbest=fsc[int(np.argmax(pw))]
-    print('sign',sign,' f0 numeric',fbest,' theory',f0th,' diff',fbest-f0th)
-    assert abs(fbest-f0th)<3.0
-print('PHY-WAV-013 (6) OK')
+from scipy.optimize import brentq
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+
+def orders(lam, n, F, v, f, standing=False, eps=0.3, M=8, NT=64):
+    """格子のすぐ後ろの場 E(x,t)=exp(iε・格子)e^{-i2πft} を x について FFT。戻り値: 次数 m → (空気中の sinθ, 振動数, 強さの時系列)"""
+    Lam = v / F; K = 2 * math.pi / Lam
+    N = 64 * M; x = np.arange(N) * (M * Lam / N)
+    ts = np.arange(NT) / (NT * F) * 2   # 2 周期
+    fr = np.fft.fftfreq(N, d=x[1] - x[0]) * 2 * math.pi   # 波数
+    out = {}
+    spec = []
+    for t in ts:
+        g = np.cos(K * x) * np.cos(2 * math.pi * F * t) if standing else np.cos(K * (x - v * t))
+        E = np.exp(1j * eps * g)     # 共通の因子 e^{-i2πft} は外し、最後に振動数に f を足す
+        spec.append(np.fft.fft(E) / N)
+    spec = np.array(spec)
+    for m in (-1, 0, 1):
+        j = np.argmin(abs(fr - m * K))
+        kx = fr[j]
+        # 水中の波数 2πn/λ。x 成分は壁を通っても保存 → 空気中の sinθ = kx/(2π/λ)
+        sin_water = kx / (2 * math.pi * n / lam)
+        sin_air = n * sin_water
+        ph = np.unwrap(np.angle(spec[:, j]))
+        freq = f - np.polyfit(ts, ph, 1)[0] / (2 * math.pi)
+        out[m] = (sin_air, freq, abs(spec[:, j])**2, ts)
+    return out
+
+sets = [dict(λ=0.37, n=1.33, F=2.0, v=11.0, f=500.0), dict(λ=0.21, n=1.5, F=0.7, v=3.0, f=90.0)]
+O = lambda s, **k: orders(s['λ'], s['n'], s['F'], s['v'], s['f'], **k)
+# 屈折率を変えても空気中の角は同じ
+a1 = orders(.37, 1.0, 2., 11., 500.)[1][0]; a2 = orders(.37, 1.8, 2., 11., 500.)[1][0]
+assert abs(a1 - a2) < 1e-12
+# (2) 小角近似なしで v を求めても有効数字2桁で 1.5e3
+v2 = brentq(lambda v: 2.0 * math.tan(math.asin(6.0e-7 * 5.0e6 / v)) - 4.0e-3, 100, 1e5)
+print('v =', v2); assert abs(v2 / 1.5e3 - 1) < 1e-4
+# (3) 0次と +1次を重ねた強さの振動数
+def beat(s):
+    o = O(s); t = o[0][3]
+    # 振幅比を気にせず、位相差の進み方から
+    return o[1][1] - o[0][1]
+# (4) 定常波：1次の強さの時系列の主な振動数
+def standing_freq(s):
+    o = O(s, standing=True, NT=256); I = o[1][2]; t = o[1][3]
+    I = I - I.mean(); sp = abs(np.fft.rfft(I)); fq = np.fft.rfftfreq(len(I), t[1] - t[0])
+    return fq[sp.argmax()]
+# (5) ブラッグ：水中で k_out = k_in + (±K, 0)、|k_out| = |k_in| となる入射の向き。振動数のずれは k の変化と格子の速度から
+def bragg(s, sign):
+    lam, n, F, v, f = s['λ'], s['n'], s['F'], s['v'], s['f']
+    K = 2 * math.pi * F / v; k = 2 * math.pi * n / lam
+    # 入射の x 成分 kx_in（sign=-1: 負）、出射 kx_in+q で q=±K。|kx_out|=|kx_in| を満たす q は -2 kx_in
+    kx_in = sign * K / 2; q = -2 * kx_in
+    assert abs(abs(kx_in + q) - abs(kx_in)) < 1e-12
+    sin_air = n * abs(kx_in) / k
+    # 動く格子の成分 e^{i q (x - v t)} を掛けると振動数は f + q v/(2π)
+    return sin_air, f + q * v / (2 * math.pi)
+check(__file__, [
+    ('1', 'Λ', lambda s: (lambda o: 2 * math.pi / (2 * math.pi * o[1][0] / s['λ']))(O(s))),
+    ('1', 'sin(θ_1)', lambda s: O(s)[1][0]),
+    ('2', 'v', float(f'{v2:.1e}')),
+    ('3', 'x の正の側の1次の振動数', lambda s: O(s)[1][1]),
+    ('3', 'x の負の側の1次の振動数', lambda s: O(s)[-1][1]),
+    ('3', '強さが変わる振動数', beat),
+    ('4', '明るさが変化する振動数', standing_freq),
+    ('5', 'sin(θ_B)', lambda s: bragg(s, -1)[0]),
+    ('5', 'x 成分が負のときの振動数', lambda s: bragg(s, -1)[1]),
+    ('5', 'x 成分が正のときの振動数', lambda s: bragg(s, +1)[1]),
+], vals=sets, tol=1e-6)

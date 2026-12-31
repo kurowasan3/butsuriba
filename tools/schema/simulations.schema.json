@@ -45,8 +45,10 @@
      "status": {
       "enum": [
        "planned",
-       "ready"
-      ]
+       "ready",
+       "figure"
+      ],
+      "description": "figure：解説の図・グラフだけに使う場面のモデル（シミュレーションの一覧に出さない。問題の simulation にはつながない。v0.7.3）"
      },
      "params": {
       "type": "object",
@@ -80,6 +82,27 @@
         "discrete": {
          "type": "boolean",
          "description": "選択肢として選ぶパラメータ（0 等温・1 定圧… のような番号）。自由実験の「変える条件」には出さない（v0.7）"
+        },
+        "constant": {
+         "type": "boolean",
+         "description": "問題が指定する物理定数（h・e など）。matches の source = constant で対応づける（v0.7.3）"
+        },
+        "terms": {
+         "type": "object",
+         "description": "選択肢のパラメータの値 → 問題文での呼び名（v0.7.3）。matches の quote がその値の呼び名を含み、ほかの値の呼び名を含まないことを CI が確かめる",
+         "additionalProperties": {
+          "type": "array",
+          "items": {
+           "type": "string"
+          }
+         }
+        },
+        "quoteForm": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "description": "matches の quote（問題文）に含まれるべき書き方。{v} を値に置きかえる（例：「n={v}$ から」）。terms にある値は terms で確かめる（v0.7.3）"
         }
        }
       }
@@ -174,6 +197,74 @@
      },
      "note": {
       "type": "string"
+     },
+     "calculus": {
+      "type": "array",
+      "description": "グラフの傾き・面積の意味（v0.7.2）：(x, y) のグラフの傾き＝slope の量（×slopeFactor）、面積＝area の量の変化（×areaFactor）。tests/plot.test.mjs が物理モデルで確かめる",
+      "items": {
+       "type": "object",
+       "required": [
+        "x",
+        "y"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "x": {
+         "type": "string"
+        },
+        "y": {
+         "type": "string"
+        },
+        "slope": {
+         "type": "string"
+        },
+        "area": {
+         "type": "string"
+        },
+        "slopeFactor": {
+         "type": "number"
+        },
+        "areaFactor": {
+         "type": "number"
+        },
+        "areaDelta": {
+         "type": "boolean",
+         "description": "false：面積がその量そのもの（はじめ 0 から数える量。例：P-V 図の面積＝気体がした仕事 W）"
+        }
+       },
+       "anyOf": [
+        {
+         "required": [
+          "slope"
+         ]
+        },
+        {
+         "required": [
+          "area"
+         ]
+        }
+       ]
+      }
+     },
+     "advanced": {
+      "type": "object",
+      "description": "発展的な近似モデルの量（v0.7.3）。これらの量のグラフには notice を必ず出し、モデルの quantitative(p) が ok でないときはグラフ・数値を出さず reason を出す",
+      "required": [
+       "observables",
+       "notice"
+      ],
+      "additionalProperties": false,
+      "properties": {
+       "observables": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       },
+       "notice": {
+        "type": "string"
+       }
+      }
      }
     }
    }

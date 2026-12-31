@@ -1,0 +1,144 @@
+{
+ "id": "PHY-MEC-012",
+ "schema": "celestia.problem/1",
+ "field": "MSY",
+ "unit": "MSY-01",
+ "topic": "なめらかな円錐面（漏斗）の内側を回る小物体（角運動量の保存，上下する範囲，円運動のまわりの振動と軌道が閉じる条件）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "頂点 O を下にし，中心軸を鉛直にして固定した，なめらかな円錐面がある．中心軸と母線のなす角は $\\alpha$（$0<\\alpha<90^\\circ$）である．質量 $m$ の小物体が，この円錐面の内側に沿って運動する．小物体の O からの高さを $h$，重力加速度の大きさを $g$ とする．小物体が円錐面から離れることはなく，空気抵抗は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$|u|$ が $1$ に比べて十分小さいとき $\\dfrac{1}{(1+u)^2}\\fallingdotseq1-2u+3u^2$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "小物体が高さ $h_0$ で水平な等速円運動をするときの速さ $v_{\\mathrm c}$ と，1 周の時間 $T_{\\mathrm c}$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "小物体が円錐面の上をどのように動いても，速度の水平な成分のうち中心軸のまわりを回る向きの成分 $v_\\varphi$ と，中心軸からの距離 $r$ の積 $rv_\\varphi$ は一定に保たれる．その理由を説明せよ．また，高さ $h_0$ で水平に速さ $v_0$ を与えたとき，高さ $h$ での $v_\\varphi$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "高さ $h_0$ で水平に速さ $v_0=2\\sqrt{gh_0}$ を与えた．小物体が達する最も高い点の高さ $h_{\\max}$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "小物体が高さ $h_0$ で等速円運動をしているとき，$rv_\\varphi$ を変えずに，母線に沿う向きの小さな速度を与えた．この後，小物体の高さは $h_0$ のまわりで小さく振動する．高さの振動の周期 $T_{\\mathrm r}$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) の $T_{\\mathrm r}$ と (1) の $T_{\\mathrm c}$ の比 $\\dfrac{T_{\\mathrm r}}{T_{\\mathrm c}}$ を求めよ．また，(4) の小物体が中心軸のまわりを 1 周するごとに，ちょうど同じ高さ・同じ速度にもどる（上から見た軌道が閉じた曲線になる）ための $\\sin\\alpha$ の値を求めよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "頂点Oを下にし，中心軸を鉛直にした円錐面（軸と母線のなす角α）の断面図．円錐面の内側で，頂点Oから高さh₀の水平な円（破線の楕円）の上に質量mの小物体があり，水平に速さv₀で動いている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v_{\\mathrm c}=\\sqrt{gh_0}$，$T_{\\mathrm c}=2\\pi\\tan\\alpha\\sqrt{\\dfrac{h_0}{g}}$",
+    "grading": "v_c：sqrt(g h_0) ; T_c：2π tan(α) sqrt(h_0/g)"
+   },
+   {
+    "id": "2",
+    "tex": "重力は鉛直，垂直抗力は中心軸を含む平面内にあり中心軸と交わるので，どちらも中心軸のまわりに回す向きの成分をもたない．$v_\\varphi=\\dfrac{v_0h_0}{h}$",
+    "grading": "v_φ：v_0 h_0/h ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$h_{\\max}=(1+\\sqrt3)h_0$",
+    "grading": "h_max：(1+sqrt(3))h_0"
+   },
+   {
+    "id": "4",
+    "tex": "$T_{\\mathrm r}=\\dfrac{2\\pi}{\\cos\\alpha}\\sqrt{\\dfrac{h_0}{3g}}$",
+    "grading": "T_r：2π sqrt(h_0/(3g))/cos(α)"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{T_{\\mathrm r}}{T_{\\mathrm c}}=\\dfrac{1}{\\sqrt3\\sin\\alpha}$，$\\sin\\alpha=\\dfrac{1}{\\sqrt3}$",
+    "grading": "T_r/T_c：1/(sqrt(3) sin(α)) ; sinα：1/sqrt(3)"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　高さ $h_0$ の円の半径は $r_0=h_0\\tan\\alpha$ である．垂直抗力 $N$ は母線に垂直で，鉛直上向きの成分 $N\\sin\\alpha$ と，中心軸に向かう水平成分 $N\\cos\\alpha$ をもつ．\n\\[ N\\sin\\alpha=mg,\\qquad m\\frac{v_{\\mathrm c}^2}{r_0}=N\\cos\\alpha \\]\nより $v_{\\mathrm c}^2=\\dfrac{gr_0}{\\tan\\alpha}=gh_0$，\n\\[ v_{\\mathrm c}=\\boldsymbol{\\sqrt{gh_0}},\\qquad T_{\\mathrm c}=\\frac{2\\pi r_0}{v_{\\mathrm c}}=\\boldsymbol{2\\pi\\tan\\alpha\\sqrt{\\frac{h_0}{g}}}. \\]\n$v_{\\mathrm c}$ は $\\alpha$ によらない．\n\n\\textbf{(2)}　小物体にはたらく力は重力と垂直抗力である．重力は鉛直で，中心軸のまわりを回る向き（水平で，中心軸からの向きに垂直な向き）の成分をもたない．垂直抗力は円錐面に垂直なので，小物体と中心軸を含む平面内にあり，その水平成分は中心軸を向く．したがって，どちらの力も「回る向き」の成分をもたず，中心軸のまわりの力のモーメントは $0$ である．このとき，惑星の運動の面積速度と同じように，$rv_\\varphi$ は一定に保たれる（中心軸のまわりの角運動量の保存）．\n高さ $h$ での半径は $h\\tan\\alpha$ なので，$h\\tan\\alpha\\cdot v_\\varphi=h_0\\tan\\alpha\\cdot v_0$ より\n\\[ v_\\varphi=\\boldsymbol{\\frac{v_0h_0}{h}}. \\]\n\n\\textbf{(3)}　最も高い点では，母線に沿う速度成分が $0$ で，速度は水平（$v_\\varphi$ のみ）である．垂直抗力は仕事をしないので，力学的エネルギー保存より\n\\[ \\frac12mv_0^2+mgh_0=\\frac12m\\left(\\frac{v_0h_0}{h}\\right)^2+mgh. \\]\n整理すると $v_0^2\\dfrac{(h-h_0)(h+h_0)}{h^2}=2g(h-h_0)$．$h\\ne h_0$ の解は\n\\[ 2gh^2-v_0^2h-v_0^2h_0=0. \\]\n$v_0^2=4gh_0$ を代入すると $h^2-2h_0h-2h_0^2=0$，$h>0$ より\n\\[ h_{\\max}=\\boldsymbol{(1+\\sqrt3)h_0}. \\]\n（初めの高さ $h_0$ が最も低い点で，小物体は $h_0$ と $(1+\\sqrt3)h_0$ の間を上下しながら回る．）\n\n\\textbf{(4)}　母線に沿って O から測った距離を $s$ とすると $h=s\\cos\\alpha$ で，母線に沿う速さは $\\left|\\dfrac{\\Delta s}{\\Delta t}\\right|=\\dfrac{1}{\\cos\\alpha}\\left|\\dfrac{\\Delta h}{\\Delta t}\\right|$ である．(2) より $v_\\varphi=\\dfrac{v_{\\mathrm c}h_0}{h}=\\dfrac{\\sqrt{gh_0}\\,h_0}{h}$ なので，力学的エネルギーは\n\\[ E=\\frac{m}{2\\cos^2\\alpha}\\left(\\frac{\\Delta h}{\\Delta t}\\right)^2+\\frac{mgh_0^3}{2h^2}+mgh. \\]\n$h=h_0(1+u)$（$|u|\\ll1$）とし，与えられた近似を用いると\n\\[ \\frac{mgh_0^3}{2h^2}+mgh\\fallingdotseq\\frac{mgh_0}{2}(1-2u+3u^2)+mgh_0(1+u)=\\frac32mgh_0+\\frac32mgh_0u^2. \\]\n$x=h-h_0=h_0u$ とおけば\n\\[ E\\fallingdotseq\\frac12\\cdot\\frac{m}{\\cos^2\\alpha}\\left(\\frac{\\Delta x}{\\Delta t}\\right)^2+\\frac12\\cdot\\frac{3mg}{h_0}x^2+\\text{一定}. \\]\nこれは質量 $\\frac{m}{\\cos^2\\alpha}$，ばね定数 $\\frac{3mg}{h_0}$ の単振動のエネルギーと同じ形なので\n\\[ T_{\\mathrm r}=2\\pi\\sqrt{\\frac{m/\\cos^2\\alpha}{3mg/h_0}}=\\boldsymbol{\\frac{2\\pi}{\\cos\\alpha}\\sqrt{\\frac{h_0}{3g}}}. \\]\n\n\\textbf{(5)}　(1) と (4) より\n\\[ \\frac{T_{\\mathrm r}}{T_{\\mathrm c}}=\\frac{\\frac{1}{\\cos\\alpha}\\sqrt{\\frac{1}{3}}}{\\tan\\alpha}=\\boldsymbol{\\frac{1}{\\sqrt3\\sin\\alpha}}. \\]\n小物体が 1 周する間に高さがちょうど 1 回振動してもとにもどれば，同じ高さ・同じ速度で同じ位置にもどるので，上から見た軌道は閉じた曲線になる．その条件は $T_{\\mathrm r}=T_{\\mathrm c}$，すなわち\n\\[ \\sin\\alpha=\\boldsymbol{\\frac{1}{\\sqrt3}}\\quad(\\alpha\\fallingdotseq35^\\circ). \\]\nそれ以外の $\\alpha$ では，高さが最も高くなる位置が 1 周ごとに少しずつずれていき，軌道は閉じない（$\\alpha$ がこれより小さいと最も高い位置が回る向きに進み，大きいと遅れる）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "円錐面からの垂直抗力は中心軸と交わり，重力は軸に平行なので，中心軸のまわりの角運動量 $mrv_\\varphi$ が保存する．これと力学的エネルギー保存を組み合わせると，高さだけの 1 次元の運動（実効的な位置エネルギー $\\frac{mgh_0^3}{2h^2}+mgh$）に帰着し，上下の限界や円運動のまわりの小さな振動が求まる．振動と公転の周期が等しいときだけ，軌道は 1 周で閉じる．"
+ },
+ "concepts": [
+  "circular-motion",
+  "mechanical-energy",
+  "simple-harmonic-motion"
+ ],
+ "laws": [
+  "energy-conservation",
+  "kepler-2nd",
+  "shm-period"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "角運動量保存",
+  "円錐面",
+  "等速円運動",
+  "実効的な位置エネルギー",
+  "単振動",
+  "閉じた軌道"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2026 A2 Straight on a Cone）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "PHY-OSC-072",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "U 字管の液面にのせた浮きと液体の振動（浮きが復元力を変えずに質量だけを加えること，太さの違う管での実質的な質量）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "断面積 $S$ が一様な U 字管に，密度 $\\rho$ の液体が入っている．液体の柱の（管に沿って測った）全長は $\\ell$ である．液体の粘性，表面張力，管との摩擦は無視でき，液体は管に沿って全体が同じ速さで動くとする．重力加速度の大きさを $g$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "浮きを入れない状態で，液面を少しずらして放すと液体は単振動する．その周期 $T_0$ を求めよ．また，$\\ell=0.40\\ \\mathrm m$，$g=9.8\\ \\mathrm{m/s^2}$ のときの $T_0$ の値を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "左の管に，断面積 $S$，質量 $M$ の円柱形の浮きを入れて液面にのせた．浮きは管の内面となめらかに接して上下に動け，液体は浮きと管のすき間を通らない．つり合いのとき，右の液面は浮きの底面より $d$ だけ高い．$d$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) の状態で，浮きを少し押し下げて放すと，浮きと液体は一体となって単振動する．その周期 $T_1$ を求めよ．また，(1) の液体で $d=0.10\\ \\mathrm m$ となる浮きを入れたときの $T_1$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "次に，右の管だけを断面積 $2S$ の管に取りかえた（左の管と底の部分は断面積 $S$ のまま）．浮きを入れたつり合いの状態で，断面積 $S$ の部分にある液柱の長さが $a$，断面積 $2S$ の部分にある液柱の長さが $b$ であった．このときの振動の周期 $T_2$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある生徒は「浮きは浮力と重力がつり合って液面に浮いているだけなので，浮きを入れても液体の振動の周期は変わらない」と考えた．(3) の結果をもとに，この考えの誤りを，振動を起こす力（復元力）と，振動させられる質量に分けて説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "断面積Sが一様なU字管に密度ρの液体が入り，左の管の液面に質量Mの浮きがのっている．右の液面は浮きの底面よりdだけ高い．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_0=2\\pi\\sqrt{\\dfrac{\\ell}{2g}}$，$0.90\\ \\mathrm s$",
+    "grading": "T_0：2π sqrt(ℓ/(2g)) ; T_0の値：0.90 [s]"
+   },
+   {
+    "id": "2",
+    "tex": "$d=\\dfrac{M}{\\rho S}$",
+    "grading": "d：M/(ρ S)"
+   },
+   {
+    "id": "3",
+    "tex": "$T_1=2\\pi\\sqrt{\\dfrac{\\rho S\\ell+M}{2\\rho gS}}$，$1.0\\ \\mathrm s$",
+    "grading": "T_1：2π sqrt((ρ S ℓ+M)/(2ρ g S)) ; T_1の値：1.0 [s]"
+   },
+   {
+    "id": "4",
+    "tex": "$T_2=2\\pi\\sqrt{\\dfrac{2\\left(M+\\rho Sa+\\frac{\\rho Sb}{2}\\right)}{3\\rho gS}}$",
+    "grading": "T_2：2π sqrt(2(M+ρ S a+ρ S b/2)/(3ρ g S))"
+   },
+   {
+    "id": "5",
+    "tex": "誤り（復元力は変わらないが，浮きの質量が振動させられる質量に加わり周期は長くなる．説明は解説）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　左の液面が $x$ 下がると右の液面は $x$ 上がり，液面の高さの差は $2x$ になる．この差の部分の液体の重さ $2\\rho Sgx$ が，液体全体（質量 $\\rho S\\ell$）をもとにもどす向きにはたらくので\n\\[ \\rho S\\ell\\,a=-2\\rho Sg\\,x\\qquad\\Longrightarrow\\qquad T_0=\\boldsymbol{2\\pi\\sqrt{\\frac{\\ell}{2g}}}. \\]\n数値は $T_0=2\\times3.14\\times\\sqrt{\\dfrac{0.40}{19.6}}=6.28\\times0.143=\\boldsymbol{0.90\\ \\mathrm s}$．\n\n\\textbf{(2)}　浮きの底面の高さで，左の管の液体の圧力は大気圧より $\\dfrac{Mg}{S}$ だけ高い．右の管の同じ高さでの圧力は大気圧より $\\rho gd$ だけ高いので\n\\[ \\rho gd=\\frac{Mg}{S}\\qquad\\Longrightarrow\\qquad d=\\boldsymbol{\\frac{M}{\\rho S}}. \\]\n\n\\textbf{(3)}　浮きが $x$ 下がると右の液面は $x$ 上がる．浮きの底面での圧力は，右の液面との高さの差が $d+2x$ になるので $\\rho g(d+2x)$ となり，浮きは重力 $Mg$ と，下から $\\rho gS(d+2x)$ の力を受ける．つり合いの分を差し引くと，浮きと液体全体（質量 $M+\\rho S\\ell$）には復元力 $2\\rho gSx$ だけがはたらく．\n\\[ (M+\\rho S\\ell)\\,a=-2\\rho gS\\,x\\qquad\\Longrightarrow\\qquad T_1=\\boldsymbol{2\\pi\\sqrt{\\frac{\\rho S\\ell+M}{2\\rho gS}}}=2\\pi\\sqrt{\\frac{\\ell+d}{2g}}. \\]\n浮きは，同じ質量の液体（長さ $d$ の液柱）を足したのと同じはたらきをする．$\\ell+d=0.50\\ \\mathrm m$ なので $T_1=6.28\\times\\sqrt{\\dfrac{0.50}{19.6}}=6.28\\times0.160=\\boldsymbol{1.0\\ \\mathrm s}$．\n\n\\textbf{(4)}　浮きが $x$ 下がる（速さ $V$）とき，断面積 $S$ の部分の液体も速さ $V$ で動き，断面積 $2S$ の部分の液体は速さ $\\dfrac V2$ で動く．運動エネルギーは\n\\[ K=\\frac12\\left(M+\\rho Sa+\\rho\\cdot2Sb\\cdot\\frac14\\right)V^2=\\frac12\\left(M+\\rho Sa+\\frac{\\rho Sb}{2}\\right)V^2. \\]\n位置エネルギーは，左の上端にあった体積 $Sx$ の液体（重心は浮きの底面より $\\dfrac x2$ 下）が，右の液面の上（重心は右の液面より $\\dfrac x4$ 上）に移ったと考えて，浮きの位置エネルギーの減少 $Mgx=\\rho Sgdx$ と合わせると\n\\[ U=\\rho Sxg\\left(d+\\frac x4+\\frac x2\\right)-\\rho Sgdx=\\frac34\\rho gSx^2=\\frac12\\cdot\\frac32\\rho gS\\,x^2. \\]\nよって $x$ は単振動し，その周期は\n\\[ T_2=\\boldsymbol{2\\pi\\sqrt{\\frac{2\\left(M+\\rho Sa+\\dfrac{\\rho Sb}{2}\\right)}{3\\rho gS}}}. \\]\n太い管の部分の液体はゆっくり動くので，振動に効く質量（実質的な質量）は $\\dfrac12$ 倍に，復元力は液面の差が $\\dfrac32x$ になるので $\\dfrac34$ 倍になる．\n\n\\textbf{(5)}　復元力について：浮きの重さは，つり合いのとき浮きの底面の圧力を $\\rho gd$ だけ高くすることで支えられ，振動中もこの分はつねに打ち消し合う．ずれ $x$ によって生じる復元力は液面の高さの差 $2x$ だけで決まる $2\\rho gSx$ で，浮きの有無によらない．\n振動させられる質量について：浮きは液面とともに上下に加速度運動するので，その加速度を生じさせる力を液体が浮きに及ぼさなければならない．つまり浮きの質量 $M$ も，同じ復元力で動かされる質量に加わる．\nしたがって周期は $T_0=2\\pi\\sqrt{\\dfrac{\\ell}{2g}}$ から $T_1=2\\pi\\sqrt{\\dfrac{\\ell+d}{2g}}$ に長くなる．つり合っているのは静止しているときの力であり，振動（加速度運動）では浮きの慣性がはたらくことを見落としている点が誤りである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "U 字管の液体の振動は，液面の高さの差による重さが復元力，動く液体と浮きの全体が振動させられる質量になる．浮きの重さはつり合いの圧力差で支えられ，復元力は変えないが，浮きの慣性は質量に加わる．管の太さが違うと，太い部分の液体はゆっくり動くので，運動エネルギーで数えた実質的な質量が小さくなる．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "equilibrium",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "shm-period",
+  "energy-conservation",
+  "newton-2nd"
+ ],
+ "misconceptions": [
+  "MC-SHM-PERIOD-LINEAR-M"
+ ],
+ "tags": [
+  "U字管",
+  "液柱の振動",
+  "浮き",
+  "実質的な質量",
+  "復元力",
+  "エネルギー法"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：EuPhO 2022 T1（Floating cylinder））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

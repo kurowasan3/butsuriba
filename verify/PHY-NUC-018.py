@@ -1,46 +1,36 @@
-import sympy as sp, numpy as np
-# units: c=1, energies in keV, m=511
-m=511.0
-def exact(P,al):
-    Et=m+np.sqrt(m**2+P**2)   # electron moving with momentum P, positron at rest
-    E1=(Et**2-P**2)/(2*(Et-P*np.cos(al)))
-    p1=E1*np.array([np.cos(al),np.sin(al)])
-    p2=np.array([P,0])-p1; E2=np.linalg.norm(p2)
-    assert abs(E1+E2-Et)<1e-9
-    # deviation from back-to-back
-    cosd=np.dot(-p1,p2)/(np.linalg.norm(p1)*E2); delta=np.arccos(np.clip(cosd,-1,1))
-    return E1,E2,delta
-for P,al in [(2.5,0.3),(2.5,1.2),(5,2.0),(1,np.pi/2)]:
-    E1,E2,d=exact(P,al)
-    print(f'P={P} al={al:.2f}: E1-E2={E1-E2:.5f} approx {P*np.cos(al):.5f}; E1={E1:.4f} approx {m+P*np.cos(al)/2:.4f}; delta={d:.6e} approx {P*np.sin(al)/m:.6e}')
-# chord distance: two points on circle radius R, central angle pi-delta -> distance from center R sin(delta/2)
-R=0.40
-th=np.linspace(0,1,5)
-for dl in [1e-3,5e-3]:
-    A=R*np.array([1,0]); B=R*np.array([np.cos(np.pi-dl),np.sin(np.pi-dl)])
-    # distance from origin to line AB
-    u_=B-A; dist=abs(u_[0]*(-A[1])-u_[1]*(-A[0]))/np.linalg.norm(u_)
-    print('chord dist',dist,' R*delta/2',R*dl/2)
-# symbolic first-order derivation
-P,a,M=sp.symbols('P alpha m',positive=True); eps=sp.symbols('epsilon',positive=True)
-Et=M+sp.sqrt(M**2+(eps*P)**2)
-E1=(Et**2-(eps*P)**2)/(2*(Et-eps*P*sp.cos(a)))
-print('E1 series',sp.series(E1,eps,0,2))
-
-# ---- new (4): inversion formulas, d_max(K), d proportional to R ----
-# exact kinematics, positron at rest, electron momentum P at angle alpha (relative to photon 1)
-def measure(P,al,R):
-    E1,E2,dl=exact(P,al)
-    A=R*np.array([1,0]); B=R*np.array([np.cos(np.pi-dl),np.sin(np.pi-dl)])
-    u_=B-A; dist=abs(u_[0]*(-A[1])-u_[1]*(-A[0]))/np.linalg.norm(u_)
-    return E1-E2,dist
-for P_,al_ in [(2.5,0.66),(4.0,1.9)]:
-    dE_,dd=measure(P_,al_,0.40)
-    Prec=np.hypot(dE_,2*m*dd/0.40); print(' true P,cos',P_,np.cos(al_),' reconstructed',Prec,dE_/Prec)
-Kev=6.0e-3  # keV
-Pk=np.sqrt(2*m*Kev)   # keV (c=1)
-for R_ in [0.2,0.4,0.8]:
-    dmax=max(measure(Pk,a_,R_)[1] for a_ in np.linspace(0,np.pi,2001))
-    print(' R=',R_,' dmax num [mm]',dmax*1e3,' formula R sqrt(K/2mc2) [mm]',R_*np.sqrt(Kev/(2*m))*1e3)
-Ks,Rs,mc2s=sp.symbols('K R mc2',positive=True)
-print('d_max symbolic check:',sp.simplify(Rs*sp.sqrt(2*Ks*mc2s)/(2*mc2s)-Rs*sp.sqrt(Ks/(2*mc2s))))
+# 飛行時間型 PET：対消滅の点から γ 線を飛ばして到着時刻を「測り」，答えの式で位置に戻るかを見る．運動する対はローレンツ変換で γ 線のエネルギーを出す
+import numpy as np, sympy as sp
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+rng = np.random.default_rng(3)
+c = 3.0e8; L = 0.80
+# (1) β+ 崩壊：A は同じ，Z は 1 減る（電荷保存：9 = Z + 1）
+A, Z = 18, 9 - 1
+# (3) 到着時刻の差
+for x0 in rng.uniform(-L/2, L/2, 5):
+    t0 = rng.uniform(0, 1e-6)
+    tA = t0 + abs(x0 - (-L/2))/c; tB = t0 + abs(L/2 - x0)/c
+    assert abs(c*(tA - tB)/2 - x0) < 1e-12
+# (4) 誤差：τ を δτ ずらしたときの x の変化
+dx = c*4.0e-10/2; dtau = 2*5.0e-3/c
+# (2)(5) 運動する対：重心系では2個の γ 線が逆向きに mc^2... 重心系のエネルギー E*/2 をローレンツ変換
+m, cc = 0.7, 1.9
+for (Ek, P) in [(0.0, 0.0), (0.3, 0.2), (1.1, -0.6)]:
+    Etot = 2*m*cc**2 + Ek                                   # 運動エネルギー Ek をもつ対
+    if (Etot**2 - (P*cc)**2) <= 0: continue
+    Ms = np.sqrt(Etot**2 - (P*cc)**2)                       # 重心系の全エネルギー
+    beta = P*cc/Etot; g = 1/np.sqrt(1 - beta**2)
+    EB = g*(Ms/2)*(1 + beta); EA = g*(Ms/2)*(1 - beta)    # +x 向き（B）と -x 向き（A）
+    assert abs(EB - EA - P*cc) < 1e-12 and abs(EA + EB - Etot) < 1e-12
+    if P == 0: E2 = EA; assert abs(E2 - m*cc**2) < 1e-12
+    # 光の速さは光源によらない：到着時刻はローレンツ変換後も距離/c（ここでは x 軸上の光の世界線 x = ±c t が不変であることで確認）
+    xe, te = 0.13, 0.0
+    for sgn in (+1, -1):
+        # 重心系で速さ c の光 → 実験室系の速さ
+        u = sgn*cc; ulab = (u + beta*cc)/(1 + u*beta/cc)
+        assert abs(abs(ulab) - cc) < 1e-12
+mm, cs, tau, Ps = sp.symbols('m c τ P', positive=True)
+xs = sp.solve(sp.Eq(tau, ((sp.Symbol('x') + sp.Symbol('L')/2) - (sp.Symbol('L')/2 - sp.Symbol('x')))/cs), sp.Symbol('x'))[0]
+vals = [{mm: 0.7, cs: 1.9, tau: 0.37, Ps: 0.45}, {mm: 1.3, cs: 0.8, tau: 1.2, Ps: 0.21}]
+check(__file__, [('1', '質量数', A), ('1', '原子番号', Z), ('2', 'E', mm*cs**2), ('3', 'x', xs),
+                 ('4', 'δx', dx), ('4', 'δτ', dtau), ('5', '(i) E_B-E_A', Ps*cs)], vals=vals, tol=2e-2)

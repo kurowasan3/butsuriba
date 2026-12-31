@@ -1,0 +1,140 @@
+{
+ "id": "PHY-MAG-062",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-04",
+ "topic": "直線電流のそばで鉛直な軸のまわりに回る長方形コイル（安定なつり合いと微小振動，一様な磁場とみなす近似との比較）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "真空中に，鉛直に張った十分に長い直線導線があり，上向きに電流 $I_1$ が流れている．導線から距離 $d$ の位置に，導線と平行な鉛直の軸 A があり，この軸のまわりに，長方形の1巻きのコイルが回転できる．コイルの鉛直な2辺（長さ $h$）は軸から距離 $b\\ (b<d)$ のところにあり，水平な2辺の長さは $2b$ である．コイルには一定の電流 $I$ が流れ，軸から見て角 $\\varphi$ の向きにある辺 P では電流は上向き，反対側の辺 Q では下向きである．ここで $\\varphi$ は，上から見て，軸から導線と反対の向きに引いた半直線と，軸から辺 P に引いた半直線のなす角で，反時計回りを正とする（図は上から見た図）．コイルの軸のまわりの慣性モーメントを $J$，真空の透磁率を $\\mu_0$ とする．$h$ は $d$ に比べて十分長く，辺 P，Q の位置の磁場は無限に長い直線電流の磁場とみなせる．コイルの電流がつくる磁場が導線の電流に及ぼす影響や，重力，摩擦は考えない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\varphi=0$ のとき，コイル全体が導線の磁場から受ける力の大きさを求めよ．また，その向きを答えよ．"
+     },
+     {
+      "id": "2",
+      "tex": "一般の $\\varphi$ で，コイルが軸のまわりに受ける力のモーメント $N$（$\\varphi$ を増やす向きを正とする）を求めよ．なお，水平な2辺が受ける力は軸のまわりのモーメントをもたないことを説明せよ．"
+     },
+     {
+      "id": "3",
+      "tex": "コイルがつり合いの状態にある $\\varphi$ は $0$ と $\\pi$ である（$0\\leqq\\varphi<2\\pi$）．このうち安定なものはどちらか．理由とともに答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "安定なつり合いの位置のまわりでコイルを少しだけ回転させてはなすと，コイルは単振動をする．その周期 $T$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$b$ が $d$ に比べて十分小さいとき，(4) の周期を，軸の位置の磁束密度の大きさ $B_1=\\dfrac{\\mu_0I_1}{2\\pi d}$ とコイルの面積 $S=2bh$ を用いて表せ．また，$b$ が無視できないときの実際の周期は，この近似値より長いか短いか．理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から見た図．左に直線導線（電流I_1が紙面の裏から表へ，⊙）．導線から距離dのところにコイルの回転軸（点）．コイルの鉛直な2辺PとQが軸から距離bの両側にあり，Pでは電流が上向き（⊙），Qでは下向き（⊗）．導線と反対向きの半直線からPまでの角をφとする．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac{\\mu_0I_1Ihb}{\\pi(d^2-b^2)}$，導線から遠ざかる向き",
+    "grading": "合力の大きさ：μ_0 I_1 I h b/(π(d^2-b^2)) ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$N=\\dfrac{\\mu_0I_1Ihbd\\sin\\varphi}{2\\pi}\\left(\\dfrac1{d^2+b^2+2bd\\cos\\varphi}+\\dfrac1{d^2+b^2-2bd\\cos\\varphi}\\right)$，説明は解説",
+    "grading": "N：μ_0 I_1 I h b d sin(φ)(1/(d^2+b^2+2b d cos(φ))+1/(d^2+b^2-2b d cos(φ)))/(2π) ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$\\varphi=\\pi$（理由は解説）",
+    "grading": "記述"
+   },
+   {
+    "id": "4",
+    "tex": "$T=2\\pi\\sqrt{\\dfrac{\\pi J(d^2-b^2)^2}{\\mu_0I_1Ihbd(d^2+b^2)}}$",
+    "grading": "T：2π sqrt(π J (d^2-b^2)^2/(μ_0 I_1 I h b d (d^2+b^2)))"
+   },
+   {
+    "id": "5",
+    "tex": "$T\\fallingdotseq2\\pi\\sqrt{\\dfrac{J}{ISB_1}}$，実際は短い（理由は解説）",
+    "grading": "T：2π sqrt(J/(I S B_1)) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　鉛直な辺 P，Q は導線と平行な電流なので，導線との間に平行電流の力（同じ向きなら引力，逆向きなら斥力）がはたらく．その力は導線と辺を結ぶ直線に沿い，大きさは距離に反比例する．軸のまわりのモーメントを計算する．\n\n\\textbf{(1)}　$\\varphi=0$ では P は導線から距離 $d+b$，Q は $d-b$ にある．力の大きさは\n\\[ F_{\\mathrm P}=\\frac{\\mu_0I_1Ih}{2\\pi(d+b)}\\ (\\text{引力}),\\qquad F_{\\mathrm Q}=\\frac{\\mu_0I_1Ih}{2\\pi(d-b)}\\ (\\text{斥力}) \\]\n同じ直線上にあり，斥力の方が大きいので，合力は\n\\[ F_{\\mathrm Q}-F_{\\mathrm P}=\\frac{\\mu_0I_1Ih}{2\\pi}\\cdot\\frac{2b}{d^2-b^2}=\\boldsymbol{\\frac{\\mu_0I_1Ihb}{\\pi(d^2-b^2)}} \\]\nで，\\textbf{導線から遠ざかる向き}．\n\n\\textbf{(2)}　上から見て導線を原点，軸を $\\mathrm A(d,\\ 0)$ にとる．P の位置は $\\vec r_{\\mathrm P}=(d+b\\cos\\varphi,\\ b\\sin\\varphi)$，Q は $\\vec r_{\\mathrm Q}=(d-b\\cos\\varphi,\\ -b\\sin\\varphi)$．$k=\\dfrac{\\mu_0I_1Ih}{2\\pi}$ とおくと，P は引力，Q は斥力を受け\n\\[ \\vec F_{\\mathrm P}=-k\\frac{\\vec r_{\\mathrm P}}{r_{\\mathrm P}^2},\\qquad \\vec F_{\\mathrm Q}=k\\frac{\\vec r_{\\mathrm Q}}{r_{\\mathrm Q}^2} \\]\n（$r_{\\mathrm P}^2=d^2+b^2+2bd\\cos\\varphi$，$r_{\\mathrm Q}^2=d^2+b^2-2bd\\cos\\varphi$）．A のまわりの反時計回りのモーメントは，A から作用点へのベクトル $(X,\\ Y)$ と力 $(F_x,\\ F_y)$ について $XF_y-YF_x$ で\n\\[ \\text{P}：\\ b\\cos\\varphi\\cdot\\frac{-kb\\sin\\varphi}{r_{\\mathrm P}^2}-b\\sin\\varphi\\cdot\\frac{-k(d+b\\cos\\varphi)}{r_{\\mathrm P}^2}=\\frac{kbd\\sin\\varphi}{r_{\\mathrm P}^2} \\]\n\\[ \\text{Q}：\\ (-b\\cos\\varphi)\\cdot\\frac{-kb\\sin\\varphi}{r_{\\mathrm Q}^2}-(-b\\sin\\varphi)\\cdot\\frac{k(d-b\\cos\\varphi)}{r_{\\mathrm Q}^2}=\\frac{kbd\\sin\\varphi}{r_{\\mathrm Q}^2} \\]\n\\[ N=\\boldsymbol{\\frac{\\mu_0I_1Ihbd\\sin\\varphi}{2\\pi}\\left(\\frac1{d^2+b^2+2bd\\cos\\varphi}+\\frac1{d^2+b^2-2bd\\cos\\varphi}\\right)} \\]\n水平な辺では電流も導線の磁場も水平なので，力は鉛直である．鉛直な力は鉛直な軸と平行なので，軸のまわりのモーメントをもたない（上下の辺の力は逆向きで，合力も $0$）．\n\n\\textbf{(3)}　$0<\\varphi<\\pi$ では $N>0$，$\\pi<\\varphi<2\\pi$ では $N<0$．$\\varphi=0$ から少しずれると $N$ はずれを大きくする向きにはたらくので不安定，$\\varphi=\\pi$ から少しずれると $N$ は $\\varphi=\\pi$ に戻す向きにはたらくので，\\textbf{安定なのは} $\\boldsymbol{\\varphi=\\pi}$ である．$\\varphi=\\pi$ では導線と同じ向きの電流の辺 P が導線に近く（引力が強い），逆向きの辺 Q が遠い（斥力が弱い）．コイルを貫く導線の磁場の磁束の向きで見ると，コイルの電流がつくる磁場と同じ向きの磁束が最大になる向きである．\n\n\\textbf{(4)}　$\\varphi=\\pi+\\psi$（$|\\psi|\\ll1$）とおくと $\\sin\\varphi\\fallingdotseq-\\psi$，$\\cos\\varphi\\fallingdotseq-1$ で\n\\[ N\\fallingdotseq-\\frac{\\mu_0I_1Ihbd}{2\\pi}\\left\\{\\frac1{(d-b)^2}+\\frac1{(d+b)^2}\\right\\}\\psi=-\\frac{\\mu_0I_1Ihbd(d^2+b^2)}{\\pi(d^2-b^2)^2}\\psi \\]\n回転の運動方程式 $J\\dfrac{d^2\\psi}{dt^2}=N$ は単振動の式で\n\\[ T=\\boldsymbol{2\\pi\\sqrt{\\frac{\\pi J(d^2-b^2)^2}{\\mu_0I_1Ihbd(d^2+b^2)}}} \\]\n\n\\textbf{(5)}　$b\\ll d$ では $\\dfrac{d(d^2+b^2)}{(d^2-b^2)^2}\\fallingdotseq\\dfrac1d$ なので，復元のモーメントの係数は\n\\[ \\frac{\\mu_0I_1Ihb}{\\pi d}=I\\cdot2bh\\cdot\\frac{\\mu_0I_1}{2\\pi d}=ISB_1 \\]\n\\[ T\\fallingdotseq\\boldsymbol{2\\pi\\sqrt{\\frac{J}{ISB_1}}} \\]\nこれは一様な磁場 $B_1$ の中で，面積 $S$ のコイルが受ける力のモーメント $ISB_1\\sin\\psi$ による振動と同じである．\n$b$ が無視できないとき，係数は近似値の\n\\[ \\frac{d^2(d^2+b^2)}{(d^2-b^2)^2}\\ \\text{倍} \\]\nになる．$d^4+d^2b^2>d^4-2d^2b^2+b^4$ なのでこれは $1$ より大きく，復元のモーメントが強い．よって実際の周期は近似値より\\textbf{短い}．導線に近い辺 P は軸の位置より強い磁場の中にあり，引力が $1/r$ に比例して強まる効果が，遠い辺 Q の斥力が弱まる効果に加わるためである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "直線電流のそばのコイルにはたらく力は，導線と平行な2辺の平行電流の力で決まり，同じ向きの電流の辺が導線に近い向きが安定なつり合いになる．小さなコイルでは一様な磁場中のコイル（$N=ISB\\sin\\psi$）と同じだが，磁場が $1/r$ で変わるため，有限の大きさのコイルでは復元のモーメントが強まる．"
+ },
+ "concepts": [
+  "lorentz-force",
+  "torque",
+  "simple-harmonic-motion"
+ ],
+ "laws": [
+  "current-force",
+  "straight-current-field",
+  "shm-period"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "平行電流間の力",
+  "力のモーメント",
+  "つり合いの安定性",
+  "単振動",
+  "直線電流の磁場",
+  "近似"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPHO 2013 5 Torque on a Current Loop）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}
