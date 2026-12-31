@@ -5,7 +5,7 @@
 // キャッシュ名は必ず celestia- で始める。同じドメイン（mythos0217.github.io）の Lemma・SPINOZA（旧名ぶつりば）と
 // キャッシュ置き場を共有しているので、消すときは自分の接頭辞のものだけを消す。
 const PREFIX = 'celestia-';
-const VERSION = PREFIX + 'v0.8.0';
+const VERSION = PREFIX + 'v0.9.0';
 const FILES = [
   "./",
   "index.html",
@@ -15,6 +15,7 @@ const FILES = [
   "js/parser.js",
   "js/scheduler.js",
   "js/catalog.js",
+  "js/cards.js",
   "js/answer.js",
   "js/ui.js",
   "js/sync.js",

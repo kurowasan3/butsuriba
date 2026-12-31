@@ -23,7 +23,7 @@ import {
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, loadKnowledge, pickToday, similarTo, valueOf, VALUES,
 } from './catalog.js';
 
-const VERSION = '0.8.0';
+const VERSION = '0.9.0';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -61,7 +61,7 @@ const SAVE_MSG = {
 };
 const BIG = 3e6;   // 保存している記録がこの文字数を超えたら1回知らせる（localStorage は多くのブラウザで約500万文字）
 let bigWarned = false;
-const lwwOf = (st) => JSON.stringify([st.settings, st.practice, st.simPrefs]);
+const lwwOf = (st) => JSON.stringify([st.settings, st.practice, st.simPrefs, st.cardPrefs]);
 function save() {
   const sig = lwwOf(state);
   if (lwwSig !== null && sig !== lwwSig) state.settingsAt = Date.now();
@@ -82,7 +82,7 @@ function save() {
   return r.ok;
 }
 // 設定（ログアウトして消す・アカウントの記録に切り替える・すべて消す、で残すもの）
-const keepSettings = (st) => ({ settings: st.settings, practice: st.practice, simPrefs: st.simPrefs, settingsAt: st.settingsAt });
+const keepSettings = (st) => ({ settings: st.settings, practice: st.practice, simPrefs: st.simPrefs, cardPrefs: st.cardPrefs, settingsAt: st.settingsAt });
 
 // ---------- アカウントと同期（js/sync.js を読めないときは、この機能なしで動く）
 function initSync() {
@@ -302,7 +302,7 @@ function route() {
     if (tab === 'set') openCollection(arg); else openIds(arg.split(',').map(x => x.trim()).filter(Boolean));
     return;
   }
-  const tabOf = { practice: 'today', search: 'today', concept: 'concepts', law: 'concepts', exp: 'sim', misc: 'map' };
+  const tabOf = { practice: 'today', search: 'today', concept: 'cards', concepts: 'cards', law: 'cards', deck: 'cards', study: 'cards', exp: 'sim', misc: 'map' };
   $$('.tabbar a').forEach(a => a.classList.toggle('on', a.dataset.tab === (tabOf[tab] || tab)));
   document.body.dataset.tab = tab;
   clearGraphs();
@@ -312,7 +312,9 @@ function route() {
   if (tab === 'sim') return renderSimPage(arg);
   if (tab === 'exp') return renderExperimentPage(arg);
   if (tab === 'misc') return renderMiscPage();
-  if (tab === 'concepts' || tab === 'concept') { if (tab === 'concept') history.replaceState(null, '', '#concepts'); return renderConcepts(); }
+  // v0.9.0：「概念」タブ（定義・法則の一覧）は、ALCHEMIA と同じ「暗記」タブ（定義・法則のカード）にした。古いリンクは暗記へ
+  if (tab === 'concepts' || tab === 'concept') { history.replaceState(null, '', '#cards'); return renderCardsTab('cards'); }
+  if (tab === 'cards' || tab === 'deck' || tab === 'study') return renderCardsTab(tab, arg);
   if (tab === 'law') return renderLaw(arg);
   if (tab === 'map') return renderMap();
   if (tab === 'settings') return renderSettings();
@@ -392,6 +394,7 @@ function renderToday() {
         <b>今日の演習を始める</b>
         <span>${planText || '今は出題できる問題がありません'}。単元を混ぜて出すので、どの法則を使うかを見抜く練習になります。</span>
       </button>
+      <div id="cardsT"></div>
       ${miscDue ? `<a class="misc-due" href="#misc"><b>確かめ直したい考え方 ${miscDue}件</b><span>前に外れた予測を，別の問いでもう一度予測して確かめます ›</span></a>` : ''}
       ${weak ? `<p class="weak-note">苦手な単元：<b>${esc(weak.f.name)}</b>（得意度 ${Math.round(weak.score * 100)}・${weak.n}問の結果${weak.n < 10 ? '・暫定' : ''}）<button class="linkbtn" id="weakgo">この単元だけ演習 ›</button></p>` : ''}
       ${bar.html}
@@ -442,6 +445,7 @@ function renderToday() {
     if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
   };
   $('#random').addEventListener('click', () => go(null));
+  cardsTeaser($('#cardsT'));
   $('#todaygo').addEventListener('click', () => {
     if (plan.steps.length) startSession(plan.steps, { today: true, levels: pr.levels.slice(), size: pr.size }); else toast('今は出題できる問題がありません');
   });
@@ -1483,27 +1487,38 @@ async function renderSimPage(id) {
     </div>`;
 }
 
-// ---------- 定義・法則の一覧（「概念」タブ）：分野ごとに、学ぶ順（定義を、それを使う法則の前に）に並べる（ALCHEMIA の「理論化学の定義・法則」にならう） ----------
-async function renderConcepts() {
-  view.innerHTML = '<p class="muted" style="padding:40px 4px">読み込んでいます…</p>';
-  let K;
-  try { K = await loadKnowledge(); knowledgeCache = K; } catch (e) { view.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
-  // 法則の分野は、その法則が結びつく概念の分野から決める
-  const subjOf = (l) => { const c = (l.concepts || []).map(id => K.concept[id]).find(Boolean); const f = c && FIELDS.find(x => x.fieldKey === c.field); return f ? f.subject : 'その他'; };
-  const groups = new Map();
-  for (const l of K.laws) { const s = subjOf(l); if (!groups.has(s)) groups.set(s, []); groups.get(s).push(l); }
-  const order = [...groups.keys()].sort((x, y) => (SUBJECT_ORDER.indexOf(x) + 1 || 99) - (SUBJECT_ORDER.indexOf(y) + 1 || 99));
-  view.innerHTML = `
-    <div class="fade-in">
-      <div class="kicker">法則の一覧</div>
-      <h1>使う法則と導出</h1>
-      <p class="sub">法則をタップすると、成り立つ条件・導出（または根拠）・使う問題が出ます。</p>
-      ${order.map(sj => `<h2>${esc(sj)}</h2><div class="laws">${groups.get(sj).map(lawRow).join('')}</div>`).join('')}
-    </div>`;
-  math(view);
+// ---------- 暗記カード（js/cards.js。ALCHEMIA と同じ）----------
+//   #cards（デッキの一覧と今日の暗記）・#deck=ID（デッキのカード一覧）・#study=ID|all（学習）
+//   v0.9.0：「概念」タブ（定義・法則の一覧）をこれに置きかえた。定義・法則のページ（#law=）はカードから開く
+let cardsData = null;
+let cardIdSet = null;   // 記録の点検用（暗記カードのID）
+async function loadCards() {
+  if (!cardsData) cardsData = fetch('data/cards.json').then(r => { if (!r.ok) throw new Error(`data/cards.json を読めません（${r.status}）`); return r.json(); })
+    .then(d => { cardIdSet = new Set(d.decks.flatMap(dk => dk.cards.map(c => c.id))); return d; }).catch(err => { cardsData = null; throw err; });
+  return cardsData;
+}
+async function renderCardsTab(tab, arg) {
+  view.innerHTML = '<p class="muted" style="padding:40px 4px">カードを読み込んでいます…</p>';
+  try {
+    const [M, D] = await Promise.all([import('./cards.js'), loadCards()]);
+    if (M.FILE_VERSION !== VERSION) showBanner(`<b>古いファイルが混ざっています（v${VERSION}）</b>js/cards.js が更新されていません。`);
+    if (!state.cards) state.cards = {};
+    M.renderCards(view, D, tab, arg, { esc, math, state, save, play, prefs: state.cardPrefs || (state.cardPrefs = {}) });
+  } catch (e) { view.innerHTML = `<p class="muted">暗記カードを読めませんでした（${esc(e.message)}）。</p>`; }
+}
+// 今日の画面に、暗記カードの今日の復習の枚数を出す
+async function cardsTeaser(host) {
+  if (!host) return;
+  try {
+    const [M, D] = await Promise.all([import('./cards.js'), loadCards()]);
+    if (!host.isConnected) return;
+    const n = M.dueCount(D, state), total = D.decks.reduce((a, d) => a + d.cards.length, 0);
+    const learned = Object.values(state.cards || {}).filter(r => r.box >= 3).length;
+    host.innerHTML = `<a class="cards-teaser" href="${n ? '#study=all' : '#cards'}"><b>暗記カード</b><span>${n ? `今日の復習 ${n}枚` : `覚えた ${learned} / ${total}枚`}</span><i>›</i></a>`;
+  } catch { host.remove(); }
 }
 
-// 法則の1行（概念ページ・一覧）。タップで法則のページへ
+// 法則の1行（法則のページの「この法則から導かれるもの」）。タップで法則のページへ
 const ORIGIN = { fundamental: '出発点となる法則', empirical: '実験から得た法則', derived: '導出できる', definition: '定義' };
 function lawRow(l) {
   return `<a class="law" href="#law=${esc(l.id)}"><b>${esc(l.name)}</b><span class="qhtml">${l.html}</span>
@@ -1516,12 +1531,12 @@ async function renderLaw(id) {
   let K;
   try { K = await loadKnowledge(); knowledgeCache = K; } catch (e) { view.innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
   const l = K.law[id];
-  if (!l) { location.hash = '#concepts'; return; }
+  if (!l) { location.hash = '#cards'; return; }
   const ps = ENTRIES.filter(e => (e.l || []).includes(l.id));
   const uses = K.laws.filter(x => x.id !== l.id && (x.steps || []).join(' ').includes(l.name));
   view.innerHTML = `
     <div class="fade-in law-page">
-      <a class="back" href="#concepts">‹ 法則の一覧</a>
+      <a class="back" id="lawback" href="#cards">‹ 暗記カード</a>
       <div class="kicker">法則 · <span class="origin o-${esc(l.origin)}">${ORIGIN[l.origin] || ''}</span></div>
       <h1>${esc(l.name)}</h1>
       <div class="law-formula qhtml">\\[${l.tex}\\]</div>
@@ -1542,6 +1557,8 @@ async function renderLaw(id) {
   $('#dall')?.addEventListener('click', () => { items.forEach(li => li.classList.add('open')); $('#dnext')?.remove(); $('#dall')?.remove(); });
   if (items.length === 1) { $('#dnext')?.remove(); $('#dall')?.remove(); }
   $('#lprob')?.addEventListener('click', () => openIds(ps.map(e => e.id)));
+  // もどり先：この定義・法則が入っている暗記カードのデッキ
+  loadCards().then(D => { const dk = D.decks.find(d => d.cards.some(c => c.link === `#law=${l.id}`)); const a = $('#lawback'); if (dk && a) { a.href = `#deck=${dk.id}`; a.textContent = '‹ 定義・法則'; } }).catch(() => {});
 }
 
 
@@ -1812,7 +1829,7 @@ function download(name, text, type) {
 
 // 記録の点検に使う ID の一覧（今の問題データ）
 function idContext() {
-  return { problemIds: new Set(ENTRIES.map(e => e.id)) };
+  return { problemIds: new Set(ENTRIES.map(e => e.id)), ...(cardIdSet ? { cardIds: cardIdSet } : {}) };
 }
 function backupFile() {
   download(`butsuriba-${dayKey()}.json`, JSON.stringify(makeBackup(state, VERSION), null, 1), 'application/json');
@@ -1831,7 +1848,7 @@ async function applyRestore(incoming, mode, reason) {
   const after = counts(state);
   const warn = rep.warnings.reduce((a, w) => a + w.count, 0);
   await choose({ title: '読み込みました',
-    body: `解答の記録 ${before.log} → ${after.log}件、復習状態 ${before.pstat} → ${after.pstat}問、ブックマーク ${before.bookmarks} → ${after.bookmarks}件、予測の記録 ${before.predictions} → ${after.predictions}件。${warn ? `注意 ${warn}件（今のデータに無い問題IDの記録など。記録は残してあります）。` : '点検で問題はありませんでした。'}${r.snapshotted ? '読み込む前の記録は、設定の「自動の控え」から戻せます。' : '読み込む前の記録はファイルに書き出しました。'}`,
+    body: `解答の記録 ${before.log} → ${after.log}件、復習状態 ${before.pstat} → ${after.pstat}問、暗記カード ${before.cards} → ${after.cards}枚、ブックマーク ${before.bookmarks} → ${after.bookmarks}件、予測の記録 ${before.predictions} → ${after.predictions}件。${warn ? `注意 ${warn}件（今のデータに無い問題IDの記録など。記録は残してあります）。` : '点検で問題はありませんでした。'}${r.snapshotted ? '読み込む前の記録は、設定の「自動の控え」から戻せます。' : '読み込む前の記録はファイルに書き出しました。'}`,
     options: [{ key: 'ok', label: 'OK', cls: 'primary' }] });
   route();
   if (sync && sync.loggedIn()) sync.syncNow();
@@ -1973,7 +1990,7 @@ function renderSettings() {
   $('#reset').addEventListener('click', async () => {
     const logged = sync && sync.loggedIn();
     const k = await choose({ title: '記録をすべて消す',
-      body: (logged ? '解答の記録・復習の予定・ブックマーク・メモ・予測と誤概念の記録を消します（設定は残ります）。' : '学習記録をすべて消します（設定は残ります）。')
+      body: (logged ? '解答の記録・復習の予定・暗記カードの記録・ブックマーク・メモ・予測と誤概念の記録を消します（設定は残ります）。' : '学習記録をすべて消します（設定は残ります）。')
         + '消す前の記録は、この端末に控えとして残ります（設定の「自動の控え」から戻せます。控えも消すには「控えを消す」）。',
       options: logged
         ? [{ key: 'all', label: 'この端末とアカウントの記録を消す', cls: 'danger' }, { key: 'device', label: 'ログアウトして、この端末の記録だけ消す' }]

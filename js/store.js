@@ -8,13 +8,15 @@
 //   保存キーはこのアプリだけのもの（celestia.v1。旧名のまま）（同じドメインの Lemma の lemma.v2・SPINOZA（旧名ぶつりば）の lemma-physics.v1 と混ざらない）。
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.8.0';
+export const FILE_VERSION = '0.9.0';
 export const KEY = 'celestia.v1';                   // 学習記録の本体（v0.1 から同じキー）
 export const SNAP_KEY = 'celestia.snap.v1';         // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'celestia.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
 // 記録の形の版（変えるときは MIGRATIONS に足す）。
 //   v0.5 までのアプリは schema 1 の記録を作り、バックアップの読み込みでは schema 4 を書いていた（Lemma から写した名残）。
 //   どちらも同じ形なので、v0.6 の形を 5 とし、1〜4 はすべて「v0.5 の記録」として移行する。
+// v0.9.0 の暗記カードの記録（cards）は入れ物を足しただけなので版は変えない（無ければ freshState() で補う）。
+//   schema を 5 より上げるときは保存先のキーも変える決まり（tests/store_edge.test.mjs）。
 export const SCHEMA = 5;
 export const MIN_SCHEMA = 1;                        // 読み込める最も古い版（v0.1 の記録）
 export const SNAP_MAX = 2;
@@ -23,19 +25,20 @@ export const BACKUP_VERSION = 1;
 
 export function freshState() {
   return {
-    problems: {}, pstat: {}, log: [], explains: {}, bookmarks: {},
+    cards: {}, problems: {}, pstat: {}, log: [], explains: {}, bookmarks: {},
     predictions: [], misc: {},          // 予測 → 実験の記録、誤概念ごとの検出
     settings: { size: 6 },
     practice: { fields: null, levels: [0, 1, 2, 3, 4, 5], size: 8 },
     schema: SCHEMA,
     streak: { last: null, count: 0 },
     simPrefs: {},                       // シミュレーションごとの最後のパラメータ（設定扱い）
+    cardPrefs: {},                      // 暗記カードの表示（裏から出す など。設定扱い）
   };
 }
 
 const isObj = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 const fin = (v) => typeof v === 'number' && Number.isFinite(v);
-const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', explains: 'object', bookmarks: 'object', predictions: 'array', misc: 'object', simPrefs: 'object' };
+const CONTAINERS = { log: 'array', problems: 'object', pstat: 'object', cards: 'object', explains: 'object', bookmarks: 'object', predictions: 'array', misc: 'object', simPrefs: 'object' };
 
 // ---------------------------------------------------------------- 構造の確認（安い。保存のたびに使う）
 // 戻り値：致命的な問題の一覧（空なら、アプリが読み書きしてよい形）
@@ -103,7 +106,7 @@ export function migrate(input) {
 }
 
 // ---------------------------------------------------------------- 整合性の点検（詳しい。読み込み・復元・CLI で使う）
-// ctx: { problemIds?: Set, now?: number }（ID の一覧を渡すと、存在しない問題への参照も調べる）
+// ctx: { problemIds?: Set, cardIds?: Set, now?: number }（ID の一覧を渡すと、存在しない問題への参照も調べる）
 // 戻り値：{ errors: [], warnings: [], stats }。各項目 { code, msg, ids: [...], fix: 'auto'|'human' }
 //   errors   … アプリが記録を正しく扱えない値（復元では受け付けない）
 //   warnings … 使えるが不自然なもの（ID が今のデータに無い・未来の時刻・重複など）
@@ -116,7 +119,7 @@ export function audit(st, ctx = {}) {
   const add = (list, code, msg, ids, fix = 'human') => { if (ids.length) list.push({ code, msg, ids: ids.slice(0, 50), count: ids.length, fix }); };
   const fatal = structural(st);
   if (fatal.length) return { errors: fatal.map(f => ({ ...f, ids: [f.key || ''], count: 1, fix: 'human' })), warnings, stats: {} };
-  const log = st.log || [], pids = ctx.problemIds;
+  const log = st.log || [], pids = ctx.problemIds, cids = ctx.cardIds;
   const badT = [], future = [], badG = [], unknownP = new Set(), dups = [];
   const seen = new Map(), countBy = {}, lastBy = {};
   let unsorted = 0;
@@ -169,6 +172,15 @@ export function audit(st, ctx = {}) {
   for (const [k, v] of Object.entries(st.explains || {})) if (!Array.isArray(v) || !v.every(e => isObj(e) && fin(e.t) && typeof e.text === 'string')) badE.push(k);
   add(errors, 'explain_invalid', '気づきのメモの形が正しくありません', badE);
 
+  // 暗記カード：{ カードID: { box, due, last, n } }（v0.9.0）
+  const badC = [], unknownC = [];
+  for (const [k, v] of Object.entries(st.cards || {})) {
+    if (!isObj(v) || !(Number.isInteger(v.box) && v.box >= 0) || !fin(v.due) || !fin(v.last) || !(Number.isInteger(v.n) && v.n >= 0)) badC.push(k);
+    if (cids && !cids.has(k)) unknownC.push(k);
+  }
+  add(errors, 'card_invalid', '暗記カードの記録（box・due・last・n）の値が正しくありません', badC);
+  add(warnings, 'card_unknown', '今のデータに無い暗記カードIDの記録があります', unknownC);
+
   // 予測 → 実験の記録・誤概念の検出（CELESTIA）
   const predDup = [], predSeen = new Set(), unknownPr = new Set();
   for (const x of st.predictions || []) {
@@ -189,7 +201,7 @@ export function audit(st, ctx = {}) {
   if ('settingsAt' in st && st.settingsAt !== undefined && !fin(st.settingsAt)) add(errors, 'settingsat_invalid', 'settingsAt が数値ではありません', ['settingsAt']);
   if (st.streak && st.streak.last && !/^\d{4}-\d{2}-\d{2}$/.test(st.streak.last)) add(warnings, 'streak_invalid', '連続日数の日付の形が正しくありません', [String(st.streak.last)]);
   if (Number.isInteger(st.schema) && st.schema > SCHEMA) add(warnings, 'schema_newer', `新しい版（schema ${st.schema}）の記録です。このアプリは schema ${SCHEMA} まで`, [String(st.schema)]);
-  return { errors, warnings, stats: { log: log.length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length, bookmarks: Object.keys(st.bookmarks || {}).length, predictions: (st.predictions || []).length, misc: Object.keys(st.misc || {}).length, pstatWithoutLog: noLog.length } };
+  return { errors, warnings, stats: { log: log.length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length, bookmarks: Object.keys(st.bookmarks || {}).length, cards: Object.keys(st.cards || {}).length, predictions: (st.predictions || []).length, misc: Object.keys(st.misc || {}).length, pstatWithoutLog: noLog.length } };
 }
 
 // 安全な自動修復だけ（削除しない）：重複した解答の記録の統合・時刻順の並べ替え・解いた回数の引き上げ。
@@ -235,7 +247,7 @@ export function repair(st) {
 }
 
 // ---------------------------------------------------------------- バックアップ（書き出すファイル）
-// 含むもの：解答の記録・復習状態・解いた問題・ブックマーク・メモ・予測の記録・誤概念・連続日数・設定・シミュレーションの条件
+// 含むもの：解答の記録・復習状態・解いた問題・暗記カード・ブックマーク・メモ・予測の記録・誤概念・連続日数・設定・シミュレーションの条件
 // 含まないもの：ログイン情報（celestia.auth）・中断した演習（celestia.session.v1）・自動の控え（celestia.snap.v1）
 export function hash(text) {   // FNV-1a 32bit（壊れていないかの確認用。改ざん防止ではない）
   let h = 0x811c9dc5;
@@ -244,7 +256,7 @@ export function hash(text) {   // FNV-1a 32bit（壊れていないかの確認�
 }
 export function counts(st) {
   return { log: (st.log || []).length, pstat: Object.keys(st.pstat || {}).length, problems: Object.keys(st.problems || {}).length,
-    bookmarks: Object.values(st.bookmarks || {}).filter(b => b && b.on).length,
+    cards: Object.keys(st.cards || {}).length, bookmarks: Object.values(st.bookmarks || {}).filter(b => b && b.on).length,
     explains: Object.values(st.explains || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0),
     predictions: (st.predictions || []).length, misc: Object.keys(st.misc || {}).length };
 }
@@ -257,7 +269,7 @@ export function makeBackup(st, app, now = Date.now()) {
 export const LIMITS = { log: 200000, entries: 100000, text: 20000 };
 const HASH_RE = /^fnv1a32:[0-9a-f]{8}$/;
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
-const COUNT_KEYS = ['log', 'pstat', 'problems', 'bookmarks', 'explains', 'predictions', 'misc'];
+const COUNT_KEYS = ['log', 'pstat', 'problems', 'cards', 'bookmarks', 'explains', 'predictions', 'misc'];
 class BackupError extends Error { constructor(msg, code) { super(msg); this.code = code; } }
 
 // v1 形式の付帯情報（version 以外）を確かめる。戻り値：注意の一覧（エラーは例外）
@@ -282,7 +294,7 @@ function checkEnvelope(d, now) {
 }
 function checkSize(st) {
   if (st.log.length > LIMITS.log) throw new BackupError(`解答の記録が多すぎるファイルです（${st.log.length}件。上限 ${LIMITS.log}）`, 'too_large');
-  for (const k of ['pstat', 'problems', 'bookmarks', 'explains', 'misc', 'simPrefs']) {
+  for (const k of ['pstat', 'problems', 'cards', 'bookmarks', 'explains', 'misc', 'simPrefs']) {
     if (isObj(st[k]) && Object.keys(st[k]).length > LIMITS.entries) throw new BackupError(`${k} の件数が多すぎるファイルです`, 'too_large');
   }
   if (Array.isArray(st.predictions) && st.predictions.length > LIMITS.log) throw new BackupError('予測の記録が多すぎるファイルです', 'too_large');
@@ -330,7 +342,7 @@ export function readBackup(d, ctx = {}) {
 // 読み込み後の記録を作る（純関数）。mode: 'merge'（今の記録と合わせる）| 'replace'（置き換える）
 //   設定（settings・practice・settingsAt）は今のものを残す。置き換えでは「消した印」を付けて、同期で古い記録が戻らないようにする。
 export function restoreState(current, incoming, mode, now = Date.now()) {
-  const keep = { settings: current.settings, practice: current.practice, simPrefs: current.simPrefs, settingsAt: current.settingsAt };
+  const keep = { settings: current.settings, practice: current.practice, simPrefs: current.simPrefs, cardPrefs: current.cardPrefs, settingsAt: current.settingsAt };
   if (mode === 'merge') return mergeState(JSON.parse(JSON.stringify(current)), { ...incoming, resetAt: current.resetAt });
   if (mode === 'replace') return { ...freshState(), ...incoming, ...keep, schema: SCHEMA, resetAt: now };
   throw new Error(`mode ${mode}`);
@@ -544,7 +556,7 @@ export function createStore(storage, { now = () => Date.now(), app = '' } = {}) 
 
 // ---------------------------------------------------------------- 記録の合わせ方（端末どうしで食い違ったとき）
 // 設定のように「最後に変えた方」を採るもの
-export const LWW_KEYS = ['settings', 'practice', 'simPrefs'];
+export const LWW_KEYS = ['settings', 'practice', 'simPrefs', 'cardPrefs'];
 const entryKey = (l) => `${l.p}|${l.t}`;
 const nkeys = (o) => Object.keys(o || {}).length;
 
@@ -558,7 +570,7 @@ function dropBefore(S, at) {
   return {
     ...S,
     log: (S.log || []).filter(l => l.t >= at),
-    pstat: keep(S.pstat), problems: keep(S.problems), bookmarks: keep(S.bookmarks), misc: keep(S.misc),
+    pstat: keep(S.pstat), cards: keep(S.cards), problems: keep(S.problems), bookmarks: keep(S.bookmarks), misc: keep(S.misc),
     explains: Object.fromEntries(Object.entries(S.explains || {}).map(([k, v]) => [k, (v || []).filter(e => e.t >= at)]).filter(([, v]) => v.length)),
     predictions: (S.predictions || []).filter(x => x.t >= at),
     streak: S.streak && (S.streak.last || '') > dk ? S.streak : { last: '', count: 0 },
@@ -616,6 +628,9 @@ export function mergeState(L, R) {
   // v0.6：5000件での切り捨てをやめた（古い解答の記録が同期のたびに消えていた）
   out.log = [...m.values()].sort((a, b) => a.t - b.t);
   out.pstat = mergePstat(L.pstat, R.pstat, out.log);
+  // 暗記カード：カードごとに、最後に答えた方（v0.9.0）
+  const newer = (a, b) => { const o = { ...(b || {}) }; for (const [k, v] of Object.entries(a || {})) if (!o[k] || (v && v.last >= o[k].last)) o[k] = v; return o; };
+  out.cards = newer(L.cards, R.cards);
   // ブックマーク：問題ごとに、最後に付け外しした方（外した印 on:false も残して、よみがえらないようにする）
   const bmNewer = (a, b) => { const o = { ...(b || {}) }; for (const [k, v] of Object.entries(a || {})) if (!o[k] || (v && v.t >= o[k].t)) o[k] = v; return o; };
   out.bookmarks = bmNewer(L.bookmarks, R.bookmarks);
