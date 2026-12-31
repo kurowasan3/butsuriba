@@ -1483,7 +1483,7 @@ async function renderSimPage(id) {
     </div>`;
 }
 
-// ---------- 定義・法則の一覧（「概念」タブ）：分野ごと、さらに定義・法則の種類ごとに並べる ----------
+// ---------- 定義・法則の一覧（「概念」タブ）：分野ごとに、学ぶ順（定義を、それを使う法則の前に）に並べる（ALCHEMIA の「理論化学の定義・法則」にならう） ----------
 async function renderConcepts() {
   view.innerHTML = '<p class="muted" style="padding:40px 4px">読み込んでいます…</p>';
   let K;
@@ -1493,18 +1493,12 @@ async function renderConcepts() {
   const groups = new Map();
   for (const l of K.laws) { const s = subjOf(l); if (!groups.has(s)) groups.set(s, []); groups.get(s).push(l); }
   const order = [...groups.keys()].sort((x, y) => (SUBJECT_ORDER.indexOf(x) + 1 || 99) - (SUBJECT_ORDER.indexOf(y) + 1 || 99));
-  // 分野の中は、定義 → 出発点となる法則 → 実験から得た法則 → 導出できる法則 の順に分けて並べる（ALCHEMIA の「理論化学の定義・法則」にならう。v0.7.4）
-  const KINDS = [['definition', '定義'], ['fundamental', '出発点となる法則'], ['empirical', '実験から得た法則'], ['derived', '導出できる法則']];
-  const byKind = (ls) => KINDS.map(([k, name]) => [name, ls.filter(l => l.origin === k)]).filter(([, xs]) => xs.length)
-    .map(([name, xs]) => `<h3 class="law-kind">${esc(name)}<small class="muted">${xs.length}</small></h3><div class="laws">${xs.map(lawRow).join('')}</div>`).join('');
-  const counts = KINDS.map(([k, name]) => [name, K.laws.filter(l => l.origin === k).length]).filter(([, n]) => n);
   view.innerHTML = `
     <div class="fade-in">
-      <div class="kicker">物理の定義・法則</div>
-      <h1>定義・法則と導出</h1>
-      <p class="sub">定義・実験から得た法則・導出できる法則（導出を1段ずつ）。タップすると、成り立つ条件・根拠や導出・使う問題が出ます。</p>
-      <p class="muted small">${counts.map(([n, c]) => `${esc(n)} ${c}`).join('　')}</p>
-      ${order.map(sj => `<h2>${esc(sj)}</h2>${byKind(groups.get(sj))}`).join('')}
+      <div class="kicker">法則の一覧</div>
+      <h1>使う法則と導出</h1>
+      <p class="sub">法則をタップすると、成り立つ条件・導出（または根拠）・使う問題が出ます。</p>
+      ${order.map(sj => `<h2>${esc(sj)}</h2><div class="laws">${groups.get(sj).map(lawRow).join('')}</div>`).join('')}
     </div>`;
   math(view);
 }
@@ -1527,8 +1521,8 @@ async function renderLaw(id) {
   const uses = K.laws.filter(x => x.id !== l.id && (x.steps || []).join(' ').includes(l.name));
   view.innerHTML = `
     <div class="fade-in law-page">
-      <a class="back" href="#concepts">‹ 定義・法則の一覧</a>
-      <div class="kicker">${l.origin === 'definition' ? '定義' : '法則'} · <span class="origin o-${esc(l.origin)}">${ORIGIN[l.origin] || ''}</span></div>
+      <a class="back" href="#concepts">‹ 法則の一覧</a>
+      <div class="kicker">法則 · <span class="origin o-${esc(l.origin)}">${ORIGIN[l.origin] || ''}</span></div>
       <h1>${esc(l.name)}</h1>
       <div class="law-formula qhtml">\\[${l.tex}\\]</div>
       <div class="panel law-cond"><b>成り立つ条件</b><div class="qhtml">${l.condHtml || esc(l.conditions)}</div></div>
