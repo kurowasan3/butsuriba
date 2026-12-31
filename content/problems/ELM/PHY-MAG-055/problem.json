@@ -1,0 +1,136 @@
+{
+ "id": "PHY-MAG-055",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-04",
+ "topic": "軟鉄の棒を積んだロボットの地磁気センサーの方位のずれ（楕円の記録からの決定と，直交する棒による補正）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "水平な床の上を動くロボットに，水平面内の磁場の2成分を測る地磁気センサー S が取り付けられており，ロボットは測った磁場の向きを北とみなして自分の向きを判断する．この場所の地磁気の水平成分は北向きで大きさ $B_0$ である（鉛直成分は考えない）．ロボットには細長い軟鉄の棒がロボットの前方向（進む向き）に水平に固定されており，S は棒の延長線上にある（図は上から見た図）．軟鉄の棒は，外部の磁場の棒の向きの成分 $B_\\parallel$ だけによって磁化され，S の位置に棒の向きで大きさ $\\alpha B_\\parallel$ の磁場をつくる．ここで $\\alpha$ は正の定数である．棒に垂直な成分では磁化されないものとする．ロボットの前方向が北から東へ測って角 $\\varphi$ をなすとき，S が測る磁場の向きは，真の北から東へ角 $\\delta$ だけずれる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "S が測る磁場の大きさ $B$ と，$\\tan\\delta$ を $B_0,\\ \\alpha,\\ \\varphi$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\delta=0$ となる向き $\\varphi$ をすべて答えよ（$0\\leqq\\varphi<360^\\circ$）．また，$\\alpha\\ll1$ のとき，$\\delta$（ラジアン）の最大値 $\\delta_{\\max}$ を $\\alpha$ で表し，それが起こる $\\varphi$ の1つを答えよ．"
+     },
+     {
+      "id": "3",
+      "tex": "ロボットをその場で1回転させながら，S が測る磁場を，ロボットに固定した座標（前方向とそれに垂直な方向）で記録した．磁場のベクトルの先端は楕円を描き，その長い方の半径は $36.0\\ \\mu\\mathrm T$，短い方の半径は $25.0\\ \\mu\\mathrm T$ であった．$\\alpha$ と $B_0$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の値の $\\alpha$ について，$\\tan\\delta$ の最大値 $\\tan\\delta_{\\max}$ と，そのときの $\\tan\\varphi$ の値を求めよ（$0<\\varphi<90^\\circ$）．"
+     },
+     {
+      "id": "5",
+      "tex": "この誤差をなくすため，同じ軟鉄の棒をもう1本，ロボットの前方向に垂直な向きに水平に固定し，S がその延長線上で，1本目と同じ距離にあるようにした．棒どうしが互いに及ぼす影響は無視する．このとき，ロボットがどの向きを向いても $\\delta=0$ となることを示し，S が測る磁場の大きさを求めよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から見た図．上向きが北で，地磁気の水平成分B_0は北向き．ロボット（円）の前方向は北から東へ角φをなし，前方向に細長い軟鉄の棒が固定され，その延長線上にセンサーSがある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$B=B_0\\sqrt{1+\\alpha(2+\\alpha)\\cos^2\\varphi}$，$\\tan\\delta=\\dfrac{\\alpha\\sin\\varphi\\cos\\varphi}{1+\\alpha\\cos^2\\varphi}$",
+    "grading": "B：B_0 sqrt(1+α(2+α) cos(φ)^2) ; tanδ：α sin(φ) cos(φ)/(1+α cos(φ)^2)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\varphi=0^\\circ,\\ 90^\\circ,\\ 180^\\circ,\\ 270^\\circ$，$\\delta_{\\max}=\\dfrac\\alpha2$（$\\varphi=45^\\circ$ など）",
+    "grading": "記述 ; δ_max：α/2 ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$\\alpha=0.44$，$B_0=25.0\\ \\mu\\mathrm T$",
+    "grading": "α：0.44 ; B_0：2.50*10^(-5) [T]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\tan\\delta_{\\max}=\\dfrac{11}{60}$，$\\tan\\varphi=1.2$",
+    "grading": "tanδ_max：11/60 ; tanφ：1.2"
+   },
+   {
+    "id": "5",
+    "tex": "示すのは解説，大きさ $(1+\\alpha)B_0$",
+    "grading": "記述 ; 大きさ：(1+α) B_0"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　北向きを $\\hat n$，東向きを $\\hat e$，ロボットの前方向を $\\hat f=\\cos\\varphi\\,\\hat n+\\sin\\varphi\\,\\hat e$ とする．S が測る磁場は，地磁気 $B_0\\hat n$ と，棒がつくる磁場 $\\alpha(B_0\\hat n\\cdot\\hat f)\\hat f$ の和である．\n\n\\textbf{(1)}　$B_\\parallel=B_0\\cos\\varphi$ なので，S の磁場は\n\\[ \\vec B=B_0\\hat n+\\alpha B_0\\cos\\varphi\\,(\\cos\\varphi\\,\\hat n+\\sin\\varphi\\,\\hat e)=B_0(1+\\alpha\\cos^2\\varphi)\\,\\hat n+\\alpha B_0\\sin\\varphi\\cos\\varphi\\,\\hat e \\]\n\\[ B=B_0\\sqrt{(1+\\alpha\\cos^2\\varphi)^2+\\alpha^2\\sin^2\\varphi\\cos^2\\varphi}=\\boldsymbol{B_0\\sqrt{1+\\alpha(2+\\alpha)\\cos^2\\varphi}} \\]\n（$\\cos^4\\varphi+\\sin^2\\varphi\\cos^2\\varphi=\\cos^2\\varphi$ を使った．）東向きへのずれの角は\n\\[ \\tan\\delta=\\boldsymbol{\\frac{\\alpha\\sin\\varphi\\cos\\varphi}{1+\\alpha\\cos^2\\varphi}} \\]\n\n\\textbf{(2)}　$\\delta=0$ は $\\sin\\varphi\\cos\\varphi=0$ のときで，$\\boldsymbol{\\varphi=0^\\circ,\\ 90^\\circ,\\ 180^\\circ,\\ 270^\\circ}$．棒が南北を向くときは棒の磁場が北向きに重なるだけ，東西を向くときは棒が磁化されないので，向きは狂わない．\n$\\alpha\\ll1$ では分母を $1$ とみて\n\\[ \\delta\\fallingdotseq\\alpha\\sin\\varphi\\cos\\varphi=\\frac\\alpha2\\sin2\\varphi \\]\n最大値は $\\delta_{\\max}=\\boldsymbol{\\dfrac\\alpha2}$ で，$\\boldsymbol{\\varphi=45^\\circ}$（または $225^\\circ$）のとき．\n\n\\textbf{(3)}　ロボットに固定した座標で，前方向の成分と，それに垂直な（右向きの）成分を求める．$\\hat n=\\cos\\varphi\\,\\hat f-\\sin\\varphi\\,\\hat r$（$\\hat r$ はロボットの右向きの単位ベクトル，$\\hat f$ から時計回りに $90^\\circ$）とすると\n\\[ \\vec B=B_0(1+\\alpha)\\cos\\varphi\\,\\hat f-B_0\\sin\\varphi\\,\\hat r \\]\n$\\varphi$ が $0$ から $360^\\circ$ まで変わると，先端は前方向の半径 $(1+\\alpha)B_0$，垂直方向の半径 $B_0$ の楕円を描く．よって\n\\[ B_0=25.0\\ \\mu\\mathrm T,\\qquad 1+\\alpha=\\frac{36.0}{25.0}=1.44 \\]\n\\[ \\alpha=\\boldsymbol{0.44},\\qquad B_0=\\boldsymbol{25.0\\ \\mu\\mathrm T}=2.50\\times10^{-5}\\ \\mathrm T \\]\n\n\\textbf{(4)}　(1) の式の分子と分母を $\\cos^2\\varphi$ で割り，$t=\\tan\\varphi>0$ とおくと（$\\dfrac1{\\cos^2\\varphi}=1+t^2$）\n\\[ \\tan\\delta=\\frac{\\alpha t}{(1+t^2)+\\alpha}=\\frac{\\alpha}{t+\\dfrac{1+\\alpha}t} \\]\n相加平均と相乗平均の関係より $t+\\dfrac{1+\\alpha}t\\geqq2\\sqrt{1+\\alpha}$ で，等号は $t=\\sqrt{1+\\alpha}$ のとき．$\\alpha=0.44$ では $\\sqrt{1.44}=1.2$ なので\n\\[ \\tan\\delta_{\\max}=\\frac{\\alpha}{2\\sqrt{1+\\alpha}}=\\frac{0.44}{2.4}=\\boldsymbol{\\frac{11}{60}},\\qquad \\tan\\varphi=\\boldsymbol{1.2} \\]\n（$\\delta_{\\max}$ は約 $10^\\circ$ で，(2) の近似 $\\alpha/2=0.22$（約 $13^\\circ$）より小さい．）\n\n\\textbf{(5)}　2本目の棒の向きを $\\hat r$ とすると，外部の磁場の $\\hat r$ 成分は $B_0\\hat n\\cdot\\hat r=-B_0\\sin\\varphi$ で，2本目の棒は S に $\\alpha(-B_0\\sin\\varphi)\\hat r$ の磁場をつくる．合計は\n\\[ \\vec B=B_0\\hat n+\\alpha B_0(\\cos\\varphi\\,\\hat f-\\sin\\varphi\\,\\hat r)=B_0\\hat n+\\alpha B_0\\hat n=(1+\\alpha)B_0\\hat n \\]\n2本の棒の磁場の和は，地磁気を互いに垂直な2方向に分けた成分をそれぞれ $\\alpha$ 倍したものなので，地磁気そのものの $\\alpha$ 倍になる．よってどの向きでも磁場は北を向き，$\\delta=0$ である．大きさは $\\boldsymbol{(1+\\alpha)B_0}$ で，(3) の楕円は半径 $(1+\\alpha)B_0$ の円になる．大きさは真の値と違うが，向きを知るためには問題にならない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "軟鉄は外部の磁場の特定の方向の成分だけで磁化されると，その方向にだけ磁場を強めるので，測った磁場は北から傾く（$\\tan\\delta=\\alpha\\sin\\varphi\\cos\\varphi/(1+\\alpha\\cos^2\\varphi)$）．回転させて測ると，磁場の先端は円ではなく楕円を描き，その半径の比から $\\alpha$ がわかる．直交する2方向に同じ強さで磁化される配置にすると，ずれは消える．"
+ },
+ "concepts": [
+  "lorentz-force"
+ ],
+ "laws": [
+  "superposition"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "地磁気",
+  "磁化",
+  "磁場の重ね合わせ",
+  "ベクトルの分解",
+  "相加相乗平均",
+  "センサーの補正"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPHO 2017 A3（羅針盤と軟鉄の補正））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

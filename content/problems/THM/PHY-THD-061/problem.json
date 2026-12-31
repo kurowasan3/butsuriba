@@ -1,0 +1,130 @@
+{
+ "id": "PHY-THD-061",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "張ったゴム膜の風船が浮かぶ位置（膜の圧力差の最大と，気温が上がったときに浮かぶ位置の気圧が上がるか下がるか）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "ヘリウム（物質量 $n$，モル質量 $M_{\\rm He}$）を入れたゴム風船に荷物をつり下げ，大気中に放す．風船はつねに球形で，その半径を $r$ とする．ゴム膜は，$r$ が自然の半径 $r_0$ より小さい間はたるんでいて，内外の圧力は等しい．$r\\geqq r_0$ では膜が張り，風船の中の圧力は外の圧力 $P$ より\n\\[ \\Delta P=K\\,\\frac{\\lambda-1}{\\lambda^3}\\qquad\\left(\\lambda=\\frac r{r_0}\\right) \\]\nだけ高い（$K$ は正の定数）．大気は温度 $T$ の理想気体（モル質量 $M_{\\rm a}$）で，温度は高さによらず，ヘリウムの温度もつねに $T$ に等しいとする．ゴム膜と荷物の質量の和は $m$ で，それらの体積は無視できる．気体定数を $R$，重力加速度の大きさを $g$ とし，$V_0=\\dfrac43\\pi r_0^3$，\n\\[ a=\\frac{nRT}{KV_0},\\qquad q=\\frac{nM_{\\rm He}+m}{nM_{\\rm a}}\\ (<1) \\]\nとおく．風船は上昇する間，周りの空気とつり合った状態をゆっくりたどるものとし，空気の抵抗は考えない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$\\lambda\\geqq1$ で圧力差 $\\Delta P$ が最大になる $\\lambda$ と，$\\Delta P$ の最大値を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "膜が張っているとき，風船が受ける浮力の大きさ $F$ を $n$，$M_{\\rm a}$，$g$，$a$，$\\lambda$ で表せ．また，風船が浮かんで静止する位置での $\\lambda_{\\rm f}$ と，そこでの大気圧 $P_{\\rm f}$ を $K$，$a$，$q$ で表せ．地上で膜はたるんでいて，風船は上昇を始めるものとする．"
+     },
+     {
+      "id": "3",
+      "tex": "$K=2.7\\times10^4$ Pa，$a=2$，$q=\\dfrac12$ のとき，膜が張り始める位置の大気圧 $P_1$，$\\lambda_{\\rm f}$，$P_{\\rm f}$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "大気全体（とヘリウム）の温度 $T$ がわずかに上がると，$a$ は $T$ に比例して変わる（$K$，$q$ は変わらない）．$T$ が $\\Delta T$ だけ上がったときの $P_{\\rm f}$ の変化を $\\Delta P_{\\rm f}$ とする．(3)の条件で $\\dfrac{\\Delta P_{\\rm f}}{P_{\\rm f}}\\div\\dfrac{\\Delta T}{T}$ を求めよ．また，一般に，温度が上がると風船が浮かぶ位置の大気圧が下がる（より高い所に浮かぶ）のは $\\lambda_{\\rm f}$ がどんな範囲にあるときか．(1)の結果と関係づけて説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左：荷物をつり下げた半径 r の球形のゴム風船（中はヘリウム n mol）．右：膜の圧力差 ΔP=K(λ−1)/λ³ のグラフ．λ=1 で 0 から増え，λ=3/2 で最大になった後，ゆるやかに減る．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\lambda=\\dfrac32$，最大値 $\\dfrac{4K}{27}$",
+    "grading": "λ：3/2 ; 最大値：4K/27"
+   },
+   {
+    "id": "2",
+    "tex": "$F=nM_{\\rm a}g\\left(1-\\dfrac{\\lambda-1}a\\right)$，$\\lambda_{\\rm f}=1+a(1-q)$，$P_{\\rm f}=\\dfrac{qKa}{\\{1+a(1-q)\\}^3}$",
+    "grading": "F：n M_a g (1-(λ-1)/a) ; λ_f：1+a(1-q) ; P_f：q K a/(1+a(1-q))^3"
+   },
+   {
+    "id": "3",
+    "tex": "$P_1=5.4\\times10^4$ Pa，$\\lambda_{\\rm f}=2$，$P_{\\rm f}=3.4\\times10^3$ Pa",
+    "grading": "P_1：5.4*10^4 [Pa] ; λ_f：2 ; P_f：3.4*10^3 [Pa]"
+   },
+   {
+    "id": "4",
+    "tex": "$-\\dfrac12$；$\\lambda_{\\rm f}>\\dfrac32$ のとき（$\\Delta P$ が $\\lambda$ とともに減る側で浮かんでいるとき）",
+    "grading": "比：-1/2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 圧力差の最大}\n\n$f(\\lambda)=\\dfrac{\\lambda-1}{\\lambda^3}$ とすると\n\\[ f'(\\lambda)=\\frac{\\lambda^3-3\\lambda^2(\\lambda-1)}{\\lambda^6}=\\frac{3-2\\lambda}{\\lambda^4} \\]\nなので，$\\lambda=\\boldsymbol{\\dfrac32}$ で最大になり，最大値は $K\\cdot\\dfrac{1/2}{27/8}=\\boldsymbol{\\dfrac{4K}{27}}$．膜をふくらませ始めは圧力差が増えるが，$\\lambda>\\dfrac32$ では，ふくらむほど圧力差が小さくなる．\n\n\\textbf{(2) 浮力とつり合いの位置}\n\n風船の体積は $V=\\lambda^3V_0$，中の圧力は $P+\\Delta P$ で，ヘリウムの状態方程式より\n\\[ (P+\\Delta P)\\lambda^3V_0=nRT\\qquad\\therefore\\ P+\\Delta P=\\frac{Ka}{\\lambda^3} \\]\n浮力は押しのけた空気の重さ $\\dfrac{PM_{\\rm a}}{RT}Vg$ で\n\\[ F=\\frac{PM_{\\rm a}}{RT}\\cdot\\frac{nRT}{P+\\Delta P}\\,g=nM_{\\rm a}g\\,\\frac{P}{P+\\Delta P} \\]\nここで $\\dfrac{\\Delta P}{P+\\Delta P}=K\\dfrac{\\lambda-1}{\\lambda^3}\\cdot\\dfrac{\\lambda^3}{Ka}=\\dfrac{\\lambda-1}{a}$ だから\n\\[ \\boldsymbol{F=nM_{\\rm a}g\\left(1-\\frac{\\lambda-1}{a}\\right)} \\]\n（膜がたるんでいる間は $\\Delta P=0$ で，$F=nM_{\\rm a}g$ は高さによらない．）\n\n風船（ヘリウム・膜・荷物）にはたらく重力は $(nM_{\\rm He}+m)g=qnM_{\\rm a}g$．地上では $F=nM_{\\rm a}g>qnM_{\\rm a}g$ なので上昇する．膜が張った後，静止する位置では $F=qnM_{\\rm a}g$ より\n\\[ 1-\\frac{\\lambda_{\\rm f}-1}{a}=q\\qquad\\therefore\\ \\boldsymbol{\\lambda_{\\rm f}=1+a(1-q)} \\]\nそこでの大気圧は，$P=\\dfrac{Ka}{\\lambda^3}-\\Delta P$ と $\\dfrac{P}{P+\\Delta P}=q$ より $P_{\\rm f}=q\\cdot\\dfrac{Ka}{\\lambda_{\\rm f}^3}$，すなわち\n\\[ \\boldsymbol{P_{\\rm f}=\\frac{qKa}{\\{1+a(1-q)\\}^3}} \\]\n（上昇して $P$ が下がると $\\lambda$ が増え，$F$ は単調に減るので，つり合いの位置はただ1つで，そこから上にずれると浮力が重力より小さくなって押しもどされる．）\n\n\\textbf{(3) 数値}\n\n膜が張り始めるのは $\\lambda=1$，$\\Delta P=0$ のときで，$P_1=\\dfrac{Ka}{1^3}=2.7\\times10^4\\times2=\\boldsymbol{5.4\\times10^4\\ \\text{Pa}}$．\n\\[ \\lambda_{\\rm f}=1+2\\times\\frac12=\\boldsymbol{2},\\qquad P_{\\rm f}=\\frac{\\frac12\\times2.7\\times10^4\\times2}{2^3}=3.375\\times10^3\\fallingdotseq\\boldsymbol{3.4\\times10^3\\ \\text{Pa}} \\]\n\n\\textbf{(4) 温度による変化}\n\n$b=1-q$ とおくと $P_{\\rm f}=\\dfrac{qKa}{(1+ab)^3}$．$a$ が $\\Delta a$ 変わると\n\\[ \\frac{\\Delta P_{\\rm f}}{P_{\\rm f}}=\\frac{\\Delta a}{a}-\\frac{3b\\,\\Delta a}{1+ab}=\\frac{1-2ab}{1+ab}\\cdot\\frac{\\Delta a}{a} \\]\n$a\\propto T$ より $\\dfrac{\\Delta a}{a}=\\dfrac{\\Delta T}{T}$ なので，$a=2$，$b=\\dfrac12$ では\n\\[ \\frac{\\Delta P_{\\rm f}}{P_{\\rm f}}\\div\\frac{\\Delta T}{T}=\\frac{1-2}{1+1}=\\boldsymbol{-\\frac12} \\]\n温度が $1$ % 上がると，浮かぶ位置の大気圧は $0.5$ % 下がる．\n\n一般に，符号は $1-2ab$ で決まり，$ab=\\lambda_{\\rm f}-1$ だから，$1-2ab<0 \\iff \\boldsymbol{\\lambda_{\\rm f}>\\dfrac32}$ のとき，温度が上がると $P_{\\rm f}$ が下がる（より高い所に浮かぶ）．\n\n意味：温度が上がると，同じ $\\lambda$ でもヘリウムの圧力 $\\dfrac{Ka}{\\lambda^3}$ が大きくなり，浮力の式 $1-\\dfrac{\\lambda-1}a$ から，つり合う $\\lambda_{\\rm f}$ が大きくなる（風船がよりふくらんだ状態でつり合う）．つり合いでは $\\dfrac{P}{P+\\Delta P}=q$ が一定なので $P_{\\rm f}=\\dfrac{q}{1-q}\\Delta P(\\lambda_{\\rm f})$ で，$P_{\\rm f}$ は膜の圧力差 $\\Delta P(\\lambda_{\\rm f})$ に比例する．$\\lambda_{\\rm f}$ が増えたとき，$\\Delta P$ が減るのは(1)の最大より右側，すなわち $\\lambda_{\\rm f}>\\dfrac32$ のときであり，このとき $P_{\\rm f}$ が下がる．$\\lambda_{\\rm f}<\\dfrac32$ なら逆に，温度が上がると浮かぶ位置の大気圧は上がる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ヘリウムの状態方程式と膜の圧力差を組み合わせると，浮力は膜の伸び $\\lambda$ だけの簡単な式になり，つり合いの $\\lambda_{\\rm f}$ が決まる．つり合いの位置の大気圧は膜の圧力差に比例するので，温度変化で $\\lambda_{\\rm f}$ が増えたときの向きは，圧力差の山（最大）のどちら側にいるかで決まる．"
+ },
+ "concepts": [
+  "ideal-gas",
+  "equilibrium"
+ ],
+ "laws": [
+  "ideal-gas-law",
+  "pressure-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "気球",
+  "浮力",
+  "状態方程式",
+  "ゴム膜",
+  "つり合い",
+  "温度依存性"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2004 T2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

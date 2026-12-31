@@ -1,0 +1,140 @@
+{
+ "id": "PHY-MEC-011",
+ "schema": "celestia.problem/1",
+ "field": "MSY",
+ "unit": "MSY-01",
+ "topic": "なめらかな床の上で倒れる棒（重心の鉛直な運動，上端の楕円軌道，床が押す力と下端が浮かないこと）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $m$，長さ $L$ の一様な細い棒 AB を，下端 A をなめらかな水平な床につけて鉛直に立て，上端 B をわずかに右に押したところ，棒は鉛直面内で倒れ始めた．A は床の上を滑り，床から離れずに動くものとする（このことは (5) で確かめる）．棒が鉛直となす角を $\\theta$，棒の中点（重心）を G，重力加速度の大きさを $g$ とする．空気抵抗は無視する．\n\n棒の回転については次のことを用いてよい．G のまわりの角速度を $\\omega=\\dfrac{\\Delta\\theta}{\\Delta t}$ とすると，短い時間 $\\Delta t$ の間の変化 $\\Delta\\omega$ は，棒にはたらく力の G のまわりのモーメント $N_{\\mathrm G}$ を用いて $\\dfrac{1}{12}mL^2\\,\\Delta\\omega=N_{\\mathrm G}\\,\\Delta t$ と表される．また，回転の運動エネルギーは $\\dfrac12\\cdot\\dfrac1{12}mL^2\\omega^2$ である．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "倒れる間，G は鉛直な直線上を動くことを説明せよ．また，初めの A の位置を原点とし，水平右向きに $x$ 軸，鉛直上向きに $y$ 軸をとるとき，上端 B が描く曲線の式を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "角が $\\theta$ のときの角速度 $\\omega$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "棒が床に倒れる直前（$\\theta\\to90^\\circ$）の G の速さ $v_{\\mathrm G}$ と，床が A を押す力の大きさ $N$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\theta=60^\\circ$ のときに床が A を押す力の大きさ $N$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "床が A を押す力の大きさ $N$ を $\\theta$ の式で表し，倒れる間に A が床から浮き上がることはないことを示せ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "なめらかな水平の床の上で，一様な棒ABが倒れている途中の図．下端Aは床に接し，棒は鉛直から角θだけ傾いている．棒の中点Gの下に，初めの棒の位置を表す鉛直な破線がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "水平方向の外力がはたらかないので G の水平方向の速度は $0$ のまま．B は楕円 $\\dfrac{4x^2}{L^2}+\\dfrac{y^2}{L^2}=1$（$x\\ge0,\\ y\\ge0$）を描く",
+    "grading": "記述"
+   },
+   {
+    "id": "2",
+    "tex": "$\\omega=\\sqrt{\\dfrac{12g(1-\\cos\\theta)}{L(1+3\\sin^2\\theta)}}$",
+    "grading": "ω：sqrt(12g(1-cos(θ))/(L(1+3sin(θ)^2)))"
+   },
+   {
+    "id": "3",
+    "tex": "$v_{\\mathrm G}=\\dfrac{\\sqrt{3gL}}{2}$，$N=\\dfrac{mg}{4}$",
+    "grading": "v_G：sqrt(3gL)/2 ; N：m g/4"
+   },
+   {
+    "id": "4",
+    "tex": "$N=\\dfrac{28}{169}mg$",
+    "grading": "N：28m g/169"
+   },
+   {
+    "id": "5",
+    "tex": "$N=\\dfrac{mg\\{3(1-\\cos\\theta)^2+1\\}}{(1+3\\sin^2\\theta)^2}$．分子は $1$ 以上なのでつねに $N>0$ で，A は浮かない",
+    "grading": "N：m g(3(1-cos(θ))^2+1)/(1+3sin(θ)^2)^2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　棒にはたらく力は重力と床からの垂直抗力だけで，床はなめらかなので水平方向の力ははたらかない．G の水平方向の速度は初めの $0$ のまま変わらず，\\textbf{G は初めの棒の位置を通る鉛直線上を動く}．G の $x$ 座標は $0$ なので，角 $\\theta$ のとき A は $\\left(-\\frac L2\\sin\\theta,\\,0\\right)$，B は\n\\[ x=\\frac L2\\sin\\theta,\\qquad y=L\\cos\\theta \\]\nにある．$\\sin^2\\theta+\\cos^2\\theta=1$ より\n\\[ \\boldsymbol{\\frac{4x^2}{L^2}+\\frac{y^2}{L^2}=1}\\quad(x\\ge0,\\ y\\ge0), \\]\nすなわち B は楕円の一部を描く．\n\n\\textbf{(2)}　G の高さは $y_{\\mathrm G}=\\frac L2\\cos\\theta$ なので，G の速さ（鉛直）は $v_{\\mathrm G}=\\frac L2\\omega\\sin\\theta$ である．垂直抗力は A が鉛直に動かないので仕事をせず，力学的エネルギーが保存する．\n\\[ mg\\frac L2(1-\\cos\\theta)=\\frac12m\\left(\\frac L2\\omega\\sin\\theta\\right)^2+\\frac12\\cdot\\frac1{12}mL^2\\omega^2=\\frac{mL^2\\omega^2}{24}(1+3\\sin^2\\theta), \\]\n\\[ \\omega=\\boldsymbol{\\sqrt{\\frac{12g(1-\\cos\\theta)}{L(1+3\\sin^2\\theta)}}}. \\]\n\n\\textbf{(3)}　$\\theta\\to90^\\circ$ では $\\omega^2\\to\\frac{12g}{4L}=\\frac{3g}{L}$ なので\n\\[ v_{\\mathrm G}=\\frac L2\\omega=\\boldsymbol{\\frac{\\sqrt{3gL}}{2}}. \\]\n次に力を求める．G の鉛直方向の運動方程式と G のまわりの回転の式は，G の加速度 $a_{\\mathrm G}$（上向き正），角加速度 $\\beta=\\frac{\\Delta\\omega}{\\Delta t}$ を用いて\n\\[ ma_{\\mathrm G}=N-mg,\\qquad \\frac1{12}mL^2\\beta=N\\cdot\\frac L2\\sin\\theta \\quad\\cdots(\\ast) \\]\n（垂直抗力の作用線と G の水平距離は $\\frac L2\\sin\\theta$）．$y_{\\mathrm G}=\\frac L2\\cos\\theta$ を時間で 2 回変化させると\n\\[ a_{\\mathrm G}=-\\frac L2\\left(\\beta\\sin\\theta+\\omega^2\\cos\\theta\\right)\\quad\\cdots(\\ast\\ast) \\]\nである．$\\theta=90^\\circ$ では $a_{\\mathrm G}=-\\frac L2\\beta$，$\\beta=\\frac{6N}{mL}$ なので $-3N=N-mg$，\n\\[ N=\\boldsymbol{\\frac{mg}{4}}. \\]\n\n\\textbf{(4)}　$(\\ast)$ から $\\beta=\\dfrac{6N\\sin\\theta}{mL}$ を $(\\ast\\ast)$ に代入して運動方程式に入れると\n\\[ N(1+3\\sin^2\\theta)=mg-\\frac{mL}{2}\\omega^2\\cos\\theta\\quad\\cdots(\\ast\\!\\ast\\!\\ast). \\]\n$\\theta=60^\\circ$ では $\\sin^2\\theta=\\frac34$，$\\cos\\theta=\\frac12$，(2) より $\\omega^2=\\dfrac{12g\\cdot\\frac12}{L\\cdot\\frac{13}4}=\\dfrac{24g}{13L}$ だから\n\\[ \\frac{13}{4}N=mg-\\frac{mL}{2}\\cdot\\frac{24g}{13L}\\cdot\\frac12=\\frac{7}{13}mg,\\qquad N=\\boldsymbol{\\frac{28}{169}mg}. \\]\n\n\\textbf{(5)}　$(\\ast\\!\\ast\\!\\ast)$ に (2) の $\\omega^2$ を代入すると\n\\[ N(1+3\\sin^2\\theta)=mg\\left\\{1-\\frac{6\\cos\\theta(1-\\cos\\theta)}{1+3\\sin^2\\theta}\\right\\}=mg\\,\\frac{4-6\\cos\\theta+3\\cos^2\\theta}{1+3\\sin^2\\theta} \\]\n（$\\sin^2\\theta=1-\\cos^2\\theta$ を用いた）．$4-6\\cos\\theta+3\\cos^2\\theta=3(1-\\cos\\theta)^2+1$ なので\n\\[ N=\\boldsymbol{\\frac{mg\\{3(1-\\cos\\theta)^2+1\\}}{(1+3\\sin^2\\theta)^2}}. \\]\n分子は $1$ 以上だから，$0\\le\\theta\\le90^\\circ$ のすべてで $N>0$ となり，床は A を押し続ける．したがって A が床から浮き上がることはない．（$\\theta=0$ で $N=mg$，$\\theta=60^\\circ$ 付近で最小の約 $0.17mg$，$\\theta=90^\\circ$ で $\\frac{mg}4$ となり，$N$ は一度減ってから増える．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "なめらかな床では水平方向の外力がないので，重心は鉛直線上だけを動く．この拘束で重心の速さが $\\frac L2\\omega\\sin\\theta$ と回転に結びつき，エネルギー保存から $\\omega(\\theta)$ が決まる．垂直抗力は，重心の運動方程式・重心のまわりの回転の式・重心の高さ $\\frac L2\\cos\\theta$ の 2 回の変化（拘束の条件）の 3 つを連立して求める．"
+ },
+ "concepts": [
+  "normal-force",
+  "mechanical-energy",
+  "torque"
+ ],
+ "laws": [
+  "energy-conservation",
+  "newton-2nd",
+  "center-of-mass"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "剛体の回転",
+  "拘束力",
+  "垂直抗力",
+  "重心の運動",
+  "楕円",
+  "接触が離れる条件"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2019 B3 Pitfall）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

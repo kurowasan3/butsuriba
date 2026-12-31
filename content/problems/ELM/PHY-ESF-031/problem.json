@@ -1,0 +1,140 @@
+{
+ "id": "PHY-ESF-031",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "分極した原子によるイオンの散乱と捕獲（小角散乱の力積，捕獲断面積の速さ依存性と位置エネルギーの指数）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 35,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "電荷をもたない原子に，電荷 $Q$ のイオンが近づくと，原子はイオンの電場で分極し，イオンは原子に引き寄せられる．イオンと原子の距離が $r$ のとき，この相互作用による位置エネルギーは，正の定数 $C$ を使って\n\\[ U(r)=-\\frac{C}{r^4} \\]\nと表される（$C$ は $Q^2$ と原子の分極のしやすさに比例し，$Q$ の符号によらない）．したがって，イオンは原子から大きさ $\\dfrac{4C}{r^5}$ の引力を受ける．\n\n図のように，質量 $m$ のイオンが，はるか遠方から速さ $v_0$ で，静止した原子 O に向かって進んでくる．イオンのはじめの進路の延長と O との距離（衝突径数）を $b$ とし，イオンのはじめの運動エネルギーを $E=\\dfrac12mv_0^{\\,2}$ とする．原子は十分重く，動かないとする．重力は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$b$ が十分大きいと，イオンはほぼ一直線上を速さ $v_0$ で進み，進路がわずかに曲がるだけである．原子から受ける力の，はじめの進路に垂直な成分による力積を求めることで，進路の曲がる角 $\\theta$ を $C$，$E$，$b$ で表せ．必要なら，$\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{dx}{(1+x^2)^3}=\\frac{3\\pi}{8}$ を用いてよい．"
+     },
+     {
+      "id": "2",
+      "tex": "$b$ が小さいと，イオンは O に向かってらせんを描いて落ちこみ，原子に捕らえられる．O のまわりの角運動量の保存を使うと，O からの距離が $r$ の点でのイオンの速度の，O と結ぶ方向の成分 $v_r$ は\n\\[ \\frac12mv_r^{\\,2}=E-\\frac{Eb^2}{r^2}+\\frac{C}{r^4} \\]\nを満たす．$v_r=0$ となる点（最も近づく点）が存在しなければ，イオンは原子に捕らえられる．イオンが捕らえられる $b$ の最大値 $b_{\\mathrm c}$ と，捕らえられる断面積 $\\sigma=\\pi b_{\\mathrm c}^{\\,2}$ を，$C$，$E$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "気体の中で，イオンが原子に捕らえられて起こる反応の起こりやすさは，$\\sigma$ とイオンの速さ $v_0$ の積 $\\sigma v_0$ に比例する．$\\sigma v_0$ を $C$，$m$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "相互作用の位置エネルギーが，一般に $U(r)=-\\dfrac{C}{r^s}$（$s>2$）であるとする．(2) と同じ考え方で $b_{\\mathrm c}$ が決まるとき，$b_{\\mathrm c}$ は $\\left(\\dfrac{C}{E}\\right)^{1/s}$ に比例することを，長さの単位をうまく選んで示し，$\\sigma\\propto v_0^{\\,p}$ の指数 $p$ を $s$ で表せ．また，$\\sigma v_0$ が $v_0$ によらない $s$ の値を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(i) (1) の式に $b=b_{\\mathrm c}$ を代入した $\\theta$ の値を求め，(1) の近似が成り立つ範囲について言えることを述べよ．\n  (ii) 位置エネルギーが $U(r)=-\\dfrac{C}{r}$（クーロンの引力と同じ形）の場合，$b>0$ ならば $b$ をどれだけ小さくしても，イオンは (2) の意味で原子に捕らえられないことを示せ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "原子 O が静止しており，はるか遠方から質量 m のイオンが速さ v_0 で進んでくる．はじめの進路の延長と O との距離が衝突径数 b．イオンの進路は O の近くで O のほうへ曲がり，はじめの進路となす角 θ だけ向きを変えて遠ざかる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\theta=\\dfrac{3\\pi C}{4Eb^4}$",
+    "grading": "θ：3π C/(4E b^4)"
+   },
+   {
+    "id": "2",
+    "tex": "$b_{\\mathrm c}=\\left(\\dfrac{4C}{E}\\right)^{1/4}$，$\\sigma=2\\pi\\sqrt{\\dfrac CE}$",
+    "grading": "b_c：(4C/E)^(1/4) ; σ：2π sqrt(C/E)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\sigma v_0=2\\pi\\sqrt{\\dfrac{2C}{m}}$（$v_0$ によらない）",
+    "grading": "σv_0：2π sqrt(2C/m)"
+   },
+   {
+    "id": "4",
+    "tex": "$p=-\\dfrac4s$；$s=4$",
+    "grading": "p：-4/s ; s：4"
+   },
+   {
+    "id": "5",
+    "tex": "(i) $\\theta=\\dfrac{3\\pi}{16}\\fallingdotseq0.59\\ \\mathrm{rad}$．$b$ が $b_{\\mathrm c}$ に近いと近似は成り立たない（解説参照）　(ii) 証明",
+    "grading": "θ：3π/16 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　イオンが最も O に近づく時刻を $t=0$ とすると，時刻 $t$ での距離は $r=\\sqrt{b^2+v_0^{\\,2}t^2}$．引力 $\\dfrac{4C}{r^5}$ の，はじめの進路に垂直な成分は $\\dfrac{4C}{r^5}\\cdot\\dfrac br$．力積は，$x=\\dfrac{v_0t}{b}$ とおいて\n\\[ \\Delta p=\\int_{-\\infty}^{\\infty}\\frac{4Cb}{(b^2+v_0^{\\,2}t^2)^3}\\,dt=\\frac{4Cb}{b^6}\\cdot\\frac{b}{v_0}\\int_{-\\infty}^{\\infty}\\frac{dx}{(1+x^2)^3}=\\frac{3\\pi C}{2v_0b^4} \\]\nはじめの運動量 $mv_0$ と比べて\n\\[ \\theta\\fallingdotseq\\frac{\\Delta p}{mv_0}=\\frac{3\\pi C}{2mv_0^{\\,2}b^4}=\\boldsymbol{\\frac{3\\pi C}{4Eb^4}} \\]\n\n\\textbf{(2)}　$v_r=0$ の条件は $E-\\dfrac{Eb^2}{r^2}+\\dfrac{C}{r^4}=0$．両辺に $\\dfrac{r^4}{E}$ をかけて $X=r^2$ とおくと\n\\[ X^2-b^2X+\\frac CE=0 \\]\nこの2次方程式が正の解をもてば最も近づく点がある．2つの解の和 $b^2$ も積 $\\dfrac CE$ も正なので，実数解があれば両方正である．よって，実数解をもたない条件 $b^4-\\dfrac{4C}{E}<0$ のとき，イオンは捕らえられる．\n\\[ \\boldsymbol{b_{\\mathrm c}=\\left(\\frac{4C}{E}\\right)^{1/4}},\\qquad\\boldsymbol{\\sigma=\\pi b_{\\mathrm c}^{\\,2}=2\\pi\\sqrt{\\frac CE}} \\]\n\n\\textbf{(3)}　$E=\\dfrac12mv_0^{\\,2}$ を代入して\n\\[ \\sigma v_0=2\\pi\\sqrt{\\frac{2C}{mv_0^{\\,2}}}\\cdot v_0=\\boldsymbol{2\\pi\\sqrt{\\frac{2C}{m}}} \\]\n速いイオンほど断面積は小さいが，そのぶん多くの原子に出会うので，両者が打ち消し合って $\\sigma v_0$ は $v_0$ によらない．このため，この種の反応の起こりやすさは気体の温度にほとんどよらない．\n\n\\textbf{(4)}　$v_r=0$ の条件は $1-\\dfrac{b^2}{r^2}+\\dfrac{C/E}{r^s}=0$．長さの単位を $\\ell=\\left(\\dfrac CE\\right)^{1/s}$ に選び，$r=\\ell\\rho$，$b=\\ell\\beta$ とおくと\n\\[ 1-\\frac{\\beta^2}{\\rho^2}+\\frac{1}{\\rho^s}=0 \\]\nとなり，$C$ も $E$ も含まない．したがって，この式が正の解 $\\rho$ をもたなくなる $\\beta$ の境目 $\\beta_{\\mathrm c}$ は $s$ だけで決まる数で，$b_{\\mathrm c}=\\beta_{\\mathrm c}\\ell\\propto\\left(\\dfrac CE\\right)^{1/s}$．$\\sigma\\propto b_{\\mathrm c}^{\\,2}\\propto E^{-2/s}\\propto v_0^{-4/s}$ より\n\\[ \\boldsymbol{p=-\\frac4s} \\]\n$\\sigma v_0\\propto v_0^{1-4/s}$ が $v_0$ によらないのは $\\boldsymbol{s=4}$ のときだけで，(3) の結果は分極による引力に特有の性質である．\n\n\\textbf{(5)}　(i)　$b_{\\mathrm c}^{\\,4}=\\dfrac{4C}E$ を代入すると\n\\[ \\theta=\\frac{3\\pi C}{4E}\\cdot\\frac{E}{4C}=\\boldsymbol{\\frac{3\\pi}{16}}\\fallingdotseq0.59\\ \\mathrm{rad} \\]\nこれは約 $34^\\circ$ で小さな角とはいえない．(1) の近似（進路がほぼ直線のまま）は $\\theta\\ll1$，つまり $b$ が $b_{\\mathrm c}$ より十分大きいときにしか使えない．$\\theta\\propto b^{-4}$ と急に変わるので，たとえば $b=2b_{\\mathrm c}$ でも $\\theta\\fallingdotseq0.04\\ \\mathrm{rad}$ と小さい．すなわち，大きく曲がる散乱はほぼ $b\\lesssim b_{\\mathrm c}$ のイオンだけで起こり，捕獲の断面積が，大きく散乱される断面積の目安にもなる．\n(ii)　$v_r=0$ の条件 $E-\\dfrac{Eb^2}{r^2}+\\dfrac Cr=0$ に $\\dfrac{r^2}{E}$ をかけると\n\\[ r^2+\\frac CEr-b^2=0 \\]\n2つの解の積は $-b^2<0$ なので，$b>0$ ならつねに正の解がちょうど1つある．つまり，どんなに小さな $b>0$ でも最も近づく点が必ず存在し，イオンは原子に落ちこまない．$\\dfrac1r$ の引力では，近づいたときの遠心力の効果 $\\dfrac{Eb^2}{r^2}$ の増え方が引力の位置エネルギー $\\dfrac Cr$ の増え方に勝つためである．（$s>2$ では逆に，小さい $r$ で $\\dfrac{C}{r^s}$ が勝つので捕獲が起こりうる．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "大きな $b$ では力積の近似で $\\theta\\propto b^{-4}$．捕獲は，角運動量の保存から得られる動径方向のエネルギーの式に折り返し点がなくなる条件で決まる．$\\dfrac{C}{E}$ から作った長さで測ると式から定数が消えるので $b_{\\mathrm c}\\propto(C/E)^{1/s}$．$s=4$ では $\\sigma v_0$ が速さによらない．$\\dfrac1r$ の引力では遠心力の効果が勝ち，捕獲は起こらない．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "momentum-conservation"
+ ],
+ "laws": [
+  "impulse-momentum",
+  "energy-conservation",
+  "kepler-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "散乱",
+  "衝突径数",
+  "捕獲断面積",
+  "角運動量保存",
+  "分極",
+  "力積",
+  "スケーリング"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPHO 2011 T3 Scattering of an Ion by a Neutral Atom）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

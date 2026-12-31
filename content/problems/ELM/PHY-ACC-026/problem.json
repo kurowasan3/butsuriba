@@ -1,0 +1,145 @@
+{
+ "id": "PHY-ACC-026",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "小さなループアンテナの放射抵抗：共振させたときの Q 値・放射の効率と，「Q が高いほどよいアンテナ」という考えの誤り",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，面積 $S$ の1巻きの円形ループの導線に電気容量 $C$ のコンデンサーを直列に入れ，共振回路として使う．ループの大きさは電磁波の波長 $\\lambda$ より十分小さく，電流はループのどこでも等しいとみなせる．ループに電流 $I_0\\sin\\omega t$ が流れると，ループは電磁波を放射し，その仕事率の時間平均は，ループの形によらず\n\\[ P=\\frac{\\mu_0S^2\\omega^4I_0^{\\,2}}{12\\pi c^3} \\]\nで与えられる．ここで $\\mu_0$ は真空の透磁率，$c=3.0\\times10^8\\ \\mathrm{m/s}$ は光速である．放射によってエネルギーが失われる効果は，ループに直列に入れた抵抗値 $R_r$ の抵抗（放射抵抗）での消費と同じと見なせる．ループの自己インダクタンスを $L$，この周波数での導線の抵抗を $R_\\ell$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\mu_0c=120\\pi\\ \\Omega$，$\\pi^2=9.87$，$\\pi^4=97.4$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$R_r$ を $\\mu_0$，$c$，$S$，$\\omega$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$R_r$ を $S$ と $\\lambda$ で表すと，$R_r=320\\pi^4\\left(\\dfrac{S}{\\lambda^2}\\right)^2\\ \\Omega$ となることを示せ．また，$S=0.10\\ \\mathrm{m^2}$，周波数 $f=30\\ \\mathrm{MHz}$ のときの $R_r$ の値を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) のループの自己インダクタンスを $L=0.40\\ \\mu\\mathrm H$，導線の抵抗を $R_\\ell=0.050\\ \\Omega$ とする．$f=30\\ \\mathrm{MHz}$ で共振させるための $C$ を求めよ．また，この共振回路の Q 値 $Q=\\dfrac{\\omega L}{R_r+R_\\ell}$ と，電源から回路に供給した電力のうち電磁波として放射される割合（放射効率）$\\eta$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の共振回路が受け入れる周波数の幅（帯域幅）$\\Delta f=\\dfrac{f}{Q}$ を求めよ．また，同じ導線でループの半径を2倍にすると，放射効率 $\\eta'$ はいくらになるか．ただし，導線の抵抗は導線の長さに比例するとし，周波数は変えないものとする．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) のループで，導線の抵抗が無視できるとしたときの Q 値 $Q_r=\\dfrac{\\omega L}{R_r}$ を求めよ．また，「共振回路の Q が高いほど，よいアンテナである」という考えの誤りを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "面積 S の1巻きの円形ループの導線に，電気容量 C のコンデンサーが直列に入っている．ループには電流 I が流れ，導線の抵抗は Rℓ，ループの自己インダクタンスは L．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$R_r=\\dfrac{\\mu_0S^2\\omega^4}{6\\pi c^3}$",
+    "grading": "R_r：μ_0 S^2 ω^4/(6π c^3)"
+   },
+   {
+    "id": "2",
+    "tex": "$R_r=3.1\\times10^{-2}\\ \\Omega$（式の導出は解説）",
+    "grading": "R_rの値：3.1*10^(-2) [Ω] ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$C=7.0\\times10^{-11}\\ \\mathrm F$，$Q=9.3\\times10^{2}$，$\\eta=0.38$",
+    "grading": "C：7.0*10^(-11) [F] ; Q：9.3*10^2 ; η：0.38"
+   },
+   {
+    "id": "4",
+    "tex": "$\\Delta f=3.2\\times10^{4}\\ \\mathrm{Hz}$，$\\eta'=0.83$",
+    "grading": "Δf：3.2*10^4 [Hz] ; η'：0.83"
+   },
+   {
+    "id": "5",
+    "tex": "$Q_r=2.4\\times10^{3}$；誤りの説明は解説",
+    "grading": "Q_r：2.4*10^3 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　抵抗 $R_r$ に振幅 $I_0$ の電流が流れるときの消費電力の時間平均は $\\dfrac12R_rI_0^{\\,2}$．これが放射の仕事率に等しいとおいて\n\\[ \\frac12R_rI_0^{\\,2}=\\frac{\\mu_0S^2\\omega^4I_0^{\\,2}}{12\\pi c^3}\\quad\\Longrightarrow\\quad \\boldsymbol{R_r=\\frac{\\mu_0S^2\\omega^4}{6\\pi c^3}} \\]\n$I_0$ によらないので，放射は抵抗と同じように扱える．\n\n\\textbf{(2)}　$\\omega=\\dfrac{2\\pi c}{\\lambda}$ を代入し，$\\mu_0c=120\\pi\\ \\Omega$ を使うと\n\\[ R_r=\\frac{\\mu_0c}{6\\pi}\\left(\\frac{\\omega^2S}{c^2}\\right)^2=\\frac{120\\pi}{6\\pi}\\left(\\frac{4\\pi^2S}{\\lambda^2}\\right)^2=320\\pi^4\\left(\\frac{S}{\\lambda^2}\\right)^2\\ \\Omega \\]\n$f=30\\ \\mathrm{MHz}$ では $\\lambda=\\dfrac{3.0\\times10^8}{3.0\\times10^7}=10\\ \\mathrm m$，$\\dfrac{S}{\\lambda^2}=1.0\\times10^{-3}$ なので\n\\[ R_r=320\\times97.4\\times1.0\\times10^{-6}\\fallingdotseq\\boldsymbol{3.1\\times10^{-2}\\ \\Omega} \\]\nループの大きさ（約 $0.3\\ \\mathrm m$）が波長より十分小さいため，放射抵抗は非常に小さい．\n\n\\textbf{(3)}　共振の条件 $\\omega^2LC=1$ より，$\\omega=2\\pi\\times3.0\\times10^7\\ \\mathrm{rad/s}$ として\n\\[ C=\\frac{1}{\\omega^2L}=\\frac{1}{4\\pi^2\\times9.0\\times10^{14}\\times0.40\\times10^{-6}}=\\frac{1}{9.87\\times1.44\\times10^{9}}\\fallingdotseq\\boldsymbol{7.0\\times10^{-11}\\ \\mathrm F} \\]\nエネルギーを失わせるのは $R_r$ と $R_\\ell$ の直列なので，$\\omega L=2\\pi\\times3.0\\times10^7\\times0.40\\times10^{-6}=24\\pi\\fallingdotseq75.4\\ \\Omega$ を用いて\n\\[ Q=\\frac{\\omega L}{R_r+R_\\ell}=\\frac{75.4}{0.031+0.050}\\fallingdotseq\\boldsymbol{9.3\\times10^{2}} \\]\n電源が供給する電力のうち電磁波として出ていく割合は，同じ電流が流れる直列の抵抗での消費の比だから\n\\[ \\eta=\\frac{R_r}{R_r+R_\\ell}=\\frac{0.031}{0.081}\\fallingdotseq\\boldsymbol{0.38} \\]\n\n\\textbf{(4)}　共振のするどさ（帯域幅）は $\\Delta f=\\dfrac{f}{Q}$ なので\n\\[ \\Delta f=\\frac{3.0\\times10^7}{9.3\\times10^2}\\fallingdotseq\\boldsymbol{3.2\\times10^{4}\\ \\mathrm{Hz}} \\]\n半径を2倍にすると面積は4倍で，$R_r\\propto S^2$ より $R_r'=16\\times0.0312\\fallingdotseq0.50\\ \\Omega$．$R_\\ell$ は導線の長さに比例して $0.10\\ \\Omega$ になるので\n\\[ \\eta'=\\frac{0.50}{0.50+0.10}\\fallingdotseq\\boldsymbol{0.83} \\]\nループを大きくすると放射抵抗が急に増え，効率は大きく上がる．\n\n\\textbf{(5)}　導線の損失がないとき\n\\[ Q_r=\\frac{\\omega L}{R_r}=\\frac{75.4}{0.0312}\\fallingdotseq\\boldsymbol{2.4\\times10^{3}} \\]\nで，Q はむしろ (3) より大きい．Q が大きいのは，蓄えたエネルギーに比べて1周期に失うエネルギーが小さいことを意味するが，アンテナにとってその「失うエネルギー」こそが放射（役に立つ出力）である．小さなループの Q が大きいのは放射抵抗が小さい，つまり電磁波を出しにくいからで，わずかな導線の抵抗にも負けて効率が下がる（(3) では効率 0.38）．しかも Q が大きいほど帯域幅 $f/Q$ が狭くなり，放送などの信号の幅を通せなくなったり，周囲の物の影響で共振がずれやすくなったりする．よって「Q が高いほどよいアンテナ」とはいえない．アンテナで大切なのは，放射抵抗が損失の抵抗より十分大きいこと（効率）と，必要な帯域幅があることである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "放射で失われる仕事率を，同じ電流が流れる抵抗の消費と見なして放射抵抗 $R_r\\propto S^2\\omega^4$ を定める．放射効率は直列の抵抗の比 $\\dfrac{R_r}{R_r+R_\\ell}$，Q 値は $\\dfrac{\\omega L}{R_r+R_\\ell}$ で決まる．小さなループでは $R_r$ がきわめて小さいので Q は高いが，それは電磁波を出しにくいことの裏返しであり，効率は低く帯域も狭い．"
+ },
+ "concepts": [
+  "ac-circuit",
+  "electric-power"
+ ],
+ "laws": [
+  "resonance-frequency",
+  "ac-reactance",
+  "joule-heat"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ループアンテナ",
+  "放射抵抗",
+  "Q値",
+  "共振回路",
+  "効率",
+  "帯域幅"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2024 A1 Ping Pong）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

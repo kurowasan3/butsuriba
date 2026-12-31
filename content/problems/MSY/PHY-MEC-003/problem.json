@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "MSY",
  "unit": "MSY-01",
- "topic": "給水と底の穴からの流出が同時にある容器の水位（流出速度が深さの平方根に比例する場合）",
+ "topic": "給水を続ける容器の2つの穴からの流出（落ち着く水深と，ずれが戻る時間）",
  "course": "物理",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "derivation",
   "synthesis"
@@ -16,26 +16,34 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "高さ $H$，断面積 $S$ の円筒形の容器がある．上の注水口からは毎秒一定の体積 $Q$ の水が入り，底には断面積 $s$（$s\\ll S$）の小さな排水口がある．水深が $h$ のとき，排水口から流れ出る水の速さは $\\sqrt{2gh}$ であるとする（$g$ は重力加速度の大きさ）．\n空の容器に注水口だけを開けると時間 $T_1$ で満水になり，満水の容器で排水口だけを開けると時間 $T_2$ で空になる．"
+    "tex": "図のように，断面積 $S$ の十分に高い円筒形の容器に，上から毎秒一定の体積 $Q$ の水を入れ続ける．容器の底には断面積 $s$ の小さな穴があり，側面の底から高さ $a$ のところにも断面積 $s$ の小さな穴がある（$s\\ll S$）．水深が $h$ のとき，穴から流れ出る水の速さは，その穴から水面までの深さを $d$ として $\\sqrt{2gd}$ で与えられるとする（$g$ は重力加速度の大きさ）．"
    },
    {
     "type": "figure",
     "ref": "q-fig"
    },
    {
+    "type": "text",
+    "tex": "必要なら，$|\\varepsilon|\\ll1$ のとき $\\sqrt{1+\\varepsilon}\\fallingdotseq1+\\dfrac{\\varepsilon}{2}$ を用いてよい．"
+   },
+   {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "排水口だけを開けたとき，$\\sqrt h$ が時間に対して一定の割合で減少することを示し，$T_2$ を $S$，$s$，$H$，$g$ で表せ．"
+      "tex": "側面の穴をふさいでおくと，水深は一定の値 $h_1$ に落ち着く．$h_1$ を $Q$，$s$，$g$ で表せ．"
      },
      {
       "id": "2",
-      "tex": "空の容器で注水口と排水口を同時に開けると，水深はある値 $h_\\infty$ に近づく．$\\dfrac{h_\\infty}{H}$ を $T_1$，$T_2$ で表し，水があふれる条件を $T_1$，$T_2$ の関係で答えよ．"
+      "tex": "(1) の状態で，水深が $h=h_1+x$（$|x|\\ll h_1$）になったとする．短い時間 $\\Delta t$ の間の $x$ の変化 $\\Delta x$ が $\\dfrac{\\Delta x}{\\Delta t}=-\\dfrac{x}{\\tau_1}$ の形に表されることを示し，$\\tau_1$ を $S$，$h_1$，$Q$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "$T_2<2T_1$ とする．満水の容器で注水口と排水口を同時に開けたとき，水深が $h$（$h_\\infty<h\\leqq H$）になるまでの時間 $t$ を $T_1$，$T_2$，$H$，$h$ で表せ．また，\n  \\begin{enumerate}\n    \\item $T_1\\to\\infty$ の極限で，排水口だけを開けた場合の結果に一致することを確かめよ．\n    \\item $h\\to h_\\infty$ で $t\\to\\infty$ となることを示せ．さらに，水深が $h_\\infty$ に十分近づいた後，$h-h_\\infty$ は時間とともにどのように減っていくか．その減り方を特徴づける時間 $\\tau$ を $T_1$，$T_2$ で表せ．\n  \\end{enumerate}"
+      "tex": "次に側面の穴も開けておく．$a<h_1$ のとき，水深が落ち着く値 $h_2$ を $h_1$，$a$ で表せ．また，$a\\geqq h_1$ のときはどうなるか．"
+     },
+     {
+      "id": "4",
+      "tex": "$a<h_1$ のとき，水深 $h_2$ のまわりで (2) と同様に $\\tau_2$ を定める．$\\tau_2$ を $S$，$Q$，$h_1$，$a$ で表し，$\\dfrac{\\tau_2}{\\tau_1}$ を求めよ．また，$a$ を $h_1$ に近づけると $\\tau_2\\to0$ となる理由を説明し，このとき (2) と同じ近似が使える $x$ の範囲がどうなるかを述べよ．"
      }
     ]
    }
@@ -48,7 +56,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "高さH，断面積Sの円筒形の容器に，水が深さhまで入っている．上の注水口からは毎秒Qの水が入り，底の中央にある断面積sの小さな排水口からは，水が速さ√(2gh)で下向きに流れ出る．",
+   "alt": "断面積Sの円筒形の容器に，上から毎秒Qの水が入り，水深はhである．容器の底には断面積sの穴，側面の底から高さaのところにも断面積sの穴があり，両方から水が流れ出ている．",
    "caption": ""
   }
  ],
@@ -56,18 +64,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "$\\dfrac{\\Delta\\sqrt h}{\\Delta t}=-\\dfrac{s}{2S}\\sqrt{2g}$（一定），$T_2=\\dfrac{S}{s}\\sqrt{\\dfrac{2H}{g}}$",
-    "grading": "T_2：(S/s) sqrt(2H/g) ; 記述"
+    "tex": "$h_1=\\dfrac{Q^2}{2gs^2}$",
+    "grading": "h_1：Q^2/(2g s^2)"
    },
    {
     "id": "2",
-    "tex": "$\\dfrac{h_\\infty}{H}=\\left(\\dfrac{T_2}{2T_1}\\right)^2$，あふれる条件 $T_2>2T_1$",
-    "grading": "h_∞/H：(T_2/(2T_1))^2 ; 記述"
+    "tex": "$\\tau_1=\\dfrac{2Sh_1}{Q}$",
+    "grading": "τ_1：2S h_1/Q ; 記述"
    },
    {
     "id": "3",
-    "tex": "$t=T_2\\left(1-\\sqrt{\\dfrac hH}\\right)+\\dfrac{T_2^2}{2T_1}\\log_e\\dfrac{2T_1-T_2}{2T_1\\sqrt{h/H}-T_2}$　(a) 第2項が $0$ になり $t=T_2\\left(1-\\sqrt{\\dfrac hH}\\right)$（$\\sqrt h$ が一定の割合で減る (1) の結果）　(b) $h\\to h_\\infty$ で対数の分母が $0$ に近づくので $t\\to\\infty$．$h-h_\\infty$ は時間 $\\tau=\\dfrac{T_2^2}{2T_1}$ ごとに $\\dfrac1e$ 倍になる指数関数的な減り方をする",
-    "grading": "t：T_2(1-sqrt(h/H))+(T_2^2/(2T_1)) ln((2T_1-T_2)/(2T_1 sqrt(h/H)-T_2)) ; τ：T_2^2/(2T_1) ; 記述"
+    "tex": "$h_2=\\dfrac{(h_1+a)^2}{4h_1}$．$a\\geqq h_1$ のときは水面が側面の穴に届かず，水深は $h_1$ に落ち着く",
+    "grading": "h_2：(h_1+a)^2/(4h_1) ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$\\tau_2=\\dfrac{S(h_1^2-a^2)}{2Qh_1}$，$\\dfrac{\\tau_2}{\\tau_1}=\\dfrac{h_1^2-a^2}{4h_1^2}$．側面の穴の上の水深 $h_2-a$ が小さいと，その流出量は水深のわずかな変化で大きく変わり，水深を戻すはたらきが強くなるから．近似が使えるのは $|x|\\ll h_2-a=\\dfrac{(h_1-a)^2}{4h_1}$ の範囲で，$a\\to h_1$ ではこの範囲が $0$ に縮む",
+    "grading": "τ_2：S(h_1^2-a^2)/(2Q h_1) ; τ_2/τ_1：(h_1^2-a^2)/(4h_1^2) ; 記述"
    }
   ]
  },
@@ -78,29 +91,32 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)}　短い時間 $\\Delta t$ に流れ出る体積は $s\\sqrt{2gh}\\,\\Delta t$ で，それが $-S\\Delta h$ に等しい：$\\dfrac{\\Delta h}{\\Delta t}=-\\dfrac{s}{S}\\sqrt{2gh}$．$\\dfrac{\\Delta\\sqrt h}{\\Delta t}=\\dfrac{1}{2\\sqrt h}\\dfrac{\\Delta h}{\\Delta t}$ なので\n\\[ \\frac{\\Delta\\sqrt h}{\\Delta t}=-\\frac{s}{2S}\\sqrt{2g}\\quad(\\text{一定}) \\]\n$\\sqrt h$ が $\\sqrt H$ から $0$ まで一定の割合で減るので $\\boldsymbol{T_2=\\dfrac{2S}{s}\\sqrt{\\dfrac{H}{2g}}=\\dfrac{S}{s}\\sqrt{\\dfrac{2H}{g}}}$．これを $\\beta=\\dfrac{s}{S}\\sqrt{2g}=\\dfrac{2\\sqrt H}{T_2}$ と書いておく．また注水だけのとき $\\alpha=\\dfrac QS=\\dfrac{H}{T_1}$．\n\n\\textbf{(2)}　両方開けると $\\dfrac{\\Delta h}{\\Delta t}=\\alpha-\\beta\\sqrt h$．水深は $\\alpha=\\beta\\sqrt h$ となる $h_\\infty$ に近づく（$h<h_\\infty$ では増え，$h>h_\\infty$ では減る）．\n\\[ \\sqrt{h_\\infty}=\\frac\\alpha\\beta=\\frac{H}{T_1}\\cdot\\frac{T_2}{2\\sqrt H}\\quad\\therefore\\quad \\boldsymbol{\\frac{h_\\infty}{H}=\\left(\\frac{T_2}{2T_1}\\right)^2} \\]\nあふれるのは $h_\\infty>H$，すなわち $\\boldsymbol{T_2>2T_1}$．（排水の勢いは満水のときに最大なので，「満水時の排水量 $=2\\times$平均の排水量」と比べることになり，単純に $T_2>T_1$ ではない．）\n\n\\textbf{(3)}　$u=\\sqrt h$，$x=\\dfrac{u}{\\sqrt{h_\\infty}}$ とおく．$\\Delta h=2u\\Delta u$ より\n\\[ \\Delta t=\\frac{2u\\,\\Delta u}{\\alpha-\\beta u}=\\frac{2\\alpha}{\\beta^2}\\cdot\\frac{x\\,\\Delta x}{1-x} \\]\n$\\dfrac{x}{1-x}=-1+\\dfrac{1}{1-x}$ なので，$x$ が $x_0$ から $x_1$（ともに $1$ より大）まで変わる時間は\n\\[ t=\\frac{2\\alpha}{\\beta^2}\\left[-x-\\log_e(x-1)\\right]_{x_0}^{x_1}=\\frac{2\\alpha}{\\beta^2}\\left\\{(x_0-x_1)+\\log_e\\frac{x_0-1}{x_1-1}\\right\\} \\]\nここで $\\dfrac{2\\alpha}{\\beta^2}=\\dfrac{2H/T_1}{4H/T_2^2}=\\dfrac{T_2^2}{2T_1}$，(2) より $\\sqrt{h_\\infty}=\\dfrac{T_2}{2T_1}\\sqrt H$ なので，満水では $x_0=\\dfrac{2T_1}{T_2}$，水深 $h$ では $x_1=\\dfrac{2T_1}{T_2}\\sqrt{\\dfrac hH}$．$T_2<2T_1$ より $x_0>1$ で，$h>h_\\infty$ なら $x_1>1$ である．代入して\n\\[ \\boldsymbol{t=T_2\\left(1-\\sqrt{\\frac hH}\\right)+\\frac{T_2^2}{2T_1}\\log_e\\frac{2T_1-T_2}{2T_1\\sqrt{h/H}-T_2}} \\]\n\n(a)　$T_1\\to\\infty$ では $\\dfrac{2T_1-T_2}{2T_1\\sqrt{h/H}-T_2}\\to\\sqrt{\\dfrac Hh}$ で対数は有限の値に近づき，係数 $\\dfrac{T_2^2}{2T_1}\\to0$ なので第2項は $0$ になる．よって $t\\to T_2\\left(1-\\sqrt{\\dfrac hH}\\right)$．これは (1) のとおり $\\sqrt h$ が $\\sqrt H$ から一定の割合 $\\dfrac{\\sqrt H}{T_2}$ で減る場合の時間で，排水口だけの結果に一致する．第1項が排水だけの時間，第2項が注水による遅れを表している．\n\n(b)　$h\\to h_\\infty$ では $2T_1\\sqrt{h/H}\\to T_2$ となり対数の分母が $0$ に近づくので $t\\to\\infty$．水深は $h_\\infty$ に有限の時間では達しない．$h_\\infty$ の近くでは $\\dfrac{\\Delta h}{\\Delta t}=\\alpha-\\beta\\sqrt h$ を $h-h_\\infty$ の1次で近似すると，$\\alpha=\\beta\\sqrt{h_\\infty}$ より\n\\[ \\frac{\\Delta(h-h_\\infty)}{\\Delta t}\\fallingdotseq-\\frac{\\beta}{2\\sqrt{h_\\infty}}(h-h_\\infty)=-\\frac{h-h_\\infty}{\\tau},\\qquad \\boldsymbol{\\tau=\\frac{2\\sqrt{h_\\infty}}{\\beta}=\\frac{2\\alpha}{\\beta^2}=\\frac{T_2^2}{2T_1}} \\]\nとなる．減る速さが $h-h_\\infty$ そのものに比例するので，$h-h_\\infty\\propto e^{-t/\\tau}$ と\\textbf{指数関数的に}減り，時間 $\\tau$ ごとに $\\dfrac1e$ 倍になる（どこまでも $0$ にはならない）．これは $t$ の式の対数の項からも読み取れる：$x_1-1\\propto h-h_\\infty$ なので，$t\\fallingdotseq\\tau\\log_e\\dfrac{1}{h-h_\\infty}+$（定数）．なお $\\tau$ は (1) の量で $\\dfrac{T_2}{2}\\cdot\\dfrac{T_2}{T_1}$ と書け，排水が強い（$T_2$ が小さい）ほど速く落ち着く．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　水の体積の収支 $S\\dfrac{\\Delta h}{\\Delta t}=Q-(\\text{流出量})$ を立てる．落ち着いた水深では流入と流出がつり合い，そのまわりの小さなずれは，流出量の水深に対する変化の割合で戻される．\n\n\\textbf{(1)}　水深一定では流入量と流出量が等しいので $Q=s\\sqrt{2gh_1}$．よって\n\\[ h_1=\\boldsymbol{\\frac{Q^2}{2gs^2}} \\]\n\n\\textbf{(2)}　水深 $h_1+x$ での流出量は，与えられた近似と $s\\sqrt{2gh_1}=Q$ を用いて\n\\[ s\\sqrt{2g(h_1+x)}=s\\sqrt{2gh_1}\\sqrt{1+\\frac{x}{h_1}}\\fallingdotseq Q\\left(1+\\frac{x}{2h_1}\\right) \\]\n体積の収支 $S\\dfrac{\\Delta x}{\\Delta t}=Q-Q\\left(1+\\dfrac{x}{2h_1}\\right)=-\\dfrac{Q}{2h_1}x$ より\n\\[ \\frac{\\Delta x}{\\Delta t}=-\\frac{x}{\\tau_1},\\qquad \\tau_1=\\boldsymbol{\\frac{2Sh_1}{Q}} \\]\n$x$ は時間 $\\tau_1$ ごとに $\\dfrac1e$ 倍になる割合で $0$ に近づく．$\\tau_1$ は，容器にたまっている水の体積 $Sh_1$ を流入量 $Q$ で割った時間の2倍である．\n\n\\textbf{(3)}　$h>a$ では両方の穴から流れ出るので，落ち着いた水深では\n\\[ Q=s\\sqrt{2gh_2}+s\\sqrt{2g(h_2-a)} \\]\n$Q=s\\sqrt{2gh_1}$ で割り，$X=\\sqrt{h_2}$，$Y=\\sqrt{h_2-a}$ とおくと $X+Y=\\sqrt{h_1}$．また $X^2-Y^2=a$ なので $X-Y=\\dfrac{a}{\\sqrt{h_1}}$．よって\n\\[ X=\\frac{h_1+a}{2\\sqrt{h_1}},\\qquad h_2=X^2=\\boldsymbol{\\frac{(h_1+a)^2}{4h_1}} \\]\nこのとき $Y=\\dfrac{h_1-a}{2\\sqrt{h_1}}>0$ で，$h_2>a$ が確かに成り立つ．\n\n$a\\geqq h_1$ のとき：水深が $a$ に達する前に，底の穴だけで流入とつり合う水深 $h_1$ に落ち着くので，\\textbf{水面は側面の穴に届かず，水深は $h_1$ に落ち着く}．\n\n\\textbf{(4)}　$h=h_2+x$ として，2つの穴の流出量を (2) と同様に近似する．$s\\sqrt{2g}=\\dfrac{Q}{\\sqrt{h_1}}$ を使うと\n\\[ s\\sqrt{2g(h_2+x)}+s\\sqrt{2g(h_2-a+x)}\\fallingdotseq Q+\\frac{Q}{\\sqrt{h_1}}\\left(\\frac{1}{2X}+\\frac{1}{2Y}\\right)x \\]\n\\[ \\frac{1}{2X}+\\frac{1}{2Y}=\\sqrt{h_1}\\left(\\frac{1}{h_1+a}+\\frac{1}{h_1-a}\\right)=\\frac{2h_1\\sqrt{h_1}}{h_1^2-a^2} \\]\nしたがって $S\\dfrac{\\Delta x}{\\Delta t}=-\\dfrac{2Qh_1}{h_1^2-a^2}x$ で\n\\[ \\tau_2=\\boldsymbol{\\frac{S(h_1^2-a^2)}{2Qh_1}},\\qquad \\frac{\\tau_2}{\\tau_1}=\\boldsymbol{\\frac{h_1^2-a^2}{4h_1^2}} \\]\n$\\dfrac{\\tau_2}{\\tau_1}<\\dfrac14$ で，穴を増やすと水深はずっと速く落ち着く．\n\n$a\\to h_1$ では $h_2-a=Y^2=\\dfrac{(h_1-a)^2}{4h_1}\\to0$ となる．側面の穴からの流出量は $\\sqrt{h-a}$ に比例し，$h-a$ が小さいところでは水深のわずかな変化で大きく変わる（グラフの傾きが急になる）．そのため水深を戻すはたらきが強くなり，$\\tau_2\\to0$ となる．\n\nただし (2) の近似は，側面の穴については $|x|\\ll h_2-a$ のときにしか使えない．$a\\to h_1$ ではこの範囲が $0$ に縮むので，実際には $x$ が $h_2-a=\\dfrac{(h_1-a)^2}{4h_1}$ 程度より大きいずれ（たとえば水面が側面の穴より下がる場合）には $\\tau_2$ の式は使えない．\\hfill$\\square$"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "流出速度が $\\sqrt{2gh}$ に比例すると $\\sqrt h$ が一定の割合で減るので，排水時間は平均の流出量でなく満水時の流出量の半分で決まる．注水と同時なら水位は流入と流出がつり合う $h_\\infty$ に近づき，あふれる条件は $T_2>T_1$ ではなく $T_2>2T_1$ になる．"
+  "tex": "流入量一定・流出量が水深の平方根に比例する容器では，流出量と流入量がつり合う水深に落ち着く．そのまわりの小さなずれは $\\dfrac{\\Delta x}{\\Delta t}=-\\dfrac{x}{\\tau}$ で減り，$\\tau$ は「容器の断面積 ÷ 流出量の水深に対する変化の割合」で決まる．穴の上の水深が小さいほどその穴の流出量は水深に敏感になり，$\\tau$ は短くなるが，近似が成り立つ範囲は狭くなる．"
  },
  "concepts": [
-  "equation-of-motion"
+  "mechanical-energy"
  ],
- "laws": [],
+ "laws": [
+  "energy-conservation"
+ ],
  "misconceptions": [],
  "tags": [
   "トリチェリの定理",
   "流量の収支",
   "平衡水位",
-  "変数変換",
-  "微分方程式"
+  "近似式",
+  "時定数",
+  "安定性"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

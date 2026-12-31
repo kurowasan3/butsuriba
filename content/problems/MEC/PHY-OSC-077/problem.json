@@ -1,0 +1,140 @@
+{
+ "id": "PHY-OSC-077",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "跳ねる動物の脚をばねとみなす相似則（着地の最大の力・接地時間と，跳べる大きさの上限）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "カンガルーのように跳ねて進む動物の脚を，軽いばねとみなして考える．図のように，質量 $m$ の胴体（質点とみなす）の下に，自然長 $l$ の軽いばねが鉛直に取り付けられている．ばねの下端が地面に触れている間だけ，ばねは胴体を支える．胴体は鉛直方向にだけ動き，空気抵抗やばねの中での損失は無視できる．重力加速度の大きさを $g$ とする．\n\nばねの役目をしているのは脚の腱である．腱の断面積を $S$，材料で決まる定数を $E$ とすると，ばね定数は $k=\\dfrac{ES}{l}$ で与えられる．また，ばねの弾性力の大きさが $\\sigma S$（$\\sigma$ は材料で決まる定数）を超えると腱は切れる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "動物が地面の上で静かに立っているときのばねの縮み $s_0$ を求めよ．また，その状態から胴体を上下にわずかに振動させたときの周期 $T_0$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "ばねの下端が地面から高さ $H$ の位置にある状態で胴体を静止させ，そこから落下させた．ばねの下端が地面に触れた後，ばねは縮み，胴体は一瞬静止した．このときのばねの縮み $x_{\\rm m}$ を，$s_0$ と $H$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$H=\\dfrac32s_0$ のとき，ばねの下端が地面に触れてから再び地面を離れるまでの時間 $t_{\\rm c}$ を，$m$ と $k$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "腱が切れずに (2) の着地ができるような $H$ の最大値 $H_{\\max}$ を，$\\sigma,\\ S,\\ m,\\ g,\\ k$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "体の形が相似で，長さがすべて $\\lambda$ 倍の動物を考える．質量は $\\lambda^3$ 倍，腱の断面積は $\\lambda^2$ 倍，ばねの自然長は $\\lambda$ 倍で，$E$ と $\\sigma$ は同じとする．基準の動物（$\\lambda=1$）では $\\sigma S=6mg$ であった．基準の動物の $s_0$ を用いて，$\\lambda$ 倍の動物の $H_{\\max}$ を $\\lambda$ で表せ．また，$\\lambda$ 倍の動物が (2) のように跳ねて着地できる（$H_{\\max}>0$）ための $\\lambda$ の範囲と，静かに立っていられるための $\\lambda$ の範囲をそれぞれ求め，両者が異なる理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に，質量mの胴体の下に自然長lのばね（脚）が鉛直についた動物の模式図．ばねの下端は地面から高さHの位置にある．右に，地面に触れたばねが縮んだ様子．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$s_0=\\dfrac{mg}{k}$，$T_0=2\\pi\\sqrt{\\dfrac mk}$",
+    "grading": "s_0：m g/k ; T_0：2π sqrt(m/k)"
+   },
+   {
+    "id": "2",
+    "tex": "$x_{\\rm m}=s_0+\\sqrt{s_0^2+2s_0H}$",
+    "grading": "x_m：s_0+sqrt(s_0^2+2s_0 H)"
+   },
+   {
+    "id": "3",
+    "tex": "$t_{\\rm c}=\\dfrac{4\\pi}{3}\\sqrt{\\dfrac mk}$",
+    "grading": "t_c：4π sqrt(m/k)/3"
+   },
+   {
+    "id": "4",
+    "tex": "$H_{\\max}=\\dfrac{\\sigma^2S^2}{2mgk}-\\dfrac{\\sigma S}{k}$",
+    "grading": "H_max：σ^2 S^2/(2m g k)-σ S/k"
+   },
+   {
+    "id": "5",
+    "tex": "$H_{\\max}=(18-6\\lambda)s_0$．跳ねて着地できるのは $0<\\lambda<3$，立っていられるのは $0<\\lambda\\le6$．理由は解説参照．",
+    "grading": "H_max：(18-6λ) s_0 ; 跳ねる：0<λ<3 ; 立つ：0<λ≤6 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ばねの下端が地面に触れている間，胴体は「重力＋ばねの弾性力」を受けて，つり合いの位置（縮み $s_0$）を中心とする単振動をする．着地の衝撃の大きさはエネルギー保存で，接地の時間は単振動の位相で求める．\n\n\\textbf{(1)} つり合いより $ks_0=mg$，よって $s_0=\\boldsymbol{\\dfrac{mg}{k}}$．つり合いの位置からのずれを $y$ とすると，胴体にはたらく力は $-ky$ なので，周期は $T_0=\\boldsymbol{2\\pi\\sqrt{\\dfrac mk}}$．\n\n\\textbf{(2)} 落下を始めてから一瞬静止するまでに，胴体は $H+x_{\\rm m}$ だけ下がり，運動エネルギーは 0 から 0 に戻る．よって\n\\[ mg(H+x_{\\rm m})=\\frac12kx_{\\rm m}^2\\quad\\Longleftrightarrow\\quad x_{\\rm m}^2-2s_0x_{\\rm m}-2s_0H=0. \\]\n$x_{\\rm m}>0$ の解をとって\n\\[ x_{\\rm m}=\\boldsymbol{s_0+\\sqrt{s_0^2+2s_0H}}. \\]\n\n\\textbf{(3)} 地面に触れる瞬間の速さは $v=\\sqrt{2gH}=\\sqrt{3gs_0}$．つり合いの位置を原点，下向きを正として，接地の瞬間の変位は $y=-s_0$ である．角振動数を $\\omega=\\sqrt{k/m}$ とすると，$\\dfrac{v^2}{\\omega^2}=\\dfrac{3gs_0m}{k}=3s_0^2$ なので，振幅は\n\\[ A=\\sqrt{s_0^2+\\frac{v^2}{\\omega^2}}=2s_0 \\]\n（(2) の式で $x_{\\rm m}=s_0+2s_0=3s_0$ となることとも合う）．$y=2s_0\\sin(\\omega t-\\frac{\\pi}{6})$ と書くと，$t=0$ で $y=-s_0$，速度は下向きで条件を満たす．ばねが自然長に戻って地面を離れるのは，再び $y=-s_0$ となる $\\omega t-\\frac{\\pi}{6}=\\frac{7\\pi}{6}$ のときだから\n\\[ t_{\\rm c}=\\frac{4\\pi}{3\\omega}=\\boldsymbol{\\frac{4\\pi}{3}\\sqrt{\\frac mk}}. \\]\nこれは周期 $T_0$ の $\\frac23$ で，半周期より長い．つり合いの位置より上で接地するため，下側の半分の往復に，上側の部分が加わるからである．\n\n\\textbf{(4)} 弾性力が最大になるのは縮みが最大のときで，条件は $kx_{\\rm m}\\le\\sigma S$．(2) の関係 $\\frac12kx_{\\rm m}^2=mg(H+x_{\\rm m})$ は $x_{\\rm m}$ について増加なので，$kx_{\\rm m}=\\sigma S$ のときの $H$ が最大値である：\n\\[ H_{\\max}=\\frac{kx_{\\rm m}^2}{2mg}-x_{\\rm m}\\Big|_{x_{\\rm m}=\\sigma S/k}=\\boldsymbol{\\frac{\\sigma^2S^2}{2mgk}-\\frac{\\sigma S}{k}}. \\]\n\n\\textbf{(5)} $r=\\dfrac{\\sigma S}{mg}$ とおくと，$\\dfrac{\\sigma S}{k}=r\\dfrac{mg}{k}=rs_0$ だから $H_{\\max}=s_0\\left(\\dfrac{r^2}{2}-r\\right)$ である．$\\lambda$ 倍の動物では\n\\[ r'=\\frac{\\sigma\\cdot\\lambda^2S}{\\lambda^3m\\,g}=\\frac r\\lambda,\\qquad k'=\\frac{E\\cdot\\lambda^2S}{\\lambda l}=\\lambda k,\\qquad s_0'=\\frac{\\lambda^3mg}{\\lambda k}=\\lambda^2s_0. \\]\n基準の動物では $r=6$ なので\n\\[ H_{\\max}'=\\lambda^2s_0\\left(\\frac{36}{2\\lambda^2}-\\frac6\\lambda\\right)=\\boldsymbol{(18-6\\lambda)s_0}. \\]\n第1項（$18s_0$）は大きさによらず，第2項は $\\lambda$ に比例して大きくなるので，大きな動物ほど高く跳べない．\n\n跳ねて着地できる条件 $H_{\\max}'>0$ は $\\boldsymbol{0<\\lambda<3}$．一方，静かに立つには $mg'\\le\\sigma S'$，すなわち $r'=\\dfrac6\\lambda\\ge1$ で，$\\boldsymbol{0<\\lambda\\le6}$ である．\n\n両者が違うのは，$H\\to0$ の極限でも，ばねが自然長の状態から胴体の重さが急にかかると，胴体はつり合いの位置を通り越して単振動し，最大の縮みは $2s_0$，弾性力の最大値は $2mg$ になるからである（(2) で $H=0$ とおくと $x_{\\rm m}=2s_0$）．ゆっくり体重をかければ $mg$ で済むが，跳ねる運動ではどんなに低くても重さの2倍の力に耐える必要があり，その分だけ大きさの上限が $\\lambda=6$ から $3$ に下がる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "接地中の胴体は，ばねの縮み $s_0=mg/k$ の位置を中心とする単振動をする．最大の力はエネルギー保存で，接地時間は単振動の位相で求める．相似な動物では，弾性力の上限 $\\sigma S\\propto\\lambda^2$ が体重 $\\propto\\lambda^3$ より遅く増えるので，大きいほど跳べる高さが下がる．着地のように急に力がかかると，静かにかける場合の2倍の力が必要になる．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "hooke-law",
+  "shm-period",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "単振動",
+  "ばね",
+  "相似則",
+  "エネルギー保存",
+  "接地時間",
+  "急にかかる力"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2010 第3問（ティラノサウルス））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

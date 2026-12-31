@@ -1,0 +1,144 @@
+{
+ "id": "PHY-FEQ-012",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-02",
+ "topic": "斜面上の氷河の底面の力と，底の水圧で滑り出す条件（変形し始める厚さ，接触力を減らす水圧，厚さによらない滑り出しの条件）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，傾きの角 $\\alpha$ の一様な斜面の上に，厚さ $H$ の一様な氷河が斜面に沿って長く横たわっている．氷の密度を $\\rho_i$，水の密度を $\\rho_w$，重力加速度の大きさを $g$ とする．氷河の上面は斜面に平行で，氷河の幅は十分広く，側面からの力は考えない．氷は，内部の水平な（斜面に平行な）面にはたらく単位面積あたりの「ずれの力」（せん断応力）が $\\tau_c$ を超えると，変形して流れ始めるとする．\n\n数値を求めるときは $\\rho_i=9.0\\times10^{2}\\ \\mathrm{kg/m^3}$，$\\rho_w=1.0\\times10^{3}\\ \\mathrm{kg/m^3}$，$g=9.8\\ \\mathrm{m/s^2}$，$\\sin\\alpha=0.050$，$\\cos\\alpha=1.0$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "氷河の一部を，斜面に沿った長さ $\\ell$，幅 $1$ の直方体として取り出す．上流側と下流側の断面にはたらく力が打ち消し合うことに注意して，底面が単位面積あたりに氷に及ぼす斜面に平行な力の大きさ $\\tau_b$ と，底面に垂直に氷が押す単位面積あたりの力 $\\sigma$ を求めよ．氷河は静止しているとする．"
+     },
+     {
+      "id": "2",
+      "tex": "氷河の底が岩盤に凍りついていて滑らないとき，氷河が変形せずに静止していられる厚さの上限 $H_c$ を求めよ．ただし $\\tau_c=88\\ \\mathrm{kPa}$ とする．"
+     },
+     {
+      "id": "3",
+      "tex": "夏になると氷河の底がとけ，割れ目から流れ込んだ水が底に広がる．底の水の圧力を $p_w$ とすると，氷の底面を押す力 $\\sigma$ のうち $p_w$ は水が支え，残りの $\\sigma-p_w$ だけを岩盤が接触して支える．このとき底面の摩擦力の最大値は単位面積あたり $\\mu(\\sigma-p_w)$（$\\mu$ は定数）である．$p_w$ は，底までつながった割れ目の中の水の高さ $h_w$（底から測る）を用いて $p_w=\\rho_wgh_w$ と表される．$H=150\\ \\mathrm m$，$\\mu=0.45$ の氷河が底で滑り出す $h_w$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) で氷河が滑り出す条件を，$\\dfrac{h_w}{H}$ についての条件として $\\rho_i,\\ \\rho_w,\\ \\alpha,\\ \\mu$ で表せ．この条件が $H$ によらないことから，どのようなことがいえるか．"
+     },
+     {
+      "id": "5",
+      "tex": "ある人は「氷河の底に水が入ると，水の重さの分だけ氷河を下に押す力が増えるので，摩擦力が大きくなって滑りにくくなるはずだ」と考えた．この考えの誤りを指摘せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "傾きの角 α の斜面の上に，厚さ H の一様な氷河がある．氷河の一部を斜面に沿った長さ ℓ の直方体として取り出している．氷河を貫く割れ目が底までつながり，割れ目の中の水の高さは底から h_w である．底面には水の層があり，水の圧力は p_w．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\tau_b=\\rho_igH\\sin\\alpha$，$\\sigma=\\rho_igH\\cos\\alpha$",
+    "grading": "τ_b：ρ_i g H sin(α) ; σ：ρ_i g H cos(α)"
+   },
+   {
+    "id": "2",
+    "tex": "$H_c=2.0\\times10^{2}\\ \\mathrm m$",
+    "grading": "H_c：2.0*10^2 [m]"
+   },
+   {
+    "id": "3",
+    "tex": "$h_w=1.2\\times10^{2}\\ \\mathrm m$（これより高いと滑り出す）",
+    "grading": "h_w：1.2*10^2 [m]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{h_w}{H}>\\dfrac{\\rho_i}{\\rho_w}\\left(\\cos\\alpha-\\dfrac{\\sin\\alpha}{\\mu}\\right)$．厚い氷河も薄い氷河も，割れ目の水が厚さの同じ割合まで満ちると滑り出す（解説参照）",
+    "grading": "h_w/H：(ρ_i/ρ_w)(cos(α)-sin(α)/μ) ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "水は氷河を上から押すのではなく，底で氷を押し上げて重さの一部を支える．岩盤が接触して支える力 $\\sigma-p_w$ が減るので，摩擦力の最大値は小さくなり滑りやすくなる（解説参照）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　取り出した直方体の体積は $H\\ell\\times1$，重力は $\\rho_igH\\ell$ である．上流側と下流側の断面は，厚さが同じで同じ深さに同じ力を受けるので，その力は大きさが等しく逆向きで打ち消し合う．上面には大気圧以外の力ははたらかない（大気圧は全体で打ち消し合う）．したがって，重力の斜面に平行な成分と垂直な成分を，底面からの力だけがつり合わせる．底面の面積は $\\ell\\times1$ なので\n\\[ \\tau_b\\ell=\\rho_igH\\ell\\sin\\alpha\\quad\\therefore\\quad \\boldsymbol{\\tau_b=\\rho_igH\\sin\\alpha} \\]\n\\[ \\sigma\\ell=\\rho_igH\\ell\\cos\\alpha\\quad\\therefore\\quad \\boldsymbol{\\sigma=\\rho_igH\\cos\\alpha} \\]\n\n\\textbf{(2)}　氷の中の斜面に平行な面（底からの高さ $z$）より上の部分についても同じ考え方で，その面にはたらくずれの力は $\\rho_ig(H-z)\\sin\\alpha$ である．これは底面（$z=0$）で最大の $\\tau_b$ になる．底面で $\\tau_b\\le\\tau_c$ であれば氷は変形しない．\n\\[ \\rho_igH\\sin\\alpha\\le\\tau_c\\quad\\therefore\\quad H_c=\\frac{\\tau_c}{\\rho_ig\\sin\\alpha}=\\frac{88\\times10^{3}}{9.0\\times10^{2}\\times9.8\\times0.050}=\\frac{88\\times10^{3}}{441}\\fallingdotseq\\boldsymbol{2.0\\times10^{2}\\ \\mathrm m} \\]\nこれより厚い氷河は，底が凍りついていても氷自身が変形して流れる．\n\n\\textbf{(3)}　$H=150\\ \\mathrm m<H_c$ なので，氷自身は変形しない．滑り出すのは，必要な摩擦力 $\\tau_b$ が摩擦力の最大値を超えるときである．\n\\[ \\rho_igH\\sin\\alpha>\\mu\\left(\\rho_igH\\cos\\alpha-\\rho_wgh_w\\right) \\]\n\\[ \\therefore\\quad h_w>\\frac{\\rho_iH}{\\rho_w}\\left(\\cos\\alpha-\\frac{\\sin\\alpha}{\\mu}\\right)=\\frac{9.0\\times10^{2}\\times150}{1.0\\times10^{3}}\\left(1.0-\\frac{0.050}{0.45}\\right)=135\\times\\frac{8}{9}=\\boldsymbol{1.2\\times10^{2}\\ \\mathrm m} \\]\n割れ目の水が底から $120\\ \\mathrm m$（氷河の厚さの $80\\%$）より高くまで満ちると，氷河は滑り出す．なお，$h_w=\\dfrac{\\rho_iH}{\\rho_w}\\cos\\alpha=135\\ \\mathrm m$ になると $\\sigma-p_w=0$ で，氷河は底から浮き上がる．\n\n\\textbf{(4)}　(3) の不等式の両辺を $\\rho_wgH$ で割って\n\\[ \\boldsymbol{\\frac{h_w}{H}>\\frac{\\rho_i}{\\rho_w}\\left(\\cos\\alpha-\\frac{\\sin\\alpha}{\\mu}\\right)} \\]\n右辺は $H$ を含まない．$\\tau_b$ も摩擦力の最大値も $H$ に比例するので，厚さの効果は打ち消し合う．したがって，\\textbf{厚い氷河でも薄い氷河でも，底の水圧が「氷河を浮かせるのに必要な水圧」の同じ割合に達すると滑り出す}．滑り出すかどうかは，水の量そのものではなく，割れ目の水がどの高さまで満ちるか（水の圧力が氷の重さのどれだけを支えるか）で決まる．夏に融け水が急に増えて割れ目の水位が上がると，氷河が一気に速く滑る（サージ）ことがあるのはこのためである．\n\n\\textbf{(5)}　底に入った水は，氷河の上にのっているのではなく，\\textbf{氷河の底面を圧力 $p_w$ で押し上げている}．氷河全体の重さの斜面に垂直な成分 $\\sigma\\ell$ は変わらず，それを支える力が「岩盤の接触による力」と「水の圧力」に分かれる．水が支える分 $p_w\\ell$ だけ，\\textbf{岩盤との接触で支える力 $(\\sigma-p_w)\\ell$ は小さくなる}．摩擦力の最大値は接触で押し合う力に比例するので小さくなり，氷河は滑りやすくなる．割れ目の中の水の重さは割れ目の水自身が底の水圧として伝えるだけで，氷を岩盤に押しつける力にはならない．「下に押す力」と「岩盤が接触で支える力（垂直抗力）」を区別していないことが誤りである．\\hfill$\\square$"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "一様な厚さの氷河では，上流側と下流側の断面の力が打ち消し合うので，底面の力が重力の斜面に平行な成分 $\\rho_igH\\sin\\alpha$ と垂直な成分 $\\rho_igH\\cos\\alpha$ を支える．底に水があると，垂直な成分の一部を水圧が支え，岩盤との接触力 $\\sigma-p_w$ が減るので摩擦力の最大値も減る．滑り出す条件は $\\dfrac{h_w}{H}$ だけで決まり，厚さによらない．"
+ },
+ "concepts": [
+  "equilibrium",
+  "static-friction",
+  "normal-force",
+  "force-decomposition"
+ ],
+ "laws": [
+  "friction-law",
+  "pressure-def"
+ ],
+ "misconceptions": [
+  "MC-NORMAL-EQ-MG"
+ ],
+ "tags": [
+  "氷河",
+  "静止摩擦",
+  "水圧",
+  "垂直抗力",
+  "せん断応力",
+  "誤概念"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2013 T3 The Greenlandic Ice Sheet）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

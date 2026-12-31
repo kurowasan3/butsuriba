@@ -1,0 +1,164 @@
+{
+ "id": "PHY-IND-065",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "コイルとコンデンサーを並列にした回路のスイッチの開閉（電池より高い電圧が生じる条件と，スイッチにかかる最大の電圧）",
+ "course": "物理",
+ "level": 3,
+ "minutes": 20,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，起電力 $E$ の電池，スイッチ S，抵抗値 $R$ の抵抗を直列につなぎ，点 A，B の間に，自己インダクタンス $L$ のコイルと電気容量 $C$ のコンデンサーを並列につなぐ．電池の内部抵抗，コイルの抵抗，導線の抵抗は無視する．はじめ S は開いていて，コイルに電流は流れておらず，コンデンサーは帯電していない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "S を閉じた直後に，抵抗，コイル，コンデンサーを流れる電流の大きさ $I_R$，$I_L$，$I_C$ をそれぞれ求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "S を閉じて十分時間がたったときの，コイルを流れる電流の大きさ $I_L$，コンデンサーの電圧 $V_C$，コイルにたくわえられているエネルギー $U$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) の状態で S を開いた．S を開いてから，コンデンサーの電圧の大きさが初めて最大になるまでの時間 $t_{\\text m}$ と，その最大値 $V_{\\max}$ を求めよ．また，そのとき A，B のどちらの電位が高いか．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) で $V_{\\max}$ が電池の起電力 $E$ の $10$ 倍になるようにしたい．$L$，$R$ を変えないとき，$C$ をいくらにすればよいか．また，S を開いた後に S の両端（開いた接点の間）にかかる電圧の最大値 $V_{\\text S}$ を，$E$，$R$，$L$，$C$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "コンデンサーを取り去った回路で同じ操作（十分時間がたった後に S を開く）をすると，S の接点の間に火花が飛びやすい．その理由と，コンデンサーがはたらく役割を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に起電力 E の電池（上が正極），上の導線にスイッチ S と抵抗 R が直列に入り，右側の点 A（上）と点 B（下）の間に，自己インダクタンス L のコイルと電気容量 C のコンデンサーが並列につながれている．B は電池の負極につながる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$I_R=\\dfrac{E}{R}$，$I_L=0$，$I_C=\\dfrac{E}{R}$",
+    "grading": "I_R：E/R ; I_L：0 ; I_C：E/R"
+   },
+   {
+    "id": "2",
+    "tex": "$I_L=\\dfrac{E}{R}$，$V_C=0$，$U=\\dfrac{LE^2}{2R^2}$",
+    "grading": "I_L：E/R ; V_C：0 ; U：L E^2/(2R^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$t_{\\text m}=\\dfrac{\\pi}{2}\\sqrt{LC}$，$V_{\\max}=\\dfrac{E}{R}\\sqrt{\\dfrac{L}{C}}$，B",
+    "grading": "t_m：(π/2)sqrt(L C) ; V_max：(E/R)sqrt(L/C) ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$C=\\dfrac{L}{100R^2}$，$V_{\\text S}=E+\\dfrac{E}{R}\\sqrt{\\dfrac{L}{C}}$",
+    "grading": "C：L/(100R^2) ; V_S：E+(E/R)sqrt(L/C)"
+   },
+   {
+    "id": "5",
+    "tex": "コイルは電流を急に変えられず，S を開くと電流を流し続けようとして非常に大きな起電力を生じ，接点の間の空気を破って電流が流れる（火花）．コンデンサーはコイルの電流の行き場となり，コイルのエネルギーを一時的に静電エネルギーとして受け取って，電圧を $\\frac{E}{R}\\sqrt{L/C}$ におさえる",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　スイッチを切りかえた直後は，コイルの電流とコンデンサーの電圧がそれぞれ直前の値のまま．十分時間がたつと，コイルは導線と同じ（電圧 $0$），コンデンサーには電流が流れない．S を開いた後は，コイルとコンデンサーの LC 回路の電気振動になる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　直後はコンデンサーの電圧が $0$ なので，A と B は同電位で，抵抗には $E$ がかかる．コイルの電流は $0$ のまま．よって\n\\[ I_R=\\boldsymbol{\\frac{E}{R}},\\qquad I_L=\\boldsymbol{0},\\qquad I_C=\\boldsymbol{\\frac{E}{R}} \\]\n（A，B 間の電圧が $0$ なので，コイルの電流の変化の割合も直後は $0$ である．）"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　十分時間がたつと電流は変化せず，コイルの電圧は $0$．コンデンサーの電圧はコイルの電圧に等しいので $V_C=\\boldsymbol{0}$．電流はすべてコイルを流れ\n\\[ I_L=\\boldsymbol{\\frac{E}{R}},\\qquad U=\\frac12LI_L^2=\\boldsymbol{\\frac{LE^2}{2R^2}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　S を開くと，コイルとコンデンサーだけの閉回路になり，コイルの電流 $\\dfrac{E}{R}$（A→B の向き）はそのまま B からコンデンサーに流れこむ．これは電気振動で，周期は $2\\pi\\sqrt{LC}$．コイルの電流が最大の状態から始まるので，$\\dfrac14$ 周期後にコンデンサーの電圧が最大になる．\n\\[ t_{\\text m}=\\boldsymbol{\\frac{\\pi}{2}\\sqrt{LC}} \\]\nエネルギー保存 $\\dfrac12L\\left(\\dfrac{E}{R}\\right)^2=\\dfrac12CV_{\\max}^2$ より\n\\[ V_{\\max}=\\boldsymbol{\\frac{E}{R}\\sqrt{\\frac{L}{C}}} \\]\n正の電荷は B 側の極板にたまるので，\\textbf{B} の電位が高い．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　$\\dfrac{E}{R}\\sqrt{\\dfrac{L}{C}}=10E$ より\n\\[ C=\\boldsymbol{\\frac{L}{100R^2}} \\]\nS を開いた後は抵抗に電流が流れないので，S の A 側の接点の電位は A と同じ．B を電位の基準にすると，S の電池側の接点の電位は $E$，もう一方の接点の電位は $V_{\\text A}$ で，$V_{\\text A}$ は $0$ から $-V_{\\max}$ まで変化する．よって S の両端の電圧の最大値は\n\\[ V_{\\text S}=\\boldsymbol{E+\\frac{E}{R}\\sqrt{\\frac{L}{C}}} \\]\n$R<\\sqrt{\\dfrac{L}{C}}$ なら $V_{\\max}>E$ となり，電池よりも高い電圧が現れる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　コイルは自己誘導によって電流の急な変化をさまたげる．コンデンサーがないと，S を開いた瞬間にコイルの電流の行き場がなくなり，電流を急に $0$ にしようとするのでコイルに非常に大きな起電力が生じる（(4) の式で $C\\to0$ とすると $V_{\\text S}\\to\\infty$）．この電圧が S の接点の間の空気の絶縁を破り，火花となって電流が流れ続ける．\n\nコンデンサーは，S を開いた後のコイルの電流の行き場となり，コイルのエネルギー $\\dfrac{LE^2}{2R^2}$ を静電エネルギーとして一時的に受け取る．そのため電圧は有限の値 $\\dfrac{E}{R}\\sqrt{\\dfrac{L}{C}}$ におさえられる（$C$ が大きいほど低い）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "切りかえの直後はコイルの電流とコンデンサーの電圧が連続．十分時間がたつとコイルは導線，コンデンサーは断線と同じ．S を開くとコイルのエネルギーが LC 振動でコンデンサーに移り，最大電圧 $\\frac{E}{R}\\sqrt{L/C}$ は $R<\\sqrt{L/C}$ なら電池の起電力を越える．$C\\to0$ ではいくらでも大きくなり，火花の原因になる．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "capacitor",
+  "ac-circuit"
+ ],
+ "laws": [
+  "faraday-law",
+  "capacitor-energy",
+  "kirchhoff-2nd",
+  "resonance-frequency"
+ ],
+ "misconceptions": [
+  "MC-CAP-CURRENT"
+ ],
+ "tags": [
+  "自己誘導",
+  "コイルの電流の連続性",
+  "電気振動",
+  "LC回路",
+  "スイッチの開閉",
+  "火花"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2012 問4 RLC 回路）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

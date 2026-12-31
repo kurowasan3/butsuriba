@@ -1,37 +1,42 @@
-# Q183-1 双極子のまわりの円形の壁に沿う荷電小球：垂直抗力が一定
-import sympy as sp, numpy as np
+# 中心に -Q、一様電場 E の中で輪に通した小球：xy 平面の運動を「輪への拘束力」込みで数値積分し、N・周期・速さを求め直す
+import numpy as np
 from scipy.integrate import solve_ivp
-th,th0,k,Q,p,m,R=sp.symbols('theta theta0 k Q p m R',positive=True)
-V=lambda r,t: k*p*sp.cos(t)/r**2
-r=sp.symbols('r',positive=True)
-Er=-sp.diff(V(r,th),r); Eth=-sp.diff(V(r,th),th)/r
-print('Er',sp.simplify(Er),' Eth',sp.simplify(Eth))
-v2=2*Q*(V(R,th0)-V(R,th))/m
-N=m*v2/R+Q*Er.subs(r,R)        # 内向き正: m v^2/R = N - Q E_r
-print('N=',sp.simplify(N))
-assert sp.simplify(N-2*k*Q*p*sp.cos(th0)/R**3)==0
-print('vmax(th0=pi/2)=',sp.sqrt(sp.simplify(v2.subs({th0:sp.pi/2,th:sp.pi}))))
-# 数値：有限の d をもつ2点電荷の正確な場で、壁なしの自由粒子を th0=pi/2 から放す
-kk,QQ,mm,RR,d=1.0,1.0,1.0,1.0,1e-3
-q0=1.0/d  # p=1
-def acc(x,y):
-    ax=ay=0
-    for qq,xx in ((q0,d/2),(-q0,-d/2)):
-        dx,dy=x-xx,y; r3=(dx*dx+dy*dy)**1.5
-        ax+=kk*QQ*qq*dx/r3; ay+=kk*QQ*qq*dy/r3
-    return ax/mm,ay/mm
-def f(t,s):
-    ax,ay=acc(s[0],s[1]); return [s[2],s[3],ax,ay]
-ev=lambda t,s: s[3] if t>0.1 else 1; 
-s=solve_ivp(f,[0,6],[0,1,0,0],rtol=1e-11,atol=1e-12,dense_output=True)
-rr=np.hypot(s.y[0],s.y[1]); print('free particle r range',rr.min(),rr.max())
-thn=np.arctan2(s.y[1],s.y[0])%(2*np.pi); print('theta range',thn.min(),thn.max())
-sp_=np.hypot(s.y[2],s.y[3]); print('vmax num',sp_.max(),' theory',np.sqrt(2))
-# th0=pi/3 では壁の力が一定 kQp/R^3 になることを、壁拘束の数値（角度だけの運動方程式）で確認
-def g(t,s):
-    t_,w=s; return [w, (QQ*kk*1*np.sin(t_)/RR**3)/mm/RR]
-s2=solve_ivp(g,[0,5],[np.pi/3,0],rtol=1e-11,atol=1e-12)
-Nnum=mm*RR*s2.y[1]**2+QQ*2*kk*np.cos(s2.y[0])/RR**3
-print('N range (th0=60deg)',Nnum.min(),Nnum.max(),' theory',kk*QQ/RR**3)
-print('theta max',s2.y[0].max(),' theory',2*np.pi-np.pi/3)
-print('OK')
+
+def solve(s):
+    k, q, Q, E, m, a = s['k'], s['q'], s['Q'], s['E'], s['m'], s['a']
+    def acc_ext(x, y):                      # 輪以外の力
+        r = np.hypot(x, y); return np.array([q*E - k*q*Q*x/r**3, -k*q*Q*y/r**3])
+    def f(t, Y):                            # 拘束力 N（O 向き）を、円周上に留まる条件 a·r'' = -v^2 から決める
+        x, y, vx, vy = Y; F = acc_ext(x, y); n = np.array([x, y])/np.hypot(x, y)
+        N = m*(vx*vx+vy*vy)/a + F@n          # O 向きを正：-N n + F の n 成分 = -m v^2/a
+        ax, ay = (F - N*n)/m
+        return [vx, vy, ax, ay]
+    def Nof(Y):
+        x, y, vx, vy = Y; n = np.array([x, y])/np.hypot(x, y); return m*(vx*vx+vy*vy)/a + acc_ext(x, y)@n
+    T0 = 2*np.pi*np.sqrt(m*a/(q*E))
+    # 小振幅の周期
+    th = 1e-3; e = lambda t, Y: Y[1]; e.direction = 1
+    r = solve_ivp(f, [0, 20*T0], [a*np.cos(th), a*np.sin(th), 0, 0], events=e, rtol=1e-11, atol=1e-13)
+    ts = r.t_events[0]; T = (ts[-1]-ts[0])/(len(ts)-1)
+    # θ0 = 2π/3 から放し、θ=0（y=0, x>0）を通過する瞬間
+    th0 = 2*np.pi/3; e2 = lambda t, Y: Y[1] if Y[0] > 0 else 1.0; e2.terminal = True; e2.direction = -1
+    r2 = solve_ivp(f, [0, 20*T0], [a*np.cos(th0), a*np.sin(th0), 0, 0], events=e2, rtol=1e-11, atol=1e-13)
+    Y = r2.y_events[0][0]; v = np.hypot(Y[2], Y[3])
+    assert abs(np.hypot(Y[0], Y[1]) - a) < 1e-6*a
+    vmax = np.max(np.hypot(r2.y[2], r2.y[3])); assert vmax <= v*(1+1e-6)
+    # N=0 となる Q：N は Q について 1 次なので 2 点から求める
+    s2 = dict(s, Q=2*Q); N1 = Nof(Y)
+    x, y, vx, vy = Y; N2 = m*(vx*vx+vy*vy)/a + (q*E - k*q*2*Q/a**2)
+    Q0 = Q - N1*(Q)/(N2 - N1)
+    # 周期が Q によらないこと
+    sQ = dict(s, Q=5*Q)
+    return dict(T=T, v=v, N=N1, Q0=Q0)
+
+sets = [{'k': 1.0, 'q': 1.0, 'Q': 0.8, 'E': 1.3, 'm': 0.7, 'a': 1.1}, {'k': 2.0, 'q': 0.6, 'Q': 3.0, 'E': 0.5, 'm': 1.9, 'a': 0.8}]
+for s in sets:   # 周期が Q によらない
+    assert abs(solve(s)['T']/solve(dict(s, Q=7*s['Q']))['T'] - 1) < 1e-6
+cache = {}
+g = lambda key: (lambda s: cache.setdefault(tuple(sorted(s.items())), solve(s))[key])
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+check(__file__, [('2', 'T', g('T')), ('3', '速さの最大値', g('v')), ('4', 'N', g('N')), ('4', 'Q_0', g('Q0'))], vals=sets, tol=1e-5)

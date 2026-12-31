@@ -1,0 +1,141 @@
+{
+ "id": "PHY-HEA-024",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "二重管の熱交換器（向流で温度差が一定になること，必要な管の長さ，並流との比較と長い管の極限）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のような長さ $l$ の二重管の熱交換器で，内管を流れる高温の湯から，外管（内管と外管の間のすき間）を流れる冷水へ熱を移す．管に沿って $x$ 軸をとり，各断面で内管の湯の温度 $T_{\\rm h}(x)$，外管の水の温度 $T_{\\rm c}(x)$ はそれぞれ一様とする．内管の壁を通して，長さ $\\Delta x$ の部分では単位時間に $k\\,\\{T_{\\rm h}(x)-T_{\\rm c}(x)\\}\\,\\Delta x$ の熱が湯から水へ移る（$k$ は正の定数）．外管の外側は断熱されており，管に沿った方向の熱伝導は無視する．\n\n湯と水は，どちらも「単位時間に流れる量の熱容量」が $W$（単位 W/K）になるように流す．すなわち，湯が単位時間に熱 $Q$ を失いながら流れると，その温度は流れに沿って $Q/W$ だけ下がる．湯の入口の温度を $T_{\\rm H}$，水の入口の温度を $T_{\\rm C}$（$T_{\\rm C}<T_{\\rm H}$）とし，湯の出口の温度を $T_1$，水の出口の温度を $T_2$ とする．\n\nはじめは，湯を $x=0$ から $x=l$ の向きに，水を $x=l$ から $x=0$ の向きに流す（向流）．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，量 $X(x)$ が $\\dfrac{dX}{dx}=-\\dfrac{X}{a}$（$a$ は正の定数）を満たすとき $X(x)=X(0)\\,e^{-x/a}$ となることと，$e^{-8}=3.4\\times10^{-4}$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "湯と水の温度差 $\\Theta(x)=T_{\\rm h}(x)-T_{\\rm c}(x)$ は $x$ によらず一定であることを示し，$\\Theta$，$T_1$，$T_2$ を $T_{\\rm H}$，$T_{\\rm C}$，$\\beta=\\dfrac{kl}{W}$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$T_{\\rm H}=60^\\circ$C，$T_{\\rm C}=10^\\circ$C，$\\beta=4$ のとき，$T_1$，$T_2$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "(2) の向流で，水の出口の温度を $55^\\circ$C にするには，管の長さ $l$ をもとの何倍にすればよいか．"
+     },
+     {
+      "id": "4",
+      "tex": "次に，水の向きだけを逆にして，湯と水をどちらも $x=0$ から $x=l$ の向きに流す（並流）．$T_1$，$T_2$ を $T_{\\rm H}$，$T_{\\rm C}$，$\\beta$ で表し，(2) の数値のときの値を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある生徒は「熱は温度差が大きいところほどよく移る．並流では入口で温度差が最大になるので，管を十分長くすれば，並流でも水を湯の入口の温度近くまで温められる」と考えた．$l\\to\\infty$ の極限での並流と向流の $T_2$ を比べてこの考えの誤りを指摘し，向流ではなぜ水を $T_{\\rm H}$ 近くまで温められるのかを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "長さ l の二重管．中心の内管を湯（入口温度 T_H，出口温度 T_1）が x=0 から x=l の向きに流れ，外管と内管のすき間を水（入口温度 T_C，出口温度 T_2）が逆向き（x=l から x=0）に流れる．内管の壁を通して湯から水へ熱が移る．外管の外側は断熱材で覆われている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\Theta=\\dfrac{T_{\\rm H}-T_{\\rm C}}{1+\\beta}$，$T_1=T_{\\rm H}-\\dfrac{\\beta(T_{\\rm H}-T_{\\rm C})}{1+\\beta}$，$T_2=T_{\\rm C}+\\dfrac{\\beta(T_{\\rm H}-T_{\\rm C})}{1+\\beta}$",
+    "grading": "Θ：(T_H-T_C)/(1+β) ; T_1：T_H-β(T_H-T_C)/(1+β) ; T_2：T_C+β(T_H-T_C)/(1+β)"
+   },
+   {
+    "id": "2",
+    "tex": "$T_1=20^\\circ$C，$T_2=50^\\circ$C",
+    "grading": "T_1：20 [℃] ; T_2：50 [℃]"
+   },
+   {
+    "id": "3",
+    "tex": "$\\dfrac94$ 倍",
+    "grading": "倍：9/4"
+   },
+   {
+    "id": "4",
+    "tex": "$T_1=\\dfrac{T_{\\rm H}+T_{\\rm C}}{2}+\\dfrac{T_{\\rm H}-T_{\\rm C}}{2}e^{-2\\beta}$，$T_2=\\dfrac{T_{\\rm H}+T_{\\rm C}}{2}-\\dfrac{T_{\\rm H}-T_{\\rm C}}{2}e^{-2\\beta}$．どちらも $35^\\circ$C",
+    "grading": "T_1：(T_H+T_C)/2+(T_H-T_C)exp(-2β)/2 ; T_2：(T_H+T_C)/2-(T_H-T_C)exp(-2β)/2 ; 湯の出口：35 [℃] ; 水の出口：35 [℃]"
+   },
+   {
+    "id": "5",
+    "tex": "並流では $T_2\\to\\dfrac{T_{\\rm H}+T_{\\rm C}}{2}$ どまり，向流では $T_2\\to T_{\\rm H}$．並流では両者の温度が平均に近づくと温度差が消えて熱が移らなくなる．向流では水の出口が湯の入口と接し，どこでも一定の温度差が保たれるので，水は出口で最も熱い湯から熱を受けとれる．",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} $x$ と $x+\\Delta x$ の間の部分で単位時間に移る熱は $k\\Theta\\Delta x$ である．湯は $+x$ 向きに流れてこの熱を失うので $W\\{T_{\\rm h}(x)-T_{\\rm h}(x+\\Delta x)\\}=k\\Theta\\Delta x$．水は $-x$ 向きに流れ，$x+\\Delta x$ から入って $x$ から出る間にこの熱を受けとるので $W\\{T_{\\rm c}(x)-T_{\\rm c}(x+\\Delta x)\\}=k\\Theta\\Delta x$．両式の差をとると\n\\[ \\Theta(x+\\Delta x)-\\Theta(x)=0 \\]\nとなり，$\\Theta$ は $x$ によらず一定である．したがって湯の温度は $x$ とともに一定の割合 $k\\Theta/W$ で下がり，\n\\[ T_1=T_{\\rm h}(l)=T_{\\rm H}-\\frac{kl}{W}\\Theta=T_{\\rm H}-\\beta\\Theta \\]\n$x=l$ では水は入口の温度 $T_{\\rm C}$ なので，$\\Theta=T_1-T_{\\rm C}=T_{\\rm H}-T_{\\rm C}-\\beta\\Theta$ より\n\\[ \\boldsymbol{\\Theta=\\frac{T_{\\rm H}-T_{\\rm C}}{1+\\beta}},\\quad \\boldsymbol{T_1=T_{\\rm H}-\\frac{\\beta(T_{\\rm H}-T_{\\rm C})}{1+\\beta}},\\quad \\boldsymbol{T_2=T_{\\rm C}+\\frac{\\beta(T_{\\rm H}-T_{\\rm C})}{1+\\beta}} \\]\n（$T_2$ は，湯が失った熱を水が受けとる $W(T_{\\rm H}-T_1)=W(T_2-T_{\\rm C})$ からも得られる．）\n\n\\textbf{(2)} $\\Theta=\\dfrac{50}{5}=10\\,$K なので $\\boldsymbol{T_1=60-40=20^\\circ\\text{C}}$，$\\boldsymbol{T_2=10+40=50^\\circ\\text{C}}$．水の出口は湯の出口より熱い．\n\n\\textbf{(3)} $T_2-T_{\\rm C}=\\dfrac{\\beta}{1+\\beta}(T_{\\rm H}-T_{\\rm C})$ が $45\\,$K となるのは $\\dfrac{\\beta}{1+\\beta}=\\dfrac{9}{10}$，すなわち $\\beta=9$ のとき．$\\beta$ は $l$ に比例するので，長さは $\\dfrac94$ 倍にすればよい：$\\boldsymbol{\\dfrac94}$ \\textbf{倍}．出口の温度を湯の入口に近づけるほど，必要な長さは急に増える．\n\n\\textbf{(4)} 並流では湯も水も $+x$ 向きに流れるので，$x$ から $x+\\Delta x$ の間で\n\\[ W\\{T_{\\rm h}(x)-T_{\\rm h}(x+\\Delta x)\\}=k\\Theta\\Delta x,\\qquad W\\{T_{\\rm c}(x+\\Delta x)-T_{\\rm c}(x)\\}=k\\Theta\\Delta x \\]\n差をとって $\\Theta(x+\\Delta x)-\\Theta(x)=-\\dfrac{2k}{W}\\Theta\\,\\Delta x$，すなわち $\\dfrac{d\\Theta}{dx}=-\\dfrac{2k}{W}\\Theta$．与えられた関係より $\\Theta(x)=(T_{\\rm H}-T_{\\rm C})e^{-2kx/W}$ で，出口では $\\Theta(l)=(T_{\\rm H}-T_{\\rm C})e^{-2\\beta}$．一方，和は $T_{\\rm h}+T_{\\rm c}$ が一定（失う熱と受けとる熱が等しい）で $T_1+T_2=T_{\\rm H}+T_{\\rm C}$．よって\n\\[ \\boldsymbol{T_1=\\frac{T_{\\rm H}+T_{\\rm C}}{2}+\\frac{T_{\\rm H}-T_{\\rm C}}{2}e^{-2\\beta}},\\qquad \\boldsymbol{T_2=\\frac{T_{\\rm H}+T_{\\rm C}}{2}-\\frac{T_{\\rm H}-T_{\\rm C}}{2}e^{-2\\beta}} \\]\n数値では $e^{-8}=3.4\\times10^{-4}$ で $25\\times3.4\\times10^{-4}\\approx0.01\\,$K なので，どちらも $\\boldsymbol{35^\\circ\\text{C}}$（$T_1=35.01^\\circ$C，$T_2=34.99^\\circ$C）．同じ長さの向流では $50^\\circ$C まで温まるのに対し，並流は $35^\\circ$C どまりである．\n\n\\textbf{(5)} $l\\to\\infty$（$\\beta\\to\\infty$）の極限では，並流は $T_2\\to\\dfrac{T_{\\rm H}+T_{\\rm C}}{2}$（$35^\\circ$C），向流は $T_2\\to T_{\\rm H}$（$60^\\circ$C）である．並流では入口で温度差が大きく熱がよく移るが，湯は冷え，水は温まって，両者はともに平均の温度に近づき，温度差が $0$ になると熱はもう移らない．管をいくら長くしても，水が湯の平均より熱くなることはないので，生徒の考えは誤りである．\n\n向流では，水は出口付近で，まだ冷えていない入口の湯と接する．(1) で見たように，どこでも同じ温度差 $\\Theta$ が保たれ，管を長くするほど $\\Theta$ は小さくなるが熱の移動は止まらない．水は流れるにつれて，より熱い湯と出会い続けるので，最後には湯の入口の温度近くまで温まり，湯は水の入口の温度近くまで冷える．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "熱の移動を短い区間ごとに書くと，向流で両方の流れの熱容量が等しいときは温度差が管全体で一定になり，出口の温度は $\\beta=kl/W$ だけで決まる．並流では温度差が指数関数的に減り，両者は平均の温度に近づくだけである．"
+ },
+ "concepts": [
+  "heat-temperature"
+ ],
+ "laws": [
+  "heat-capacity",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱交換器",
+  "向流",
+  "並流",
+  "熱の移動",
+  "指数関数的な変化",
+  "極限"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPHO 2013 A1）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

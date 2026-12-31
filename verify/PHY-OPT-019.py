@@ -1,49 +1,47 @@
-# T20143-1 : z_n = b√n に並べた細いスリット列（ゾーン板型）の軸上の明点，間引き・位相板
+# ゾーンプレート：板の上の多数の点からの波を（近似なしの距離で）足し合わせ，F での強さを数値で比べる
 import numpy as np, sympy as sp
-lam=600e-9; b=0.24e-3; N=60
-f=b**2/(2*lam); print('f(600nm)=%.4f m'%f)
-n=np.arange(1,N+1); z=b*np.sqrt(n)
-def amp(x,lam,mask=None,extra=None):
-    L=np.sqrt(x**2+z**2)+(0 if extra is None else extra)
-    ph=np.exp(2j*np.pi*L/lam)/np.sqrt(L)*np.sqrt(x)
-    if mask is not None: ph=ph*mask
-    return abs(ph.sum())
-xs=np.linspace(0.003,0.25,200000)
-def peaks(arr,thr):
-    k=np.where((arr[1:-1]>arr[:-2])&(arr[1:-1]>arr[2:])&(arr[1:-1]>thr))[0]+1; return xs[k],arr[k]
-A=np.array([amp(x,lam) for x in xs[::20]]); xs2=xs[::20]
-def pk(A,thr):
-    k=np.where((A[1:-1]>A[:-2])&(A[1:-1]>A[2:])&(A[1:-1]>thr))[0]+1; return xs2[k],A[k]
-p,a=pk(A,0.6*N); print('all slits: peaks/f =',np.round(p/f,3),' amp',np.round(a,1))
-odd=(n%2==1)
-Ab=np.array([amp(x,lam,mask=(~odd).astype(float)) for x in xs2]); p,a=pk(Ab,0.6*N/2)
-print('odd blocked: peaks/f =',np.round(p/f,3),' amp',np.round(a,1))
-Ap=np.array([amp(x,lam,extra=np.where(odd,lam/2,0)) for x in xs2]); p,a=pk(Ap,0.6*N)
-print('phase film on odd: peaks/f=',np.round(p/f,3),' amp',np.round(a,1))
-print('at x=f: all %.1f, blocked %.1f, film %.1f'%(amp(f,lam),amp(f,lam,mask=(~odd).astype(float)),amp(f,lam,extra=np.where(odd,lam/2,0))))
-print('at x=2f: blocked %.1f film %.1f ratio^2 %.2f'%(amp(2*f,lam,mask=(~odd).astype(float)),amp(2*f,lam,extra=np.where(odd,lam/2,0)),(amp(2*f,lam,extra=np.where(odd,lam/2,0))/amp(2*f,lam,mask=(~odd).astype(float)))**2))
-# 記号: 経路差
-x,bb,nn=sp.symbols('x b n',positive=True)
-d=sp.series(sp.sqrt(x**2+(nn+1)*bb**2)-sp.sqrt(x**2+nn*bb**2),bb,0,3).removeO(); print('adjacent path diff ≈',sp.simplify(d))
-
-# (5)(a) chromatic shift: f = b^2/(2 lam) -> df/f = -dlam/lam
-lm_=sp.symbols('lambda',positive=True)
-fl=bb**2/(2*lm_); print('dln f/dln lam =',sp.simplify(sp.diff(fl,lm_)*lm_/fl)); assert sp.simplify(sp.diff(fl,lm_)*lm_/fl)==-1
-for l_ in [400e-9,600e-9]:
-    xs3=np.linspace(0.02,0.12,20001); A3=np.array([amp(x,l_) for x in xs3]); print(' lam=%.0f nm: brightest far focus at %.4f m (b^2/2lam=%.4f)'%(l_*1e9,xs3[A3.argmax()],b**2/(2*l_)))
-# (5)(b) exact distance minus (f+n lam) = -n^2 lam^2/(2f) + O(n^3 lam^3/f^2)
-ff,ll,nn2=sp.symbols('f lambda_ n',positive=True)
-dist=sp.sqrt(ff**2+2*nn2*ff*ll)
-ser=sp.series(dist.subs(ll,sp.Symbol('eps')*ff),sp.Symbol('eps'),0,3).removeO().subs(sp.Symbol('eps'),ll/ff)
-print('expansion:',sp.expand(ser)); assert sp.simplify(sp.expand(ser)-(ff+nn2*ll-nn2**2*ll**2/(2*ff)))==0
-lam=600e-9; f=b**2/(2*lam); Nmax=np.sqrt(f/lam); print('f=%.4f m, sqrt(f/lam)=%.1f'%(f,Nmax))
-nn_=np.arange(1,2001); dev=np.sqrt(f**2+nn_*b**2)-(f+nn_*lam)
-print(' deviation/lam at n=100,283,400:',[round(dev[k-1]/lam,3) for k in (100,283,400)])
-# brightness at x=f vs number of slits: grows ~N up to ~sqrt(f/lam)... then saturates/oscillates
-def amp_at_f(Nn,exact=False):
-    nn=np.arange(1,Nn+1); zz=np.sqrt(2*nn*f*lam+(nn*lam)**2) if exact else b*np.sqrt(nn)
-    L=np.sqrt(f**2+zz**2); return abs(np.sum(np.exp(2j*np.pi*L/lam)))
-for Nn in [50,150,283,400,600,1000]:
-    print(' N=%4d |sum| at x=f: b*sqrt(n) placement %.1f , exact placement %.1f'%(Nn,amp_at_f(Nn),amp_at_f(Nn,True)))
-assert amp_at_f(400)<amp_at_f(283) and abs(amp_at_f(1000,True)-1000)<1e-6
-print('OK')
+def field(lam, f, rmax, mask, Nr=200000, refl_shift=None):
+    r = (np.arange(Nr) + 0.5) * rmax / Nr; dA = 2 * np.pi * r * (rmax / Nr)
+    path = np.sqrt(f ** 2 + r ** 2)
+    m = np.floor((path - f) / (lam / 2)).astype(int) + 1        # 輪帯番号（正確な経路差で決める）
+    amp = mask(m).astype(float)
+    ph = 2 * np.pi * path / lam
+    if refl_shift is not None: ph = ph - 2 * np.pi * refl_shift(m) / lam
+    return np.abs(np.sum(amp * dA * np.exp(1j * ph) / path))
+lam, f = 5.0e-7, 0.50
+rm = lambda m, l=lam, ff=f: np.sqrt(m * l * ff)
+r100 = rm(100)
+odd = lambda m: (m % 2 == 1)
+allz = lambda m: np.ones_like(m, dtype=bool)
+E_Z = field(lam, f, r100, odd)
+E_hole = field(lam, f, r100, allz)
+assert E_hole < 0.05 * E_Z                                       # 穴はほぼ暗い
+# 反射型：偶数輪帯を h 持ち上げ → 経路 2h 短縮
+E_odd_mirror = field(lam, f, r100, odd)
+E_M = field(lam, f, r100, allz, refl_shift=lambda m: 2 * (lam / 4) * (m % 2 == 0))
+ratio = (E_M / E_odd_mirror) ** 2
+E_half = field(lam, f, r100, allz, refl_shift=lambda m: 2 * (lam / 2) * (m % 2 == 0))
+assert abs(E_half - E_hole) < 1e-6 * E_Z                         # h=λ/2 は平らな鏡と同じ
+# h を走査して最初に最大になる h
+hs = np.linspace(0.01, 0.6, 60) * lam
+best = hs[np.argmax([field(lam, f, r100, allz, refl_shift=lambda m, h=h: 2 * h * (m % 2 == 0), Nr=40000) for h in hs])]
+assert abs(best - lam / 4) < 0.011 * lam
+# 別の波長での焦点：光軸上の強さの最大
+lam2 = 4.0e-7
+zs = np.linspace(0.4, 0.9, 501)
+def onaxis(l, z, Nr=60000):
+    r = (np.arange(Nr) + 0.5) * r100 / Nr; dA = 2 * np.pi * r * (r100 / Nr)
+    zone = np.floor((np.sqrt(f ** 2 + r ** 2) - f) / (lam / 2)).astype(int) + 1   # 板の輪帯は λ, f で作ったもの
+    path = np.sqrt(z ** 2 + r ** 2)
+    return np.abs(np.sum((zone % 2 == 1) * dA * np.exp(2j * np.pi * path / l) / path))
+I = np.array([onaxis(lam2, z) for z in zs]); zbest = zs[np.argmax(I)]
+assert abs(zbest - lam * f / lam2) < 0.005
+print(ratio, best / lam, zbest)
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+r, ff, l, lp, m = sp.symbols("r f λ λ' m", positive=True)
+Delta_exact = sp.sqrt(ff ** 2 + r ** 2) - ff
+check(__file__, [('1', 'Δ', sp.series(Delta_exact, r, 0, 3).removeO()), ('1', 'r_m', sp.sqrt(m * l * ff)),
+                 ('2', 'r_1', float(f'{rm(1):.2g}')), ('2', 'r_100', float(f'{r100:.2g}')),
+                 ('3', "f'", l * ff / lp), ('4', 'h', l / 4), ('4', '倍率', round(ratio, 1))],
+      vals=[{r: 1e-3, ff: 0.5, l: 5e-7, lp: 4e-7, m: 3}, {r: 2e-3, ff: 0.3, l: 6e-7, lp: 7e-7, m: 7}], tol=1e-6)

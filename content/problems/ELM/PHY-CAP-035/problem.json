@@ -1,0 +1,139 @@
+{
+ "id": "PHY-CAP-035",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-02",
+ "topic": "電気量が電圧の3乗に比例する非線形コンデンサー（エネルギー・充電と電荷の分配の損失，直流電圧で調節する共振周波数，振幅で変わる電気振動の周期）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "極板間の電圧 $U$ と電気量 $q$ の関係が，図のように\n\\[ q=\\beta U^3\\qquad(\\beta\\ \\text{は正の定数}) \\]\nで表される非線形なコンデンサーXがある（$U<0$ でも同じ式が成り立つ）．Xでは，電気量を $\\Delta q$ だけ増やすのに必要な仕事はそのときの電圧 $U$ を用いて $U\\Delta q$ と表される．導線の抵抗と，X以外の素子の非線形性は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "帯電していないXの電圧を $U$ まで上げたとき，Xにたくわえられるエネルギー $W(U)$ を $\\beta$，$U$ で表せ．また，それは $\\dfrac12qU$ の何倍か．"
+     },
+     {
+      "id": "2",
+      "tex": "帯電していないXを，抵抗と起電力 $E$ の電池に直列につないで十分長い時間充電した．抵抗で発生したジュール熱 $H$ を $\\beta$，$E$ で表せ．また，$H$ は電池のした仕事の何倍か．"
+     },
+     {
+      "id": "3",
+      "tex": "電圧 $U_0$ まで充電したXを，帯電していない同じXと抵抗を通して並列につなぐ．十分時間がたった後の電圧 $U_1$ を $U_0$ で表せ．また，失われたエネルギーははじめのエネルギーの何倍か．"
+     },
+     {
+      "id": "4",
+      "tex": "Xに直流電圧 $U_{\\rm b}\\,(>0)$ をかけた状態に，小さな振幅の交流を重ねると，Xは電気容量 $C_{\\rm d}=\\dfrac{\\Delta q}{\\Delta U}$ のコンデンサーとしてはたらく．Xと自己インダクタンス $L$ のコイルで共振回路をつくったとき，共振周波数 $f$ を $\\beta$，$L$，$U_{\\rm b}$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "直流電圧をかけずに，電圧 $U_{\\rm m}$ まで充電したXとコイル $L$ をつなぐと，電気振動が起こる．$U_{\\rm m}$ を2倍にすると，振動の周期は何倍になるか．電気量 $q(t)$ がしたがう式 $L\\dfrac{d^2q}{dt^2}=-\\left(\\dfrac{q}{\\beta}\\right)^{\\frac13}$ をもとに，理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "横軸U，縦軸qのグラフ．原点を通る3次曲線q=βU³で，原点付近では平らで，|U|が大きいほど急になる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$W=\\dfrac34\\beta U^4$，$\\dfrac32$ 倍",
+    "grading": "W：(3/4)β U^4 ; 倍率：3/2 [倍]"
+   },
+   {
+    "id": "2",
+    "tex": "$H=\\dfrac14\\beta E^4$，$\\dfrac14$ 倍",
+    "grading": "H：β E^4/4 ; 倍率：1/4 [倍]"
+   },
+   {
+    "id": "3",
+    "tex": "$U_1=\\dfrac{U_0}{2^{\\frac13}}$，$1-2^{-\\frac13}\\ (\\fallingdotseq0.21)$ 倍",
+    "grading": "U_1：U_0/2^(1/3) ; 倍率：1-2^(-1/3)"
+   },
+   {
+    "id": "4",
+    "tex": "$f=\\dfrac1{2\\pi U_{\\rm b}\\sqrt{3\\beta L}}$",
+    "grading": "f：1/(2π U_b sqrt(3β L))"
+   },
+   {
+    "id": "5",
+    "tex": "2 倍（$q(t)$ が解なら $\\lambda q(\\lambda^{-\\frac13}t)$ も解で，電気量の振幅を $\\lambda$ 倍すると周期は $\\lambda^{\\frac13}$ 倍．電圧の振幅2倍は電気量の振幅8倍にあたる）",
+    "grading": "周期：2 [倍] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) たくわえられるエネルギー}\n\n$\\Delta q=3\\beta U^2\\Delta U$ なので，電圧を $0$ から $U$ まで上げる仕事は\n\\[ W=\\int_0^U U'\\cdot3\\beta U'^2\\,dU'=\\boldsymbol{\\frac34\\beta U^4} \\]\n$\\dfrac12qU=\\dfrac12\\beta U^4$ だから，$W$ はその $\\boldsymbol{\\dfrac32}$ 倍である．（$q$–$U$ グラフで，$W$ は曲線と $q$ 軸の間の面積で，直線の場合の三角形 $\\frac12qU$ とは異なる．）\n\n\\textbf{(2) 充電のジュール熱}\n\n十分時間がたつと電流は0で，Xの電圧は $E$，電気量は $\\beta E^3$ になる．電池のした仕事は $E\\cdot\\beta E^3=\\beta E^4$．エネルギー保存より\n\\[ H=\\beta E^4-\\frac34\\beta E^4=\\boldsymbol{\\frac14\\beta E^4} \\]\nで，電池の仕事の $\\boldsymbol{\\dfrac14}$ 倍（ふつうのコンデンサーでは $\\frac12$ 倍）である．\n\n\\textbf{(3) 2つのXの間の電荷の移動}\n\n電気量の和 $\\beta U_0^3$ が保存され，最後は電圧が等しいので\n\\[ 2\\beta U_1^3=\\beta U_0^3\\quad\\Longrightarrow\\quad U_1=\\boldsymbol{\\frac{U_0}{2^{\\frac13}}} \\]\nエネルギーは $\\dfrac34\\beta U_0^4$ から $2\\cdot\\dfrac34\\beta U_1^4=\\dfrac34\\beta U_0^4\\cdot2\\cdot2^{-\\frac43}=\\dfrac34\\beta U_0^4\\cdot2^{-\\frac13}$ になる．失われた割合は\n\\[ \\boldsymbol{1-2^{-\\frac13}}\\fallingdotseq0.21 \\]\n（ふつうのコンデンサーでは $\\frac12$．）\n\n\\textbf{(4) 直流電圧で調節する共振周波数}\n\n$U=U_{\\rm b}+u$（$u$ は小さい）とすると $q\\fallingdotseq\\beta U_{\\rm b}^3+3\\beta U_{\\rm b}^2u$ なので\n\\[ C_{\\rm d}=3\\beta U_{\\rm b}^2 \\]\n共振周波数は\n\\[ f=\\frac1{2\\pi\\sqrt{LC_{\\rm d}}}=\\boldsymbol{\\frac1{2\\pi U_{\\rm b}\\sqrt{3\\beta L}}} \\]\n直流電圧 $U_{\\rm b}$ を変えるだけで共振周波数を $U_{\\rm b}$ に反比例して調節できる（可変容量ダイオードと同じ使い方）．\n\n\\textbf{(5) 大振幅の電気振動の周期}\n\n$q(t)$ が $L\\ddot q=-(q/\\beta)^{\\frac13}$ を満たすとき，$\\tilde q(t)=\\lambda q(\\mu t)$ を代入すると\n\\[ L\\ddot{\\tilde q}=\\lambda\\mu^2L\\ddot q(\\mu t)=-\\lambda\\mu^2\\left(\\frac{q}{\\beta}\\right)^{\\frac13},\\qquad -\\left(\\frac{\\tilde q}{\\beta}\\right)^{\\frac13}=-\\lambda^{\\frac13}\\left(\\frac{q}{\\beta}\\right)^{\\frac13} \\]\nなので，$\\lambda\\mu^2=\\lambda^{\\frac13}$，すなわち $\\mu=\\lambda^{-\\frac13}$ のとき $\\tilde q$ も解である．$\\tilde q$ は電気量の振幅が $\\lambda$ 倍で，時間の進み方が $\\mu$ 倍遅い（周期が $\\lambda^{\\frac13}$ 倍）振動である．\n\n電圧の振幅 $U_{\\rm m}$ を2倍にすると，電気量の振幅は $2^3=8$ 倍（$\\lambda=8$）になるので，周期は $8^{\\frac13}=\\boldsymbol{2}$ \\textbf{倍}になる．周期は電圧の振幅に比例し，振幅によらない単振動（ふつうのLC回路）とは異なる．振幅が大きいほど電気容量 $\\frac{\\Delta q}{\\Delta U}$ が実質的に大きくなるので，振動が遅くなると理解できる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "非線形なコンデンサーのエネルギーは $\\int U\\,dq$ で，$\\frac12qU$ ではない．充電の損失・電荷の分配の損失もこの積分で決まる．小さな交流には傾き $\\frac{dq}{dU}$ の電気容量としてはたらき，直流電圧で共振周波数を調節できる．大振幅の振動の周期は，方程式の相似な解（スケーリング）から振幅とともに変わることがわかる．"
+ },
+ "concepts": [
+  "capacitor",
+  "ac-circuit"
+ ],
+ "laws": [
+  "capacitor-energy",
+  "resonance-frequency"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "非線形コンデンサー",
+  "静電エネルギー",
+  "ジュール熱",
+  "電気量保存",
+  "共振周波数",
+  "スケーリング"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2016 非線形コンデンサー）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

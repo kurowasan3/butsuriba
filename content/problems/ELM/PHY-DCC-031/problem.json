@@ -1,0 +1,133 @@
+{
+ "id": "PHY-DCC-031",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-03",
+ "topic": "理想ダイオードと電池によるクランプ回路の充電と放電（導通が始まる時刻，2つの電源の並列と時定数，放電のエネルギー収支）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図の回路で，電池（起電力 $E$）と電池 B（起電力 $\\dfrac E2$）の内部抵抗は無視でき，2つの抵抗の抵抗値はどちらも $R$，コンデンサーの電気容量は $C$ である．ダイオード D は理想的で，P 側の電位が抵抗側より高いときだけ抵抗 $0$ で電流を通し，そうでないときは電流を通さない．はじめスイッチ S は開いていて，コンデンサーは帯電していない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\log_e2=0.69$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "時刻 $t=0$ に S を閉じる．閉じた直後に S を流れる電流 $I_0$ と，D に電流が流れ始める時刻 $t_1$ を求めよ．また，$R=20\\ {\\rm k\\Omega}$，$C=50\\ \\mu{\\rm F}$ のときの $t_1$ の値を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$t>t_1$ では，P の電位はある時定数 $\\tau'$ で一定値 $V_{\\rm f}$ に近づく．$\\tau'$ と $V_{\\rm f}$ を求めよ．また，十分時間がたったときに D を流れる電流 $I_{\\rm D}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "十分時間がたってから S を開いた．その後十分時間がたったときのコンデンサーの電圧 $V_1$ と，S を開いてからの間に D 側の抵抗で発生したジュール熱 $Q$，電池 B が受け取ったエネルギー $U$ を，$C,\\ E$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "D 側の抵抗だけを抵抗値 $r$ のものにかえて，同じ操作（S を閉じて十分時間がたってから開く）を行う．S を閉じて十分時間がたったときの P の電位 $V_{\\rm f}'$ と，S を開いた後に D 側の抵抗で発生するジュール熱 $Q'$ を $C,\\ E,\\ R,\\ r$ で表せ．また，$r\\to0$ の極限で，この回路の D と電池 B がどのようなはたらきをするかを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "circuit",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "回路図．左に起電力Eの電池（上が正極），上の導線にスイッチSと抵抗Rがあり，点Pに至る．Pと下の導線の間にコンデンサーC．PからダイオードD（Pから右向きが順方向），抵抗Rを通って，起電力E/2の電池B（上が正極）につながり，電池Bの下は下の導線に戻る．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$I_0=\\dfrac ER$，$t_1=RC\\log_e2$，$t_1=0.69\\ {\\rm s}$",
+    "grading": "I_0：E/R ; t_1：R C ln(2) ; t_1の値：0.69 [s]"
+   },
+   {
+    "id": "2",
+    "tex": "$\\tau'=\\dfrac{RC}{2}$，$V_{\\rm f}=\\dfrac34E$，$I_{\\rm D}=\\dfrac{E}{4R}$",
+    "grading": "τ'：R C/2 ; V_f：3E/4 ; I_D：E/(4R)"
+   },
+   {
+    "id": "3",
+    "tex": "$V_1=\\dfrac E2$，$Q=\\dfrac{CE^2}{32}$，$U=\\dfrac{CE^2}{8}$",
+    "grading": "V_1：E/2 ; Q：C E^2/32 ; U：C E^2/8"
+   },
+   {
+    "id": "4",
+    "tex": "$V_{\\rm f}'=\\dfrac{(R+2r)E}{2(R+r)}$，$Q'=\\dfrac{CE^2r^2}{8(R+r)^2}$．$r\\to0$ では P の電位を $\\dfrac E2$ 以下におさえるはたらき（解説）",
+    "grading": "V_f'：(R+2r) E/(2(R+r)) ; Q'：C E^2 r^2/(8(R+r)^2) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} 閉じた直後はコンデンサーの電圧が $0$ なので，P の電位は $0$ で D は電流を通さない．$\\boldsymbol{I_0=\\dfrac ER}$．\n\nD が通さない間は，コンデンサーは抵抗 $R$ を通して充電され，P の電位は $V=E\\left(1-e^{-t/RC}\\right)$．D は $V$ が電池 B の起電力 $\\dfrac E2$ を越えると電流を通し始めるので，$e^{-t_1/RC}=\\dfrac12$ より\n\\[ \\boldsymbol{t_1=RC\\log_e2}=2.0\\times10^4\\times50\\times10^{-6}\\times0.69=\\boldsymbol{0.69\\ {\\rm s}}. \\]\n\n\\textbf{(2)} D が通している間，P から見ると「起電力 $E$ と抵抗 $R$」と「起電力 $\\dfrac E2$ と抵抗 $R$」が並列につながっている．P の電位を $V$ として，P に流れこむ電流の和がコンデンサーの充電電流になるから\n\\[ C\\frac{\\Delta V}{\\Delta t}=\\frac{E-V}{R}+\\frac{E/2-V}{R}=\\frac{2}{R}\\left(\\frac34E-V\\right). \\]\n$V$ は $\\boldsymbol{V_{\\rm f}=\\dfrac34E}$ に時定数 $\\boldsymbol{\\tau'=\\dfrac{RC}{2}}$ で近づく．十分時間がたつとコンデンサーに電流は流れず，D の電流は\n\\[ \\boldsymbol{I_{\\rm D}=\\frac{V_{\\rm f}-E/2}{R}=\\frac{E}{4R}} \\]\nで，電池 B はこの電流で充電され続ける．\n\n\\textbf{(3)} S を開くと，P の電位 $\\dfrac34E$ が $\\dfrac E2$ より高いので，コンデンサーは D と抵抗を通して電池 B へ放電する．P の電位が $\\dfrac E2$ まで下がると D は電流を通さなくなるから $\\boldsymbol{V_1=\\dfrac E2}$．\n\nこの間に移動した電気量は $\\Delta q=C\\left(\\dfrac34E-\\dfrac12E\\right)=\\dfrac{CE}{4}$ で，これが電池 B を正極側から通るので\n\\[ \\boldsymbol{U=\\frac E2\\cdot\\frac{CE}{4}=\\frac{CE^2}{8}}. \\]\nコンデンサーの静電エネルギーの減少は $\\dfrac12C\\left(\\dfrac{9}{16}-\\dfrac{4}{16}\\right)E^2=\\dfrac{5}{32}CE^2$ なので，エネルギー保存から\n\\[ \\boldsymbol{Q=\\frac{5}{32}CE^2-\\frac{CE^2}{8}=\\frac{CE^2}{32}}. \\]\n静電エネルギーの減少がすべて熱になるわけではなく，大部分は電池 B に蓄えられる．\n\n\\textbf{(4)} (2) と同じく，D が通しているときの P の電位の落ち着く先は，2つの枝の電流の和が $0$ になるところで\n\\[ \\frac{E-V}{R}+\\frac{E/2-V}{r}=0\\quad\\Longrightarrow\\quad\\boldsymbol{V_{\\rm f}'=\\frac{(R+2r)E}{2(R+r)}}. \\]\nS を開いた後は，(3) と同様に P の電位が $V_{\\rm f}'$ から $\\dfrac E2$ まで下がる．差を $\\Delta V=V_{\\rm f}'-\\dfrac E2=\\dfrac{rE}{2(R+r)}$ とすると\n\\[ Q'=\\frac12C\\left\\{V_{\\rm f}'^{\\,2}-\\left(\\frac E2\\right)^2\\right\\}-\\frac E2\\cdot C\\Delta V=\\frac12C(\\Delta V)^2=\\boldsymbol{\\frac{CE^2r^2}{8(R+r)^2}}. \\]\n（$r=R$ とすると (3) の $\\dfrac{CE^2}{32}$ に一致する．）\n\n$r\\to0$ では $V_{\\rm f}'\\to\\dfrac E2$，$Q'\\to0$ となる．このとき D と電池 B は，P の電位が $\\dfrac E2$ を越えようとするとただちに電流を逃がして，\\textbf{P の電位を $\\dfrac E2$ 以下におさえる（クランプする）}はたらきをする．$r$ が有限だと P の電位は $\\dfrac E2$ より $\\dfrac{rE}{2(R+r)}$ だけ高くなり，S を開いた後にそのずれの分だけが放電して熱 $\\dfrac12C(\\Delta V)^2$ を生じる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "理想ダイオードは向きと電位の大小で「つながる・切れる」が切りかわるので，切りかわる時刻までは1つの RC 回路，その後は2つの電源が並列につながった回路として扱う．放電のエネルギー収支では，コンデンサーの静電エネルギーの減少が熱と電池の充電に分かれることに注意する．"
+ },
+ "concepts": [
+  "capacitor",
+  "electric-power"
+ ],
+ "laws": [
+  "kirchhoff-1st",
+  "capacitor-energy",
+  "joule-heat"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ダイオード",
+  "RC回路",
+  "クランプ回路",
+  "時定数",
+  "エネルギー収支"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2018 理論1）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

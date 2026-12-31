@@ -1,0 +1,141 @@
+{
+ "id": "PHY-GRV-055",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "放物線軌道の彗星が地球の軌道を横切る角と地球に対する相対速度（順行と逆行，衝突の速さ，近日点距離による変化）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "地球は太陽（質量 $M$）のまわりを半径 $R_0$ の円軌道で回っており，その速さを $v_{\\rm E}=\\sqrt{\\dfrac{GM}{R_0}}$ とする．ある彗星は，地球の軌道面内で放物線軌道（太陽の万有引力による力学的エネルギーが $0$ の軌道）を描いて太陽に近づき，太陽に最も近い点（近日点）での太陽からの距離は $q$（$q<R_0$）である．彗星は地球の軌道を横切る（図）．万有引力定数を $G$ とし，惑星が彗星に及ぼす影響は (4) を除いて無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "近日点での彗星の速さ $v_{\\rm p}$ と，地球の軌道を横切るときの彗星の速さ $v_{\\rm c}$ を，$v_{\\rm E}$，$q$，$R_0$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "地球の軌道を横切るとき，彗星の速度が地球の軌道の接線（地球の速度の向き）となす角を $\\gamma$ とする．$\\cos\\gamma$ を $q$，$R_0$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$q=\\dfrac{R_0}{2}$ とする．彗星が地球の軌道を横切る点にちょうど地球がいるとき，地球から見た彗星の速さ（相対速度の大きさ）$u$ を $v_{\\rm E}$ で表せ．彗星が地球と同じ向きに太陽のまわりを回る場合（順行）と，逆向きに回る場合（逆行）のそれぞれについて答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の彗星が地球に衝突するとき，地球の万有引力で加速された後の衝突直前の速さを，順行と逆行のそれぞれについて有効数字2桁で求めよ．$v_{\\rm E}=30\\,\\mathrm{km/s}$，地表からの脱出速度を $11\\,\\mathrm{km/s}$ とし，太陽の万有引力の変化と地球の公転による影響は衝突の直前の短い時間では無視する．必要なら $\\sqrt{10.21}=3.20$，$\\sqrt{46.21}=6.80$ を用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "順行の場合について，一般の $q$（$0<q<R_0$）で (3) の相対速度の大きさ $u$ を求めよ．また，$q\\to R_0$ と $q\\to0$ の極限での $u$ を求め，それぞれの軌道の様子から結果の意味を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "太陽を中心とする半径 R₀ の地球の円軌道（破線）と，太陽から距離 q の近日点をもつ彗星の放物線軌道．放物線は地球の軌道を点 C で横切り，C で地球の速度の向き（円の接線）と彗星の速度の向きが矢印で示されている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v_{\\rm p}=v_{\\rm E}\\sqrt{\\dfrac{2R_0}{q}}$，$v_{\\rm c}=\\sqrt2\\,v_{\\rm E}$",
+    "grading": "v_p：v_E sqrt(2R_0/q) ; v_c：sqrt(2)v_E"
+   },
+   {
+    "id": "2",
+    "tex": "$\\cos\\gamma=\\sqrt{\\dfrac{q}{R_0}}$",
+    "grading": "cosγ：sqrt(q/R_0)"
+   },
+   {
+    "id": "3",
+    "tex": "順行 $u=v_{\\rm E}$，逆行 $u=\\sqrt5\\,v_{\\rm E}$",
+    "grading": "順行の u：v_E ; 逆行の u：sqrt(5)v_E"
+   },
+   {
+    "id": "4",
+    "tex": "順行 約 $32\\,\\mathrm{km/s}$，逆行 約 $68\\,\\mathrm{km/s}$",
+    "grading": "順行：32 [km/s] ; 逆行：68 [km/s]"
+   },
+   {
+    "id": "5",
+    "tex": "$u=v_{\\rm E}\\sqrt{3-2\\sqrt{\\dfrac{2q}{R_0}}}$．$q\\to R_0$ で $(\\sqrt2-1)v_{\\rm E}$（軌道が地球の軌道に接し速度が平行），$q\\to0$ で $\\sqrt3\\,v_{\\rm E}$（彗星の速度が動径方向で地球の速度に垂直）",
+    "grading": "u：v_E sqrt(3-2sqrt(2q/R_0)) ; q→R_0 の u：(sqrt(2)-1)v_E ; q→0 の u：sqrt(3)v_E ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 速さ}\n\n放物線軌道では力学的エネルギーが $0$ なので，太陽から距離 $r$ での速さは $v=\\sqrt{\\dfrac{2GM}{r}}$．\n\\[ \\boldsymbol{v_{\\rm p}=\\sqrt{\\frac{2GM}{q}}=v_{\\rm E}\\sqrt{\\frac{2R_0}{q}}},\\qquad \\boldsymbol{v_{\\rm c}=\\sqrt{\\frac{2GM}{R_0}}=\\sqrt2\\,v_{\\rm E}} \\]\n\n\\textbf{(2) 横切る角}\n\n近日点では速度が動径に垂直なので，面積速度一定（角運動量保存）より\n\\[ qv_{\\rm p}=R_0v_{\\rm c}\\cos\\gamma \\]\n（$v_{\\rm c}\\cos\\gamma$ は速度のうち動径に垂直な成分）．\n\\[ \\boldsymbol{\\cos\\gamma=\\frac{qv_{\\rm p}}{R_0v_{\\rm c}}=\\frac{q}{R_0}\\sqrt{\\frac{R_0}{q}}=\\sqrt{\\frac{q}{R_0}}} \\]\n\n\\textbf{(3) 相対速度}\n\n$q=\\dfrac{R_0}{2}$ では $\\cos\\gamma=\\dfrac{1}{\\sqrt2}$，$\\gamma=45^\\circ$．余弦定理より，順行では2つの速度のなす角が $\\gamma$ で\n\\[ u^2=v_{\\rm c}^2+v_{\\rm E}^2-2v_{\\rm c}v_{\\rm E}\\cos\\gamma=2v_{\\rm E}^2+v_{\\rm E}^2-2v_{\\rm E}^2=v_{\\rm E}^2 \\]\n逆行では速度の接線成分の向きが逆で，なす角が $180^\\circ-\\gamma$：\n\\[ u^2=2v_{\\rm E}^2+v_{\\rm E}^2+2v_{\\rm E}^2=5v_{\\rm E}^2 \\]\n順行 $\\boldsymbol{u=v_{\\rm E}}$，逆行 $\\boldsymbol{u=\\sqrt5\\,v_{\\rm E}}$．\n\n\\textbf{(4) 衝突の速さ}\n\n地球の重力だけを考えると，遠方で速さ $u$ の物体が地表に達したときの速さ $V$ は，エネルギー保存と脱出速度 $v_{\\rm esc}$ の定義 $\\dfrac12mv_{\\rm esc}^2=\\dfrac{GM_{\\rm E}m}{R_{\\rm E}}$ から\n\\[ V^2=u^2+v_{\\rm esc}^2 \\]\n順行：$V=\\sqrt{30^2+11^2}=\\sqrt{1021}=10\\sqrt{10.21}\\approx\\boldsymbol{32\\,\\mathrm{km/s}}$．\n逆行：$V=\\sqrt{5\\times30^2+11^2}=\\sqrt{4621}=10\\sqrt{46.21}\\approx\\boldsymbol{68\\,\\mathrm{km/s}}$．\n運動エネルギーは約 $4.5$ 倍も違う．\n\n\\textbf{(5) 一般の近日点距離}\n\n順行では\n\\[ u^2=2v_{\\rm E}^2+v_{\\rm E}^2-2\\sqrt2v_{\\rm E}^2\\sqrt{\\frac{q}{R_0}}\\quad\\Rightarrow\\quad \\boldsymbol{u=v_{\\rm E}\\sqrt{3-2\\sqrt{\\frac{2q}{R_0}}}} \\]\n$q\\to R_0$：$u\\to v_{\\rm E}\\sqrt{3-2\\sqrt2}=\\boldsymbol{(\\sqrt2-1)v_{\\rm E}}$．近日点が地球の軌道上に来て，彗星の軌道は地球の軌道に接する．速度は平行になり，相対速度は速さの差 $\\sqrt2v_{\\rm E}-v_{\\rm E}$ になる（放物線軌道の彗星が地球に近づくときの最小の相対速度）．\n$q\\to0$：$u\\to\\boldsymbol{\\sqrt3\\,v_{\\rm E}}$．$\\cos\\gamma\\to0$ で，彗星はほぼ太陽に向かってまっすぐ（動径方向に）落ちてくる．速度が地球の速度に垂直なので $u^2=v_{\\rm c}^2+v_{\\rm E}^2=3v_{\\rm E}^2$ となる．$u$ は $q$ とともに単調に減り，近日点が地球の軌道に近い彗星ほど地球に対してゆっくり近づく．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "放物線軌道では速さが $\\sqrt{2GM/r}$ で決まり，角運動量保存から地球の軌道を横切る角 $\\cos\\gamma=\\sqrt{q/R_0}$ がわかる．相対速度は余弦定理で求まり，順行・逆行で大きく異なる．衝突の速さは，相対速度と脱出速度の2乗の和の平方根になる．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "mechanical-energy",
+  "velocity-concept"
+ ],
+ "laws": [
+  "kepler-2nd",
+  "gravitational-potential",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "彗星",
+  "放物線軌道",
+  "相対速度",
+  "面積速度一定",
+  "脱出速度",
+  "順行と逆行"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2017 問2（彗星））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

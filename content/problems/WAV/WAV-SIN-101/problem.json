@@ -75,6 +75,174 @@
    },
    "alt": "時刻 0 の波形。x=0 で y=0、x=1 m で谷 −0.20 m、x=2 m で 0、x=3 m で山 0.20 m、x=4 m で 0。これを 8 m までくり返す",
    "caption": "$t=0$ の波形 $y=-0.20\\sin\\dfrac{\\pi x}{2}$"
+  },
+  {
+   "id": "a-shape",
+   "role": "answer",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "時刻 0 の波形と，式 y = −0.20 sin(πx/2) のグラフ",
+   "sim": {
+    "id": "wave.traveling",
+    "preset": {
+     "A": 0.2,
+     "lambda": 4,
+     "f": 2,
+     "dir": 1,
+     "xP": 3
+    },
+    "t": 0
+   },
+   "plot": {
+    "x": "x",
+    "y": [
+     "y"
+    ],
+    "snap": true,
+    "fn": {
+     "expr": "-0.20\\sin(\\pi x/2)",
+     "x": {
+      "key": "x",
+      "range": [
+       0,
+       8
+      ]
+     },
+     "y": {
+      "key": "y"
+     }
+    },
+    "annotate": [
+     {
+      "kind": "point",
+      "which": "max"
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "A",
+     "value": 0.2,
+     "quote": "0.20"
+    },
+    {
+     "param": "f",
+     "value": 2,
+     "quote": "4.0"
+    },
+    {
+     "param": "lambda",
+     "value": 4,
+     "quote": "0.50"
+    },
+    {
+     "param": "xP",
+     "value": 3,
+     "quote": "3.0"
+    }
+   ]
+  },
+  {
+   "id": "a-wave",
+   "role": "answer",
+   "kind": "waveform",
+   "format": "sim-figure",
+   "alt": "時刻 0 の波形：振幅・波長・進む向きと，x = 3.0 m の点",
+   "sim": {
+    "id": "wave.traveling",
+    "preset": {
+     "A": 0.2,
+     "lambda": 4,
+     "f": 2,
+     "dir": 1,
+     "xP": 3
+    },
+    "t": 0
+   },
+   "figure": {
+    "type": "wave"
+   },
+   "matches": [
+    {
+     "param": "A",
+     "value": 0.2,
+     "quote": "0.20"
+    },
+    {
+     "param": "f",
+     "value": 2,
+     "quote": "4.0"
+    },
+    {
+     "param": "lambda",
+     "value": 4,
+     "quote": "0.50"
+    },
+    {
+     "param": "xP",
+     "value": 3,
+     "quote": "3.0"
+    }
+   ]
+  },
+  {
+   "id": "a-yp",
+   "role": "answer",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "x = 3.0 m の点の変位と時刻のグラフと，式 y = 0.20 cos 4.0πt",
+   "sim": {
+    "id": "wave.traveling",
+    "preset": {
+     "A": 0.2,
+     "lambda": 4,
+     "f": 2,
+     "dir": 1,
+     "xP": 3
+    },
+    "t": 0
+   },
+   "plot": {
+    "x": "t",
+    "y": [
+     "yP"
+    ],
+    "fn": {
+     "expr": "0.20\\cos(4\\pi t)",
+     "x": {
+      "key": "t",
+      "range": [
+       0,
+       1.5
+      ]
+     },
+     "y": {
+      "key": "yP"
+     }
+    }
+   },
+   "matches": [
+    {
+     "param": "A",
+     "value": 0.2,
+     "quote": "0.20"
+    },
+    {
+     "param": "f",
+     "value": 2,
+     "quote": "4.0"
+    },
+    {
+     "param": "lambda",
+     "value": 4,
+     "quote": "0.50"
+    },
+    {
+     "param": "xP",
+     "value": 3,
+     "quote": "3.0"
+    }
+   ]
   }
  ],
  "answer": {
@@ -123,6 +291,41 @@
     {
      "type": "figure",
      "ref": "a-snap"
+    },
+    {
+     "type": "reasoning",
+     "part": "1",
+     "tex": "与えられた式を標準の形 $A\\sin2\\pi\\left(ft-\\dfrac x\\lambda\\right)$ に直すのは，係数をそれぞれの量と1対1に対応させるため．$\\pi(4.0t-0.50x)=2\\pi\\left(2.0t-\\dfrac{x}{4.0}\\right)$．"
+    },
+    {
+     "type": "diagram",
+     "part": "4",
+     "ref": "a-wave",
+     "tex": "$t$ と $x$ の前の符号が逆なので，位相が一定の点（山）は $t$ が増えると $x$ も増える向きに動く．図の矢印 $v$ が $+x$ 向きなのはこのため．$\\lambda=4.0\\,\\mathrm m$ ごとに同じ形がくり返す．"
+    },
+    {
+     "type": "plot",
+     "part": "5",
+     "ref": "a-yp",
+     "tex": "実線（シミュレーションの $x=3.0\\,\\mathrm m$ の点）と点線（答えの式 $y=0.20\\cos4.0\\pi t$）が重なる．$t=0$ に山 $+0.20\\,\\mathrm m$ から始まり，周期 $T=0.50\\,\\mathrm s$ でくり返す．$\\sin$ を $\\cos$ に直せたのは，位相が $\\dfrac32\\pi$ ずれているから．"
+    },
+    {
+     "type": "plot",
+     "part": "6",
+     "ref": "a-shape",
+     "tex": "答えの式（点線）と，同じ条件のシミュレーションの $t=0$ の波形（実線）が重なる．山 ① は $x=3.0\\,\\mathrm m$（と $7.0\\,\\mathrm m$），谷は $x=1.0,\\,5.0\\,\\mathrm m$．$-\\sin$ の形になるのは，$x$ が増えると位相が減るから．"
+    },
+    {
+     "type": "warning",
+     "part": "4",
+     "tex": "「$\\sin$ の中が $-0.50x$ だから $-x$ 向き」としないこと．向きは $t$ の項と $x$ の項の符号が同じか逆かで決まる（逆なら $+x$ 向き）．"
+    },
+    {
+     "type": "summary",
+     "points": [
+      "$y=A\\sin2\\pi\\left(ft-\\dfrac x\\lambda\\right)$ は $+x$ 向き，$A\\sin2\\pi\\left(ft+\\dfrac x\\lambda\\right)$ は $-x$ 向き",
+      "$x$ を固定すると単振動の式，$t$ を固定すると波形の式"
+     ]
     }
    ]
   }

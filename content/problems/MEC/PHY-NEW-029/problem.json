@@ -1,0 +1,143 @@
+{
+ "id": "PHY-NEW-029",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-03",
+ "topic": "てこにつるしたおもりを最も速く持ち上げる小球の位置（軽い棒の拘束と実効的な慣性）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，軽くて曲がらない棒 AB が，点 O を通る水平な軸のまわりに自由に回転できるように支えられている．$\\mathrm{OA}=L$，$\\mathrm{OB}=2L$ である．端 A には軽い糸で質量 $M$ のおもり P がつるされ，棒の OB の部分の，O から距離 $x$ $(0<x\\le 2L)$ の位置には質量 $m$ の小球 Q が固定されている．はじめ棒を水平に保って静止させておき，静かに手を放す．\n\n棒の回転角は小さい範囲だけを考え，点 A と小球 Q は鉛直に動くとみなしてよい（それぞれの変位は O からの距離に比例する）．糸の張力や，棒と Q がおよぼし合う力もすべて鉛直とみなす．軸の摩擦と空気の抵抗は無視し，重力加速度の大きさを $g$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "手を放しても棒が水平のまま動かないための $x$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$x$ が (1) の値より大きいと，P は上昇を始める．P が（小さな）高さ $h$ だけ上がったときの P の速さ $v$ を，$M$，$m$，$x$，$L$，$g$，$h$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "以下では $m=8M$ とする．同じ高さ $h$ だけ上がったときの速さ $v$ を最も大きくする $x$ と，そのときの $v$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の $x$ のとき，P の加速度の大きさ，糸の張力 $T$，軸が棒を支える力の大きさ $N$ をそれぞれ求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "「Q を O から遠くに付けるほど，Q の重力が棒を回す力のモーメントは大きくなるので，P は速く上がるはずだ」という考えは正しくない．Q を端 B に付けた（$x=2L$）ときの (2) の $v$ を求め，この考えのどこが誤りかを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "軽い棒 AB が点 O で支えられ，水平に保たれている．O から左に距離 L の端 A に糸で質量 M のおもり P がつるされ，O から右に距離 x の位置に質量 m の小球 Q が固定されている．O から右端 B までの長さは 2L．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$x=\\dfrac{ML}{m}$",
+    "grading": "x：M L/m"
+   },
+   {
+    "id": "2",
+    "tex": "$v=\\sqrt{\\dfrac{2ghL(mx-ML)}{ML^2+mx^2}}$",
+    "grading": "v：sqrt(2g h L(m x-M L)/(M L^2+m x^2))"
+   },
+   {
+    "id": "3",
+    "tex": "$x=\\dfrac{L}{2}$，$v=\\sqrt{2gh}$",
+    "grading": "x：L/2 ; v：sqrt(2g h)"
+   },
+   {
+    "id": "4",
+    "tex": "加速度の大きさ $g$（上向き），$T=2Mg$，$N=6Mg$",
+    "grading": "加速度の大きさ：g ; T：2M g ; N：6M g"
+   },
+   {
+    "id": "5",
+    "tex": "$v=\\sqrt{\\dfrac{10gh}{11}}$．Q の重力の効果は $x$ に比例するが，Q を動かすのに必要な運動エネルギー（慣性）は $x^2$ に比例して増えるので，遠くに付けすぎると速さは小さくなる．",
+    "grading": "v：sqrt(10g h/11) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) つり合い}\\\\\n棒は軽いので，O のまわりの力のモーメントがつり合う．静止していれば糸の張力は $Mg$，Q が棒を押す力は $mg$ だから\n\\[ Mg\\cdot L=mg\\cdot x\\qquad\\therefore\\quad \\boldsymbol{x=\\frac{ML}{m}} \\]\n\n\\textbf{(2) エネルギーで求める速さ}\\\\\n棒の回転角を $\\theta$（小さい）とすると，A は $L\\theta$ 上がり，Q は $x\\theta$ 下がる．P が $h$ 上がったとき，Q は $\\dfrac{x}{L}h$ 下がる．速さも同じ比で，P の速さが $v$ のとき Q の速さは $\\dfrac{x}{L}v$ である．軸の摩擦がなく，軽い棒と糸はエネルギーをたくわえないので，P と Q の力学的エネルギーの和が保存される：\n\\[ mg\\frac{x}{L}h-Mgh=\\frac12Mv^2+\\frac12m\\left(\\frac{x}{L}v\\right)^2 \\]\n\\[ \\therefore\\quad \\boldsymbol{v=\\sqrt{\\frac{2ghL(mx-ML)}{ML^2+mx^2}}} \\]\n$v^2$ が $h$ に比例するので，P は一定の加速度 $a=\\dfrac{v^2}{2h}=\\dfrac{gL(mx-ML)}{ML^2+mx^2}$ で上がる．\n\n\\textbf{(3) 最も速くなる位置}\\\\\n$m=8M$，$u=\\dfrac{x}{L}$ とおくと $v^2=2gh\\,f(u)$，$f(u)=\\dfrac{8u-1}{1+8u^2}$．\n\\[ f'(u)=\\frac{8(1+8u^2)-(8u-1)\\cdot16u}{(1+8u^2)^2}=\\frac{8(1+2u-8u^2)}{(1+8u^2)^2}=\\frac{-8(4u+1)(2u-1)}{(1+8u^2)^2} \\]\n$0<u\\le2$ では $u=\\dfrac12$ の前後で $f'$ が正から負に変わるので，ここで最大．$f\\!\\left(\\frac12\\right)=\\dfrac{3}{3}=1$ より\n\\[ \\boldsymbol{x=\\frac{L}{2}},\\qquad \\boldsymbol{v=\\sqrt{2gh}} \\]\n\n\\textbf{(4) 加速度・張力・軸の力}\\\\\n(2) より P の加速度は $a=\\dfrac{v^2}{2h}=\\boldsymbol{g}$（上向き）．P の運動方程式 $Ma=T-Mg$ より $\\boldsymbol{T=2Mg}$．\nQ の加速度は下向きに $\\dfrac{x}{L}a=\\dfrac{g}{2}$ なので，棒が Q を支える力を $F$ とすると $8M\\cdot\\dfrac g2=8Mg-F$ より $F=4Mg$．\n（確認：O のまわりで $T\\cdot L=2MgL$，$F\\cdot\\dfrac L2=2MgL$ となり，軽い棒のモーメントはつり合っている．）\n軽い棒にはたらく鉛直な力のつり合いから，軸が支える力は\n\\[ \\boldsymbol{N=T+F=6Mg} \\]\n全体の重さ $9Mg$ より小さいのは，P と Q 全体の重心が下向きに加速しているから（$9Mg-N=8M\\cdot\\dfrac g2-M\\cdot g=3Mg$）．\n\n\\textbf{(5) 誤りの指摘}\\\\\n$x=2L$ では (2) で $m=8M$ として\n\\[ v^2=2gh\\cdot\\frac{16-1}{1+32}=\\frac{10gh}{11}\\qquad\\therefore\\quad \\boldsymbol{v=\\sqrt{\\frac{10gh}{11}}} \\]\nで，(3) の $\\sqrt{2gh}$ より小さい．\nP が $h$ 上がる間に Q の重力がする仕事は $mg\\dfrac{x}{L}h$ で，確かに $x$ に比例して増える．しかし Q の速さも $\\dfrac{x}{L}v$ と $x$ に比例するので，Q の運動エネルギー $\\dfrac12m\\left(\\dfrac{x}{L}\\right)^2v^2$ は $x^2$ に比例して増える．つまり Q は P から見て「質量 $m\\left(\\dfrac{x}{L}\\right)^2$ の慣性」として効く．遠くに付けると，駆動の効果（$\\propto x$）より，動かしにくさ（$\\propto x^2$）の増え方がまさるので，速さには最適な位置がある．力のモーメントだけを見て，Q 自身を加速するのに力が使われることを忘れたのが誤りである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "軽い棒でつながれた物体の変位・速さは支点からの距離に比例する．エネルギー保存で，Q の重力の仕事は $x$ に，Q の運動エネルギー（実効的な慣性 $m(x/L)^2$）は $x^2$ に比例することから，上昇の速さを最大にする位置が決まる．"
+ },
+ "concepts": [
+  "equation-of-motion",
+  "torque",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "newton-2nd",
+  "torque-equilibrium",
+  "energy-conservation"
+ ],
+ "misconceptions": [
+  "MC-TORQUE-FORCE-ONLY"
+ ],
+ "tags": [
+  "てこ",
+  "軽い棒",
+  "拘束条件",
+  "実効的な慣性",
+  "最大値",
+  "エネルギー保存"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2012 理論1（軽い棒と滑車））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

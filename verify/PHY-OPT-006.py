@@ -1,46 +1,35 @@
-# N05-1: wedge fringes over a glass step, two-wavelength resolution of t
-import numpy as np
-from fractions import Fraction as F
-# geometry: gap on B (high) side = eps*x, on A side = eps*x + t ; dark: 2*gap = m*lam
-eps=1e-4
-def darkA(lam,t,m): return (m*lam/2 - t)/eps
-def darkB(lam,m): return m*lam/(2*eps)
-t_true=1.32e-6
-for lam in [600e-9,480e-9]:
-    a=lam/(2*eps)
-    xb=np.array([darkB(lam,m) for m in range(0,60)])
-    xa=np.array([darkA(lam,t_true,m) for m in range(0,60)])
-    xa=xa[xa>0.02]  # pick an A-fringe away from contact
-    xA=xa[0]; # nearest B-fringe beyond it (A shifted toward contact by b)
-    xB=xb[xb>=xA-1e-12][0]
-    print(lam, "a=",a,"b/a=",(xB-xA)/a)
-cands=[]
-for t in np.arange(0.90,2.0001,0.0001):
-    f1=(2*t/0.600)%1; f2=(2*t/0.480)%1
-    if min(abs(f1-0.40),1-abs(f1-0.40))<2e-4 and min(abs(f2-0.50),1-abs(f2-0.50))<2e-4: cands.append(round(t,3))
-print("candidates (um):",sorted(set(cands)))
-# (4)(a) synthetic wavelength: delta = f2-f1 (mod 1) depends on t only through 2t/Lambda
-l1,l2=0.600,0.480
-Lam=l1*l2/(l1-l2); print('Lambda =',Lam,'um ; Lambda/2 =',Lam/2,' lcm(0.30,0.24)=',float(np.lcm(30,24))/100)
-frac=lambda x: x-np.floor(x)
-rng=np.random.default_rng(0)
-for t in rng.uniform(0,10,2000):
-    d1=frac(frac(2*t/l2)-frac(2*t/l1)); d2=frac(frac(2*(t+Lam/2)/l2)-frac(2*(t+Lam/2)/l1))
-    assert min(abs(d1-d2),1-abs(d1-d2))<1e-9
-    assert min(abs(d1-frac(2*t/Lam)),1-abs(d1-frac(2*t/Lam)))<1e-9
-delta=frac(0.50-0.40); cands=[(K+delta)*Lam/2 for K in range(0,4)]
-print('t candidates from delta:',np.round(cands,3)); assert [c for c in cands if 0.90<=c<=2.00]==[cands[1]] and abs(cands[1]-1.32)<1e-9
-# a pair with ratio not (p+1)/p: lcm larger than Lambda/2 (note in solution only applies to the 600/480 case)
-la,lb=0.500,0.300; print('example 500/300 nm: Lambda/2=',la*lb/(la-lb)/2,' lcm(0.25,0.15)=',float(np.lcm(25,15))/100)
-# (4)(b) worst-case error of t from delta with reading errors |e| on f1,f2
-e=0.02
-worst=0
-for t in rng.uniform(0.5,2.0,300):
-    for s1 in (-e,e):
-        for s2 in (-e,e):
-            f1=frac(2*t/l1)+s1; f2=frac(2*t/l2)+s2
-            dl=frac(f2-f1); # choose K to be nearest to true
-            K=np.round(2*t/Lam-dl); test=(K+dl)*Lam/2
-            worst=max(worst,abs(test-t))
-print('worst error =',worst,' e*Lambda =',e*Lam); assert abs(worst-e*Lam)<1e-9
-print('OK')
+# 膜つきヤングの実験：正確な経路長（近似なし）で強度を計算し，明線の位置・ずれ・中央の白い明線を数値で求めて照合
+import numpy as np, sympy as sp
+def intensity(x, lam, d, L, opt):            # opt：S1 側の余分な光路長
+    r1 = np.sqrt(L ** 2 + (x - d / 2) ** 2); r2 = np.sqrt(L ** 2 + (x + d / 2) ** 2)
+    return np.cos(np.pi * (r2 - r1 - opt) / lam) ** 2
+d, L, n, s_obs, lam = 0.50e-3, 1.0, 1.45, 5.4e-3, 5.0e-7
+xs = np.linspace(-8e-3, 8e-3, 1600001)
+# (3) 白色光：多くの波長の和が最大の位置＝中央の明線 → t を二分法で合わせる
+lams = np.linspace(4.0e-7, 7.0e-7, 61)
+def white_center(opt):
+    I = sum(intensity(xs, l, d, L, opt) for l in lams); return xs[np.argmax(I)]
+from scipy.optimize import brentq
+t = brentq(lambda tt: white_center((n - 1) * tt) - s_obs, 1e-6, 1e-5, xtol=1e-12)
+# (4) 単色光：O に最も近い明線
+I = intensity(xs, lam, d, L, (n - 1) * t)
+peaks = xs[1:-1][(I[1:-1] > I[:-2]) & (I[1:-1] >= I[2:]) & (I[1:-1] > 0.999)]
+x_near = peaks[np.argmin(abs(peaks))]
+spacing = np.median(np.diff(peaks))
+shift = (n - 1) * t * L / d / spacing
+print(t, x_near, spacing, shift)
+assert x_near > 0                              # S1 側（x>0）にある
+r2 = lambda v: float(f'{v:.2g}')
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+l_, L_, d_, n_, t_ = sp.symbols('λ L d n t', positive=True)
+def num_spacing(sv):
+    lv, Lv, dv = (float(sv[k]) for k in (l_, L_, d_))
+    xx = np.linspace(-6 * lv * Lv / dv, 6 * lv * Lv / dv, 400001); II = intensity(xx, lv, dv, Lv, 0.0)
+    pk = xx[1:-1][(II[1:-1] > II[:-2]) & (II[1:-1] >= II[2:]) & (II[1:-1] > 0.999)]
+    return float(np.median(np.diff(pk)))
+def num_shift(sv):
+    lv, Lv, dv, nv, tv = (float(sv[k]) for k in (l_, L_, d_, n_, t_))
+    xx = np.linspace(-3e-3, 3e-3, 600001); return float(xx[np.argmax(sum(intensity(xx, l, dv, Lv, (nv - 1) * tv) for l in np.linspace(4e-7, 7e-7, 31)))])
+vals = [{l_: 6.0e-7, L_: 1.2, d_: 0.4e-3, n_: 1.5, t_: 1.5e-6}, {l_: 5.5e-7, L_: 0.8, d_: 0.3e-3, n_: 1.6, t_: 0.9e-6}]
+check(__file__, [('1', 'Δx', num_spacing), ('2', 's', num_shift), ('3', 't', r2(t)), ('4', '個数', r2(shift)), ('4', 'x', r2(x_near))], vals=vals, tol=2e-3)

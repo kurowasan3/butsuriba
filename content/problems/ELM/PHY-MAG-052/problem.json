@@ -1,0 +1,140 @@
+{
+ "id": "PHY-MAG-052",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-04",
+ "topic": "一様磁場中で正三角形の形を保って回る3個の電子（回転の向き，2つの角速度とその和，遅い回転のドリフトとしての見方）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "真空中で，紙面の裏から表へ向かう磁束密度 $B$ の一様な磁場がかかっている．質量 $m$，電荷 $-e\\ (e>0)$ の3個の電子が紙面内にあり，一辺の長さ $l$ の正三角形の形を保ったまま，その重心 G のまわりに一定の角速度 $\\omega\\ (\\omega>0)$ で回転している（図）．電子にはたらく力は，互いのクーロン力と磁場からの力だけとし，クーロンの法則の比例定数を $k$ とする．重力や，電子が電磁波を出すことは考えない．回転の向きは紙面の表から見て言う．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "1個の電子が他の2個から受けるクーロン力の合力の大きさ $F$ を求めよ．また，その向きを答えよ．"
+     },
+     {
+      "id": "2",
+      "tex": "このような回転ができるのは，時計回りと反時計回りのどちらか．理由とともに答えよ．また，$\\omega$ が満たす式を求め，$\\omega$ の2つの値を $m,\\ e,\\ B,\\ k,\\ l$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "このような回転ができるためには，$l$ がある長さ $l_0$ 以上でなければならない．$l_0$ を $m,\\ B,\\ k$ で表せ．また，$l=l_0$ のときの $\\omega$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(2) の2つの値を $\\omega_1,\\ \\omega_2$ とする．和 $\\omega_1+\\omega_2$ を求めよ．また，この和が $l$ によらないことに注意して，$l$ が $l_0$ より十分大きいときの大きい方の値 $\\omega_1$ がどのような運動に近いかを述べよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$l$ が $l_0$ より十分大きいとき，小さい方の値 $\\omega_2$ の回転での電子の速さ $v$ を，$m$ を含まない近似式で表せ．また，各電子の位置に他の2個の電子がつくる電場の強さ $E$ を用いて $v$ を表し，$v$ が電子の質量によらない理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "紙面の裏から表へ向かう一様な磁場B（⊙）の中で，3個の電子（質量m，電荷−e）が一辺lの正三角形の頂点にあり，重心Gのまわりに角速度ωで回転する（Gのまわりの曲がった矢印，向きは示さない）．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$F=\\dfrac{\\sqrt3\\,ke^2}{l^2}$，G から遠ざかる向き",
+    "grading": "F：sqrt(3) k e^2/l^2 ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "反時計回り，$m\\omega^2-eB\\omega+\\dfrac{3ke^2}{l^3}=0$，$\\omega=\\dfrac{eB\\pm\\sqrt{e^2B^2-\\dfrac{12ke^2m}{l^3}}}{2m}$",
+    "grading": "記述 ; ω：{(e B+sqrt(e^2 B^2-12k e^2 m/l^3))/(2m), (e B-sqrt(e^2 B^2-12k e^2 m/l^3))/(2m)}"
+   },
+   {
+    "id": "3",
+    "tex": "$l_0=\\left(\\dfrac{12km}{B^2}\\right)^{1/3}$，$\\omega=\\dfrac{eB}{2m}$",
+    "grading": "l_0：(12k m/B^2)^(1/3) ; ω：e B/(2m)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\omega_1+\\omega_2=\\dfrac{eB}{m}$，$\\omega_1$ はほぼ磁場だけによる円運動（説明は解説）",
+    "grading": "ω_1+ω_2：e B/m ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$v\\fallingdotseq\\dfrac{\\sqrt3\\,ke}{Bl^2}=\\dfrac EB$，理由は解説",
+    "grading": "v：sqrt(3) k e/(B l^2) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　各電子は G を中心とする半径 $r=\\dfrac{l}{\\sqrt3}$ の等速円運動をする．半径方向にはたらく力は，外向きのクーロン力の合力と，ローレンツ力（速度に垂直なので半径方向）である．中心向きの合力が $mr\\omega^2$ に等しいという式を立てる．\n\n\\textbf{(1)}　他の2個からのクーロン力はそれぞれ大きさ $\\dfrac{ke^2}{l^2}$ で，互いに $60^\\circ$ をなし，G から遠ざかる向き（G と電子を結ぶ直線）に対して $\\pm30^\\circ$ の向きである．合力は\n\\[ F=2\\cdot\\frac{ke^2}{l^2}\\cos30^\\circ=\\boldsymbol{\\frac{\\sqrt3\\,ke^2}{l^2}} \\]\nで，\\textbf{G から遠ざかる向き}．\n\n\\textbf{(2)}　クーロン力が外向きなので，円運動を続けるにはローレンツ力が中心（G）向きでなければならない．速度 $\\vec v$ の電子（電荷 $-e$）が受ける力は $-e\\vec v\\times\\vec B$．反時計回りに回るとき，たとえば G の右にある電子の速度は上向き（$+y$）で，$-e\\,\\hat y\\times\\hat z=-e\\,\\hat x$，つまり G 向きの力になる．時計回りでは外向きになり，クーロン力と合わせて外向きの力だけになるので円運動はできない．よって\\textbf{反時計回り}である．\n速さは $v=r\\omega$ なので，中心向きの運動方程式は\n\\[ mr\\omega^2=er\\omega B-\\frac{\\sqrt3\\,ke^2}{l^2} \\]\n$r=\\dfrac l{\\sqrt3}$ を代入して両辺に $\\dfrac{\\sqrt3}{l}$ をかけると\n\\[ \\boldsymbol{m\\omega^2-eB\\omega+\\frac{3ke^2}{l^3}=0} \\]\n\\[ \\omega=\\boldsymbol{\\frac{eB\\pm\\sqrt{e^2B^2-\\dfrac{12ke^2m}{l^3}}}{2m}} \\]\n（どちらも正である．）\n\n\\textbf{(3)}　$\\omega$ が実数であるための条件は判別式が $0$ 以上であること：\n\\[ e^2B^2\\geqq\\frac{12ke^2m}{l^3}\\quad\\Longleftrightarrow\\quad l^3\\geqq\\frac{12km}{B^2} \\]\n\\[ l_0=\\boldsymbol{\\left(\\frac{12km}{B^2}\\right)^{1/3}} \\]\n$l=l_0$ では重解になり，$\\omega=\\boldsymbol{\\dfrac{eB}{2m}}$．電子が近すぎるとクーロン力の反発が強く，ローレンツ力でつなぎとめられない．\n\n\\textbf{(4)}　2次方程式の解と係数の関係より\n\\[ \\omega_1+\\omega_2=\\boldsymbol{\\frac{eB}{m}} \\]\nこれは電子が磁場だけから力を受けるときの角速度 $\\omega_c=\\dfrac{eB}m$ に等しい．$l\\gg l_0$ では積 $\\omega_1\\omega_2=\\dfrac{3ke^2}{ml^3}$ が小さいので，一方 $\\omega_2$ はほぼ $0$，他方 $\\omega_1$ はほぼ $\\omega_c$ である．$\\omega_1$ の回転は，クーロン力が小さな補正にすぎず，各電子がほぼ磁場だけによる円運動（サイクロトロン運動）をしている状態である．ただし角速度は，外向きのクーロン力の分だけ $\\omega_c$ よりわずかに（$\\omega_2$ だけ）小さい．\n\n\\textbf{(5)}　$l\\gg l_0$ では，(2) の式で $m\\omega^2$ の項が他より十分小さいので落とすと\n\\[ \\omega_2\\fallingdotseq\\frac{3ke^2}{l^3}\\cdot\\frac1{eB}=\\frac{3ke}{Bl^3} \\]\n\\[ v=r\\omega_2\\fallingdotseq\\frac{l}{\\sqrt3}\\cdot\\frac{3ke}{Bl^3}=\\boldsymbol{\\frac{\\sqrt3\\,ke}{Bl^2}} \\]\n各電子の位置で他の2個がつくる電場の強さは $E=\\dfrac Fe=\\dfrac{\\sqrt3\\,ke}{l^2}$ なので\n\\[ v=\\boldsymbol{\\frac EB} \\]\nこれは，電子に働く電気力 $eE$ と磁場からの力 $evB$ がつり合う速さである．回転がゆっくりなので円運動に必要な向心力 $mr\\omega_2^2$ が無視でき，電子は「電気力とローレンツ力がつり合う」速さで，電場と磁場の両方に垂直な向き（ここでは周方向）に進む．つり合いの式に質量が入らないので，$v$ は質量によらない（直交する電場と磁場の中のドリフトと同じしくみ）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "磁場中で形を保って回る電子の集まりでは，外向きのクーロン力をローレンツ力が中心向きに押さえる．円運動の式は $\\omega$ の2次方程式になり，2つの解の和はつねに $eB/m$．電子が離れていると，速い回転はほぼサイクロトロン運動，遅い回転は電気力とローレンツ力のつり合いで決まる速さ $E/B$ の回転（ドリフト）になる．"
+ },
+ "concepts": [
+  "lorentz-force",
+  "circular-motion",
+  "coulomb-field"
+ ],
+ "laws": [
+  "lorentz-force",
+  "coulomb-law",
+  "centripetal-acceleration"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ローレンツ力",
+  "クーロン力",
+  "等速円運動",
+  "2次方程式",
+  "ドリフト",
+  "サイクロトロン運動"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPHO 2022 7 Electrons in Magnetic Field）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

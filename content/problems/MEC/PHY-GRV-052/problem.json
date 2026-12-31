@@ -1,0 +1,141 @@
+{
+ "id": "PHY-GRV-052",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "恒星の質量放出による惑星の軌道の変化（突然の放出での脱出・離心率と，ゆっくりした放出での円軌道の広がり）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $M$ の恒星のまわりを，質量 $m$（$m\\ll M$）の惑星が半径 $r_0$ の円軌道で回っている．恒星は進化の途中で質量の一部を球対称に放出し，質量が $(1-\\alpha)M$（$0<\\alpha<1$）に減る．放出されたガスは惑星の軌道の外側へ去り，ガスが惑星に及ぼす力は無視できる．恒星は動かないとし，万有引力定数を $G$ とする．必要なら，質量 $M'$ の恒星のまわりの長半径 $a$ の楕円軌道の力学的エネルギーが $-\\dfrac{GM'm}{2a}$ であることを用いてよい．\n\n\\textbf{[A]} 放出が一瞬で起こる場合（放出の間に惑星はほとんど動かない）を考える．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "放出の直後の惑星の力学的エネルギー $E$ を求めよ．また，惑星が恒星から無限に遠ざかる $\\alpha$ の範囲を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\alpha$ が (1) の範囲にないとき，放出後の惑星は楕円軌道を回る．その離心率 $e$（近点距離が $a(1-e)$，遠点距離が $a(1+e)$）を $\\alpha$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\alpha$ が (1) の範囲にあるとき，十分遠方での惑星の速さ $v_\\infty$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "\\textbf{[B]} 次に，放出が惑星の公転周期に比べて十分ゆっくり進む場合を考える．このとき軌道はつねに円とみなせる．放出が終わったときの軌道半径 $r_1$ を求めよ．また，$\\alpha\\ll1$ のとき，[A] の楕円軌道の長半径 $a$ と $r_1$ を $\\alpha$ の1次まで求めて比べよ．"
+     },
+     {
+      "id": "5",
+      "tex": "太陽は光や太陽風として，1年あたり全質量の $1.0\\times10^{-13}$ の割合で質量を失っている．地球の軌道半径（$1.5\\times10^{11}\\,\\mathrm{m}$）は1年あたりいくら増えるか，有効数字2桁で求めよ．また，この場合に [A] ではなく [B] の考え方を使ってよい理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に質量 M の恒星と，そのまわりの半径 r₀ の円軌道上の質量 m の惑星（速度 v₀）が描かれ，恒星から球対称にガスが放出されている．右には，放出の瞬間の位置を近点とする楕円軌道の例が描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$E=\\dfrac{(2\\alpha-1)GMm}{2r_0}$，$\\alpha\\geqq\\dfrac12$",
+    "grading": "E：(2α-1)G M m/(2r_0) ; α の範囲：α>=1/2"
+   },
+   {
+    "id": "2",
+    "tex": "$e=\\dfrac{\\alpha}{1-\\alpha}$",
+    "grading": "e：α/(1-α)"
+   },
+   {
+    "id": "3",
+    "tex": "$v_\\infty=\\sqrt{\\dfrac{(2\\alpha-1)GM}{r_0}}$",
+    "grading": "v_∞：sqrt((2α-1)G M/r_0)"
+   },
+   {
+    "id": "4",
+    "tex": "$r_1=\\dfrac{r_0}{1-\\alpha}$．$\\alpha\\ll1$ では $a\\approx r_1\\approx r_0(1+\\alpha)$ で，1次までは一致する",
+    "grading": "r_1：r_0/(1-α) ; a：r_0(1+α) ; α の1次の r_1：r_0(1+α)"
+   },
+   {
+    "id": "5",
+    "tex": "約 $1.5\\times10^{-2}\\,\\mathrm{m}$．質量の減少が公転周期（1年）に比べてはるかにゆっくりだから",
+    "grading": "Δr：1.5*10^(-2) [m] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 放出直後のエネルギー}\n\n放出の直後，惑星の位置と速度は変わらない．速さは $v_0=\\sqrt{\\dfrac{GM}{r_0}}$ のままで，位置エネルギーだけが変わるので\n\\[ \\boldsymbol{E=\\frac12m\\frac{GM}{r_0}-\\frac{G(1-\\alpha)Mm}{r_0}=\\frac{(2\\alpha-1)GMm}{2r_0}} \\]\n無限に遠ざかるのは $E\\geqq0$ のときで，$\\boldsymbol{\\alpha\\geqq\\dfrac12}$．質量の半分を失うと，円運動の速さがちょうど新しい脱出速度に等しくなる．\n\n\\textbf{(2) 離心率}\n\n$E=-\\dfrac{G(1-\\alpha)Mm}{2a}$ と (1) を比べて\n\\[ a=\\frac{(1-\\alpha)r_0}{1-2\\alpha} \\]\n放出の瞬間の速度は恒星への向きに垂直なので，この点は近点か遠点である．$a>r_0$ だから近点で，$r_0=a(1-e)$．\n\\[ 1-e=\\frac{1-2\\alpha}{1-\\alpha}\\quad\\Rightarrow\\quad \\boldsymbol{e=\\frac{\\alpha}{1-\\alpha}} \\]\n\n\\textbf{(3) 遠方での速さ}\n\nエネルギー保存より $\\dfrac12mv_\\infty^2=E$ なので\n\\[ \\boldsymbol{v_\\infty=\\sqrt{\\frac{(2\\alpha-1)GM}{r_0}}} \\]\n\n\\textbf{(4) ゆっくり放出する場合}\n\nガスの力を無視すると惑星にはたらく力は恒星に向かう万有引力だけなので，角運動量 $L=mrv$ は保存する．円軌道では $v=\\sqrt{\\dfrac{GM'}{r}}$ だから $L=m\\sqrt{GM'r}$ で，$M'r$ が一定：\n\\[ M r_0=(1-\\alpha)Mr_1\\quad\\Rightarrow\\quad \\boldsymbol{r_1=\\frac{r_0}{1-\\alpha}} \\]\n$\\alpha\\ll1$ では\n\\[ a=\\frac{(1-\\alpha)r_0}{1-2\\alpha}\\approx(1-\\alpha)(1+2\\alpha)r_0\\approx\\boldsymbol{r_0(1+\\alpha)},\\qquad r_1\\approx\\boldsymbol{r_0(1+\\alpha)} \\]\nと1次までは一致する（2次では [A] の $r_0(1+\\alpha+2\\alpha^2)$ と [B] の $r_0(1+\\alpha+\\alpha^2)$ で異なる）．ただし [A] では軌道が離心率 $\\alpha$ 程度の楕円になり，[B] では円のまま広がる点が違う．\n\n\\textbf{(5) 地球の軌道}\n\n1年の間の減少の割合 $\\alpha=1.0\\times10^{-13}$ は小さく，(4) より半径の増加は $r_0\\alpha$：\n\\[ \\Delta r=1.5\\times10^{11}\\times1.0\\times10^{-13}=\\boldsymbol{1.5\\times10^{-2}\\,\\mathrm{m}} \\]\n（1年に約 $1.5\\,\\mathrm{cm}$）．太陽の質量の変化は1回の公転（1年）の間にごくわずかで，「公転周期に比べて十分ゆっくり」という [B] の条件を満たすから，軌道は円のまま少しずつ広がると考えてよい．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "突然の質量放出では，その瞬間の位置と速度がそのまま新しい軌道の初期条件になり，力学的エネルギーの符号と大きさで脱出の有無・長半径・離心率が決まる．ゆっくりした放出では角運動量保存と円軌道の条件から $M'r$ が一定となる．$\\alpha$ の1次では両者は同じ長半径を与える．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "mechanical-energy",
+  "circular-motion"
+ ],
+ "laws": [
+  "gravitational-potential",
+  "energy-conservation",
+  "kepler-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "質量放出",
+  "軌道の変化",
+  "脱出条件",
+  "離心率",
+  "角運動量保存",
+  "断熱的な変化"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2012 問1（小惑星））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

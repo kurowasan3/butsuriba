@@ -26,6 +26,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_lib import CONTENT, ROOT, figure_refs, load_knowledge, load_problems, part_ids  # noqa: E402
+import xblocks as XB  # noqa: E402
 
 GOLDEN = ROOT / 'tests' / 'golden' / 'ids.txt'
 SVGNS = '{http://www.w3.org/2000/svg}'
@@ -38,7 +39,8 @@ SUM_TOL = 0.04        # 和が 0 になるべきときの許容（最大の矢�
 UNITS = set('''m s kg N J W Pa Hz V A Ω C F T Wb H K mol eV
 μC m/s m/s^2 m/s² N/m kg·m/s kg*m/s N·s N*s rad rad/s J/K J/(mol·K) J/(kg·K) km km/h cm mm g min h
 mA μA kV kΩ μF pF nm μm Pa·m^3 m^3 L ℃ °C deg ° 倍 回 個
-MeV keV km/s C/m^2 /s V/m kg/m kg/m^2 C/kg W/K K/s'''.split())
+MeV keV km/s C/m^2 /s V/m kg/m kg/m^2 C/kg W/K K/s
+kg/m^3 m^-3 V/T'''.split())   # v0.7.4：密度・キャリア密度・ホール素子の感度
 
 
 class Report:
@@ -273,7 +275,7 @@ def check_problem(d, p, K, R, ids_seen):
                 R.err(where, f'{fg["src"]} が大きすぎます（{f.stat().st_size} バイト。長辺 1600px 以下の WebP に）')
             if f.suffix in ('.png', '.webp') and fg.get('physics'):
                 R.warn(where, f'画像 {fg["src"]} の physics は自動照合できません（人の確認が必要）')
-        if fg['format'] in ('sim-plot', 'sim-snapshot'):
+        if fg['format'] in ('sim-plot', 'sim-snapshot', 'sim-figure'):
             sim = check_sim_ref(fg['sim']['id'], fg['sim'].get('preset', {}), [], K, R, f'{where} 図 {fg["id"]}')
             if sim and fg['format'] == 'sim-plot':
                 for q in [(fg.get('plot') or {}).get('x', 't')] + (fg.get('plot') or {}).get('y', []):
@@ -281,9 +283,18 @@ def check_problem(d, p, K, R, ids_seen):
                         R.err(where, f'図 {fg["id"]} のグラフの量 {q} が {sim["id"]} にありません')
                 if not (fg.get('plot') or {}).get('y'):
                     R.err(where, f'図 {fg["id"]}（sim-plot）に plot.y がありません')
+                for c in (fg.get('plot') or {}).get('compare', []):
+                    check_sim_ref(fg['sim']['id'], c.get('preset', {}), [], K, R, f'{where} 図 {fg["id"]} の比較')
+            # 図の型・物理の矛盾・解析式とモデルの一致は、JavaScript の同じエンジンで tools/check_scenes.mjs が確かめる
     for f in d.iterdir():
         if f.is_file() and f.name not in used_files:
             R.err(where, f'フォルダに使われていないファイル {f.name} があります')
+
+    # 解説の拡張ブロック（v0.7.2）：参照・小問・式のラベル・AI の下書きを problem.json に書いていないか
+    pids = part_ids(p['statement']['blocks'])
+    XB.check_blocks(p['statement']['blocks'], where + ' 問題文', pids, set(figs), K, R.err, in_statement=True)
+    for sol in p['solutions']:
+        XB.check_blocks(sol['blocks'], where + f' 解説 {sol["id"]}', pids, set(figs), K, R.err)
 
     # 小問
     q_parts = part_ids(p['statement']['blocks'])
@@ -319,6 +330,8 @@ def check_problem(d, p, K, R, ids_seen):
         check_sim_ref(s['id'], s.get('preset', {}), s.get('locked', []), K, R, where)
         if '$' in s.get('note', '') or '\\' in s.get('note', ''):
             R.err(where, 'simulation.note は平文で書いてください（数式は表示できません）')
+        if any(x['id'] == s['id'] and x['status'] == 'figure' for x in K['simulations']):
+            R.err(where, f'シミュレーション {s["id"]} は解説の図だけに使う場面のモデル（status: figure）で、問題の simulation にはつなげません')
     if p.get('predict'):
         pr = p['predict']
         if pr['answer'] not in [c['id'] for c in pr['choices']]:
@@ -502,8 +515,11 @@ def check_knowledge(K, problem_ids, R):
             for q in qs:
                 if q != 't' and q not in s['observables']:
                     R.err('simulations.json', f'{s["id"]} のグラフの軸 {q} が observables にありません')
-        if s['status'] == 'ready' and not (ROOT / 'js' / 'sim' / 'models' / f'{s["model"]}.js').exists():
-            R.err('simulations.json', f'{s["id"]} は ready ですが js/sim/models/{s["model"]}.js がありません')
+        if s['status'] in ('ready', 'figure') and not (ROOT / 'js' / 'sim' / 'models' / f'{s["model"]}.js').exists():
+            R.err('simulations.json', f'{s["id"]} は {s["status"]} ですが js/sim/models/{s["model"]}.js がありません')
+        for k in (s.get('advanced') or {}).get('observables', []):
+            if k not in s['observables']:
+                R.err('simulations.json', f'{s["id"]} の advanced の量 {k} が observables にありません')
 
 
 def check_reviews(probs, R):
@@ -524,6 +540,44 @@ def check_reviews(probs, R):
             R.err('reviews.json queue', f'{q["id"]} が問題にありません')
 
 
+def check_proposals(probs, K, R):
+    """AI の下書き（content/proposals/<問題ID>.json。v0.7.2）：問題があるか・参照・小問・出すかどうか"""
+    import review_lib as RV
+    props = XB.load_proposals(CONTENT)
+    if not props:
+        return
+    led = RV.load()
+    byid = {p['id']: p for _, p in probs}
+    for pid, prop in props.items():
+        where = f'proposals/{pid}.json'
+        if pid not in byid:
+            R.err(where, '問題がありません'); continue
+        if prop.get('id') != pid:
+            R.err(where, f'id {prop.get("id")} がファイル名と違います')
+        p = byid[pid]
+        figs = {fg['id'] for fg in p['figures']}
+        pfigs = {fg['id'] for fg in prop.get('figures', [])}
+        if figs & pfigs:
+            R.err(where, f'下書きの図の ID {sorted(figs & pfigs)} が問題の図と重なっています')
+        for fg in prop.get('figures', []):
+            check_sim_ref(fg['sim']['id'], fg['sim'].get('preset', {}), [], K, R, f'{where} 図 {fg["id"]}')
+        figs = figs | pfigs
+        # 図を置くだけにしない：図・グラフのブロックには、何を読み取るかの説明（tex）を書く
+        for b in prop.get('blocks', []):
+            if b['type'] in ('diagram', 'plot') and not (b.get('tex') or '').strip():
+                R.err(where, f'{b["type"]} ブロック（{b["ref"]}）に、図から何を読み取るかの説明（tex）がありません')
+        sol_labels = {b['label'] for s in p['solutions'] for b in s['blocks'] if b['type'] == 'equation'}
+        dup = [b['label'] for b in prop.get('blocks', []) if b['type'] == 'equation' and b['label'] in sol_labels]
+        if dup:
+            R.err(where, f'式のラベル {dup} が解説と重なっています')
+        XB.check_blocks(prop.get('blocks', []), where, part_ids(p['statement']['blocks']), figs, K, R.err, allow_ai=True, known_labels=sol_labels)
+        if any(b.get('origin') not in (None, 'ai') for b in prop.get('blocks', [])):
+            R.err(where, '下書きのブロックに origin: human は書けません（人が採用したら problem.json に移す）')
+        ok_, why = XB.proposal_visible(prop, p, led['items'].get(pid), RV.problem_hash(p))
+        if prop.get('status') == 'shown' and not ok_:
+            R.warn(where, f'画面に出していません：{why}')
+
+
 def main():
     R = Report()
     K = load_knowledge()
@@ -534,6 +588,7 @@ def main():
     check_knowledge(K, set(ids_seen), R)
     check_experiments(K, R)
     check_reviews(probs, R)
+    check_proposals(probs, K, R)
     ids = sorted(ids_seen)
     if '--write-golden' in sys.argv:
         GOLDEN.parent.mkdir(parents=True, exist_ok=True)

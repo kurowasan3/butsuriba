@@ -1,37 +1,35 @@
-# P13 類題：静止を保つ回転枠の板の上を走る小動物（力の作用線が軸を通る→単振動／不安定）
+# 改題（2026-12-30）：逆向きに回る2本のローラー上の板
 import sympy as sp, numpy as np
 from scipy.integrate import solve_ivp
-m,g,d,a,x,t,M,v0,b=sp.symbols('m g d a x t M v0 b',positive=True)
-lam=sp.symbols('lam')
-# 板が軸の下 d：動物の位置 (x,-d)、Oは原点。力 F = lam*(O - P) = lam*(-x, d)
-Fx=-lam*x; Fy=lam*d
-lsol=sp.solve(sp.Eq(Fy,m*g),lam)[0]
-print('ax =',sp.simplify(Fx.subs(lam,lsol)/m))
-# トルク（Oまわり）: 動物が板に及ぼす力 -F を点 (x,-d) に
-tq=sp.simplify(x*(-Fy) - (-d)*(-Fx)).subs(lam,lsol); print('torque on frame',sp.simplify(tq))
-w=sp.sqrt(g/d)
-xt=a*sp.cos(w*t); assert sp.simplify(sp.diff(xt,t,2)+g/d*xt)==0
-print('friction ratio |Fx|/Fy max = a/d')
-# 板が軸の上 d：F = lam*(-x,-d), Fy=mg -> lam=-mg/d, ax = +g x/d
-lam2=sp.solve(sp.Eq(-lam*d,m*g),lam)[0]; print('above: ax=',sp.simplify(-lam2*x/m))
-W=sp.sqrt(g/d)
-xs=v0/(2*W)*(sp.exp(W*t)-sp.exp(-W*t))
-assert sp.simplify(sp.diff(xs,t,2)-W**2*xs)==0
-T=sp.log(b*W/v0+sp.sqrt(1+(b*W/v0)**2))/W
-print('time to reach b:',T)
-print('check x(T)=b:',sp.simplify(xs.subs(t,T)-b))
-# numerical: d=0.1, g=9.8, a=0.03: animal motion with force through O; check period
-dn,gn,an=0.10,9.8,0.03
-f=lambda t,y:[y[1],-gn*y[0]/dn]
-s=solve_ivp(f,[0,2],[an,0],max_step=1e-4,rtol=1e-10,dense_output=True)
-# find first return to x=a
-ts=np.linspace(0.01,2,200001); xs_=s.sol(ts)[0]; i=np.argmax((xs_[1:]<xs_[:-1]) & (np.arange(len(ts)-1)>1000) & (xs_[:-1]>an-1e-6))
-print('period theory',2*np.pi*np.sqrt(dn/gn))
-# above case numeric: v0=0.2, b=0.3, d=0.1
-v0n,bn=0.2,0.3
-f2=lambda t,y:[y[1],gn*y[0]/dn]
-ev=lambda t,y:y[0]-bn; ev.terminal=True
-s2=solve_ivp(f2,[0,5],[0,v0n],events=ev,rtol=1e-11,atol=1e-13)
-Tth=float(T.subs({v0:v0n,b:bn,g:gn,d:dn}))
-print('time to edge numeric',s2.t_events[0][0],' theory',Tth); assert abs(s2.t_events[0][0]-Tth)<1e-6
-print('numbers: T=',2*np.pi*np.sqrt(0.2/9.8),' amax(mu=0.6,d=0.2)=',0.6*0.2)
+M,g,d,mu,V,A,x=sp.symbols("M g d mu' V A x",real=True)
+NL,NR=sp.symbols('N_L N_R')
+sol=sp.solve([NL+NR-M*g, NL*(d+x)-NR*(d-x)],[NL,NR])
+def run(Mv,gv,dv,muv,Vv,Av,sgn,tmax):
+    # sgn=+1 内向き：L の表面 +V、R の表面 -V
+    def f(t,y):
+        X,v=y; nl=Mv*gv*(dv-X)/(2*dv); nr=Mv*gv*(dv+X)/(2*dv)
+        F=muv*nl*np.sign(sgn*Vv-v)+muv*nr*np.sign(-sgn*Vv-v)
+        return [v,F/Mv]
+    return f
+Mv,gv,dv,muv,Vv,Av=2.0,9.8,0.5,0.3,3.0,0.2
+f=run(Mv,gv,dv,muv,Vv,Av,+1,0)
+ev=lambda t,y:y[1]; ev.direction=-1
+s=solve_ivp(f,[0,20],[Av,0],events=ev,rtol=1e-11,atol=1e-13,max_step=1e-3,dense_output=True)
+Tnum=s.t_events[0][1]-s.t_events[0][0]
+Tsym=2*sp.pi*sp.sqrt(d/(mu*g)); N0={M:Mv,g:gv,d:dv,mu:muv,V:Vv,A:Av}
+assert abs(Tnum-float(Tsym.subs(N0)))<1e-6
+assert abs(np.abs(s.y[1]).max()-float((A*sp.sqrt(mu*g/d)).subs(N0)))<1e-4
+# (4) 発熱の平均：数値で1周期積分
+t=np.linspace(0,Tnum,200001); y=s.sol(t); X,v=y
+P=muv*Mv*gv*(dv-X)/(2*dv)*np.abs(Vv-v)+muv*Mv*gv*(dv+X)/(2*dv)*np.abs(-Vv-v)
+Pav=np.trapezoid(P,t)/Tnum; assert abs(Pav-muv*Mv*gv*Vv)<1e-6*muv*Mv*gv*Vv
+# (5) 外向き：x=A から 2A
+f2=run(Mv,gv,dv,muv,50.0,Av,-1,0); A5=0.1
+ev2=lambda t,y:y[0]-2*A5; ev2.terminal=True
+s2=solve_ivp(f2,[0,20],[A5,0],events=ev2,rtol=1e-11,atol=1e-13)
+v5=sp.sqrt(2*sp.integrate(mu*M*g*x/d,(x,A,2*A))/M)
+assert abs(s2.y_events[0][0][1]-float(v5.subs({**N0,A:A5})))<1e-6
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+vals=[{M:2.0,g:9.8,d:0.5,mu:0.3,V:3.0,A:0.2,x:0.13},{M:0.7,g:9.8,d:1.2,mu:0.45,V:1.1,A:0.5,x:-0.4}]
+check(__file__,[('1','N_L',sol[NL]),('1','N_R',sol[NR]),('2','T',Tsym),('3','最大の速さ',A*sp.sqrt(mu*g/d)),('4','平均',mu*M*g*V),('5','(b) 速さ',v5)],vals=vals)

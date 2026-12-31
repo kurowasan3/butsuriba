@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "MEC",
  "unit": "MEC-06",
- "topic": "2つの固定電荷の垂直二等分線上のばね振り子と，電荷の符号の切り替えによる単振動の中心・角振動数の変更",
+ "topic": "途中から2本目のばねを押す小物体（区間ごとの単振動のつなぎ合わせと，周期が振幅によるかどうか）",
  "course": "物理",
  "level": 4,
  "minutes": 30,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，ばね定数 $\\alpha$ の軽いばねの上端を天井に固定し，下端に質量 $m$，電気量 $q$（$q>0$）の小球をつるす．ばねが自然の長さのときの小球の位置を原点 O とし，鉛直上向きに $x$ 軸をとる．O を通る水平線上で，O の真上の鉛直線から左右に距離 $L$ だけ離れた点 A，B に小さな電極を固定する．A，B には常に等しい電気量を与え，その値を $-Q$ と $+Q$（$Q>0$）の間で瞬間的に切り替えられる．小球は $x$ 軸上だけを動き，$|x|$ は $L$ に比べて十分小さいので，静電気力は $x$ の1次までの近似で扱う．クーロンの法則の比例定数を $k$，重力加速度の大きさを $g$ とし，\n\\[ \\gamma=\\frac{2kqQ}{L^3} \\]\nとおく．$\\gamma<\\alpha$ とする．電気量を切り替える瞬間の前後で，小球の位置と速度は変わらない．"
+    "tex": "図のように，ばね定数 $k$ の軽いばね1の上端を天井に固定し，下端に質量 $m$ の小物体 P をつるす．P の真下の床には，ばね定数 $3k$ の軽いばね2が鉛直に立てて固定してあり，その上端には質量の無視できる薄い板がついている．ばね1が自然の長さのときの P の位置を原点 O とし，鉛直上向きに $x$ 軸をとる．ばね2が自然の長さのとき，板は $x=-d$（$d>0$）の位置にある．P は板に触れると板といっしょに動いてばね2を縮めるが，板には接着されていないので，ばね2が自然の長さに戻ると板から離れる．P は $x$ 軸上だけを動き，空気の抵抗は無視する．重力加速度の大きさを $g$ とする．"
    },
    {
     "type": "figure",
@@ -26,15 +26,19 @@
     "items": [
      {
       "id": "1",
-      "tex": "A，B の電気量が $-Q$ のときと $+Q$ のときのそれぞれについて，小球にはたらく力の合力の $x$ 成分を $x$ の1次式で表せ．また，それぞれのつり合いの位置 $x_-$，$x_+$ と，単振動の角振動数 $\\omega_-$，$\\omega_+$ を求めよ．"
+      "tex": "P が板に触れていないとき（$x>-d$）と，板を押しているとき（$x<-d$）のそれぞれについて，P にはたらく力の合力の $x$ 成分を $x$ の式で表せ．また，それぞれの区間の運動を単振動の一部とみたときの振動の中心 $x_1$，$x_2$ と角振動数 $\\omega_1$，$\\omega_2$ を求めよ（添字 1 が $x>-d$，2 が $x<-d$ の区間）．"
      },
      {
       "id": "2",
-      "tex": "A，B を $-Q$ にして，小球を O で静かにはなした．小球が初めて最下点に達した瞬間に，A，B を $+Q$ に切り替えた．\n  \\begin{enumerate}\n    \\item 切り替えた後の単振動の振幅を $m$，$g$，$\\alpha$，$\\gamma$ で表せ．\n    \\item 切り替えた直後に小球が上向きに動き出すための $Q$ の条件を求めよ．\n    \\item 切り替えた後，小球が静止し続けるための $Q$ を求めよ．\n  \\end{enumerate}"
+      "tex": "$d=\\dfrac{mg}{k}$ の場合を考える．P を O で静かにはなした．\n  \\begin{enumerate}\n    \\item P が初めて板に触れるときの速さ $v$ を求めよ．\n    \\item P の最下点の位置を求めよ．\n    \\item P の運動は周期運動になる．その周期 $T$ を求めよ．\n  \\end{enumerate}"
      },
      {
       "id": "3",
-      "tex": "$Q$ を (2)(c) の値にして，次の操作を行う．A，B を $-Q$ にして小球を O で静かにはなし，小球が初めて $x=x_-$ を下向きに通過した瞬間に $+Q$ に切り替える．その後，小球が $x=x_-$ を上向きに通過した瞬間に $-Q$ に戻す．\n  \\begin{enumerate}\n    \\item 小球の最下点の位置を $m$，$g$，$\\alpha$ で表せ．\n    \\item $-Q$ に戻した後に小球が達する最高点の位置を求めよ．\n    \\item 以後，「$x=x_-$ を下向きに通過する瞬間に $+Q$，上向きに通過する瞬間に $-Q$」に切り替えることをくり返すと，小球は周期運動をする．その周期 $T$ を $m$，$\\alpha$ で表せ（逆三角関数を用いてよい）．\n  \\end{enumerate}"
+      "tex": "$d$ は (2) のままとし，P を $x=-\\dfrac{mg}{k}+b$（$b>0$）の位置で静かにはなす．P の最下点の位置を求めよ．また，P の運動の周期が $b$ によらないことを示せ．"
+     },
+     {
+      "id": "4",
+      "tex": "次に，ばね2を少し高い台に付けかえて $d=\\dfrac{mg}{2k}$ にした．\n  \\begin{enumerate}\n    \\item P が静止できる位置 $x_0$ と，P が板から離れずに $x_0$ のまわりで小さく振動するときの周期 $T_0$ を求めよ．\n    \\item P が板から離れずに振動を続けられる振幅の最大値 $A_{\\max}$ を求めよ．\n    \\item 振幅が $A_{\\max}$ を超えて P が板から離れるようになると，周期は $T_0$ より長くなるか，短くなるか．理由とともに答えよ．また，(3) では周期が振幅（$b$）によらなかったのに，ここではよらなくならない理由を，2つの区間の振動の中心の位置に注目して説明せよ．\n  \\end{enumerate}"
      }
     ]
    }
@@ -47,35 +51,31 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "天井からばね定数αのばねがつるされ，下端に質量m，電気量qの小球がある．自然の長さの位置Oの高さの水平線上に，ばねの鉛直線から左右にLずつ離れて電極A，Bがあり，電気量はどちらも−Qまたは+Q．x軸は鉛直上向き，重力加速度gは下向き．",
+   "alt": "天井からばね定数kのばね1がつるされ，下端に質量mの小物体Pがある．Pの真下の床にはばね定数3kのばね2が立てられ，上端に質量の無視できる板がある．左にx軸（鉛直上向き）があり，ばね1が自然の長さのときのPの位置がO，ばね2が自然の長さのときの板の位置がx=−d．重力加速度gは下向き．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸は時刻t，縦軸は位置x．x=0から始まり，x₋までは−Qの区間，x₋より下は+Qの区間で，x₊を中心に最下点まで下がって戻る．x₋を上向きに過ぎると−Qの区間となり，最高点x=0に達する．これをくり返す．γ=α/3の場合．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$-Q$：$-(\\alpha+\\gamma)x-mg$，$x_-=-\\dfrac{mg}{\\alpha+\\gamma}$，$\\omega_-=\\sqrt{\\dfrac{\\alpha+\\gamma}{m}}$；$+Q$：$-(\\alpha-\\gamma)x-mg$，$x_+=-\\dfrac{mg}{\\alpha-\\gamma}$，$\\omega_+=\\sqrt{\\dfrac{\\alpha-\\gamma}{m}}$",
-    "grading": "記述"
+    "tex": "$x>-d$：$-kx-mg$，$x_1=-\\dfrac{mg}{k}$，$\\omega_1=\\sqrt{\\dfrac{k}{m}}$；$x<-d$：$-4kx-3kd-mg$，$x_2=-\\dfrac{mg+3kd}{4k}$，$\\omega_2=2\\sqrt{\\dfrac{k}{m}}$",
+    "grading": "x_1：-m g/k ; ω_1：sqrt(k/m) ; x_2：-(m g+3k d)/(4k) ; ω_2：2 sqrt(k/m) ; 記述"
    },
    {
     "id": "2",
-    "tex": "(a) $\\dfrac{mg|\\alpha-3\\gamma|}{\\alpha^2-\\gamma^2}$　(b) $Q<\\dfrac{\\alpha L^3}{6kq}$　(c) $Q=\\dfrac{\\alpha L^3}{6kq}$",
-    "grading": "(a) 振幅：m g abs(α-3γ)/(α^2-γ^2) ; (c) Q：α L^3/(6k q) ; 記述"
+    "tex": "(a) $v=g\\sqrt{\\dfrac{m}{k}}$　(b) $x=-\\dfrac{3mg}{2k}$　(c) $T=\\dfrac{3\\pi}{2}\\sqrt{\\dfrac{m}{k}}$",
+    "grading": "(a) v：g sqrt(m/k) ; (b) 最下点の位置：-3m g/(2k) ; (c) T：(3π/2) sqrt(m/k)"
    },
    {
     "id": "3",
-    "tex": "(a) $x=-\\dfrac{3(2+\\sqrt3)mg}{4\\alpha}$　(b) $x=0$（O）　(c) $T=\\dfrac{\\sqrt3\\,\\pi}{2}\\sqrt{\\dfrac{m}{\\alpha}}+\\sqrt{\\dfrac32}\\left(\\pi+2\\sin^{-1}\\dfrac{1}{\\sqrt3}\\right)\\sqrt{\\dfrac{m}{\\alpha}}$",
-    "grading": "(a) 最下点の位置：-3(2+sqrt(3))m g/(4α) ; (b) 最高点の位置：0 ; (c) T：(sqrt(3)π/2) sqrt(m/α)+sqrt(3/2)(π+2arcsin(1/sqrt(3))) sqrt(m/α)"
+    "tex": "最下点 $x=-\\dfrac{mg}{k}-\\dfrac{b}{2}$．周期は $\\dfrac{3\\pi}{2}\\sqrt{\\dfrac{m}{k}}$ で $b$ によらない（証明）",
+    "grading": "最下点の位置：-m g/k-b/2 ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "(a) $x_0=-\\dfrac{5mg}{8k}$，$T_0=\\pi\\sqrt{\\dfrac{m}{k}}$　(b) $A_{\\max}=\\dfrac{mg}{8k}$　(c) 長くなる",
+    "grading": "(a) x_0：-5m g/(8k) ; (a) T_0：π sqrt(m/k) ; (b) A_max：m g/(8k) ; 記述"
    }
   ]
  },
@@ -85,36 +85,36 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1)}　A，B の電気量が $\\mp Q$ のとき，A から小球への静電気力の大きさは $\\dfrac{kqQ}{L^2+x^2}$ で，その $x$ 成分は A から小球へ向かう向きの成分 $\\dfrac{x}{\\sqrt{L^2+x^2}}$ 倍である．B からの力も同じで，水平成分は打ち消し合う．$-Q$ のとき（引力）\n\\[ F_{\\rm c}=-\\frac{2kqQ\\,x}{(L^2+x^2)^{3/2}}\\fallingdotseq-\\frac{2kqQ}{L^3}x=-\\gamma x \\]\nで，$+Q$ のとき（斥力）は $+\\gamma x$ になる．ばねの弾性力 $-\\alpha x$ と重力 $-mg$ を加えて\n\\[ -Q:\\ F=-(\\alpha+\\gamma)x-mg,\\qquad +Q:\\ F=-(\\alpha-\\gamma)x-mg. \\]\nどちらも「ばね定数 $\\alpha\\pm\\gamma$ のばねによる単振動」と同じ形で，つり合いの位置と角振動数は\n\\[ x_-=\\boldsymbol{-\\frac{mg}{\\alpha+\\gamma}},\\ \\ \\omega_-=\\boldsymbol{\\sqrt{\\frac{\\alpha+\\gamma}{m}}},\\qquad x_+=\\boldsymbol{-\\frac{mg}{\\alpha-\\gamma}},\\ \\ \\omega_+=\\boldsymbol{\\sqrt{\\frac{\\alpha-\\gamma}{m}}}. \\]\n$+Q$ では実効的なばね定数が小さいので，$x_+$ は $x_-$ より下にある．切り替えは「単振動の中心と角振動数を，位置と速度を保ったまま取りかえる」操作である．\n\n\\textbf{(2)}　$-Q$ のもとで O から静かにはなすと，中心 $x_-$，振幅 $|x_-|$ の単振動をするので，最下点は $2x_-$．ここで速度は $0$ なので，$+Q$ に切り替えた後は $2x_-$ を端とする中心 $x_+$ の単振動になり，振幅は\n\\[ |2x_--x_+|=mg\\left|\\frac{1}{\\alpha-\\gamma}-\\frac{2}{\\alpha+\\gamma}\\right|=\\boldsymbol{\\frac{mg|\\alpha-3\\gamma|}{\\alpha^2-\\gamma^2}}. \\]\n(b) 上向きに動き出すのは，最下点 $2x_-$ が新しい中心 $x_+$ より下にあるとき，すなわち $\\dfrac{2}{\\alpha+\\gamma}>\\dfrac{1}{\\alpha-\\gamma}$，$\\gamma<\\dfrac{\\alpha}{3}$ のときである．$\\gamma=\\dfrac{2kqQ}{L^3}$ より $\\boldsymbol{Q<\\dfrac{\\alpha L^3}{6kq}}$．\n(c) 静止し続けるのは $2x_-=x_+$（振幅 $0$），すなわち $\\gamma=\\dfrac{\\alpha}{3}$ のときで $\\boldsymbol{Q=\\dfrac{\\alpha L^3}{6kq}}$．最下点がちょうど新しいつり合いの位置になる．\n\n\\textbf{(3)}　$\\gamma=\\dfrac{\\alpha}{3}$ なので $x_-=-\\dfrac{3mg}{4\\alpha}$，$x_+=-\\dfrac{3mg}{2\\alpha}=2x_-$，$\\omega_-^2=\\dfrac{4\\alpha}{3m}$，$\\omega_+^2=\\dfrac{2\\alpha}{3m}$．以下 $a=\\dfrac{3mg}{4\\alpha}$ とおく（$x_-=-a$，$x_+=-2a$）．\n\n(a) O から $x_-$ までは振幅 $a$ の単振動なので，$x_-$（中心）での速さは $v=\\omega_-a$．切り替え後は中心 $x_+$ の単振動で，切り替えた瞬間の中心からの変位は $x_--x_+=a$（上側）．単振動のエネルギー保存 $\\dfrac12mv^2+\\dfrac12m\\omega_+^2u^2=$ 一定 より，振幅 $A$ は\n\\[ A^2=a^2+\\frac{v^2}{\\omega_+^2}=a^2+\\frac{\\omega_-^2}{\\omega_+^2}a^2=a^2+2a^2=3a^2,\\qquad A=\\sqrt3\\,a. \\]\n最下点は $x_+-A=-(2+\\sqrt3)a=\\boldsymbol{-\\dfrac{3(2+\\sqrt3)mg}{4\\alpha}}$．\n\n(b) $+Q$ の単振動の間は力学的エネルギー（単振動のエネルギー）が保存するので，小球は同じ位置 $x_-$ に同じ速さ $v$ で（上向きに）戻ってくる．$-Q$ に戻すと，$x_-$ を中心に速さ $v=\\omega_-a$ で通過する単振動になるので振幅は $a$ で，最高点は $x_-+a=\\boldsymbol{0}$，すなわち O である．以後も同じ運動がくり返される（解答図）．\n\n(c) $-Q$ の区間：O から $x_-$ まで，$x_-$ から O まではそれぞれ $\\dfrac14$ 周期なので，合計 $\\dfrac{\\pi}{\\omega_-}=\\dfrac{\\sqrt3\\,\\pi}{2}\\sqrt{\\dfrac m\\alpha}$．\n$+Q$ の区間：中心 $x_+$ からの変位を $u=A\\cos\\phi$（$\\phi=\\omega_+t+\\phi_0$）と書く．切り替えの瞬間は $u=a$ で下向きに動くので $\\cos\\phi_0=\\dfrac{a}{A}=\\dfrac1{\\sqrt3}$（$0<\\phi_0<\\dfrac\\pi2$）．再び $u=a$ を上向きに通るのは $\\phi=2\\pi-\\phi_0$ のときなので，かかる時間は\n\\[ \\frac{2\\pi-2\\phi_0}{\\omega_+}=\\frac{\\pi+2\\sin^{-1}\\frac{1}{\\sqrt3}}{\\omega_+}=\\sqrt{\\frac32}\\left(\\pi+2\\sin^{-1}\\frac1{\\sqrt3}\\right)\\sqrt{\\frac m\\alpha} \\]\n（$\\phi_0=\\cos^{-1}\\frac1{\\sqrt3}=\\frac\\pi2-\\sin^{-1}\\frac1{\\sqrt3}$ を用いた）．よって\n\\[ T=\\boldsymbol{\\frac{\\sqrt3\\,\\pi}{2}\\sqrt{\\frac m\\alpha}+\\sqrt{\\frac32}\\left(\\pi+2\\sin^{-1}\\frac{1}{\\sqrt3}\\right)\\sqrt{\\frac m\\alpha}}\\ \\left(\\fallingdotseq 8.08\\sqrt{\\frac m\\alpha}\\right). \\]\n\\hfill$\\square$"
+     "tex": "\\textbf{方針}　どちらの区間でも P にはたらく力は $x$ の1次式なので，区間ごとに「中心と角振動数の決まった単振動」になる．区間の境目 $x=-d$ では位置と速度が連続につながる．以下 $a=\\dfrac{mg}{k}$，$\\omega=\\sqrt{\\dfrac km}$ と書く．\n\n\\textbf{(1)}　$x>-d$ では，ばね1の弾性力 $-kx$ と重力 $-mg$ だけがはたらき，$F=-kx-mg=-k\\left(x+\\dfrac{mg}{k}\\right)$．$x<-d$ では，ばね2の縮みが $-d-x$ なので，板を通して上向きに $3k(-d-x)$ の力が加わり\n\\[ F=-kx-mg-3k(x+d)=-4k\\left(x+\\frac{mg+3kd}{4k}\\right). \\]\nよって\n\\[ x_1=\\boldsymbol{-\\frac{mg}{k}},\\quad \\omega_1=\\boldsymbol{\\sqrt{\\frac km}},\\qquad x_2=\\boldsymbol{-\\frac{mg+3kd}{4k}},\\quad \\omega_2=\\boldsymbol{2\\sqrt{\\frac km}}. \\]\nただし $x_1$，$x_2$ はそれぞれの区間の外にあることもある．そのときは「区間の中では，その点に向かう力を受ける」ことだけが意味をもつ．\n\n\\textbf{(2)}　$d=a$ のとき $x_1=-a$，$x_2=-\\dfrac{a+3a}{4}=-a$ で，2つの中心がどちらも板の位置 $x=-d$ に一致する．\n(a) O から静かにはなすと中心 $-a$，振幅 $a$ の単振動で，板に触れる $x=-a$ は中心なので速さは最大値\n\\[ v=\\omega_1a=\\sqrt{\\frac km}\\cdot\\frac{mg}{k}=\\boldsymbol{g\\sqrt{\\frac mk}}. \\]\n(b) 板を押す区間では，中心 $-a$ を速さ $v$ で通る角振動数 $\\omega_2=2\\omega$ の単振動なので振幅は $\\dfrac{v}{\\omega_2}=\\dfrac a2$．最下点は $x=-a-\\dfrac a2=\\boldsymbol{-\\dfrac{3mg}{2k}}$．\n(c) 上の区間では中心より上側の半周期，下の区間では中心より下側の半周期だけ動くので\n\\[ T=\\frac{\\pi}{\\omega_1}+\\frac{\\pi}{\\omega_2}=\\pi\\sqrt{\\frac mk}+\\frac\\pi2\\sqrt{\\frac mk}=\\boldsymbol{\\frac{3\\pi}{2}\\sqrt{\\frac mk}}. \\]\n\n\\textbf{(3)}　はなす位置は共通の中心 $-a$ より $b$ だけ上なので，上の区間では振幅 $b$ の単振動をして，中心（板の位置）を速さ $\\omega_1b$ で通る．下の区間の振幅は $\\dfrac{\\omega_1b}{\\omega_2}=\\dfrac b2$ で，最下点は $x=\\boldsymbol{-\\dfrac{mg}{k}-\\dfrac b2}$．\n上の区間にいる時間は振幅 $b$ の単振動の半周期 $\\dfrac{\\pi}{\\omega_1}$，下の区間にいる時間は半周期 $\\dfrac{\\pi}{\\omega_2}$ で，どちらも振幅によらない．よって周期は (2) と同じ $\\dfrac{3\\pi}{2}\\sqrt{\\dfrac mk}$ で，$b$ によらない．（$b>a$ でばね1が縮む範囲まで上がっても，フックの法則が成り立つ限り同じである．）\n\n\\textbf{(4)}　$d=\\dfrac a2$ のとき $x_1=-a$，$x_2=-\\dfrac{a+\\frac32a}{4}=-\\dfrac58a$．\n(a) $x_1=-a$ は $x>-d=-\\dfrac a2$ の区間の外にあるので，板に触れないまま静止することはできない．P は板を押して $x_2$ で静止する．$x_0=\\boldsymbol{-\\dfrac{5mg}{8k}}$．板から離れなければ角振動数 $\\omega_2$ の単振動なので $T_0=\\dfrac{2\\pi}{\\omega_2}=\\boldsymbol{\\pi\\sqrt{\\dfrac mk}}$．\n(b) 最高点が板の位置 $-\\dfrac a2$ をこえなければよいので\n\\[ A_{\\max}=-\\frac a2-\\left(-\\frac58a\\right)=\\boldsymbol{\\frac{mg}{8k}}. \\]\n(c) 振幅が $A_{\\max}$ をこえると，P は板の位置 $-\\dfrac a2$ を上向きにある速さ $V$ で通過して板から離れる．\n(i) 板から離れている間：中心 $x_1=-a$ は区間の外（下）にあり，P は常に下向きの力を受けて上がって戻る．中心からのずれ $\\dfrac a2$，速さ $V$ の点から出て同じ点に戻るまでの時間は $t_1=\\dfrac{2}{\\omega_1}\\tan^{-1}\\dfrac{V}{\\omega_1\\cdot\\frac a2}$．\n(ii) 板を押している間：もし P が板に接着されていて離れなければ，中心 $x_2$ から $A_{\\max}=\\dfrac a8$ 上の点を速さ $V$ で上向きに出て戻るまでに $t_2=\\dfrac{2}{\\omega_2}\\tan^{-1}\\dfrac{V}{\\omega_2\\cdot\\frac a8}$ かかるはずだった．実際の周期は $T=T_0-t_2+t_1$ である．\n$s=\\dfrac{2V}{\\omega a}$ とおくと，$\\omega_2=2\\omega_1$ より $t_1=\\dfrac{2}{\\omega}\\tan^{-1}s$，$t_2=\\dfrac1\\omega\\tan^{-1}(2s)$．$0<\\theta=\\tan^{-1}s<\\dfrac\\pi2$ に対して $\\tan^{-1}(2\\tan\\theta)<2\\theta$（$\\theta<\\dfrac\\pi4$ なら $\\tan2\\theta=\\dfrac{2\\tan\\theta}{1-\\tan^2\\theta}>2\\tan\\theta$，$\\theta\\geqq\\dfrac\\pi4$ なら $2\\theta\\geqq\\dfrac\\pi2>\\tan^{-1}(2\\tan\\theta)$）なので $t_1>t_2$ で，周期は $T_0$ より $\\boldsymbol{\\text{長くなる}}$．物理的には，板から離れている間は，ばね2の分だけ「戻す力」が弱い（実効的なばね定数が $4k$ から $k$ に下がる）ので，その間の動きがゆっくりになるためである．\n(3) では2つの区間の振動の中心がどちらも境目（板の位置）にあったので，どの振幅でも「上の区間で半周期，下の区間で半周期」となり，周期が振幅によらなかった．ここでは中心 $x_1$，$x_2$ が境目からずれているので，境目を通るときの位相が振幅によって変わり，各区間にいる時間の割合が振幅とともに変わる．このため，全体の運動はもはや単振動ではなく，周期が振幅に依存する（等時性が成り立たない）．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "2つの等しい点電荷の垂直二等分線上では，静電気力が中点からの変位に比例し，電荷の符号によってばねを強める・弱める「実効ばね」になる．電荷の切り替えは位置と速度を保ったまま単振動の中心と角振動数を取りかえる操作なので，切り替え後の振幅は新しい中心からの変位と速度で決まり，最下点が新しいつり合いの位置に一致すれば小球は止まる．"
+  "tex": "力が区間ごとに $x$ の1次式なら，各区間の運動は「中心と角振動数の決まった単振動の一部」で，境目で位置と速度をつなげばよい．2つの区間の中心がどちらも境目にあれば，どの振幅でも各区間で半周期ずつ過ごすので周期は振幅によらない．中心が境目からずれると，境目を通る位相が振幅で変わり，等時性がくずれる．"
  },
  "concepts": [
   "simple-harmonic-motion",
-  "simple-pendulum",
   "mechanical-energy"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "hooke-law",
+  "shm-period"
+ ],
+ "misconceptions": [
+  "MC-SHM-PERIOD-AMPLITUDE"
+ ],
  "tags": [
   "単振動",
-  "実効ばね定数",
-  "点電荷の電場",
-  "振動中心の切り替え",
-  "エネルギー保存"
+  "つなぎ合わせた単振動",
+  "ばねの並列",
+  "等時性",
+  "振動の中心"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

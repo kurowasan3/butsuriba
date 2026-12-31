@@ -1,0 +1,148 @@
+{
+ "id": "PHY-OSC-060",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "浅い水槽の水面のゆれ（セイシュ）を体積の保存とエネルギーから解く（流れの速さの分布・周期の比例関係・深い水槽でモデルが崩れる理由）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "長さ $L$，幅 $b$ の直方体の水槽に，密度 $\\rho$ の水が深さ $h$ まで入っている（$h$ は $L$ に比べて十分小さい）．水槽の長さの方向に水面がゆれる振動（セイシュ）を考える．水槽の中央を原点 O とし，長さの方向に $x$ 軸（$-\\dfrac L2\\leqq x\\leqq\\dfrac L2$）をとる．重力加速度の大きさを $g$ とする．"
+   },
+   {
+    "type": "text",
+    "tex": "次のモデルで考える．(ア) 水面はつねに平面のまま傾き，位置 $x$ での水面の静止時からの高さは $\\eta=s\\,x$ と表される（$s$ は時刻とともに変わる小さな量）．(イ) 位置 $x$ の鉛直な薄い層の水は，深さによらず同じ水平の速さ $u(x)$（右向きを正）で動き，鉛直方向の運動の運動エネルギーは無視できる．$s$ が単位時間あたりに増える割合（$s$ の変化の速さ）を $w$ と書く．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\displaystyle\\int_{-L/2}^{L/2}x^2\\,dx=\\frac{L^3}{12}$，$\\displaystyle\\int_{-L/2}^{L/2}(L^2-4x^2)^2\\,dx=\\frac{8L^5}{15}$，$\\sqrt{2.45}=1.57$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "位置 $x$ より右側にある水の体積の変化を考えて，$u(x)$ を $w$，$L$，$h$，$x$ で表せ．ただし $h$ に比べて $\\eta$ は十分小さいとする．"
+     },
+     {
+      "id": "2",
+      "tex": "水の重力による位置エネルギーの，静止時からの増加 $U$ を $s$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "水の運動エネルギー $K$ を $w$ で表せ．さらに，$U=\\dfrac12Cs^2$，$K=\\dfrac12Dw^2$（$C$，$D$ は正の定数）の形のとき $s$ は周期 $2\\pi\\sqrt{\\dfrac DC}$ の単振動をすることを用いて，振動の周期 $T$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$L=0.50\\ \\mathrm m$，$h=0.025\\ \\mathrm m$，$g=9.8\\ \\mathrm{m/s^2}$ のときの $T$ を求めよ．また，このモデルを確かめるため，長さが $2$ 倍の $L=1.00\\ \\mathrm m$ の水槽で同じ周期を得るには，水深をいくらにすればよいか．"
+     },
+     {
+      "id": "5",
+      "tex": "$L$ を一定にして水深 $h$ を大きくしていくと，(3) の結果では $T$ はいくらでも短くなる．しかし実際には，水深が $L$ と同じくらい以上になると，周期は水深によらずほぼ一定になる．モデルの仮定のうちどれが成り立たなくなるかを説明し，深い水槽での実際の周期はモデルの値より長いか短いかを答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "長さLの水槽を横から見た図．深さhの水の水面が，中央Oを中心に右上がりに傾いている．破線は静止時の水面．位置xでの水面の高さのずれをηとする．x軸は右向き．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$u(x)=\\dfrac{w\\,(L^2-4x^2)}{8h}$",
+    "grading": "u：w(L^2-4x^2)/(8h)"
+   },
+   {
+    "id": "2",
+    "tex": "$U=\\dfrac{\\rho gbL^3s^2}{24}$",
+    "grading": "U：ρ g b L^3 s^2/24"
+   },
+   {
+    "id": "3",
+    "tex": "$K=\\dfrac{\\rho bL^5w^2}{240h}$，$T=\\dfrac{2\\pi L}{\\sqrt{10gh}}$",
+    "grading": "K：ρ b L^5 w^2/(240h) ; T：2π L/sqrt(10g h)"
+   },
+   {
+    "id": "4",
+    "tex": "$T=2.0\\ \\mathrm s$，水深 $0.10\\ \\mathrm m$",
+    "grading": "T：2.0 [s] ; 水深：0.10 [m]"
+   },
+   {
+    "id": "5",
+    "tex": "仮定 (イ) が成り立たない．実際の周期はモデルの値より長い（理由は解説）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　位置 $x$ より右側の水（幅 $b$）の体積は，水面が $\\eta=sx$ だけ上がった分だけ増える：\n\\[ b\\int_x^{L/2}s\\,x'\\,dx'=\\frac{bs}{2}\\left(\\frac{L^2}{4}-x^2\\right)=\\frac{bs(L^2-4x^2)}{8}. \\]\nこの体積の単位時間あたりの増加は，位置 $x$ の断面（面積 $bh$）を通って右へ流れ込む水の量 $bh\\,u(x)$ に等しい（$\\eta\\ll h$ なので断面積は $bh$ としてよい）：\n\\[ bh\\,u(x)=\\frac{bw(L^2-4x^2)}{8}\\qquad\\Longrightarrow\\qquad u(x)=\\boldsymbol{\\frac{w\\,(L^2-4x^2)}{8h}}. \\]\n両端の壁（$x=\\pm\\dfrac L2$）では $u=0$ となり，中央で流れが最も速い．\n\n\\textbf{(2)}　位置 $x$ の幅 $dx$ の部分では，水面より下に厚さ $\\eta$ の水（質量 $\\rho b\\eta\\,dx$）が加わり，その重心は高さ $\\dfrac\\eta2$ だけ上にある（$\\eta<0$ の部分も同じ式になる）．よって\n\\[ U=\\int_{-L/2}^{L/2}\\rho b\\eta\\,dx\\cdot g\\frac\\eta2=\\frac{\\rho gb s^2}{2}\\cdot\\frac{L^3}{12}=\\boldsymbol{\\frac{\\rho gbL^3s^2}{24}}. \\]\n\n\\textbf{(3)}　位置 $x$ の層の質量は $\\rho bh\\,dx$ なので\n\\[ K=\\int_{-L/2}^{L/2}\\frac12\\rho bh\\,u^2\\,dx=\\frac12\\rho bh\\cdot\\frac{w^2}{64h^2}\\cdot\\frac{8L^5}{15}=\\boldsymbol{\\frac{\\rho bL^5w^2}{240h}}. \\]\n$C=\\dfrac{\\rho gbL^3}{12}$，$D=\\dfrac{\\rho bL^5}{120h}$ なので\n\\[ T=2\\pi\\sqrt{\\frac DC}=2\\pi\\sqrt{\\frac{L^2}{10gh}}=\\boldsymbol{\\frac{2\\pi L}{\\sqrt{10gh}}}. \\]\n\n\\textbf{(4)}　$10gh=10\\times9.8\\times0.025=2.45$ なので $T=\\dfrac{2\\times3.14\\times0.50}{1.57}=\\boldsymbol{2.0\\ \\mathrm s}$．\n$T$ は $\\dfrac{L}{\\sqrt h}$ に比例するので，$L$ を $2$ 倍にして $T$ を変えないには $h$ を $4$ 倍にすればよい：$h=\\boldsymbol{0.10\\ \\mathrm m}$．（このときも $h/L=0.1$ で，浅い水の仮定はほぼ保たれる．）\n\n\\textbf{(5)}　成り立たなくなるのは仮定 (イ) である．水深が $L$ と同じくらいになると，水の動きは水面の近く（深さ $L$ 程度まで）に集まり，深いところの水はほとんど動かない．また水面近くの水は上下にも大きく動き，その運動エネルギーも無視できない．(イ) のように深いところまで同じ速さで動くとみなすと，同じ $w$ でも流れる水の量を深さ全体で分担するので速さ $u$ が小さく見積もられ，$K$（つまり $D$）が実際より小さくなる．そのため周期が短く出すぎ，$h\\to\\infty$ で $T\\to0$ という不合理な結果になる．実際には動く水の深さが $L$ 程度で頭打ちになるので，周期は水深によらない値に近づき，モデルの値より$\\boldsymbol{\\text{長い}}$．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "水面が平面のまま傾くとし，体積の保存（連続の条件）から各位置の水平な流れの速さを求める．流れは壁で $0$，中央で最大の放物線形になる．位置エネルギーと運動エネルギーを傾き $s$ とその変化率で表すと，ばね振り子と同じ形になり，周期は $L/\\sqrt{gh}$ に比例する．浅い水の仮定が崩れる深い水槽では，動く水の深さが限られるので周期は水深によらなくなる．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "shm-period",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "セイシュ",
+  "連続の条件",
+  "エネルギー法",
+  "実質的な質量",
+  "モデルの適用範囲",
+  "単振動"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1984 T2（Seiching））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -33,6 +33,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from content_lib import CONTENT, ROOT, load_knowledge, load_problems, read, statement_hash  # noqa: E402
 from latex_html import WARN, render  # noqa: E402
+import xblocks as XB  # noqa: E402
+import answer_core as AC  # noqa: E402
 import tags as TG  # noqa: E402
 import review_lib as RV  # noqa: E402
 
@@ -44,12 +46,15 @@ def esc(s):
     return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;')
 
 
-def blocks_html(blocks, ctx):
+def blocks_html(blocks, ctx, origin='human'):
     out = []
+    labels = {b['label'] for b in blocks if b['type'] == 'equation'} | ctx.get('eq_labels', set())
+    # 式の参照 \eqref{A}（v0.7.2）：render が消さないように印にしておく。式の無いブロック列では今の render のまま（前と同じ）
+    rnd = (lambda tex, c: render(XB.protect_eqref(tex), c)) if labels else render
     for b in blocks:
         t = b['type']
         if t == 'text':
-            out.append(render(b['tex'], ctx))
+            out.append(rnd(b['tex'], ctx))
         elif t == 'figure':
             pl = b.get('placement', 'block')
             out.append(f'<figure class="pfig pl-{pl}" data-fig="{esc(b["ref"])}"></figure>')
@@ -58,17 +63,28 @@ def blocks_html(blocks, ctx):
             for it in b['items']:
                 figs = ''.join(f'<figure class="pfig" data-fig="{esc(r)}"></figure>' for r in it.get('figures', []))
                 items.append(f'<li value="{esc(re.sub(r"[^0-9]", "", it["id"]) or 1)}"><span class="lb">({esc(it["id"])})</span>'
-                             f'{render(it["tex"], ctx)}{figs}</li>')
+                             f'{rnd(it["tex"], ctx)}{figs}</li>')
             out.append('<ol>' + ''.join(items) + '</ol>')
         elif t == 'simulation':
-            out.append(f'<div class="psim" data-cap="{esc(b.get("caption", ""))}"></div>')
-    return '<br class="p">'.join(x for x in out if x)
+            # 今の形（caption だけ）は今と同じ HTML。preset・try・part（v0.7.2）があるときだけ足す
+            out.append(XB.simulation_html(b, origin))
+        elif t in XB.EXT_TYPES:
+            out.append(XB.ext_html(b, rnd, ctx, ctx['names'], origin))
+    html = '<br class="p">'.join(x for x in out if x)
+    return XB.replace_eqref(html, labels) if labels else html
 
 
-def answer_html(parts, ctx):
+def answer_html(parts, ctx, questions=None):
+    """答え欄の HTML。questions（小問の問い）を渡すと、答えだけに縮めたもの（tools/answer_core.py。v0.7.4）"""
+    tex = (lambda p: AC.answer_core(p['tex'], (questions or {}).get(p['id']))) if questions is not None else (lambda p: p['tex'])
     if len(parts) == 1 and parts[0]['id'] == 'main':
-        return render(parts[0]['tex'], ctx)
-    return '　'.join(f'({p["id"]}) {render(p["tex"], ctx)}' for p in parts)
+        return render(tex(parts[0]), ctx)
+    return '　'.join(f'({p["id"]}) {render(tex(p), ctx)}' for p in parts)
+
+
+def part_questions(blocks):
+    """小問の問い { 小問ID: tex }（問題文の parts ブロックから）"""
+    return {it['id']: it.get('tex', '') for b in blocks if b.get('type') == 'parts' for it in b.get('items', [])}
 
 
 def grading_spec(parts):
@@ -98,6 +114,9 @@ def data_version(content, problem_dirs):
     files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json',
                                    'simulations.json', 'tags.json', 'choices.json', 'values.json', 'experiments.json')]
     files += sorted((content / 'collections').glob('*.json')) if (content / 'collections').exists() else []
+    # v0.7.2：AI の下書きと、それを出すかを決める人の確認の台帳も、画面に出る data を変えるので版に入れる
+    if (content / 'proposals').exists() and any((content / 'proposals').glob('*.json')):
+        files += sorted((content / 'proposals').glob('*.json')) + [content / 'reviews.json']
     for d in problem_dirs:
         files += sorted(p for p in d.iterdir() if p.is_file() and not p.name.endswith('.fig.json'))
     for p in files:
@@ -120,7 +139,7 @@ def build(content=CONTENT, out=ROOT / 'data'):
     tax = K['taxonomy']
     probs = load_problems(content)
     version = data_version(content, [d for d, _ in probs])
-    field_name = {f['key']: f['name'] for f in tax['fields']}
+    field_name = {f['key']: f.get('subject', f['name']) for f in tax['fields']}   # 科目区分（理系物理の5分野。MSY・ESY は力学・電磁気の中）
     field_order = {f['key']: f['order'] for f in tax['fields']}
     units = sorted(tax['units'], key=lambda u: (field_order[u['field']], u['order']))
     tagdict = TG.load(content)
@@ -131,6 +150,8 @@ def build(content=CONTENT, out=ROOT / 'data'):
     choices = read(content / 'choices.json') if (content / 'choices.json').exists() else {}
     values = read(content / 'values.json') if (content / 'values.json').exists() else {}
     reviews = RV.load(content / 'reviews.json')
+    names = {'concept': concept_name, 'law': law_name, 'misconception': {m['id']: m['wrong'] for m in K['misconceptions']}}
+    proposals = XB.load_proposals(content)   # v0.7.2：AI の下書き（未確認の補足）
 
     out.mkdir(parents=True, exist_ok=True)
     for old in out.glob('f-*.json'):
@@ -143,7 +164,7 @@ def build(content=CONTENT, out=ROOT / 'data'):
         if p['quality']['status'] != 'published':
             hidden += 1
             continue
-        ctx = {'id': p['id'], 'unknown': unknown}
+        ctx = {'id': p['id'], 'unknown': unknown, 'names': names}
         e = {'id': p['id'], 'f': p['unit'], 'lv': p['level'], 'fm': p['format']}
         if p.get('minutes'):
             e['t'] = p['minutes']
@@ -197,12 +218,41 @@ def build(content=CONTENT, out=ROOT / 'data'):
                 info['sim'] = fg['sim']
             if fg.get('plot'):
                 info['plot'] = fg['plot']
+            if fg.get('figure'):   # v0.7.2：場面から描く物理図の型
+                info['figure'] = fg['figure']
             figs[fg['id']] = info
         sol = p['solutions'][0]
+        full = answer_html(p['answer']['parts'], ctx)   # 問題データのとおりの答え（補足つき）
         b = {'q': blocks_html(p['statement']['blocks'], ctx),
-             'a': answer_html(p['answer']['parts'], ctx),
+             'a': answer_html(p['answer']['parts'], ctx, part_questions(p['statement']['blocks'])),
              's': blocks_html(sol['blocks'], ctx),
              'k': render(p['idea']['tex'], ctx) if p.get('idea') else ''}
+        # 小問ごとの答え（答えだけに縮めたもの）：解説の小問の枠に答の枠が無いとき、終わりに答の枠として出す（v0.7.4。見本の縦書き式）
+        qs = part_questions(p['statement']['blocks'])
+        ap = {pt['id']: render(AC.answer_core(pt['tex'], qs.get(pt['id'])), ctx) for pt in p['answer']['parts'] if pt['id'] != 'main'}
+        if ap:
+            b['ap'] = ap
+        if full != b['a']:
+            b['af'] = full   # 答え欄では補足を外したので、もとの表記も持つ（「答えの表記（問題データ）」に出す）
+        # AI の下書き（content/proposals/）：出してよいものだけ、解説の後ろに「AI が補った説明（未確認）」として足す。
+        # problem.json は変えないので、人の確認の台帳（problem_hash）にも影響しない
+        prop = proposals.get(p['id'])
+        if prop:
+            ok_, _ = XB.proposal_visible(prop, p, reviews['items'].get(p['id']), RV.problem_hash(p))
+            if ok_:
+                for fg in prop.get('figures', []):   # 下書きの図（場面から描くものだけ）：答え合わせの後に、AI の補足として出す
+                    info = {'role': 'answer', 'kind': fg['kind'], 'format': fg['format'], 'alt': fg['alt'], 'sim': fg['sim'], 'ai': 1}
+                    for k in ('plot', 'figure'):
+                        if fg.get(k):
+                            info[k] = fg[k]
+                    cap = (fg.get('caption') or '') + (('（数値は例：' + fg['example'] + '）') if fg.get('example') else '')
+                    if cap:
+                        info['cap'] = render(cap, ctx)
+                    figs[fg['id']] = info
+                pctx = dict(ctx, eq_labels={x['label'] for x in sol['blocks'] if x['type'] == 'equation'})
+                extra = blocks_html(prop['blocks'], pctx, origin='ai')
+                b['sa'] = extra   # 解説（s）とは分けて持つ：既存の解説の HTML は1文字も変えない。画面で s の後ろにつなげて描く
+                b['ai'] = 1
         alts = [s for s in p['solutions'][1:]]
         if alts:
             b['alt'] = [{'id': s['id'], 'kind': s['kind'], 'html': blocks_html(s['blocks'], ctx)} for s in alts]
@@ -242,7 +292,7 @@ def build(content=CONTENT, out=ROOT / 'data'):
               for u in units if u['key'] in bodies]
     idx = {'format': FORMAT, 'dataVersion': version, 'generated': read(content / 'meta.json')['generated'],
            'source': 'content/', 'count': len(index), 'levels': LEVELS,
-           'subjects': [f['name'] for f in sorted(tax['fields'], key=lambda f: f['order'])],
+           'subjects': list(dict.fromkeys(f.get('subject', f['name']) for f in sorted(tax['fields'], key=lambda f: f['order']))),
            'fields': fields, 'problems': index}
     dump(out / 'index.json', idx)
     for key, b in bodies.items():

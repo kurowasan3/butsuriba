@@ -1,0 +1,142 @@
+{
+ "id": "PHY-GRV-039",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "重力波を出す連星パルサーの軌道の縮みと周期の減少，観測される周期の変化率から合体までの時間を求める",
+ "course": "物理",
+ "level": 4,
+ "minutes": 20,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $m$ の2つの中性子星が，中心間の距離 $d$ で共通重心のまわりを等速円運動している連星がある（一方はパルサーで，その信号から公転周期を精密に測れる）．このような連星は重力波を出してエネルギーを失い，単位時間あたりに失うエネルギー（重力波の仕事率）は\n\\[ L=\\frac{64}{5}\\frac{G^4m^5}{c^5d^5} \\]\nで与えられる．ここで $G$ は万有引力定数，$c$ は光の速さである．$L$ は小さく，軌道はゆっくり縮みながら，各瞬間には円軌道とみなせるとする．中性子星は質点とみなす．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "公転周期 $T$ と，連星の力学的エネルギー（2つの星の運動エネルギーと万有引力による位置エネルギーの和）$E$ を，$G$，$m$，$d$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "距離 $d$ の時間変化率 $\\dfrac{dd}{dt}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "公転周期の時間変化率 $\\dfrac{dT}{dt}$ を，$G$，$m$，$c$，$d$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "距離が $d_0$ のときから2つの星が合体する（$d\\to0$ とみなす）までの時間 $t_{\\rm c}$ を求めよ．また，$t_{\\rm c}$ は，距離 $d_0$ のときの周期 $T_0$ と周期の変化率 $\\dot T_0=\\dfrac{dT}{dt}$ だけを用いて $t_{\\rm c}=\\beta\\,\\dfrac{T_0}{|\\dot T_0|}$ と表せる．定数 $\\beta$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある連星パルサーで $T_0=3.2\\times10^4\\,\\mathrm{s}$，$|\\dot T_0|=2.0\\times10^{-12}$ が測られた．$t_{\\rm c}$ を有効数字2桁で求めよ．また，「周期が今の割合で減り続けると $T_0/|\\dot T_0|$ で $0$ になるから，合体までの時間は $T_0/|\\dot T_0|$ だ」という考えの誤りを指摘せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "質量 m の2つの星が距離 d 離れて，中点を中心とする破線の円の上を互いに逆向きに回っている．右側に，重力波としてエネルギーが失われることを表す波線が描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T=2\\pi\\sqrt{\\dfrac{d^3}{2Gm}}$，$E=-\\dfrac{Gm^2}{2d}$",
+    "grading": "T：2π sqrt(d^3/(2G m)) ; E：-G m^2/(2d)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\dfrac{dd}{dt}=-\\dfrac{128}{5}\\dfrac{G^3m^3}{c^5d^3}$",
+    "grading": "dd/dt：-(128/5)G^3 m^3/(c^5 d^3)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\dfrac{dT}{dt}=-\\dfrac{192\\sqrt2\\,\\pi}{5}\\left(\\dfrac{Gm}{c^2d}\\right)^{5/2}$",
+    "grading": "dT/dt：-(192sqrt(2)π/5)(G m/(c^2 d))^(5/2)"
+   },
+   {
+    "id": "4",
+    "tex": "$t_{\\rm c}=\\dfrac{5}{512}\\dfrac{c^5d_0^4}{G^3m^3}$，$\\beta=\\dfrac38$",
+    "grading": "t_c：(5/512)c^5 d_0^4/(G^3 m^3) ; β：3/8"
+   },
+   {
+    "id": "5",
+    "tex": "$t_{\\rm c}\\approx6.0\\times10^{15}\\,\\mathrm{s}$（約 $1.9\\times10^8$ 年）．周期の減る割合は一定でなく，縮むほど急に大きくなるので，実際はその $\\dfrac38$ 倍で合体する",
+    "grading": "t_c：6.0*10^(15) [s] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 周期とエネルギー}\n\n各星は重心のまわりを半径 $d/2$，速さ $v$ で回るので\n\\[ m\\frac{v^2}{d/2}=\\frac{Gm^2}{d^2}\\quad\\Rightarrow\\quad v^2=\\frac{Gm}{2d} \\]\n\\[ \\boldsymbol{T=\\frac{2\\pi(d/2)}{v}=2\\pi\\sqrt{\\frac{d^3}{2Gm}}},\\qquad \\boldsymbol{E=2\\cdot\\frac12mv^2-\\frac{Gm^2}{d}=-\\frac{Gm^2}{2d}} \\]\n\n\\textbf{(2) 軌道の縮む速さ}\n\n$\\dfrac{dE}{dt}=\\dfrac{Gm^2}{2d^2}\\dfrac{dd}{dt}$ が $-L$ に等しいので\n\\[ \\boldsymbol{\\frac{dd}{dt}=-\\frac{2d^2}{Gm^2}\\cdot\\frac{64}{5}\\frac{G^4m^5}{c^5d^5}=-\\frac{128}{5}\\frac{G^3m^3}{c^5d^3}} \\]\nエネルギーを失うと $E$ はより負になり，距離が縮む．\n\n\\textbf{(3) 周期の変化率}\n\n$T\\propto d^{3/2}$ より $\\dfrac1T\\dfrac{dT}{dt}=\\dfrac32\\cdot\\dfrac1d\\dfrac{dd}{dt}$．したがって\n\\[ \\frac{dT}{dt}=\\frac32\\cdot2\\pi\\sqrt{\\frac{d^3}{2Gm}}\\cdot\\frac1d\\left(-\\frac{128}{5}\\frac{G^3m^3}{c^5d^3}\\right) \\]\n\\[ \\boldsymbol{\\frac{dT}{dt}=-\\frac{192\\sqrt2\\,\\pi}{5}\\left(\\frac{Gm}{c^2d}\\right)^{5/2}} \\]\n$\\dfrac{Gm}{c^2d}$ は星の距離と「重力半径」の比で，これが小さいほど周期はほとんど変わらない．\n\n\\textbf{(4) 合体までの時間}\n\n$K=\\dfrac{128}{5}\\dfrac{G^3m^3}{c^5}$ とおくと $d^3\\dfrac{dd}{dt}=-K$，すなわち $\\dfrac{d}{dt}\\left(\\dfrac{d^4}{4}\\right)=-K$ で，$d^4$ は時間に比例して減る．$d^4$ が $d_0^4$ から $0$ になるまでの時間は\n\\[ \\boldsymbol{t_{\\rm c}=\\frac{d_0^4}{4K}=\\frac{5}{512}\\frac{c^5d_0^4}{G^3m^3}} \\]\n一方，(3) の途中の式より $\\dfrac{|\\dot T_0|}{T_0}=\\dfrac32\\cdot\\dfrac{K}{d_0^4}$ だから\n\\[ t_{\\rm c}=\\frac{d_0^4}{4K}=\\frac14\\cdot\\frac32\\cdot\\frac{T_0}{|\\dot T_0|}=\\frac38\\,\\frac{T_0}{|\\dot T_0|},\\qquad\\boldsymbol{\\beta=\\frac38} \\]\n質量や距離を知らなくても，観測される周期とその変化率だけで合体までの時間がわかる．\n\n\\textbf{(5) 数値と誤った考え}\n\\[ t_{\\rm c}=\\frac38\\times\\frac{3.2\\times10^4}{2.0\\times10^{-12}}=\\frac38\\times1.6\\times10^{16}=\\boldsymbol{6.0\\times10^{15}\\,\\mathrm{s}} \\]\n（約 $1.9\\times10^8$ 年）．$\\dfrac{|\\dot T|}{T}\\propto d^{-4}$ なので，軌道が縮むほど周期の減る割合は急に大きくなる．「今の割合で減り続ける」という仮定が成り立たず，減り方はしだいに速まるから，合体は $T_0/|\\dot T_0|$ よりも早く，その $\\dfrac38$ 倍の時間で起こる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "重力波の仕事率がエネルギー $E=-Gm^2/2d$ の減少率に等しいとして，軌道の縮む速さを出す．$d^3\\dot d$ が一定なので $d^4$ が時間に比例して減り，ケプラーの第3法則 $T\\propto d^{3/2}$ と組み合わせると，合体までの時間が観測量 $T_0/|\\dot T_0|$ の $3/8$ 倍とわかる．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "circular-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "kepler-3rd",
+  "gravitational-potential",
+  "energy-conservation",
+  "power-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "連星パルサー",
+  "重力波",
+  "力学的エネルギー",
+  "ケプラーの第3法則",
+  "合体までの時間",
+  "変化率"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2018 理論1（LIGO と GW150914））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

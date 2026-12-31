@@ -1,0 +1,143 @@
+{
+ "id": "PHY-PHO-034",
+ "schema": "celestia.problem/1",
+ "field": "ATM",
+ "unit": "ATM-01",
+ "topic": "熱放射の反動で加速する探査機（前後の放射率の違い，熱源の減衰と速さの変化の合計）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "太陽から遠く離れた宇宙空間を進む探査機を，前面と背面の面積がともに $A$ の薄い円板とみなす（図）．探査機は内部の熱源から一定の仕事率 $P$ の熱を受け，熱をよく伝えるので全体が同じ温度 $T$ に保たれている．熱はすべて前面と背面からの熱放射として出ていく（側面からの放射，太陽などから受ける光は無視する）．温度 $T$ の面から単位面積あたり毎秒出る放射のエネルギーは $\\varepsilon\\sigma T^4$ で，$\\sigma$ は定数，$\\varepsilon$ $(0<\\varepsilon\\le1)$ は面の放射率である．前面の放射率を $\\varepsilon_1$，背面の放射率を $\\varepsilon_2$ とする．\n\n放射は光子の流れであり，エネルギー $E$ の光は運動量 $\\dfrac{E}{c}$ をもつ（$c$ は光速）．平らな面からの熱放射は，面の法線から測った角 $\\theta$ の向きほど少なく，四方へ広がって出ていく．そのため，毎秒エネルギー $W$ の熱放射を出す面は，面に垂直に，放射と反対の向きに大きさ $\\dfrac{2W}{3c}$ の力（反動）を受ける（(5) を除き，この結果を用いてよい）．探査機の質量を $m$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "探査機の温度 $T$ を $P$，$\\sigma$，$A$，$\\varepsilon_1$，$\\varepsilon_2$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\varepsilon_2>\\varepsilon_1$ のとき，熱放射によって探査機が受ける力の大きさ $F$ を $P$，$c$，$\\varepsilon_1$，$\\varepsilon_2$ で表し，その向きを答えよ．"
+     },
+     {
+      "id": "3",
+      "tex": "ある探査機は，重力などから予想される運動と比べて，太陽の向きに $8.0\\times10^{-10}\\ \\mathrm{m/s^2}$ の加速度を余分に受けていた．$m=250\\ \\mathrm{kg}$，$P=2.0\\ \\mathrm{kW}$，$c=3.0\\times10^8\\ \\mathrm{m/s}$ として，この加速度がすべて (2) の力によるとき，$\\dfrac{\\varepsilon_2-\\varepsilon_1}{\\varepsilon_1+\\varepsilon_2}$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "熱源は放射性物質の崩壊熱で，その仕事率は半減期 $88$ 年で減っていく．(3) の加速度 $a_0=8.0\\times10^{-10}\\ \\mathrm{m/s^2}$ を時刻 $t=0$ の値とし，放射率は変わらないとする．$t=0$ 以後，この力によって探査機が得る速さの変化の合計 $\\Delta v$（$t\\to\\infty$ までの合計）の値を求めよ．$1$ 年 $=3.16\\times10^7\\ \\mathrm s$，$\\ln2=0.693$ とし，必要なら $\\displaystyle\\int_0^\\infty 2^{-t/\\tau}dt=\\frac{\\tau}{\\ln2}$ を用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "(i) ある人は「探査機は燃料もガスも噴き出していないのだから，内部で熱が生じても探査機の運動は変わらない」と考えた．この考えの誤りを指摘せよ．\n  (ii) 熱放射のうち，法線と角 $\\theta$～$\\theta+d\\theta$ の向きに出る分のエネルギーは $\\cos\\theta\\sin\\theta\\,d\\theta$ に比例する（$0\\le\\theta\\le\\dfrac{\\pi}{2}$）．このことから，問題文の $\\dfrac{2W}{3c}$ を導け．また，同じエネルギー $W$ を細くそろえた光（レーザー光）として法線方向に出した場合と比べ，熱放射の反動が小さい理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "縦に長い薄い円板形の探査機を横から見た図．中央に熱源（仕事率 P）がある．左側が前面（放射率 ε₁）で太陽・地球の方向を向き，右側が背面（放射率 ε₂）．両面から，法線方向を中心に斜めにも広がる熱放射の矢印が出ており，背面の矢印の方が長い．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T=\\left\\{\\dfrac{P}{\\sigma A(\\varepsilon_1+\\varepsilon_2)}\\right\\}^{1/4}$",
+    "grading": "T：(P/(σ A (ε_1+ε_2)))^(1/4)"
+   },
+   {
+    "id": "2",
+    "tex": "$F=\\dfrac{2P(\\varepsilon_2-\\varepsilon_1)}{3c(\\varepsilon_1+\\varepsilon_2)}$，背面から前面へ向かう向き（太陽の向き）",
+    "grading": "F：2P(ε_2-ε_1)/(3c(ε_1+ε_2)) ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$0.045$",
+    "grading": "比：0.045"
+   },
+   {
+    "id": "4",
+    "tex": "$\\Delta v=3.2\\ \\mathrm{m/s}$",
+    "grading": "Δv：3.2 [m/s]"
+   },
+   {
+    "id": "5",
+    "tex": "(i) 熱放射の光は運動量をもって出ていくので，前後で出る量が違えば，その差の反動を受ける（解説参照）．　(ii) $\\dfrac{W}{c}\\cdot\\dfrac{\\int\\cos^2\\theta\\sin\\theta\\,d\\theta}{\\int\\cos\\theta\\sin\\theta\\,d\\theta}=\\dfrac{W}{c}\\cdot\\dfrac{1/3}{1/2}=\\dfrac{2W}{3c}$．斜めに出る光は運動量の一部が面に平行で，その成分は打ち消し合い反動にならないため",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　温度が一定なので，熱源からの仕事率と，2つの面から出る放射の仕事率がつり合う．\n\\[ P=\\varepsilon_1\\sigma T^4A+\\varepsilon_2\\sigma T^4A\\quad\\Longrightarrow\\quad T=\\boldsymbol{\\left\\{\\frac{P}{\\sigma A(\\varepsilon_1+\\varepsilon_2)}\\right\\}^{1/4}} \\]\n\n\\textbf{(2)}　前面，背面から毎秒出る放射のエネルギーは\n\\[ W_1=\\frac{\\varepsilon_1}{\\varepsilon_1+\\varepsilon_2}P,\\qquad W_2=\\frac{\\varepsilon_2}{\\varepsilon_1+\\varepsilon_2}P \\]\n前面からの放射の反動は背面の向きに $\\dfrac{2W_1}{3c}$，背面からの放射の反動は前面の向きに $\\dfrac{2W_2}{3c}$ である．$\\varepsilon_2>\\varepsilon_1$ より $W_2>W_1$ なので，合力は\n\\[ F=\\frac{2(W_2-W_1)}{3c}=\\boldsymbol{\\frac{2P(\\varepsilon_2-\\varepsilon_1)}{3c(\\varepsilon_1+\\varepsilon_2)}} \\]\nで，向きは\\textbf{背面から前面へ向かう向き}（太陽の向き）．多く放射する面と反対の向きに押される．\n\n\\textbf{(3)}　$F=ma$ より\n\\[ \\frac{\\varepsilon_2-\\varepsilon_1}{\\varepsilon_1+\\varepsilon_2}=\\frac{3mac}{2P}=\\frac{3\\times250\\times8.0\\times10^{-10}\\times3.0\\times10^8}{2\\times2.0\\times10^3}=\\frac{180}{4.0\\times10^3}=\\boldsymbol{0.045} \\]\n放射の前後の差がわずか $4.5\\,\\%$ あれば，観測された加速度を説明できる．熱源の仕事率 $2.0\\ \\mathrm{kW}$ のうち，差し引き約 $90\\ \\mathrm W$ 分が背面から余分に出ていればよい（$\\dfrac{2\\times90}{3\\times3.0\\times10^8}=2\\times10^{-7}\\ \\mathrm N=ma$）．\n\n\\textbf{(4)}　(2) より加速度は $P$ に比例するので，$a(t)=a_0\\cdot2^{-t/\\tau}$（$\\tau=88$ 年）．速さの変化の合計は\n\\[ \\Delta v=\\int_0^\\infty a(t)\\,dt=\\frac{a_0\\tau}{\\ln2}=\\frac{8.0\\times10^{-10}\\times88\\times3.16\\times10^7}{0.693}=\\frac{8.0\\times10^{-10}\\times2.78\\times10^9}{0.693}=\\boldsymbol{3.2\\ \\mathrm{m/s}} \\]\n加速度はごくわずかでも，長い時間にわたってはたらくと無視できない速さの変化になる．また，この説明が正しければ，余分な加速度は熱源とともに半減期 $88$ 年で減っていくはずであり，観測でこれを確かめられる．\n\n\\textbf{(5)}　\\textbf{(i)}　熱放射は光子の流れであり，エネルギー $E$ の光は運動量 $\\dfrac{E}{c}$ を運び去る．探査機と放射を合わせた全体の運動量は保存されるので，前面と背面から出る放射の運動量がつり合っていなければ，探査機はその差と逆向きの運動量を得る．物質を噴き出さなくても，光そのものが「噴き出すもの」の役割をする（いわば光子ロケット）．放射が前後で同じ（$\\varepsilon_1=\\varepsilon_2$）ときだけ，力は $0$ になる．\n\n\\textbf{(ii)}　角 $\\theta$ の向きに出るエネルギー $dW$ の光は，面に垂直な成分 $\\dfrac{dW}{c}\\cos\\theta$ の運動量を運び，面に平行な成分は円板の法線のまわりで全方向に分布するので打ち消し合う．$dW=k\\cos\\theta\\sin\\theta\\,d\\theta$（$k$ は定数）とおくと\n\\[ W=k\\int_0^{\\pi/2}\\cos\\theta\\sin\\theta\\,d\\theta=\\frac{k}{2},\\qquad \\text{反動}=\\frac{k}{c}\\int_0^{\\pi/2}\\cos^2\\theta\\sin\\theta\\,d\\theta=\\frac{k}{3c} \\]\nよって反動の大きさは $\\dfrac{k}{3c}=\\dfrac{2W}{3c}$ である．同じエネルギー $W$ を法線方向にそろえた光として出せば反動は $\\dfrac{W}{c}$ になる．熱放射では，斜めに出る光が運ぶ運動量の一部が面に平行で，それは反動に寄与しないため，平均して $\\cos\\theta$ の平均値 $\\dfrac23$ 倍に小さくなる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "熱放射も光子の流れなので運動量を運び去り，探査機の前後で放射の量が違えばその差の反動を受ける．平らな面からの熱放射は斜めにも広がるので，反動はエネルギーの流れを $c$ で割った値の $\\frac23$ 倍．わずかな前後の非対称でも，ごく小さな一定の加速度を長期間生み，熱源の減衰とともに減っていく．"
+ },
+ "concepts": [
+  "photon",
+  "momentum-conservation",
+  "heat-temperature",
+  "nuclear-decay"
+ ],
+ "laws": [
+  "momentum-conservation",
+  "impulse-momentum",
+  "newton-2nd",
+  "half-life"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "光の運動量",
+  "熱放射",
+  "反動",
+  "探査機",
+  "半減期",
+  "光子ロケット"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2014 Problem 9）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

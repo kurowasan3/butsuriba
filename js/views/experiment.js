@@ -10,7 +10,7 @@ import {
 } from '../predict.js';
 import { runExperiment, judge, comparable } from '../sim/experiment.js';
 import { clamp, merge } from '../sim/core/params.js';
-export const FILE_VERSION = '0.7.2';
+export const FILE_VERSION = '0.8.0';
 
 const fmt = (v) => {
   if (v == null || !Number.isFinite(v)) return '—';

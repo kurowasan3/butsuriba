@@ -1,37 +1,47 @@
-# PHY-MOM-043 検証: モーターで回るおもりと振り子の2回衝突
-import sympy as sp, numpy as np
-from scipy.integrate import solve_ivp
-e,u,g,l,mp=sp.symbols('e u g ell mprime',positive=True)
-# 衝突: おもりの速度は u のまま。反発係数はおもりの系で適用
-v1=sp.symbols('v1'); v1s=sp.solve(sp.Eq(v1-u,-e*(0-u)),v1)[0]
-v2=sp.symbols('v2'); v2s=sp.solve(sp.Eq(v2-u,-e*(-v1s-u)),v2)[0]
-print('v1=',sp.factor(v1s),' v2=',sp.factor(v2s))
-us=sp.solve(sp.Eq(v1s**2,2*g*l),u)[0]; print('u=',us)
-sb=sp.symbols('s')  # sin(beta)
-sbs=sp.solve(sp.Eq(v2s.subs(u,us)**2-2*g*l*(1+sb),g*l*sb),sb)[0]; print('sin beta=',sp.factor(sbs))
-print('e_max=',sp.solve(sp.Eq(sbs,1),e),' e(beta=30deg)=',sp.solve(sp.Eq(sbs,sp.Rational(1,2)),e))
-J=mp*(v2s+v1s); W=sp.simplify(J*u); dK=sp.Rational(1,2)*mp*(v2s**2-v1s**2)
-print('W=',sp.factor(W.subs(u,us)),' loss=',sp.factor(sp.simplify((W-dK).subs(u,us))))
-# 数値: 振り子の運動を積分し，2回目の後に張力0となる角度を確認
-for ev in [0.2,0.323,0.5]:
-    gv,lv=9.8,1.0; uv=float(us.subs({g:gv,l:lv,e:ev})); v=(1+ev)**2*uv
-    def rhs(t,y): return [y[1], -gv/lv*np.sin(y[0])]
-    def tension(t,y): return lv*y[1]**2+gv*np.cos(y[0])   # T/m
-    tension.terminal=True; tension.direction=-1
-    s=solve_ivp(rhs,[0,5],[0,v/lv],events=tension,rtol=1e-11,atol=1e-12)
-    th=s.y_events[0][0][0]; beta=th-np.pi/2
-    print(ev,'num sin(beta)=',np.sin(beta),' formula',2*ev*(2+ev)/3)
-    assert abs(np.sin(beta)-float(sbs.subs(e,ev)))<1e-6
-    # 1回目: 水平まで上がり張力が正のまま
-    s1=solve_ivp(rhs,[0,5],[0,(1+ev)*uv/lv],events=tension,rtol=1e-11,atol=1e-12,max_step=1e-3)
-    print('   first swing max angle(deg)',np.degrees(max(s1.y[0])),' slack events',len(s1.t_events[0]))
-    assert abs(np.degrees(max(s1.y[0]))-90)<.01
+# PHY-MOM-043 検算：一定の速さで動く板と壁の間を往復する小球
+# 床の座標で P と B の位置を時刻ごとに追う事象シミュレーション（衝突は B の系で相対速度を反転）
+import numpy as np, sympy as sp
+m, u, U, D, n = sp.symbols('m u U D n', positive=True)
 
-# 登録した答えとの照合
+def simulate(mv, uv, Uv, Dv, N=12):
+    xB = Dv; xP = Dv; vP = uv          # 壁は x=0．1回目の衝突の瞬間（P は B の位置，右向きに速さ u）
+    t = 0.0; rec = []
+    for k in range(N):
+        rec.append(dict(t=t, u=abs(vP), D=xB))
+        v_rel = vP - (-Uv); vP_new = -Uv - v_rel           # B の系で反転
+        J = mv*abs(vP_new - vP); Wk = 0.5*mv*(vP_new**2 - vP**2)
+        if k == 0: first = dict(speed=abs(vP_new), J=J, W=Wk)
+        vP = vP_new
+        tw = xP/(-vP); t += tw; xB -= Uv*tw; xP = 0.0; vP = -vP     # 壁へ
+        tb = (xB - xP)/(vP + Uv); t += tb; xB -= Uv*tb; xP = xB     # B へ
+    return first, rec
+f1, rec = simulate(1.0, 1.3, 0.4, 2.0)
+inv = [r['D']*(r['u'] + 0.4) for r in rec]
+assert max(inv) - min(inv) < 1e-12
+_, rec1 = simulate(1.0, 1.0, 1.0, 1.0, 6)
+print('u=U:', [(round(r['D'], 6), r['u']) for r in rec1])
+k5 = [i for i, r in enumerate(rec1) if abs(r['D'] - 0.2) < 1e-12][0] + 1
+ratioK = (rec1[k5-1]['u']/rec1[0]['u'])**2
+# U ≪ u：K ∝ D^p の指数を数値で
+_, recs = simulate(1.0, 1.0, 1e-4, 1.0, 4000)
+Ds = np.array([r['D'] for r in recs]); Ks = np.array([r['u']**2/2 for r in recs])
+pfit = np.polyfit(np.log(Ds), np.log(Ks), 1)[0]
+print('p fit', pfit, ' k5', k5, ' ratio', ratioK)
+
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_mp,_l=sp.symbols("m' l",positive=True); _n={mp:_mp,l:_l}
-_e30=[q for q in sp.solve(sp.Eq(sbs,sp.Rational(1,2)),e) if q>0]; assert len(_e30)==1
-check(__file__, [('1','v_1',v1s), ('1','v_2',v2s), ('2','u',us.subs(_n)), ('3',1,sbs), ('4',1,_e30[0]), ('5','W',W.subs(u,us).subs(_n)), ('5','ΔE',(W-dK).subs(u,us).subs(_n))],
-      vals=[{e:.27,u:2.3,g:9.8,_l:.83,_mp:.36}, {e:.46,u:1.7,g:9.8,_l:1.9,_mp:1.4}])
-_em=[q for q in sp.solve(sp.Eq(sbs,1),e) if q>0]; assert len(_em)==1 and abs(float(_em[0])-(10**.5/2-1))<1e-12 and round(float(_e30[0]),2)==.32
+cache = {}
+def S(fn):
+    def f(d):
+        k = tuple(float(d[s]) for s in (m, u, U, D))
+        if k not in cache: cache[k] = simulate(*k)
+        return fn(*cache[k])
+    return f
+nn = 4
+_v = [{m: 1.1, u: 1.3, U: 0.4, D: 2.0, n: nn}, {m: 0.3, u: 0.5, U: 1.7, D: 0.8, n: nn}]
+check(__file__, [('1', '速さ', S(lambda a, r: a['speed'])), ('1', 'J', S(lambda a, r: a['J'])), ('1', 'W', S(lambda a, r: a['W'])),
+                 ('2', 'τ_1', S(lambda a, r: r[1]['t'] - r[0]['t'])), ('2', 'u_2', S(lambda a, r: r[1]['u'])), ('2', 'D_2', S(lambda a, r: r[1]['D'])),
+                 ('3', 'u_n', S(lambda a, r: r[nn-1]['u'])), ('3', 'D_n', S(lambda a, r: r[nn-1]['D'])),
+                 ('4', '回数', k5), ('4', '何倍か', ratioK)], vals=_v, tol=1e-9,
+      skip={('5', 'p'): 'U≪u での指数は数値の当てはめで下の assert で確かめる'})
+assert abs(pfit + 2) < 1e-3

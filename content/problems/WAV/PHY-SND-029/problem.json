@@ -1,0 +1,130 @@
+{
+ "id": "PHY-SND-029",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-02",
+ "topic": "弾丸の衝撃波（クラック）と発射音の届く時刻・来る方向（方向は銃の位置によらないこと，クラックが聞こえない範囲）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，銃口 A から時刻 $0$ に弾丸が水平に打ち出され，音速 $V$ より大きい一定の速さ $v$ で直線上を進む（減速は無視する）．弾丸は通過する各点で，その瞬間に音を出すとみなす．これらの音が重なってできる衝撃波は，マイクロホンには鋭い音（以下，クラックとよぶ）として記録される．また銃口からは，時刻 $0$ に発射音が出る．\n\nマイクロホン P は弾道から距離 $d$ の点にあり，P から弾道に下ろした垂線の足 Q は，A から弾丸の進む向きに距離 $D$ の位置にある．$M=\\dfrac vV$ とし，空気は静止しているものとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "弾道上で A から距離 $s$ の点を弾丸が通過するときに出た音が P に届く時刻 $t(s)$ を書け．クラックは，$t(s)$ が最小となる点で出た音である．この点の A からの距離 $s_{\\mathrm c}$ と，クラックが P に届く時刻 $t_{\\mathrm c}$ を $D,\\ d,\\ M,\\ v$ で表せ．ただし $s_{\\mathrm c}>0$ とする．"
+     },
+     {
+      "id": "2",
+      "tex": "$V=340\\ \\mathrm{m/s}$，$v=884\\ \\mathrm{m/s}$，$D=120\\ \\mathrm m$，$d=50\\ \\mathrm m$ のとき，クラックと発射音が P に届く時刻，およびその差を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "P で聞くと，クラックは P から (1) の点へ向かう方向から来る．この方向が，弾道を A の側へ向かう向き（弾丸の進む向きと逆）となす角を $\\psi$ とする．$\\cos\\psi$ を求め，$\\psi$ が $D,\\ d$ によらないことを示せ．また，「クラックが来た方向に銃がある」という考えが誤りであることを，(2) の数値で P から A への方向と比べて説明せよ．"
+     },
+     {
+      "id": "4",
+      "tex": "直線 AP が弾丸の進む向きとなす角を $\\varphi$ とする．$\\varphi$ がある角 $\\varphi_0$ より大きい位置では，発射音と別にクラックが聞こえることはない．その理由を説明し，(2) の $V,\\ v$ のときの $\\cos\\varphi_0$ を求めよ．また，$\\varphi=\\varphi_0$ のとき (3) のクラックの来る方向がどうなるかを述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左端の銃口 A から右向きに弾丸が速さ v で進む水平な弾道（破線）．弾道の上方，距離 d の位置にマイクロホン P があり，P から弾道に下ろした垂線の足 Q は A から右へ距離 D．A と P を結ぶ点線が弾丸の進む向きとなす角を φ とする．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$t(s)=\\dfrac sv+\\dfrac{\\sqrt{(D-s)^2+d^2}}{V}$，$s_{\\mathrm c}=D-\\dfrac{d}{\\sqrt{M^2-1}}$，$t_{\\mathrm c}=\\dfrac{D+d\\sqrt{M^2-1}}{v}$",
+    "grading": "s_c：D-d/sqrt(M^2-1) ; t_c：(D+d sqrt(M^2-1))/v"
+   },
+   {
+    "id": "2",
+    "tex": "クラック $0.271\\ \\mathrm s$，発射音 $0.382\\ \\mathrm s$，差 $0.111\\ \\mathrm s$",
+    "grading": "t_c：0.2715 [s] ; 発射音：0.3824 [s] ; 差：0.1109 [s]"
+   },
+   {
+    "id": "3",
+    "tex": "$\\cos\\psi=\\dfrac1M$（$D,\\ d$ を含まない）．(2) では $\\cos\\psi=\\dfrac5{13}$（約 $67^\\circ$）だが，A の方向は $\\tan^{-1}\\dfrac5{12}$（約 $23^\\circ$）で一致しない",
+    "grading": "cosψ：1/M ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$s_{\\mathrm c}<0$ となり，最初に届く音は A で出た音（発射音と同時）になるから．$\\cos\\varphi_0=\\dfrac{5}{13}$．$\\varphi=\\varphi_0$ ではクラックの来る方向がちょうど A の方向になる",
+    "grading": "cosφ_0：5/13 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　弾道上の各点から出た音のうち，最も早く P に届くものがクラックである．届く時刻を出た点の位置の関数として表し，その最小を調べる．\n\n\\textbf{(1)}　A から $s$ の点を通過するのは時刻 $s/v$ で，そこから P までの距離は $\\sqrt{(D-s)^2+d^2}$ なので\n\\[ t(s)=\\frac sv+\\frac{\\sqrt{(D-s)^2+d^2}}{V} \\]\n最小の条件は\n\\[ \\frac{dt}{ds}=\\frac1v-\\frac{D-s}{V\\sqrt{(D-s)^2+d^2}}=0\\quad\\Longrightarrow\\quad \\frac{D-s}{\\sqrt{(D-s)^2+d^2}}=\\frac Vv=\\frac1M \\]\nこれを解いて $D-s=\\dfrac{d}{\\sqrt{M^2-1}}$，すなわち\n\\[ s_{\\mathrm c}=\\boldsymbol{D-\\frac{d}{\\sqrt{M^2-1}}} \\]\nこのとき $\\sqrt{(D-s_{\\mathrm c})^2+d^2}=\\dfrac{dM}{\\sqrt{M^2-1}}$ なので\n\\[ t_{\\mathrm c}=\\frac{1}{v}\\left(D-\\frac{d}{\\sqrt{M^2-1}}\\right)+\\frac{M}{v}\\cdot\\frac{dM}{\\sqrt{M^2-1}}=\\boldsymbol{\\frac{D+d\\sqrt{M^2-1}}{v}} \\]\n\n\\textbf{(2)}　$M=\\dfrac{884}{340}=2.6=\\dfrac{13}5$，$\\sqrt{M^2-1}=\\dfrac{12}5$．$s_{\\mathrm c}=120-\\dfrac{50\\times5}{12}>0$ を確かめたうえで\n\\[ t_{\\mathrm c}=\\frac{120+50\\times2.4}{884}=\\frac{240}{884}=\\boldsymbol{0.271\\ \\mathrm s} \\]\n発射音は距離 $\\sqrt{120^2+50^2}=130\\ \\mathrm m$ を進むので\n\\[ t_{\\mathrm m}=\\frac{130}{340}=\\boldsymbol{0.382\\ \\mathrm s} \\]\n差は $\\boldsymbol{0.111\\ \\mathrm s}$ で，クラックが先に届く．\n\n\\textbf{(3)}　P から (1) の点へ向かうベクトルは，弾道に沿って A の側へ $D-s_{\\mathrm c}=\\dfrac{d}{\\sqrt{M^2-1}}$，弾道へ向かって $d$ である．よって\n\\[ \\cos\\psi=\\frac{d/\\sqrt{M^2-1}}{\\sqrt{\\dfrac{d^2}{M^2-1}+d^2}}=\\boldsymbol{\\frac1M} \\]\nで，$D,\\ d$ を含まない．クラックの方向は衝撃波の面（円すい）に垂直な方向であり，円すいの開きは弾丸の速さだけで決まるからである．\n(2) では $\\cos\\psi=\\dfrac5{13}$ で $\\psi\\approx67^\\circ$．一方，P から A を見る方向が弾道となす角は $\\tan^{-1}\\dfrac{d}{D}=\\tan^{-1}\\dfrac5{12}\\approx23^\\circ$ である．クラックの方向は銃の位置ではなく弾丸の速さで決まるので，クラックの来た方向に銃があるとは限らない．\n\n\\textbf{(4)}　$\\tan\\varphi=\\dfrac dD$ である．$s_{\\mathrm c}>0$ の条件は $D>\\dfrac{d}{\\sqrt{M^2-1}}$，すなわち $\\tan\\varphi<\\sqrt{M^2-1}$，$\\cos\\varphi>\\dfrac1M$ である．これが成り立たないとき，$s\\ge0$ の範囲では $\\dfrac{dt}{ds}>0$ なので $t(s)$ は $s=0$ で最小になる．最初に届く音は A で時刻 $0$ に出た音で，発射音と同時に届くから，別のクラックは聞こえない（衝撃波の円すいは A より前でしかつくられない）．よって\n\\[ \\cos\\varphi_0=\\frac1M=\\boldsymbol{\\frac{5}{13}} \\]\n$\\varphi=\\varphi_0$ では $s_{\\mathrm c}=0$ で，(3) のクラックの来る方向がちょうど A の方向と一致する．$\\varphi<\\varphi_0$ の位置では，クラックは A より弾丸の進む側の点から来るので，A の方向より弾道に対して立った（$\\psi$ が大きい）方向から聞こえる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "弾道上の各点から出た音の届く時刻 $t(s)$ の最小がクラック（衝撃波）である．最小の条件から，クラックは弾道と $\\cos\\psi=1/M$ の角をなす方向から来て，その方向は銃の位置によらない．$\\cos\\varphi>1/M$ の範囲でだけ，クラックは発射音より先に別に聞こえる．"
+ },
+ "concepts": [
+  "doppler",
+  "wave-basics"
+ ],
+ "laws": [
+  "wave-speed",
+  "doppler"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "衝撃波",
+  "超音速",
+  "到着時刻",
+  "ホイヘンスの原理",
+  "音源の位置推定",
+  "最小値"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2026 Problem 8）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

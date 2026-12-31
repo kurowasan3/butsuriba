@@ -1,0 +1,141 @@
+{
+ "id": "PHY-HEA-012",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "2 層の大気による温室効果（各層の放射のつり合い，素通りの割合が同じ 1 層の大気との地表の温度の違い）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "惑星の大気の温室効果を，次の簡単なモデルで考える．地表が単位面積・単位時間に吸収する太陽の光のエネルギー（反射や昼夜・緯度による違いを平均したもの）を $F$ とする．大気が無いとき，黒体として赤外線を放射する地表の温度 $T_{\\mathrm e}$ は $\\sigma T_{\\mathrm e}^4=F$ で決まる（$\\sigma$ はシュテファン・ボルツマン定数）．$T_{\\mathrm e}=255\\,\\mathrm K$ とする．\n\n大気は，水平な薄い層の集まりとみなす．どの層も太陽の光はすべて素通りさせる．赤外線については，各層は上下どちらから来た赤外線も割合 $\\varepsilon$（$0<\\varepsilon\\le1$）を吸収し，残りを素通りさせる（反射はしない）．温度 $T$ の層は，上向きと下向きにそれぞれ単位面積・単位時間あたり $\\varepsilon\\sigma T^4$ の赤外線を放射する．地表は赤外線について黒体で，温度 $T_{\\mathrm s}$ のとき $\\sigma T_{\\mathrm s}^4$ を放射する．地表と各層の温度は一定（定常状態）で，熱の伝導や対流は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$2^{1/4}=1.19$，$3^{1/4}=1.32$，$\\left(\\dfrac53\\right)^{1/4}=1.136$，$\\left(\\dfrac85\\right)^{1/4}=1.125$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "大気が 1 つの層だけからなるとき，地表の温度 $T_{\\mathrm s}$ と層の温度 $T_{\\mathrm a}$ を $\\varepsilon$ と $T_{\\mathrm e}$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "大気が上下 2 つの層（下を層 1，上を層 2）からなり，どちらも $\\varepsilon=1$ であるとき，$T_{\\mathrm s}$，層 1 の温度 $T_1$，層 2 の温度 $T_2$ を $T_{\\mathrm e}$ で表せ．また，$T_{\\mathrm s}$ の値を有効数字 2 桁で求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "大気が 2 つの層からなり，どちらの層も吸収の割合が $\\varepsilon$ であるとき，$T_{\\mathrm s}$，$T_1$，$T_2$ を $\\varepsilon$ と $T_{\\mathrm e}$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) で $\\varepsilon=\\dfrac12$ のとき，$T_{\\mathrm s}$ の値を有効数字 3 桁で求めよ．また，地表から出た赤外線が大気を素通りして宇宙へ出る割合が同じになる「1 つの層で $\\varepsilon=\\dfrac34$」の大気と比べたとき，$T_{\\mathrm s}^4$ の比 $\\dfrac{T_{\\mathrm s}^4(\\text{2 層})}{T_{\\mathrm s}^4(\\text{1 層})}$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "「大気が地表からの赤外線を素通りさせる割合が同じなら，温室効果（地表の温度）も同じになる」という考えは正しくない．(4) の結果をもとに，その理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "地表の上に，薄い大気の層1と，その上の層2が水平に描かれている．太陽の光の矢印は2つの層を素通りして地表に届く．赤外線（破線の矢印）は地表から層1へ，層1から層2へ上向きに，また層1から地表へ下向きに出ている．地表の温度はTs，層1の温度はT1，層2の温度はT2である．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_{\\mathrm s}=\\left(\\dfrac{2}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}$，$T_{\\mathrm a}=\\left(\\dfrac{1}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}$",
+    "grading": "T_s：(2/(2-ε))^(1/4) T_e ; T_a：(1/(2-ε))^(1/4) T_e"
+   },
+   {
+    "id": "2",
+    "tex": "$T_{\\mathrm s}=3^{1/4}T_{\\mathrm e}$，$T_1=2^{1/4}T_{\\mathrm e}$，$T_2=T_{\\mathrm e}$，$T_{\\mathrm s}=3.4\\times10^2\\,\\mathrm K$",
+    "grading": "T_s：3^(1/4) T_e ; T_1：2^(1/4) T_e ; T_2：T_e ; T_sの値：3.4×10^2 [K]"
+   },
+   {
+    "id": "3",
+    "tex": "$T_{\\mathrm s}=\\left(\\dfrac{2+\\varepsilon}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}$，$T_1=\\left(\\dfrac{1+\\varepsilon}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}$，$T_2=\\left(\\dfrac{1}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}$",
+    "grading": "T_s：((2+ε)/(2-ε))^(1/4) T_e ; T_1：((1+ε)/(2-ε))^(1/4) T_e ; T_2：(1/(2-ε))^(1/4) T_e"
+   },
+   {
+    "id": "4",
+    "tex": "$T_{\\mathrm s}=290\\,\\mathrm K$，比 $\\dfrac{25}{24}$",
+    "grading": "T_sの値：290 [K] ; 比：25/24"
+   },
+   {
+    "id": "5",
+    "tex": "宇宙へ出る赤外線の総量はつねに $F$ であるが，2 層では上の層ほど温度が低く，冷たい層は弱くしか放射しない．同じ $F$ を宇宙へ出すには下の層や地表がより高温でなければならず，吸収する物質が高い所まで分かれて広がっているほど地表は暖かくなる．素通りの割合だけでなく，吸収が高さ方向にどう分布するかで温室効果が変わる",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "$x=\\sigma T^4$ の形で書く．$x_{\\mathrm s}=\\sigma T_{\\mathrm s}^4$ などとし，$F=\\sigma T_{\\mathrm e}^4$ である．定常状態では，地表・各層のそれぞれで吸収と放射がつり合い，惑星全体では宇宙へ出る赤外線の総量が $F$ に等しい．\n\n\\textbf{(1)}　宇宙へ出る赤外線は，層が素通りさせた地表の分 $(1-\\varepsilon)x_{\\mathrm s}$ と層の上向きの放射 $\\varepsilon x_{\\mathrm a}$ である．\n\\[ (1-\\varepsilon)x_{\\mathrm s}+\\varepsilon x_{\\mathrm a}=F\\quad(\\text{全体}),\\qquad \\varepsilon x_{\\mathrm s}=2\\varepsilon x_{\\mathrm a}\\quad(\\text{層}). \\]\n層の式から $x_{\\mathrm a}=\\frac{x_{\\mathrm s}}2$．全体の式に入れて $x_{\\mathrm s}\\left(1-\\frac\\varepsilon2\\right)=F$，\n\\[ T_{\\mathrm s}=\\boldsymbol{\\left(\\frac{2}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}},\\qquad T_{\\mathrm a}=\\boldsymbol{\\left(\\frac{1}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}}. \\]\n\n\\textbf{(2)}　$\\varepsilon=1$ では，各層は下から来る赤外線をすべて吸収する．宇宙へ出るのは層 2 の上向きの放射だけなので $x_2=F$．層 2 のつり合い $x_1=2x_2$ より $x_1=2F$．層 1 のつり合い $x_{\\mathrm s}+x_2=2x_1$ より $x_{\\mathrm s}=3F$．したがって\n\\[ T_{\\mathrm s}=\\boldsymbol{3^{1/4}T_{\\mathrm e}},\\qquad T_1=\\boldsymbol{2^{1/4}T_{\\mathrm e}},\\qquad T_2=\\boldsymbol{T_{\\mathrm e}}, \\]\n\\[ T_{\\mathrm s}=1.32\\times255\\fallingdotseq\\boldsymbol{3.4\\times10^2\\,\\mathrm K}. \\]\n\n\\textbf{(3)}　層 1 から上向きに出ていく赤外線は，地表の分の素通り $(1-\\varepsilon)x_{\\mathrm s}$ と層 1 の放射 $\\varepsilon x_1$ の和 $U=(1-\\varepsilon)x_{\\mathrm s}+\\varepsilon x_1$ である．\n\\begin{itemize}\n\\item 層 2：$U$ の割合 $\\varepsilon$ を吸収し，$2\\varepsilon x_2$ を放射するので $\\varepsilon U=2\\varepsilon x_2$，すなわち $x_2=\\frac U2$．\n\\item 全体：宇宙へ出るのは $(1-\\varepsilon)U+\\varepsilon x_2=F$．\n\\item 層 1：地表から $\\varepsilon x_{\\mathrm s}$，層 2 の下向きの放射 $\\varepsilon x_2$ から $\\varepsilon\\cdot\\varepsilon x_2$ を吸収するので $\\varepsilon x_{\\mathrm s}+\\varepsilon^2x_2=2\\varepsilon x_1$．\n\\end{itemize}\n第 1・2 式より $U\\left(1-\\varepsilon+\\frac\\varepsilon2\\right)=F$，$U=\\frac{2F}{2-\\varepsilon}$，$x_2=\\frac{F}{2-\\varepsilon}$．第 3 式より $x_{\\mathrm s}=2x_1-\\varepsilon x_2$ で，これを $U$ の式に入れると $U=(1-\\varepsilon)(2x_1-\\varepsilon x_2)+\\varepsilon x_1=(2-\\varepsilon)x_1-\\varepsilon(1-\\varepsilon)x_2$．よって\n\\[ (2-\\varepsilon)x_1=\\frac{2F}{2-\\varepsilon}+\\frac{\\varepsilon(1-\\varepsilon)F}{2-\\varepsilon}=\\frac{(2-\\varepsilon)(1+\\varepsilon)F}{2-\\varepsilon},\\qquad x_1=\\frac{(1+\\varepsilon)F}{2-\\varepsilon}, \\]\n\\[ x_{\\mathrm s}=2x_1-\\varepsilon x_2=\\frac{(2+\\varepsilon)F}{2-\\varepsilon}. \\]\n\\[ T_{\\mathrm s}=\\boldsymbol{\\left(\\frac{2+\\varepsilon}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}},\\quad T_1=\\boldsymbol{\\left(\\frac{1+\\varepsilon}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}},\\quad T_2=\\boldsymbol{\\left(\\frac{1}{2-\\varepsilon}\\right)^{1/4}T_{\\mathrm e}}. \\]\n（地表のつり合い $F+\\varepsilon x_1+(1-\\varepsilon)\\varepsilon x_2=x_{\\mathrm s}$ も満たすことが確かめられる．$\\varepsilon=1$ で (2) に一致する．）\n\n\\textbf{(4)}　$\\varepsilon=\\frac12$ では $x_{\\mathrm s}=\\frac{5/2}{3/2}F=\\frac53F$ なので\n\\[ T_{\\mathrm s}=\\left(\\frac53\\right)^{1/4}\\times255=1.136\\times255\\fallingdotseq\\boldsymbol{290\\,\\mathrm K}. \\]\n地表の赤外線が 2 層を素通りする割合は $\\left(1-\\frac12\\right)^2=\\frac14$ で，1 層で $\\varepsilon=\\frac34$ の大気と同じである．後者は (1) より $x_{\\mathrm s}=\\frac{2}{2-3/4}F=\\frac85F$（$T_{\\mathrm s}=1.125\\times255\\fallingdotseq287\\,\\mathrm K$）．比は\n\\[ \\frac{5/3}{8/5}=\\boldsymbol{\\frac{25}{24}} \\]\nで，2 層の方が地表は暖かい．\n\n\\textbf{(5)}　どちらの大気でも，宇宙へ出る赤外線の総量は吸収した太陽の光と同じ $F$ でなければならない．2 層の大気では，宇宙へ向かう放射の一部を受けもつ上の層（層 2）が下の層より冷たい（$x_2=\\frac23F<x_1=F$）．冷たい層は弱くしか放射しないので，同じ $F$ を宇宙へ出すためには，その下の層や地表が 1 層の場合より高温でなければならない．このように，地表の温度は素通りの割合だけでは決まらず，吸収する物質が高さ方向にどのように分かれて広がっているか（上の方の冷たい層から宇宙へ放射すること）によって変わる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "放射のつり合いのモデルでは，地表・各層ごとの「吸収＝放射」と，惑星全体の「宇宙へ出る赤外線＝吸収した太陽の光 $F$」を連立する．層が多いほど，また吸収が上の冷たい層まで分かれて広がっているほど，同じ $F$ を宇宙へ出すために下が高温になる．素通りの割合が同じでも，層の分かれ方で地表の温度は変わる．"
+ },
+ "concepts": [
+  "heat-temperature"
+ ],
+ "laws": [
+  "absolute-temperature-def",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱放射",
+  "温室効果",
+  "放射のつり合い",
+  "シュテファン・ボルツマンの法則",
+  "大気のモデル",
+  "誤概念"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2024 T1 Greenhouse Effect）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

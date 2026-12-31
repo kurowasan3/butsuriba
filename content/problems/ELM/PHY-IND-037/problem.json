@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "ELM",
  "unit": "ELM-05",
- "topic": "鉛直磁場中の斜面レールでおもりを引き上げる導体棒（浮き上がりの制約と損失最小の傾き）",
+ "topic": "傾いた磁場の中を水平に引かれる導体棒（終端速度と浮き上がりの条件）",
  "course": "物理",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "derivation"
  ],
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図は，水平面と角 $\\theta$（$0<\\theta<\\frac{\\pi}{2}$）をなす斜面を横から見たものである．斜面上には間隔 $\\ell$ の平行な2本の金属レールが最大傾斜の方向に敷かれ，その上に質量 $m$ の導体棒がレールと直交するように置かれている（図では棒の断面を円で示す）．棒はレールの上に置いてあるだけで，レールから浮き上がることができる．棒の中央には斜面と平行な軽い糸がつけられ，斜面の上端にあるなめらかな滑車を通して質量 $M$（$M>m$）のおもりをつるしている．レールの下端は，起電力 $E$ の電池，抵抗値 $r$ の抵抗，スイッチ S を直列につないだ導線で結ばれている．空間には鉛直上向きで磁束密度の大きさ $B$ の一様な磁場がかかっており，電池の向きは，S を閉じると棒に図の ⊙ の向き（紙面の裏から表）に電流が流れるように選んである．摩擦，電池の内部抵抗，抵抗 $r$ 以外の電気抵抗，回路の自己誘導，回路の電流がつくる磁場は無視する．レールと糸は十分に長い．重力加速度の大きさを $g$ とする．\n\n棒を手で支えて静止させておき，S を閉じると同時に静かにはなしたところ，棒は斜面を下り，おもりは上昇しはじめた．やがて棒の速さは一定になった（これを定常状態とよぶ）．"
+    "tex": "水平な床の上に，間隔 $l$ の2本の平行な導体レールが固定されている．レールの左端どうしは抵抗値 $R$ の抵抗でつながれている．質量 $m$ の導体棒 PQ をレールに垂直にのせる．棒はレールの上をなめらかに動くことができ，レールに固定されていないので，上向きの力が重力にまさればレールから浮き上がる．レールと棒の抵抗，回路の自己インダクタンスは無視する．重力加速度の大きさを $g$ とする．\n\nこの空間には，磁束密度の大きさ $B$ の一様な磁場がある．磁場の向きは，レールを含む鉛直面（図の「横から見た図」の面）内にあり，鉛直上向きからレールの右向きに角 $\\theta$（$0<\\theta<90^\\circ$）だけ傾いている．\n\n時刻 $t=0$ に静止していた棒を，レールに平行で右向きの一定の大きさ $F$ の力で引き始める．"
    },
    {
     "type": "figure",
@@ -26,23 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "定常状態で棒を流れる電流 $I_\\infty$ と，おもりが上昇する速さ $v_\\infty$ を求めよ．"
+      "tex": "棒が右向きに速さ $v$ で動いているとき，棒を流れる電流の大きさ $I$ を求めよ．また，棒が磁場から受ける力の水平成分と鉛直成分の大きさを求め，それぞれの向きを答えよ．"
      },
      {
       "id": "2",
-      "tex": "定常状態で，抵抗で発生するジュール熱の仕事率を電池が供給する仕事率で割った値を損失率 $\\lambda$ とする．$\\lambda$ を $\\theta$ の関数として表せ．また，仮に棒がレールから浮き上がらないように押さえられているとすると，$\\lambda$ を最小にする $\\theta$ は $\\theta_1$ である．$\\sin\\theta_1$ と $\\lambda$ の最小値を求めよ．"
+      "tex": "棒がレールから浮き上がらないとする．十分時間がたったときの棒の速さ $v_{\\text f}$ を求めよ．また，速さが $v_{\\text f}$ に近づくときの時定数 $\\tau$（$v_{\\text f}-v$ が $e^{-t/\\tau}$ に比例して減るときの $\\tau$）を求めよ．"
      },
      {
       "id": "3",
-      "tex": "棒が押さえられていないとき，定常状態で棒がレールから受ける垂直抗力の大きさ $N_\\infty$ を $\\theta$ の関数として求めよ．また，$\\theta=\\theta_1$ のときの $N_\\infty$ を求めよ．"
+      "tex": "棒の速さが $v_{\\text f}$ に近づいたときに，レールが棒に及ぼす垂直抗力の大きさ $N_{\\text f}$ を求めよ．また，棒が一度もレールから浮き上がらないための $\\theta$ の条件を，$m$，$g$，$F$ で表せ．"
      },
      {
       "id": "4",
-      "tex": "S を閉じた直後に棒がレールから受ける垂直抗力を，棒が浮き上がらないと仮定して $N_0$ とする．$N_0$ を求めよ．また，棒が運動の途中で一度もレールから浮き上がらないための $\\theta$ の条件を求めよ．"
+      "tex": "$m$，$g$，$F$，$B$，$l$，$R$ を変えずに，(3) の条件を満たす範囲で $\\theta$ を変える．$v_{\\text f}$ はいくらでも大きくできるわけではなく，ある値 $v_{\\max}$ に近づくのが限界である．$v_{\\max}$ を求めよ．"
      },
      {
       "id": "5",
-      "tex": "以下，$EB\\ell>gr\\sqrt{M^2-m^2}$ とし，$k=\\dfrac{mgr}{EB\\ell}$ とおく．棒が押さえられていないとき，運動の途中で棒が浮き上がらず，しかもおもりを引き上げることができる範囲で，$\\lambda$ を最小にする $\\theta$ を $\\theta_2$ とする．$\\tan\\theta_2$ と，そのときの $\\lambda$ を $M$，$m$，$k$ で表せ．"
+      "tex": "(3) の条件には $B$，$l$，$R$ が含まれない．その理由を，磁場から受ける力の向きに注目して説明せよ．また，磁場の向きはそのままで，棒を左向きに一定の力 $F$ で引いた場合，棒は浮き上がることがあるか．理由とともに答えよ．"
      }
     ]
    }
@@ -55,45 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "水平面と角 θ をなし，右へ上る斜面を横から見ている．斜面上に質量 m の導体棒の断面があり，電流は紙面の裏から表の向き．棒から斜面に平行な糸が上端の滑車を通り，右側に質量 M のおもりをつるす．磁場 B は鉛直上向き．レール下端の2端子の間には，電池 E，抵抗 r，スイッチ S が直列につながれている．",
+   "alt": "左：上から見た図．間隔 l の2本の水平なレールの左端が抵抗 R でつながれ，レールに垂直な棒 PQ が右向きの力 F で引かれる．右：横から見た図．水平な床（レール）の上に棒の断面があり，力 F は右向き．磁場 B は鉛直上向きから右へ角 θ だけ傾いた向きの平行な矢印で示されている．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "右へ上る斜面上の棒にはたらく力．重力 mg は鉛直下向き，張力 Mg は斜面に沿って上向き，垂直抗力 N は斜面に垂直で左上向き，電磁力 IBℓ は水平左向き．電磁力は，斜面に沿って下向きの成分 IBℓ cosθ と，斜面から引き離す左上向きの成分 IBℓ sinθ に分解されている．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$I_\\infty=\\dfrac{(M-m\\sin\\theta)g}{B\\ell\\cos\\theta}$，$v_\\infty=\\dfrac{EB\\ell\\cos\\theta-(M-m\\sin\\theta)gr}{B^2\\ell^2\\cos^2\\theta}$",
-    "grading": "I_∞：(M-m sin(θ))g/(B l cos(θ)) ; v_∞：(E B l cos(θ)-(M-m sin(θ))g r)/(B^2 l^2 cos(θ)^2)"
+    "tex": "$I=\\dfrac{Blv\\cos\\theta}{R}$，水平成分 $\\dfrac{B^2l^2v\\cos^2\\theta}{R}$（左向き），鉛直成分 $\\dfrac{B^2l^2v\\sin\\theta\\cos\\theta}{R}$（上向き）",
+    "grading": "I：B l v cos(θ)/R ; 水平成分：B^2 l^2 v cos(θ)^2/R ; 鉛直成分：B^2 l^2 v sin(θ)cos(θ)/R ; 記述"
    },
    {
     "id": "2",
-    "tex": "$\\lambda=\\dfrac{(M-m\\sin\\theta)gr}{EB\\ell\\cos\\theta}$，$\\sin\\theta_1=\\dfrac{m}{M}$，最小値 $\\dfrac{gr\\sqrt{M^2-m^2}}{EB\\ell}$",
-    "grading": "λ：(M-m sin(θ))g r/(E B l cos(θ)) ; sinθ_1：m/M ; λの最小値：g r sqrt(M^2-m^2)/(E B l)"
+    "tex": "$v_{\\text f}=\\dfrac{FR}{B^2l^2\\cos^2\\theta}$，$\\tau=\\dfrac{mR}{B^2l^2\\cos^2\\theta}$",
+    "grading": "v_f：F R/(B^2 l^2 cos(θ)^2) ; τ：m R/(B^2 l^2 cos(θ)^2)"
    },
    {
     "id": "3",
-    "tex": "$N_\\infty=\\dfrac{(m-M\\sin\\theta)g}{\\cos\\theta}$，$\\theta=\\theta_1$ で $N_\\infty=0$",
-    "grading": "N_∞：(m-M sin(θ))g/cos(θ) ; θ=θ_1のときのN_∞：0"
+    "tex": "$N_{\\text f}=mg-F\\tan\\theta$，$\\tan\\theta<\\dfrac{mg}{F}$",
+    "grading": "N_f：m g-F tan(θ) ; 記述"
    },
    {
     "id": "4",
-    "tex": "$N_0=mg\\cos\\theta-\\dfrac{EB\\ell}{r}\\sin\\theta$，条件 $\\tan\\theta\\le\\dfrac{mgr}{EB\\ell}$",
-    "grading": "N_0：m g cos(θ)-(E B l/r)sin(θ) ; 記述"
+    "tex": "$v_{\\max}=\\dfrac{R(F^2+m^2g^2)}{FB^2l^2}$",
+    "grading": "v_max：R(F^2+m^2 g^2)/(F B^2 l^2)"
    },
    {
     "id": "5",
-    "tex": "$\\tan\\theta_2=k$，$\\lambda=\\dfrac{k}{m}\\left(M\\sqrt{1+k^2}-mk\\right)$",
-    "grading": "tanθ_2：k ; λ：(k/m)(M sqrt(1+k^2)-m k)"
+    "tex": "力は磁場に垂直で向きが決まり，終端では水平成分が $F$ に等しいので鉛直成分は $F\\tan\\theta$ になる．左向きに引くと鉛直成分は下向きなので浮き上がらない",
+    "grading": "記述"
    }
   ]
  },
@@ -103,37 +94,59 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
+     "type": "text",
+     "tex": "\\textbf{方針}　誘導起電力をつくるのは，磁場のうち棒の速度に垂直な成分（鉛直成分 $B\\cos\\theta$）である．一方，電流が受ける力は磁場全体に垂直なので，水平面から $\\theta$ だけ傾いた向きを向く．"
     },
     {
      "type": "text",
-     "tex": "\\textbf{力の向き}　電流は ⊙ 向き，磁場は鉛直上向きなので，棒が受ける力 $F=IB\\ell$ は\\textbf{水平で斜面の下側（図の左）向き}である．これを斜面方向と斜面に垂直な方向に分けると，斜面に沿って下向きに $F\\cos\\theta$，斜面から\\textbf{引き離す向き}に $F\\sin\\theta$ となる．糸の張力は斜面に平行なので，垂直抗力には関係しない．\n\n\\textbf{(1)} 定常状態では棒もおもりも等速なので，糸の張力は $Mg$ で，棒の斜面方向の力のつり合いは\n\\[ I_\\infty B\\ell\\cos\\theta+mg\\sin\\theta=Mg \\quad\\therefore\\quad \\boldsymbol{I_\\infty=\\frac{(M-m\\sin\\theta)g}{B\\ell\\cos\\theta}}. \\]\n棒は速さ $v$（おもりの速さと同じ）で斜面を下る．磁場に垂直な速度成分は $v\\cos\\theta$ なので誘導起電力は $vB\\ell\\cos\\theta$ で，電池の起電力と逆向きにはたらく．回路の式 $E-v_\\infty B\\ell\\cos\\theta=rI_\\infty$ より\n\\[ \\boldsymbol{v_\\infty=\\frac{E-rI_\\infty}{B\\ell\\cos\\theta}=\\frac{EB\\ell\\cos\\theta-(M-m\\sin\\theta)gr}{B^2\\ell^2\\cos^2\\theta}}. \\]\n（エネルギーで確かめると，$EI_\\infty=rI_\\infty^2+(M-m\\sin\\theta)gv_\\infty$ が成り立つ．電池の仕事はジュール熱と，おもりの位置エネルギーの増加から棒の位置エネルギーの減少を引いた分になる．）\n\n\\textbf{(2)} $\\lambda=\\dfrac{rI_\\infty^2}{EI_\\infty}=\\dfrac{rI_\\infty}{E}$ なので\n\\[ \\boldsymbol{\\lambda=\\frac{(M-m\\sin\\theta)gr}{EB\\ell\\cos\\theta}}. \\]\n$f(\\theta)=\\dfrac{M-m\\sin\\theta}{\\cos\\theta}$ とおくと $f'(\\theta)=\\dfrac{M\\sin\\theta-m}{\\cos^2\\theta}$ だから，$f$ は $\\sin\\theta=\\dfrac mM$ まで減少しその後増加する．よって $\\boldsymbol{\\sin\\theta_1=\\dfrac mM}$ で，$\\cos\\theta_1=\\dfrac{\\sqrt{M^2-m^2}}{M}$ より $f(\\theta_1)=\\sqrt{M^2-m^2}$，\n\\[ \\lambda_{\\min}=\\boldsymbol{\\frac{gr\\sqrt{M^2-m^2}}{EB\\ell}}. \\]\n（傾けるほど棒の重力が助けになるが，電磁力の斜面方向の成分 $\\cos\\theta$ 倍が減る．その兼ね合いである．）\n\n\\textbf{(3)} 斜面に垂直な方向には加速度がないので\n\\[ N_\\infty=mg\\cos\\theta-I_\\infty B\\ell\\sin\\theta=mg\\cos\\theta-(M-m\\sin\\theta)g\\tan\\theta=\\boldsymbol{\\frac{(m-M\\sin\\theta)g}{\\cos\\theta}}. \\]\n$\\theta=\\theta_1$ では $\\boldsymbol{N_\\infty=0}$ となる．すなわち，(2) の最適な傾きでは，棒は重力・張力 $Mg$・電磁力の3力だけでつり合っていて，ちょうど浮き上がる寸前である（張力の鉛直成分 $Mg\\sin\\theta$ が $mg$ と等しい）．$\\theta>\\theta_1$ では定常状態でさえ $N_\\infty<0$ となり，押さえていない棒は浮き上がってしまう．\n\n\\textbf{(4)} S を閉じた直後は $v=0$ なので誘導起電力はなく，電流は $E/r$ である．よって\n\\[ \\boldsymbol{N_0=mg\\cos\\theta-\\frac{EB\\ell}{r}\\sin\\theta}. \\]\n運動の途中では，棒の速さが $0$ から $v_\\infty$ へ単調に増える（運動方程式 $(M+m)\\dfrac{dv}{dt}=IB\\ell\\cos\\theta+mg\\sin\\theta-Mg$ の右辺は $v$ の1次の減少関数で，$v_\\infty$ で $0$ になる）ので，電流 $I=\\dfrac{E-vB\\ell\\cos\\theta}{r}$ は $E/r$ から $I_\\infty$ へ単調に減り，垂直抗力 $mg\\cos\\theta-IB\\ell\\sin\\theta$ は単調に増える．したがって最も浮き上がりやすいのは\\textbf{スイッチを閉じた直後}で，一度も浮き上がらない条件は $N_0\\ge0$：\n\\[ \\boldsymbol{\\tan\\theta\\le\\frac{mgr}{EB\\ell}}. \\]\n\n\\textbf{(5)} おもりを引き上げられる条件は，$v_\\infty>0$，すなわち $\\lambda<1$ である．$\\lambda(\\theta)$ は $\\sin\\theta<\\dfrac mM$ の範囲で減少関数なので，許される範囲 $\\tan\\theta\\le k$ の上端 $\\theta_2$（$\\tan\\theta_2=k$）で $\\sin\\theta_2<\\dfrac mM$ ならそこが最小になる．\n$\\sin\\theta_2=\\dfrac{k}{\\sqrt{1+k^2}}<\\dfrac mM \\iff k^2(M^2-m^2)<m^2 \\iff EB\\ell>gr\\sqrt{M^2-m^2}$ であり，これは仮定から成り立つ．また，このとき $\\lambda(\\theta_2)<1$ も成り立つ（$\\lambda(\\theta_2)<1 \\iff kM\\sqrt{1+k^2}<m(1+k^2) \\iff \\sin\\theta_2<\\dfrac mM$）ので，おもりは確かに上がる．したがって\n\\[ \\boldsymbol{\\tan\\theta_2=k=\\frac{mgr}{EB\\ell}}. \\]\n$\\dfrac{gr}{EB\\ell}=\\dfrac km$，$\\dfrac{1}{\\cos\\theta_2}=\\sqrt{1+k^2}$，$\\tan\\theta_2=k$ を使うと\n\\[ \\lambda=\\frac km\\left(\\frac{M}{\\cos\\theta_2}-m\\tan\\theta_2\\right)=\\boldsymbol{\\frac km\\left(M\\sqrt{1+k^2}-mk\\right)}. \\]\n定常状態だけを見ると最適な $\\theta_1$ でも棒は浮かないように見えるが，実際には電流が最大になる始動の瞬間が制約になり，最適な傾きは $\\theta_1$ より小さい $\\theta_2$ になる．\\hfill$\\square$"
+     "tex": "\\textbf{(1)}　棒は水平に動くので，起電力をつくるのは磁場の鉛直成分 $B\\cos\\theta$ で，起電力は $Bl v\\cos\\theta$．よって\n\\[ I=\\boldsymbol{\\frac{Blv\\cos\\theta}{R}} \\]\n電流が受ける力は大きさ $IBl$ で，棒にも磁場にも垂直，つまり図の鉛直面内で磁場に垂直な向きを向く．レンツの法則より水平成分は運動を妨げる左向きなので，力は「左向きから上へ $\\theta$ だけ傾いた向き」になる．\n\\[ \\text{水平成分}：\\boldsymbol{\\frac{B^2l^2v\\cos^2\\theta}{R}}\\ (\\text{左向き}),\\qquad \\text{鉛直成分}：\\boldsymbol{\\frac{B^2l^2v\\sin\\theta\\cos\\theta}{R}}\\ (\\text{上向き}) \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　水平方向の運動方程式は\n\\[ m\\frac{dv}{dt}=F-\\frac{B^2l^2\\cos^2\\theta}{R}v \\]\n十分時間がたつと加速度が $0$ になるので\n\\[ v_{\\text f}=\\boldsymbol{\\frac{FR}{B^2l^2\\cos^2\\theta}} \\]\nまた $\\dfrac{d}{dt}(v_{\\text f}-v)=-\\dfrac{B^2l^2\\cos^2\\theta}{mR}(v_{\\text f}-v)$ より\n\\[ \\tau=\\boldsymbol{\\frac{mR}{B^2l^2\\cos^2\\theta}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　鉛直方向のつり合いより $N=mg-\\dfrac{B^2l^2v\\sin\\theta\\cos\\theta}{R}$．$v\\to v_{\\text f}$ のとき\n\\[ N_{\\text f}=mg-\\frac{B^2l^2\\sin\\theta\\cos\\theta}{R}\\cdot\\frac{FR}{B^2l^2\\cos^2\\theta}=\\boldsymbol{mg-F\\tan\\theta} \\]\n速さは $0$ から $v_{\\text f}$ へ増え続けるので，$N$ は減り続けて $N_{\\text f}$ に近づく．一度も浮き上がらない条件は $N_{\\text f}>0$，すなわち\n\\[ \\boldsymbol{\\tan\\theta<\\frac{mg}{F}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　$v_{\\text f}=\\dfrac{FR}{B^2l^2}(1+\\tan^2\\theta)$ は $\\theta$ とともに増えるが，(3) より $\\tan\\theta<\\dfrac{mg}{F}$ なので\n\\[ v_{\\text f}<\\frac{FR}{B^2l^2}\\left(1+\\frac{m^2g^2}{F^2}\\right)\\qquad\\therefore\\quad v_{\\max}=\\boldsymbol{\\frac{R(F^2+m^2g^2)}{FB^2l^2}} \\]\n磁場を傾けると起電力をつくる成分 $B\\cos\\theta$ が減るので終端速度は上がるが，その分だけ持ち上げる力も強まる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　電流が磁場から受ける力は磁場に垂直なので，その向きは $B$，$l$，$R$，$v$ によらず「水平から $\\theta$ だけ傾いた向き」に決まっていて，鉛直成分はいつも水平成分の $\\tan\\theta$ 倍である．十分時間がたつと水平成分は引く力 $F$ とつり合うので，鉛直成分は $F\\tan\\theta$ になる．$B$，$l$，$R$ は「どの速さでつり合うか」を決めるだけで，そのときの力の大きさには効かない．\n\n左向きに引くと，電流の向きが逆になり，磁場から受ける力も逆向き，つまり水平成分は右向き，鉛直成分は\\textbf{下向き}になる．棒はレールに押しつけられるので，\\textbf{浮き上がることはない}．磁場が傾いていると，運動の向きによって浮き上がりやすさが変わる．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "鉛直磁場中の斜面上の棒が受ける水平な電磁力は，斜面方向の成分で仕事をすると同時に，垂直成分で棒を斜面から引き離す．損失率を最小にする傾きではちょうど垂直抗力が0になり，さらに電流が最大になる始動の瞬間が浮き上がりの制約になるので，最適な傾きは制約の境界 $\\tan\\theta=mgr/(EB\\ell)$ に移る．"
+  "tex": "起電力をつくるのは速度に垂直な磁場の成分 $B\\cos\\theta$ だけだが，電流が受ける力は磁場全体に垂直で，水平から $\\theta$ 傾いた向きに決まっている．終端速度では水平成分が引く力 $F$ とつり合うので，持ち上げる力は $F\\tan\\theta$ となり，$B$，$l$，$R$ によらない．"
  },
  "concepts": [
   "electromagnetic-induction",
-  "work-energy",
+  "lorentz-force",
   "normal-force"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "motional-emf",
+  "current-force",
+  "newton-2nd"
+ ],
+ "misconceptions": [
+  "MC-NORMAL-EQ-MG"
+ ],
  "tags": [
   "電磁誘導",
   "電磁力",
   "垂直抗力",
-  "損失率",
-  "最適化",
-  "終端速度"
+  "終端速度",
+  "浮き上がり",
+  "磁場の成分"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

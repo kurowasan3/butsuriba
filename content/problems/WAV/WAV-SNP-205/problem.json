@@ -110,6 +110,118 @@
    },
    "caption": "図2　$t=0.50\\,\\mathrm s$",
    "alt": "時刻 0.50 s の波形。振幅 0.2 m の正弦波で、x = 1, 3, 5, 7 m で変位 0、x = 2 m と 6 m で谷（−0.2 m）、x = 0, 4, 8 m で山（+0.2 m）"
+  },
+  {
+   "id": "a-shift",
+   "role": "answer",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "時刻 0 と 0.50 s の波形を重ねたグラフ",
+   "sim": {
+    "id": "wave.traveling",
+    "preset": {
+     "A": 0.2,
+     "lambda": 4,
+     "f": 0.5,
+     "dir": 1,
+     "xP": 2
+    },
+    "t": 0.5
+   },
+   "plot": {
+    "x": "x",
+    "y": [
+     "y"
+    ],
+    "snap": true,
+    "baseLabel": "t = 0.50 s",
+    "compare": [
+     {
+      "t": 0,
+      "label": "t = 0"
+     }
+    ],
+    "annotate": [
+     {
+      "kind": "point",
+      "at": [
+       4
+      ]
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "dir",
+     "value": 1,
+     "quote": "正の向き"
+    }
+   ]
+  },
+  {
+   "id": "a-wave0",
+   "role": "answer",
+   "kind": "waveform",
+   "format": "sim-figure",
+   "alt": "時刻 0 の波形と，x = 2.0 m の点 P の速度の向き",
+   "sim": {
+    "id": "wave.traveling",
+    "preset": {
+     "A": 0.2,
+     "lambda": 4,
+     "f": 0.5,
+     "dir": 1,
+     "xP": 2
+    },
+    "t": 0
+   },
+   "figure": {
+    "type": "wave"
+   },
+   "matches": [
+    {
+     "param": "dir",
+     "value": 1,
+     "quote": "正の向き"
+    }
+   ]
+  },
+  {
+   "id": "a-yp",
+   "role": "answer",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "x = 2.0 m の点の変位と時刻のグラフ",
+   "sim": {
+    "id": "wave.traveling",
+    "preset": {
+     "A": 0.2,
+     "lambda": 4,
+     "f": 0.5,
+     "dir": 1,
+     "xP": 2
+    },
+    "t": 0
+   },
+   "plot": {
+    "x": "t",
+    "y": [
+     "yP"
+    ],
+    "annotate": [
+     {
+      "kind": "point",
+      "which": "max"
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "dir",
+     "value": 1,
+     "quote": "正の向き"
+    }
+   ]
   }
  ],
  "answer": {
@@ -154,6 +266,47 @@
     {
      "type": "text",
      "tex": "(1) 図から振幅 $\\boldsymbol{0.20\\,\\mathrm m}$，波長 $\\boldsymbol{4.0\\,\\mathrm m}$．\n\n(2) 図1で $x=3\\,\\mathrm m$ にあった山が，図2では $x=4\\,\\mathrm m$（$x=0,\\,8\\,\\mathrm m$ も山）に来ている．正の向きに1波長未満だけ進んだので，進んだ距離は $1.0\\,\\mathrm m$．$v=\\dfrac{1.0}{0.50}=\\boldsymbol{2.0\\,\\mathrm{m/s}}$．\n\n(3) $T=\\dfrac\\lambda v=\\dfrac{4.0}{2.0}=\\boldsymbol{2.0\\,\\mathrm s}$．（$0.50\\,\\mathrm s$ は $\\dfrac T4$ で，波形は $\\dfrac\\lambda4$ ずれた．）\n\n(4) $x=2.0\\,\\mathrm m$ の媒質に山が届けばよい．$t=0$ で $x=2.0\\,\\mathrm m$ より左にある最も近い山は $x=-1\\,\\mathrm m$（$x=3\\,\\mathrm m$ の山の1波長前）．これが $3.0\\,\\mathrm m$ 進むのにかかる時間は $\\dfrac{3.0}{2.0}=\\boldsymbol{1.5\\,\\mathrm s}$．\n\n（別の見方：$x=2\\,\\mathrm m$ の媒質は $t=0$ に変位 $0$ で，すぐ左側が谷なので負の向きに動き始める．谷 → $0$ → 山 と進むので，山になるのは $\\dfrac34T=1.5\\,\\mathrm s$．）\n\n(5) 正の向きに進む波が $0.50\\,\\mathrm s$ で同じ図2の形になるには，進んだ距離が $1.0+4.0n\\ (\\mathrm m)$ であればよい．$v=\\dfrac{1.0+4.0n}{0.50}=\\boldsymbol{2.0+8.0n\\ (\\mathrm{m/s})}$．波形を2枚見ただけでは，何波長分ずれたかは区別できない．\n\n(6) 負の向きに進むとすると，図1の $x=3\\,\\mathrm m$ の山が $x=0\\,\\mathrm m$ の山に移ったと考えられ，進んだ距離は $3.0\\,\\mathrm m$，$v=6.0\\,\\mathrm{m/s}$．正の向きの $2.0\\,\\mathrm{m/s}$ と合わせて，$\\boldsymbol{2.0\\,\\mathrm{m/s}}$ と $\\boldsymbol{6.0\\,\\mathrm{m/s}}$ の2通り．正の向きに $\\dfrac\\lambda4$ ずれた波形と，負の向きに $\\dfrac34\\lambda$ ずれた波形は同じに見える．"
+    },
+    {
+     "type": "reasoning",
+     "part": "2",
+     "tex": "2つの時刻の波形を比べるときは，形の目立つ1点（山）を選び，それがどれだけ動いたかを読む．谷や $y=0$ の点でもよいが，山は向きを間違えにくい．"
+    },
+    {
+     "type": "plot",
+     "part": "2",
+     "ref": "a-shift",
+     "tex": "破線が $t=0$，実線が $t=0.50\\,\\mathrm s$ の波形．$t=0$ に $x=3\\,\\mathrm m$ にあった山は，$0.50\\,\\mathrm s$ 後には ① の $x=4\\,\\mathrm m$ に来ている（$1.0\\,\\mathrm m$ 右，$+x$ 向き）．波形全体が形を変えずに平行移動していることが，重ねると一目で分かる．"
+    },
+    {
+     "type": "diagram",
+     "part": "4",
+     "ref": "a-wave0",
+     "tex": "$t=0$ の点 P（$x=2.0\\,\\mathrm m$）は変位 $0$ で，速度の矢印は下向き．波形を進む向き（$+x$）に少しずらすと，P の位置には左側にあった谷の部分が来るので，P は下へ動き始める（$v_y=-v\\,\\dfrac{\\partial y}{\\partial x}$）．"
+    },
+    {
+     "type": "plot",
+     "part": "4",
+     "ref": "a-yp",
+     "tex": "P の変位は $0$ → 谷 → $0$ → 山 と変わり，最初の山（①）は $t=1.5\\,\\mathrm s=\\dfrac34T$．波形の図で「左の山が P まで $3.0\\,\\mathrm m$ 進む時間」と考えた答えと，P の単振動として考えた答えが一致する．"
+    },
+    {
+     "type": "reasoning",
+     "part": "6",
+     "tex": "向きが分からないときは，図1の山が図2のどの山に移ったかの候補を，右へのずれと左へのずれの両方で考える．$+x$ 向きなら $\\dfrac\\lambda4$（$1.0\\,\\mathrm m$），$-x$ 向きなら $\\dfrac34\\lambda$（$3.0\\,\\mathrm m$）ずれたと見られ，どちらも同じ図2になる．"
+    },
+    {
+     "type": "warning",
+     "part": "5",
+     "tex": "「波形が $1.0\\,\\mathrm m$ ずれて見える」ことと「波が $1.0\\,\\mathrm m$ 進んだ」ことは同じではない．$1.0+4.0n\\,(\\mathrm m)$ ずれても同じ形に見える．"
+    },
+    {
+     "type": "summary",
+     "points": [
+      "波形は形を変えずに速さ $v$ で平行移動する",
+      "媒質の点の動きは，波形を進む向きに少しずらして読む",
+      "2つの時刻の波形からは，ずれの「1波長の何倍か」と「向き」は決まらない"
+     ]
     }
    ]
   }

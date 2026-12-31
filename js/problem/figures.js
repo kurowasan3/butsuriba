@@ -3,7 +3,7 @@
 //   ここで data/f-*.json の figs の情報から中身を入れる。
 //   解答用（role: "answer"）の図は、allowAnswer を付けて呼ぶまで中身を入れない（ファイルも読まない）。
 //   SVG は文字として読み込んで埋め込む（色が明暗の設定に合わせて変わる・将来の操作できる図のため）。
-export const FILE_VERSION = '0.7.2';
+export const FILE_VERSION = '0.8.0';
 
 let esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 export function setFigureEsc(fn) { esc = fn; }
@@ -34,7 +34,8 @@ export function sanitizeSVG(text) {
 }
 
 function captionHTML(info) {
-  return info.cap ? `<figcaption>${info.cap}</figcaption>` : '';
+  const ai = info.ai ? '<span class="xai">AI が補った図（未確認）</span>' : '';
+  return info.cap || ai ? `<figcaption>${ai}${info.cap || ''}</figcaption>` : '';
 }
 
 // container の中の空の図の枠に中身を入れる。描画が終わったら onDone(figure要素) を呼ぶ（数式の描画用）
@@ -51,6 +52,7 @@ export function mountFigures(container, figs, { allowAnswer = false, onDone = ()
     box.dataset.kind = info.kind;
     if (info.w) box.style.setProperty('--fig-w', `${info.w}px`);
     if (info.role === 'answer') box.classList.add('fig-answer');
+    if (info.ai) box.classList.add('fig-ai');   // AI の下書きの図（content/proposals。v0.7.2）：人が確かめていない
     if (info.format === 'svg') {
       box.innerHTML = `<div class="fig-body loading" role="img" aria-label="${esc(info.alt)}"></div>${captionHTML(info)}`;
       jobs.push(loadSVG(info.src).then(text => {
@@ -66,6 +68,32 @@ export function mountFigures(container, figs, { allowAnswer = false, onDone = ()
     } else if (info.format === 'png' || info.format === 'webp') {
       box.innerHTML = `<div class="fig-body"><img src="${esc(info.src)}" alt="${esc(info.alt)}" loading="lazy" decoding="async"></div>${captionHTML(info)}`;
       onDone(box);
+    } else if (info.format === 'sim-figure' && sims && sims[info.sim.id]) {
+      // 場面から描く物理図（v0.7.2）：シミュレーションと同じモデル・同じ条件から作る（js/figs/）
+      box.innerHTML = `<div class="fig-body fig-scene" role="img" aria-label="${esc(info.alt)}"></div>${captionHTML(info)}`;
+      jobs.push(import('../figs/index.js').then(M => M.renderSceneFigure(sims, { sim: info.sim, figure: info.figure }, { width: box.clientWidth || null })).then(r => {
+        const body = box.querySelector('.fig-body');
+        body.innerHTML = r.out.svg;
+        const svg = body.querySelector('svg'); if (svg) svg.setAttribute('aria-hidden', 'true');
+        onDone(box);
+      }).catch(e => { box.querySelector('.fig-body').innerHTML = `<div class="fig-missing">${esc(e.message)}</div>`; }));
+    } else if (info.format === 'sim-plot' && sims && sims[info.sim.id] && info.plot && (info.plot.compare || info.plot.annotate || info.plot.view || info.plot.fn || sims[info.sim.id].advanced || sims[info.sim.id].status === 'figure')) {   // 解説の図だけのモデル（status: figure）はいつも場面から SVG で描く
+      // 注記・比較・表示範囲・解析式のあるグラフ（v0.7.2）：数値は場面から計算し、SVG で描く（js/sim/plot/）
+      box.innerHTML = `<div class="fig-body fig-plot fig-svplot" role="img" aria-label="${esc(info.alt)}"></div>${captionHTML(info)}`;
+      jobs.push(Promise.all([import('../sim/scene.js'), import('../sim/plot/data.js'), import('../sim/plot/svgplot.js')]).then(async ([S, D, V]) => {
+        const sc = await S.resolveScene(sims, info.sim);
+        const variants = [];
+        for (const c of info.plot.compare || []) variants.push(await S.variantScene(sims, sc, c.preset || {}, c.t ?? null));
+        const data = D.plotData(sc, info.plot, { variants });
+        const body = box.querySelector('.fig-body');
+        const w = box.clientWidth || 560;
+        body.innerHTML = V.plotSVG(data, w < 560 ? { width: Math.max(340, w), height: 220 } : {});
+        body.setAttribute('aria-label', `${info.alt}。${V.altText(data)}`);
+        // 発展的な近似モデル（v0.7.3）：注記を必ず出す。近似を使えない条件では、グラフの代わりに理由を出す
+        if (data.notice) body.insertAdjacentHTML('afterend', `<p class="fig-notice"><b>発展</b>${esc(data.notice.replace(/^発展：/, ''))}</p>`);
+        if (data.blocked) body.insertAdjacentHTML('afterend', `<p class="fig-blocked">${esc(data.blocked)}</p>`);
+        onDone(box);
+      }).catch(e => { box.querySelector('.fig-body').innerHTML = `<div class="fig-missing">${esc(e.message)}</div>`; }));
     } else if (info.format === 'sim-plot' && sims && sims[info.sim.id]) {
       // シミュレーションのモデルから描くグラフ（問題の条件と同じモデルなので食い違わない）
       box.innerHTML = `<div class="fig-body fig-plot" role="img" aria-label="${esc(info.alt)}"></div>${captionHTML(info)}`;

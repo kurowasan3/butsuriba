@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "WAV",
  "unit": "WAV-03",
- "topic": "位相がゆらぐ二重スリット干渉の強度相関（消えた縞を2台の検出器の積で取り出す）",
+ "topic": "2 つの星の光の明るさの相関で角度の差を測る（動き回る縞と2台の検出器の読みの積）",
  "course": "物理",
  "level": 4,
  "minutes": 25,
@@ -15,7 +15,11 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，波長 $\\lambda$ の単色の平行光を，間隔 $a$ の二重スリット A，B を開けた板に垂直に当て，板から距離 $L$（$L\\gg a$）離れたスクリーン上で，光の強さに比例した読みを示す小さな光検出器を用いて明るさを測る．A，B の垂直二等分線とスクリーンの交点を原点 O とし，スクリーン上に $x$ 軸をとる．B は $x$ 軸の正の側にある．以下では $|x|\\ll L$ の範囲だけを考える．\n\nスリット B の直後に透明な膜を置いた．膜を通る光は，膜がないときに比べて位相が $\\varphi$ だけ遅れる．$\\varphi$ は膜の状態によって時間とともに変わるが，その変化は検出器の応答に比べて十分ゆっくりで，各瞬間の読みは，その瞬間の $\\varphi$ を一定とみなしたときの値に等しい．膜による光の吸収は無視する．"
+    "tex": "十分遠方にある 2 つの星 A，B（連星）の見かけの角度の差 $\\alpha$ を，2 台の光検出器で測る．A，B は互いに無関係に光を出す点光源で，地上ではそれぞれ平面波とみなせる．光の波長はどちらも $\\lambda$ とし，A と B の光の位相の差 $\\varphi$ は，検出器の応答に比べて十分ゆっくり，しかし測定時間に比べて十分速く，不規則に変わる（$0\\leqq\\varphi<2\\pi$ のすべての値を同じ割合でとる）．"
+   },
+   {
+    "type": "text",
+    "tex": "図のように，A，B を含む鉛直面内の水平な地面に $x$ 軸をとり，A と B の光は鉛直線からそれぞれ反対向きに $\\dfrac\\alpha2$ だけ傾いて届く（$\\alpha\\ll1$）．A の光だけ，B の光だけによる地上の明るさを $I_{\\mathrm A}$，$I_{\\mathrm B}$ とする．検出器はその位置の各瞬間の明るさ $I$ に比例した読みを示す．位置 $x$ での明るさは，ある瞬間に $\\varphi$ の値をとるとき，$I=I_{\\mathrm A}+I_{\\mathrm B}+2\\sqrt{I_{\\mathrm A}I_{\\mathrm B}}\\cos\\left(\\dfrac{2\\pi\\alpha x}{\\lambda}-\\varphi\\right)$ と表される．"
    },
    {
     "type": "figure",
@@ -26,27 +30,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "$\\varphi$ が一定のとき，位置 $x$ の検出器の読みは $\\dfrac{\\alpha}{2}\\Bigl\\{1+\\cos\\Bigl(\\dfrac{2\\pi x}{P}-\\varphi\\Bigr)\\Bigr\\}$（$\\alpha$ は定数）と表される．スリットから $x$ までの距離の差を考えて，$P$ を $\\lambda,\\ L,\\ a$ で表せ．"
+      "tex": "位置 $x$ の点に A，B から届く光の経路差を $\\alpha,\\ x$ で表し，$I$ の式で $\\dfrac{2\\pi\\alpha x}{\\lambda}$ が現れる理由を説明せよ．また，ある瞬間に地上にできている明暗の縞の間隔 $\\Lambda$ を求めよ．"
      },
      {
       "id": "2",
-      "tex": "膜の状態が不規則に変わり，$\\varphi$ が $0\\le\\varphi<2\\pi$ のあらゆる値を同じ割合でとるようになった．検出器の読みを十分長い時間平均した値 $\\overline{I}$ を求めよ．"
+      "tex": "1 台の検出器の読みを十分長い時間平均すると，明るさの平均 $\\overline{I}$ はいくらになるか．地上で縞が観測できない理由とあわせて答えよ．"
      },
      {
       "id": "3",
-      "tex": "(2) の状況で，2台の同じ検出器 C$_1$，C$_2$ を位置 $x_1$，$x_2$ に置き，同じ瞬間の2つの読みの積を十分長い時間平均した値 $\\overline{M}$ を求め，$g=\\dfrac{\\overline{M}}{\\overline{I}^{\\,2}}$ を $x_1,\\ x_2,\\ P$ で表せ．必要なら，$\\varphi$ が $0\\le\\varphi<2\\pi$ に一様に分布するとき，定数 $\\beta$ に対して $\\cos(\\beta-\\varphi)$，$\\cos(\\beta-2\\varphi)$ の平均がどちらも $0$ であることを用いよ．"
+      "tex": "2 台の検出器 C$_1$，C$_2$ を距離 $D$ だけ離して置き，同じ瞬間の明るさの積 $I_1I_2$ を十分長い時間平均した値を $\\overline{I_1I_2}$ とする．$g=\\dfrac{\\overline{I_1I_2}}{\\overline{I}^{\\,2}}$ を，$r=\\dfrac{I_{\\mathrm B}}{I_{\\mathrm A}}$，$\\alpha,\\ D,\\ \\lambda$ で表せ．必要なら，定数 $\\beta$ について $\\cos(\\beta-\\varphi)$ の平均は $0$，定数 $\\beta_1,\\ \\beta_2$ について $\\cos(\\beta_1-\\varphi)\\cos(\\beta_2-\\varphi)$ の平均は $\\dfrac12\\cos(\\beta_1-\\beta_2)$ であることを用いよ．"
      },
      {
       "id": "4",
-      "tex": "$\\lambda=6.0\\times10^{-7}\\ \\text{m}$，$L=2.0\\ \\text{m}$ で，(3) の測定を C$_1$ を固定し C$_2$ を動かして行ったところ，$g$ が最小になる隣り合う位置の間隔は $4.0\\times10^{-4}\\ \\text{m}$ であった．スリット間隔 $a$ を有効数字2桁で求めよ．"
+      "tex": "$\\lambda=4.0\\times10^{-7}\\ \\mathrm m$ の光で，$D$ を $0$ から大きくしていくと，$g$ は $D=0$ で最大値 $1.48$ をとり，$D=4.0\\ \\mathrm m$ ではじめて最小になった．$\\alpha$ を求めよ．また，暗い方の星の明るさは明るい方の星の何倍か．"
      },
      {
       "id": "5",
-      "tex": "膜を別のものに取りかえたところ，$\\varphi$ は $0$ と $\\pi$ の2つの値だけを不規則に，同じ割合でとるようになった．このときの $\\overline{I}$ と $g$ を求めよ．また，C$_1$ をどの位置に置くと，$g$ が $x_2$ によらなくなるか．$x_1$ を $P$ と整数 $n$ で表せ．"
-     },
-     {
-      "id": "6",
-      "tex": "$\\varphi$ のゆらぎ方を一般にして考える．$\\varphi$ はある決まった割合でさまざまな値をとるものとし，十分長い時間の平均を $\\overline{\\phantom{X}}$ で表す．\n(a) 2台の検出器を同じ位置 $x$ に置いた（$x_1=x_2=x$）ときの $g=\\dfrac{\\overline{M}}{\\overline{I}^{\\,2}}$ について，各瞬間の読み $I$ とその平均 $\\overline{I}$ の差 $\\delta I=I-\\overline{I}$ を用いて $g-1$ を表し，$\\varphi$ のゆらぎ方によらず $g\\ge1$ であることを示せ．また，等号が成り立つのはどのようなときか．\n(b) (5) の場合（$\\varphi$ が $0$ と $\\pi$ を同じ割合でとる）に，$g=0$ となる $x_1,\\ x_2$ の組をすべて求め，$P$ と整数を用いて表せ．また，$g=0$ となることの物理的な意味を説明せよ．"
+      "tex": "\n(a) 大気のゆらぎにより，C$_1$ に届く光には A，B の光に共通に不規則な位相のずれ $\\psi_1$ が，C$_2$ に届く光には共通に $\\psi_2$ が加わる．この場合も (3) の $g$ は変わらないことを示せ．一方，2 か所で受けた光そのものを 1 か所に集めて重ねる方法では，同じゆらぎがどのように影響するか．\n(b) B が暗くなっていく極限（$r\\to0$）で $g$ はどうなるか．このことから，2 台の検出器の読みのゆらぎが連動する原因は何か説明せよ．"
      }
     ]
    }
@@ -59,49 +59,35 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "左から波長 λ の平行光が，間隔 a の二重スリットに垂直に当たる．上のスリット B の直後には位相を φ 遅らせる膜があり，下のスリット A には何もない．距離 L 離れたスクリーン上に，中心線との交点 O を原点とする上向きの x 軸があり，検出器 C₁ が x₁，C₂ が x₂ に置かれ，2台の読みの積をとる装置につながっている．",
+   "alt": "十分遠方に 2 つの星 A（赤）と B（青）があり，地上の鉛直線から互いに反対向きに傾いた 2 組の平面波（赤の実線と青の破線の波面）が届く．2 つの星の見かけの角度の差が α．水平な地面に x 軸があり，その上に距離 D だけ離して光検出器 C₁，C₂ が置かれている．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "x₁=0 のときの g を縦軸，x₂ を横軸にしたグラフ．どちらの曲線も周期 P で，x₂ が P の整数倍のとき最大，そこから P/2 ずれると最小になる．位相が一様にゆらぐ場合（破線）は 1/2 と 3/2 の間を，位相が 0，π の2値の場合（実線）は 0 と 2 の間を変化する．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$P=\\dfrac{\\lambda L}{a}$",
-    "grading": "P：λL/a"
+    "tex": "経路差 $\\alpha x$．$\\Lambda=\\dfrac\\lambda\\alpha$",
+    "grading": "Λ：λ/α ; 記述"
    },
    {
     "id": "2",
-    "tex": "$\\overline{I}=\\dfrac{\\alpha}{2}$",
-    "grading": "I の平均：α/2"
+    "tex": "$\\overline{I}=I_{\\mathrm A}+I_{\\mathrm B}$．縞が $\\varphi$ の変化とともに不規則に動き，平均されて消えるから",
+    "grading": "平均：I_A+I_B ; 記述"
    },
    {
     "id": "3",
-    "tex": "$\\overline{M}=\\dfrac{\\alpha^2}{4}\\Bigl\\{1+\\dfrac12\\cos\\dfrac{2\\pi(x_2-x_1)}{P}\\Bigr\\}$，$g=1+\\dfrac12\\cos\\dfrac{2\\pi(x_2-x_1)}{P}$",
-    "grading": "g：1+(1/2)cos(2π(x_2-x_1)/P) ; 記述"
+    "tex": "$g=1+\\dfrac{2r}{(1+r)^2}\\cos\\dfrac{2\\pi\\alpha D}{\\lambda}$",
+    "grading": "g：1+(2 r/(1+r)^2) cos(2π α D/λ)"
    },
    {
     "id": "4",
-    "tex": "$a\\fallingdotseq3.0\\times10^{-3}\\ \\text{m}$",
-    "grading": "a：3.0*10^(-3) [m]"
+    "tex": "$\\alpha=5.0\\times10^{-8}\\ \\mathrm{rad}$，$\\dfrac23$ 倍",
+    "grading": "α：5.0*10^(-8) [rad] ; 何倍か：2/3"
    },
    {
     "id": "5",
-    "tex": "$\\overline{I}=\\dfrac{\\alpha}{2}$，$g=1+\\cos\\dfrac{2\\pi x_1}{P}\\cos\\dfrac{2\\pi x_2}{P}$，$x_1=\\Bigl(\\dfrac{n}{2}+\\dfrac14\\Bigr)P$",
-    "grading": "I の平均：α/2 ; g：1+cos(2πx_1/P)cos(2πx_2/P) ; 記述"
-   },
-   {
-    "id": "6",
-    "tex": "(a) $g-1=\\dfrac{\\overline{(\\delta I)^2}}{\\overline{I}^{\\,2}}\\ge0$．等号は，その位置の読みが時間によらず一定（$\\delta I$ が常に $0$）のとき．(b) $x_1=\\dfrac{j}{2}P$，$x_2=x_1+\\Bigl(k+\\dfrac12\\Bigr)P$（$j,\\ k$ は整数）．$\\varphi=0$ のとき一方が明線で他方が暗線，$\\varphi=\\pi$ のときその逆になるので，2台の読みはどの瞬間も一方が $0$ で，積が常に $0$ になる",
+    "tex": "(a) 各検出器での明るさは A と B の光の位相の差だけで決まり，共通のずれ $\\psi_1$，$\\psi_2$ は打ち消すので変わらない．光そのものを重ねる方法では $\\psi_1-\\psi_2$ が縞の位置を不規則に動かし，縞が消える　(b) $g\\to1$．読みのゆらぎは 2 つの星の光の重ね合わせ（うなり）によって生じ，その縞が地上を動くことで 2 か所の読みが連動する",
     "grading": "記述"
    }
   ]
@@ -112,36 +98,36 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1) 縞の間隔}\n\nA，B の座標を $\\mp\\frac a2$ とすると，\n\\[ L_{\\rm A}-L_{\\rm B}=\\sqrt{L^2+\\Bigl(x+\\frac a2\\Bigr)^2}-\\sqrt{L^2+\\Bigl(x-\\frac a2\\Bigr)^2}\\fallingdotseq\\frac{ax}{L}. \\]\nB を通る光は経路が $\\frac{ax}{L}$ だけ短い一方，膜で位相が $\\varphi$ 遅れるので，2つの光の位相差は $\\delta=\\frac{2\\pi}{\\lambda}\\cdot\\frac{ax}{L}-\\varphi$．明るさは $1+\\cos\\delta$ に比例するので，$\\frac{2\\pi x}{P}=\\frac{2\\pi ax}{\\lambda L}$ より\n\\[ P=\\boldsymbol{\\frac{\\lambda L}{a}}. \\]\n\n\\textbf{(2) 1台の検出器の平均}\n\n$\\cos\\bigl(\\frac{2\\pi x}{P}-\\varphi\\bigr)$ の平均は $0$ なので\n\\[ \\overline{I}=\\boldsymbol{\\frac{\\alpha}{2}}. \\]\n縞の位置が不規則に動くため，平均すると縞は消える（どの $x$ でも同じ明るさ）．\n\n\\textbf{(3) 2台の読みの積の平均}\n\n$\\theta_1=\\frac{2\\pi x_1}{P}$，$\\theta_2=\\frac{2\\pi x_2}{P}$ とおく．\n\\[ I_1I_2=\\frac{\\alpha^2}{4}\\bigl\\{1+\\cos(\\theta_1-\\varphi)+\\cos(\\theta_2-\\varphi)+\\cos(\\theta_1-\\varphi)\\cos(\\theta_2-\\varphi)\\bigr\\}. \\]\n積を和に直すと\n\\[ \\cos(\\theta_1-\\varphi)\\cos(\\theta_2-\\varphi)=\\frac12\\cos(\\theta_1-\\theta_2)+\\frac12\\cos(\\theta_1+\\theta_2-2\\varphi). \\]\n$\\varphi$ を含む項の平均はすべて $0$ で，$\\varphi$ を含まない $\\frac12\\cos(\\theta_1-\\theta_2)$ だけが残る：\n\\[ \\overline{M}=\\boldsymbol{\\frac{\\alpha^2}{4}\\Bigl\\{1+\\frac12\\cos\\frac{2\\pi(x_2-x_1)}{P}\\Bigr\\}},\\qquad g=\\boldsymbol{1+\\frac12\\cos\\frac{2\\pi(x_2-x_1)}{P}}. \\]\n縞そのものは消えても，2点の明るさの\\textbf{ゆらぎは互いに相関}している．縞全体が平行移動するので，間隔が $P$ の整数倍の2点はいつも同時に明るく（暗く）なり，$\\frac{P}{2}$ ずれた2点は一方が明るいとき他方が暗い．そのため $g$ は2点の間隔だけの関数で，周期 $P$ で変化する．\n\n\\textbf{(4) スリット間隔}\n\n(3) より $g$ は $x_2$ について周期 $P$ で変化するので，最小の位置の間隔が $P=4.0\\times10^{-4}\\ \\text{m}$．\n\\[ a=\\frac{\\lambda L}{P}=\\frac{6.0\\times10^{-7}\\times2.0}{4.0\\times10^{-4}}=\\boldsymbol{3.0\\times10^{-3}\\ \\text{m}}. \\]\n縞が見えなくても，強度の相関から縞の間隔，ひいてはスリット間隔が測れる．\n\n\\textbf{(5) 位相が $0$ と $\\pi$ の2値をとる場合}\n\n$\\cos(\\theta-\\pi)=-\\cos\\theta$ なので，$\\cos(\\theta-\\varphi)$ は $\\varphi=0$ と $\\pi$ で符号が逆になり，平均は $0$：\n\\[ \\overline{I}=\\boldsymbol{\\frac{\\alpha}{2}}\\quad(\\text{縞はやはり消える}). \\]\n一方，積 $\\cos(\\theta_1-\\varphi)\\cos(\\theta_2-\\varphi)$ は $\\varphi=0,\\ \\pi$ のどちらでも $\\cos\\theta_1\\cos\\theta_2$ に等しい（符号の反転が2回起こる）ので\n\\[ \\overline{M}=\\frac{\\alpha^2}{4}\\bigl(1+\\cos\\theta_1\\cos\\theta_2\\bigr),\\qquad g=\\boldsymbol{1+\\cos\\frac{2\\pi x_1}{P}\\cos\\frac{2\\pi x_2}{P}}. \\]\n(3) と違って $g$ は間隔 $x_2-x_1$ だけでは決まらない．縞が「半周期ずれた2つの模様」の間を行き来するだけなので，両方の模様で明るさが等しい点（$\\cos\\theta_1=0$）では明るさがゆらがない．このとき $g$ は $x_2$ によらず $1$ となる．条件は $\\frac{2\\pi x_1}{P}=\\frac{\\pi}{2}+n\\pi$，すなわち\n\\[ x_1=\\boldsymbol{\\Bigl(\\frac n2+\\frac14\\Bigr)P}\\quad(n\\text{ は整数}). \\]\n\n\\textbf{(6) 一般のゆらぎに対する $g$}\n\n(a) $x_1=x_2=x$ では2台の読みは各瞬間に等しく，$M=I^2$ である．$I=\\overline{I}+\\delta I$，$\\overline{\\delta I}=0$ より\n\\[ \\overline{M}=\\overline{(\\overline{I}+\\delta I)^2}=\\overline{I}^{\\,2}+2\\overline{I}\\,\\overline{\\delta I}+\\overline{(\\delta I)^2}=\\overline{I}^{\\,2}+\\overline{(\\delta I)^2} \\]\n\\[ \\therefore\\ \\boldsymbol{g-1=\\frac{\\overline{(\\delta I)^2}}{\\overline{I}^{\\,2}}\\ge0} \\]\n$\\varphi$ のゆらぎ方によらず $g\\ge1$ であり，$g-1$ は読みのゆらぎの大きさ（2乗平均）を平均の2乗で割ったものである．等号は $\\overline{(\\delta I)^2}=0$，すなわち\\textbf{その位置の読みが時間によらず一定}のときに限る．$\\varphi$ が一定（ゆらがない）場合のほか，(5) で求めた $x_1=\\Bigl(\\dfrac n2+\\dfrac14\\Bigr)P$ のように，$\\varphi$ がとるどの値に対しても明るさが同じになる位置がこれにあたる．（(3) の場合は $x_1=x_2$ で $g=\\frac32$，(5) の場合は $g=1+\\cos^2\\frac{2\\pi x}{P}$ で，どちらも $1$ 以上である．）\n\n(b) (5) より $g=1+\\cos\\theta_1\\cos\\theta_2$（$\\theta_k=\\frac{2\\pi x_k}{P}$）．$|\\cos\\theta_1\\cos\\theta_2|\\le1$ なので，$g=0$ となるのは $\\cos\\theta_1\\cos\\theta_2=-1$，すなわち一方が $+1$，他方が $-1$ のときに限る．$\\cos\\theta_1=\\pm1$ より $\\theta_1=j\\pi$，$\\cos\\theta_2=-\\cos\\theta_1$ より $\\theta_2=\\theta_1+(2k+1)\\pi$ なので\n\\[ \\boldsymbol{x_1=\\frac{j}{2}P,\\qquad x_2=x_1+\\Bigl(k+\\frac12\\Bigr)P}\\qquad(j,\\ k\\ \\text{は整数}) \\]\nこのとき，$\\varphi=0$ の模様では一方の検出器が明線（読み $\\alpha$）の上，他方が暗線（読み $0$）の上にあり，$\\varphi=\\pi$ の模様では縞が半周期ずれて役割が入れかわる．したがって\\textbf{2台の読みはどの瞬間も一方が $0$} で，積 $M$ は常に $0$，その平均も $0$ になる．2台が同時に光を検出することが決してない，最も強い「逆相関」である．\n\n(3) のように $\\varphi$ が連続的にあらゆる値をとる場合は，縞の位置が連続的に動くので，2台が同時に暗線上にない瞬間が必ずあり，$g$ は $0$ にならない（実際 $g\\ge\\frac12$）．$g$ が $0$ まで下がるのは，縞が「互いに半周期ずれた2つの模様」の間だけを行き来する (5) の場合の特徴である．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　地上の各瞬間の明暗は 2 つの星の光の干渉縞であり，位相の差 $\\varphi$ の変化でその縞が不規則に動く．1 か所の平均では縞は消えるが，2 か所の読みの積には縞の間隔の情報が残る．\n\n\\textbf{(1)}　A の光は鉛直線から $\\dfrac\\alpha2$ 傾いて届くので，同じ波面の上では $x$ が増えるごとに経路が $x\\sin\\dfrac\\alpha2$ ずつ短く（または長く）なり，B の光はその逆になる．位置 $x$ での A と B の経路差は\n\\[ 2x\\sin\\frac\\alpha2\\fallingdotseq\\alpha x \\]\nで，これによる位相の差 $\\dfrac{2\\pi\\alpha x}{\\lambda}$ に，光源での位相の差 $\\varphi$ が加わる．各瞬間には間隔\n\\[ \\Lambda=\\boldsymbol{\\frac{\\lambda}{\\alpha}} \\]\nの縞が地上にできている．\n\n\\textbf{(2)}　$\\cos\\left(\\dfrac{2\\pi\\alpha x}{\\lambda}-\\varphi\\right)$ の平均は $0$ なので\n\\[ \\overline{I}=\\boldsymbol{I_{\\mathrm A}+I_{\\mathrm B}} \\]\nで $x$ によらない．各瞬間の縞は存在するが，$\\varphi$ が不規則に変わるため縞の位置が地上を不規則に動き回り，平均すると一様になる．\n\n\\textbf{(3)}　$\\beta_j=\\dfrac{2\\pi\\alpha x_j}{\\lambda}$，$S=I_{\\mathrm A}+I_{\\mathrm B}$，$K=2\\sqrt{I_{\\mathrm A}I_{\\mathrm B}}$ とおくと\n\\[ I_1I_2=S^2+SK\\{\\cos(\\beta_1-\\varphi)+\\cos(\\beta_2-\\varphi)\\}+K^2\\cos(\\beta_1-\\varphi)\\cos(\\beta_2-\\varphi) \\]\n平均すると $\\overline{I_1I_2}=S^2+\\dfrac{K^2}{2}\\cos(\\beta_1-\\beta_2)$．$|\\beta_1-\\beta_2|=\\dfrac{2\\pi\\alpha D}{\\lambda}$，$\\dfrac{K^2}{2S^2}=\\dfrac{2I_{\\mathrm A}I_{\\mathrm B}}{(I_{\\mathrm A}+I_{\\mathrm B})^2}=\\dfrac{2r}{(1+r)^2}$ より\n\\[ g=\\boldsymbol{1+\\frac{2r}{(1+r)^2}\\cos\\frac{2\\pi\\alpha D}{\\lambda}} \\]\n2 台が同じ縞の明るい所に同時にいるとき（$D$ が $\\Lambda$ の整数倍）には読みが同時に大きく・同時に小さくなり，積の平均が大きくなる．\n\n\\textbf{(4)}　$g$ がはじめて最小になるのは $\\dfrac{2\\pi\\alpha D}{\\lambda}=\\pi$ のときなので\n\\[ \\alpha=\\frac{\\lambda}{2D}=\\frac{4.0\\times10^{-7}}{2\\times4.0}=\\boldsymbol{5.0\\times10^{-8}\\ \\mathrm{rad}} \\]\n$D=0$ での値から $\\dfrac{2r}{(1+r)^2}=0.48=\\dfrac{12}{25}$．整理すると $6r^2-13r+6=0$，すなわち $(3r-2)(2r-3)=0$ で $r=\\dfrac23$ または $\\dfrac32$．$r$ と $\\dfrac1r$ で $g$ は同じなので，どちらが明るいかはわからないが，暗い方は明るい方の\n\\[ \\boldsymbol{\\frac23\\ \\text{倍}} \\]\nである．\n\n\\textbf{(5)}\n(a) C$_1$ では A，B の光の位相がともに $\\psi_1$ だけずれるので，$I_1$ の式の位相の差 $\\dfrac{2\\pi\\alpha x_1}{\\lambda}-\\varphi$ は変わらない．C$_2$ でも同様で，$I_1$，$I_2$ の値は各瞬間に変わらず，$g$ も変わらない．一方，C$_1$ と C$_2$ で受けた光そのものを重ねると，2 つの光の位相の差に $\\psi_1-\\psi_2$ が加わり，これが不規則に変わるので縞の位置が乱れ，波長の何分の 1 という精度で 2 つの経路をそろえ続けなければ縞が見えない．明るさ（電気の信号）だけを比べる方法はこのゆらぎに強い．\n(b) $r\\to0$ で $\\dfrac{2r}{(1+r)^2}\\to0$ なので $g\\to\\boldsymbol1$．星が 1 つだけなら地上の明るさは一定で，読みのゆらぎも連動もない．読みのゆらぎは 2 つの星の光が重なってできる縞（うなり）が $\\varphi$ の変化で地上を動くことで生じ，2 か所の読みは同じ縞の動きを見ているので連動する．その連動の仕方が縞の間隔 $\\dfrac\\lambda\\alpha$ を反映するので，$g$ から $\\alpha$ がわかる．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "二重スリットの一方の位相が不規則に変わると縞の位置がゆらぎ，1台の検出器の時間平均では縞が消えるが，2点の強度の積の平均には縞全体の平行移動による相関が残る．位相が一様にゆらぐときは相関が2点の間隔だけで決まり（$g=1+\\frac12\\cos\\frac{2\\pi\\Delta x}{P}$），縞間隔とスリット間隔を測定できる．位相が $0,\\pi$ の2値だけをとるときは相関が各点の位置で決まり，2つの模様で明るさが等しい点ではゆらぎ自体が消え，一方で明線・他方で暗線となる2点では積が常に0になる．同じ位置では $g-1$ が読みのゆらぎの2乗平均に等しく，ゆらぎ方によらず $g\\ge1$ である．"
+  "tex": "互いに無関係な 2 つの星の光も，各瞬間には地上に間隔 $\\lambda/\\alpha$ の縞をつくるが，位相の差の不規則な変化で縞が動き回るので平均すると消える．2 か所の明るさの積の平均には縞の間隔の情報が残り，$g=1+\\frac{2r}{(1+r)^2}\\cos(2\\pi\\alpha D/\\lambda)$ から角度の差と明るさの比がわかる．各検出器に共通な位相のずれは明るさに効かないので，この方法は大気のゆらぎに強い．"
  },
  "concepts": [
   "light-interference",
   "interference",
-  "wave-basics"
+  "superposition"
  ],
- "laws": [],
+ "laws": [
+  "interference-condition",
+  "superposition"
+ ],
  "misconceptions": [],
  "tags": [
-  "ヤングの実験",
-  "干渉縞の消失",
-  "強度相関",
+  "強度干渉計",
+  "連星",
+  "干渉縞",
   "位相のゆらぎ",
-  "時間平均"
+  "時間平均",
+  "相関"
  ],
  "provenance": {
   "created": "2026-11-08",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

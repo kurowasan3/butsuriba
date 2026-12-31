@@ -1,0 +1,130 @@
+{
+ "id": "PHY-SND-034",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-02",
+ "topic": "管に水を注いだ後に底の穴から流し出すときの気柱の共鳴振動数の変化（注水と排水で時間変化の形が違うこと）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "calc",
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，長さ $L=0.80\\ \\mathrm m$，断面積 $A=2.0\\times10^{-3}\\ \\mathrm{m^2}$ の鉛直な円筒の管があり，底は閉じている．管の上端の近くで音を出し，管の中の気柱が基本振動で共鳴する振動数 $f$ を測る．水面から上の気柱は，上端の開口端補正 $\\delta=2.5\\times10^{-2}\\ \\mathrm m$（水面の高さによらない）を含めて閉管とみなす．音速を $V=340\\ \\mathrm{m/s}$，重力加速度の大きさを $g=9.8\\ \\mathrm{m/s^2}$ とする．\n\nはじめ，管に一定の割合で水を注いだ．次に注水を止め，底にある小さな穴（面積 $a=1.0\\times10^{-5}\\ \\mathrm{m^2}$）の栓を抜いて水を流し出した．水面の高さが $h$ のとき，穴から流れ出る水の速さは $\\sqrt{2gh}$ であるとする．穴は小さく，共鳴には影響しない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "水面の高さが $h$ のときの $f$ を $V,\\ L,\\ \\delta,\\ h$ で表せ．注水中，$f$ は $10\\ \\mathrm s$ の間に $136\\ \\mathrm{Hz}$ から $200\\ \\mathrm{Hz}$ まで上がった．1 秒あたりに注いだ水の体積を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$f=200\\ \\mathrm{Hz}$ で注水を止め，穴の栓を抜いた．$f$ が $200\\ \\mathrm{Hz}$ からある値に下がるまでに $\\sqrt h$ が時間に比例して減ることを示し，水面の高さが $0.10\\ \\mathrm m$ になるまでの時間と，そのときの $f$ を求めよ．必要なら，$\\sqrt{\\dfrac{0.40}{4.9}}=\\dfrac27$ を用いてよい．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\dfrac1f$ は時間とともに変わる．栓を抜いた直後に $\\dfrac1f$ が増える速さは，注水中に $\\dfrac1f$ が減っていた速さの何倍か．"
+     },
+     {
+      "id": "4",
+      "tex": "ある人は「注水中と同じように，排水中も $\\dfrac1f$ は時間に比例して変わるので，$f$ の変化の様子は注水のときを逆にたどるだけだ」と考えた．この考えの誤りを説明せよ．また，栓を抜いてから水がなくなるまでの時間と，そのときの $f$ を求めよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "底を閉じた長さ L の鉛直な円筒の管（断面積 A）に，高さ h まで水が入っている．管の上端の近くに音源があり，底には小さな穴（面積 a）があって水が流れ出る．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$f=\\dfrac{V}{4(L+\\delta-h)}$，$4.0\\times10^{-5}\\ \\mathrm{m^3}$",
+    "grading": "f：V/(4(L+δ-h)) ; 体積：4.0*10^(-5) [m^3]"
+   },
+   {
+    "id": "2",
+    "tex": "$28.6\\ \\mathrm s$（$\\dfrac{200}{7}\\ \\mathrm s$），$117\\ \\mathrm{Hz}$",
+    "grading": "時間：28.6 [s] ; 振動数：117 [Hz]"
+   },
+   {
+    "id": "3",
+    "tex": "$0.70$ 倍",
+    "grading": "倍率：0.70"
+   },
+   {
+    "id": "4",
+    "tex": "排水では水面の下がる速さが $\\sqrt h$ に比例して小さくなるので，$\\dfrac1f$ は時間の 2 次関数になり，変化はしだいに遅くなる．水がなくなるまで $57.1\\ \\mathrm s$（$\\dfrac{400}{7}\\ \\mathrm s$），そのとき $f=103\\ \\mathrm{Hz}$",
+    "grading": "時間：57.1 [s] ; 振動数：103 [Hz] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　共鳴振動数は気柱の長さ（開口端補正を含む）だけで決まる．水面の動き方が注水と排水で違うので，$f$ の時間変化の形も違う．\n\n\\textbf{(1)}　気柱の長さは $L+\\delta-h$ で，閉管の基本振動ではこれが $\\dfrac\\lambda4$ なので\n\\[ f=\\boldsymbol{\\frac{V}{4(L+\\delta-h)}} \\]\n$L+\\delta-h=\\dfrac{V}{4f}$ より，$136\\ \\mathrm{Hz}$ で $\\dfrac{340}{544}=0.625\\ \\mathrm m$，$200\\ \\mathrm{Hz}$ で $\\dfrac{340}{800}=0.425\\ \\mathrm m$．水面は $10\\ \\mathrm s$ で $0.20\\ \\mathrm m$ 上がったので，1 秒あたりに注いだ水の体積は\n\\[ \\frac{2.0\\times10^{-3}\\times0.20}{10}=\\boldsymbol{4.0\\times10^{-5}\\ \\mathrm{m^3}} \\]\n\n\\textbf{(2)}　$200\\ \\mathrm{Hz}$ のとき $h_0=0.825-0.425=0.40\\ \\mathrm m$．時間 $\\Delta t$ に穴から出る水の体積は $a\\sqrt{2gh}\\,\\Delta t$ で，これが $A$ と水面の下がりの積に等しいので\n\\[ \\frac{dh}{dt}=-\\frac aA\\sqrt{2gh} \\]\n$\\dfrac{d\\sqrt h}{dt}=\\dfrac{1}{2\\sqrt h}\\dfrac{dh}{dt}=-\\dfrac aA\\sqrt{\\dfrac g2}$ は一定なので，$\\sqrt h$ は時間に比例して減る：\n\\[ \\sqrt h=\\sqrt{h_0}-\\frac aA\\sqrt{\\frac g2}\\,t \\]\n$h=0.10\\ \\mathrm m$ になるまでの時間は\n\\[ t=\\frac Aa\\left(\\sqrt{\\frac{2h_0}{g}}-\\sqrt{\\frac{2h}{g}}\\right)=200\\times\\left(\\sqrt{\\frac{0.40}{4.9}}-\\sqrt{\\frac{0.10}{4.9}}\\right)=200\\times\\left(\\frac27-\\frac17\\right)=\\boldsymbol{28.6\\ \\mathrm s} \\]\nそのとき気柱の長さは $0.825-0.10=0.725\\ \\mathrm m$ で\n\\[ f=\\frac{340}{4\\times0.725}=\\boldsymbol{117\\ \\mathrm{Hz}} \\]\n\n\\textbf{(3)}　$\\dfrac1f=\\dfrac{4(L+\\delta-h)}{V}$ なので，$\\dfrac1f$ の変化の速さは水面の動く速さの $\\dfrac4V$ 倍である．注水中の水面の上がる速さは $\\dfrac{4.0\\times10^{-5}}{2.0\\times10^{-3}}=2.0\\times10^{-2}\\ \\mathrm{m/s}$．栓を抜いた直後の水面の下がる速さは\n\\[ \\frac aA\\sqrt{2gh_0}=\\frac{1.0\\times10^{-5}}{2.0\\times10^{-3}}\\times\\sqrt{2\\times9.8\\times0.40}=5.0\\times10^{-3}\\times2.8=1.4\\times10^{-2}\\ \\mathrm{m/s} \\]\nよって $\\dfrac{1.4\\times10^{-2}}{2.0\\times10^{-2}}=\\boldsymbol{0.70}$ 倍．\n\n\\textbf{(4)}　注水中は水面が一定の速さで上がるので $\\dfrac1f$ は時間に比例して変わる．排水中は水面の下がる速さが $\\sqrt h$ に比例し，水が減るほど遅くなる．(2) より $h$ は時間の 2 次関数なので，$\\dfrac1f$ も時間の 2 次関数になり，$f$ の下がり方はしだいにゆるやかになる．注水を逆にたどるのではない．\n水がなくなる（$h=0$）までの時間は\n\\[ \\frac Aa\\sqrt{\\frac{2h_0}{g}}=200\\times\\frac27=\\boldsymbol{57.1\\ \\mathrm s} \\]\nで，水面が $0.40\\ \\mathrm m$ から $0.10\\ \\mathrm m$ になるまでの $28.6\\ \\mathrm s$ と，残りの $0.10\\ \\mathrm m$ がなくなるまでの $28.6\\ \\mathrm s$ が等しい．そのときの振動数は\n\\[ f=\\frac{340}{4\\times0.825}=\\boldsymbol{103\\ \\mathrm{Hz}} \\]\n"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "気柱の共鳴振動数 $f=V/\\{4(L+\\delta-h)\\}$ の逆数は水面の高さの一次関数である．一定の割合の注水では $1/f$ が時間に比例するが，穴からの排水では水面の速さが $\\sqrt h$ に比例するので $\\sqrt h$ が時間に比例して減り，$1/f$ は時間の 2 次関数になる．"
+ },
+ "concepts": [
+  "string-resonance"
+ ],
+ "laws": [
+  "pipe-modes",
+  "wave-speed",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "気柱の共鳴",
+  "閉管",
+  "開口端補正",
+  "トリチェリの定理",
+  "流量",
+  "時間変化"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：WoPhO 2012 Problem 9）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

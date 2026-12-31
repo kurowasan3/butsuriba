@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "ELM",
  "unit": "ELM-05",
- "topic": "幅の広い磁場を通過する2区画回路で起電力をもつ辺のコンデンサーの電荷",
+ "topic": "頂点から磁場に入る三角形コイルと RC 直列回路（時間に比例する起電力と，入り終わった後の放電）",
  "course": "物理",
  "level": 5,
  "minutes": 30,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，1 辺 $l$ の正方形を 2 つ並べた形の長方形の回路 abcdef がある．辺 ab，bc，cd，de，ef，fa の抵抗はいずれも $R$ であり，中央の辺 be には電気容量 $C$ のコンデンサーが入っている（辺 be の導線の抵抗は無視できる）．平行な直線 L，L$'$ にはさまれた幅 $2l$ の領域には，紙面の裏から表の向きに磁束密度 $B$ の一様な磁場がかかっている．\n\n辺 cd を L に平行に保ちながら，回路を右向きに一定の速さ $v$ で動かす．辺 cd が L と一致した時刻を $t=0$ とし，このときコンデンサーは帯電していなかった．回路の自己誘導は無視でき，回路の時定数は $l/v$ に比べて十分に短く，それぞれの時間帯のほとんどで電流は一定とみなせるものとする．"
+    "tex": "図のように，水平面（紙面）内に，直角三角形 KLM の形をした1巻きのコイルがある．$\\angle\\mathrm L$ が直角で，辺 KL の長さは $a$，辺 LM の長さは $b$ である．辺 LM には抵抗値 $R$ の抵抗器と電気容量 $C$ のコンデンサーが直列に入っており，それ以外の部分の抵抗は無視できる．直線 $\\ell$ の右側の十分に広い領域には，紙面の表から裏の向きに磁束密度 $B$ の一様な磁場がかかっている．\n\n辺 KL を $\\ell$ に垂直に保ち，頂点 K を先頭にして，コイルを右向きに一定の速さ $v$ で動かす．K が $\\ell$ に達した時刻を $t=0$ とし，このときコンデンサーは帯電していなかった．コイルの自己誘導は無視する．必要なら，$\\dfrac{dx}{dt}=-\\dfrac{x}{\\tau}$ をみたす量は $x=x_0e^{-t/\\tau}$（$x_0$ は $t=0$ での値）と変化することを用いてよい．"
    },
    {
     "type": "figure",
@@ -26,19 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "$0<t<l/v$ で電流が一定になったとき，辺 cd を流れる電流の大きさと向き（c→d か d→c か），およびコンデンサーの b 側の極板の電荷 $q_{\\mathrm b}$ を求めよ．"
+      "tex": "$0<t<\\dfrac av$ で，コイルを貫く磁束 $\\Phi$ と，コイルに生じる誘導起電力の大きさを $t$ の関数として求めよ．"
      },
      {
       "id": "2",
-      "tex": "$l/v<t<2l/v$ で電流が一定になったときの $q_{\\mathrm b}$ と，回路に加えている外力の大きさを求めよ．"
+      "tex": "$0<t<\\dfrac av$ で，コンデンサーの電気量 $q$ とコイルを流れる電流の大きさ $I$ を $t$ の関数として求めよ．"
      },
      {
       "id": "3",
-      "tex": "$2l/v<t<3l/v$ で電流が一定になったとき，辺 ab を流れる電流の向き（a→b か b→a か）と $q_{\\mathrm b}$ を求めよ．"
+      "tex": "以下，$RC$ は $\\dfrac av$ に比べて十分小さく，$e^{-\\frac{a}{vRC}}$ は $0$ とみなしてよいものとする．コイルが磁場に入り終わる直前（$t$ が $\\dfrac av$ よりわずかに小さいとき）に，コイルを一定の速さに保つために加えている外力の大きさを求めよ．"
      },
      {
       "id": "4",
-      "tex": "時刻 $t=0$ から，回路が磁場の領域を完全に出て十分に時間がたつまでに，外力がした仕事の総和 $W$ を求めよ．ただし，コンデンサーの電荷が変化する短い時間に外力がする仕事も含めること．"
+      "tex": "コイルが磁場に入り終わった直後のコイルの電流の大きさを求めよ．また，そのときコイルを一定の速さに保つのに必要な外力の大きさを求め，その理由を述べよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$t=0$ から，コイルが磁場の中で十分長く動き続けた後までに，外力がした仕事の総和 $W$ を，$RC$ が $\\dfrac av$ に比べて十分小さい極限で求めよ．また，抵抗値 $R$ を $0$ に近づけても $W$ が $0$ にならない理由を，エネルギーの行方にふれて説明せよ．"
      }
     ]
    }
@@ -51,40 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "上の辺に左から a，b，c，下の辺に左から f，e，d が並ぶ，一辺 l の正方形2つ分の長方形回路．ab，bc，cd，de，ef，fa の各辺に抵抗，中央の辺 be にコンデンサー C が入る．回路は速さ v で右へ動き，その右に平行な直線 L と L′ にはさまれた幅 2l の領域がある．そこには紙面の裏から表へ向かう磁場 B がある．",
+   "alt": "紙面内に直線ℓがあり，その右側の広い領域に紙面の表から裏向き（⊗）の磁場Bがかかっている．ℓの左に直角三角形のコイルKLMがあり，頂点Kが右端でℓに向いている．辺KL（長さa）は水平でℓに垂直，直角の頂点Lは左下，辺LM（長さb）は鉛直で，そこに抵抗器RとコンデンサーCが直列に入っている．コイルは右向きに速さvで動く．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸 t，縦軸 q_b の階段状のグラフ．t＝0 から l/v までは −CvBl/2，l/v から 3l/v までは CvBl/2 で，途中の 2l/v では変化しない．3l/v から 4l/v までは −CvBl/2 に戻り，4l/v 以降は 0 である．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$\\dfrac{vBl}{6R}$，c→d，$q_{\\mathrm b}=-\\dfrac{CvBl}{2}$",
-    "grading": "辺cdの電流の大きさ：v B l/(6R) ; q_b：-C v B l/2 ; 記述"
+    "tex": "$\\Phi=\\dfrac{Bbv^2t^2}{2a}$，起電力 $\\dfrac{Bbv^2t}{a}$",
+    "grading": "Φ：B b v^2 t^2/(2a) ; 起電力の大きさ：B b v^2 t/a"
    },
    {
     "id": "2",
-    "tex": "$q_{\\mathrm b}=\\dfrac{CvBl}{2}$，外力 $\\dfrac{vB^2l^2}{6R}$",
-    "grading": "q_b：C v B l/2 ; 外力の大きさ：v B^2 l^2/(6R)"
+    "tex": "$q=\\dfrac{CBbv^2}{a}\\left\\{t-RC\\left(1-e^{-\\frac{t}{RC}}\\right)\\right\\}$，$I=\\dfrac{CBbv^2}{a}\\left(1-e^{-\\frac{t}{RC}}\\right)$",
+    "grading": "q：(C B b v^2/a)(t-R C (1-exp(-t/(R C)))) ; I：(C B b v^2/a)(1-exp(-t/(R C)))"
    },
    {
     "id": "3",
-    "tex": "b→a，$q_{\\mathrm b}=\\dfrac{CvBl}{2}$（$t=2l/v$ の前後で変化しない）",
-    "grading": "q_b：C v B l/2 ; 記述"
+    "tex": "$\\dfrac{CB^2b^2v^2}{a}$",
+    "grading": "外力の大きさ：C B^2 b^2 v^2/a"
    },
    {
     "id": "4",
-    "tex": "$W=\\dfrac{2vB^2l^3}{3R}+\\dfrac{5}{4}C(vBl)^2$",
-    "grading": "W：2v B^2 l^3/(3R)+(5/4)C (v B l)^2"
+    "tex": "電流 $\\dfrac{Bbv}{R}\\left(1-\\dfrac{vRC}{a}\\right)$（入り終わる前と逆向き），外力 $0$．コイル全体が一様な磁場の中にあり，閉じた電流が受ける力の合力は $0$ だから",
+    "grading": "電流の大きさ：(B b v/R)(1-v R C/a) ; 外力の大きさ：0 ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$W=\\dfrac12CB^2b^2v^2$．入り終わった瞬間に起電力が急に $0$ になり，電圧 $Bbv$ に充電されたコンデンサーが抵抗器を通して放電するとき，$R$ によらず $\\frac12C(Bbv)^2$ がジュール熱になるから",
+    "grading": "W：C B^2 b^2 v^2/2 ; 記述"
    }
   ]
  },
@@ -94,37 +94,37 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{準備}　磁場中にある縦の辺（長さ $l$）は，速度 $v$（右向き）と磁場（裏→表）により，正電荷を下向き（上の頂点→下の頂点）に押す誘導起電力 $\\varepsilon=vBl$ をもつ電池になる．各辺が磁場中にある時間は，cd：$0<t<2T$，be：$T<t<3T$，fa：$2T<t<4T$（$T=l/v$）．電流が一定のときコンデンサーには電流が流れないので，\\textbf{定常電流は外周 a→b→c→d→e→f→a（抵抗 $6R$）だけを流れる}．\n\n\\textbf{(1)} 起電力は cd のみ．外周に $I=\\dfrac{\\varepsilon}{6R}=\\boldsymbol{\\dfrac{vBl}{6R}}$ が流れ，cd では起電力の向き，すなわち \\textbf{c→d}．\\\\\nコンデンサーの電圧は b，e 間の電位差．b→c→d→e と電流の向きにたどると\n\\[ V_{\\mathrm e}-V_{\\mathrm b}=-RI+(\\varepsilon-RI)-RI=\\varepsilon-3RI=\\frac{\\varepsilon}{2}. \\]\nよって b 側の極板が低電位で $q_{\\mathrm b}=C(V_{\\mathrm b}-V_{\\mathrm e})=\\boldsymbol{-\\dfrac{CvBl}{2}}$．\n\n\\textbf{(2)} cd に加えて be も磁場に入るが，be はコンデンサーを含むので定常電流は流れず，外周の電流は (1) と同じ $I=\\dfrac{\\varepsilon}{6R}$，$V_{\\mathrm b}-V_{\\mathrm e}=-\\dfrac{\\varepsilon}{2}$ のまま．ところが辺 be の中では，起電力 $\\varepsilon$ とコンデンサーが直列になっている．b から be を下へたどると，起電力で $\\varepsilon$ 上がり，極板間で $\\dfrac{q_{\\mathrm b}}{C}$ 下がって e に着くから\n\\[ V_{\\mathrm e}=V_{\\mathrm b}+\\varepsilon-\\frac{q_{\\mathrm b}}{C}\\quad\\therefore\\ q_{\\mathrm b}=C\\left(V_{\\mathrm b}-V_{\\mathrm e}+\\varepsilon\\right)=C\\left(-\\frac{\\varepsilon}{2}+\\varepsilon\\right)=\\boldsymbol{\\frac{CvBl}{2}}. \\]\n磁場から力を受けるのは電流の流れる cd だけ（be の定常電流は 0）で，大きさ $IBl$，左向き．等速なので外力は右向きに\n\\[ F=IBl=\\boldsymbol{\\frac{vB^2l^2}{6R}}. \\]\n\n\\textbf{(3)} cd は磁場を出て，be と fa が磁場中にある．外周の起電力は fa だけで，fa では上→下（a→f）に起電力がはたらくので，電流 $I=\\dfrac{\\varepsilon}{6R}$ は a→f→e→d→c→b→a と流れる．ab では \\textbf{b→a}．\\\\\nb→a→f→e とたどると\n\\[ V_{\\mathrm e}-V_{\\mathrm b}=-RI+(\\varepsilon-RI)-RI=\\frac{\\varepsilon}{2}, \\]\nとなり (2) と同じ．be の中の起電力も同じなので $q_{\\mathrm b}=\\boldsymbol{\\dfrac{CvBl}{2}}$ で，\\textbf{$t=2T$ の前後で変化しない}．外周の電流の向きは逆転するが，b，e は外周を二等分する位置にあり，どちら回りでも「起電力のある辺を含む半周」と「含まない半周」の関係が同じだからである．\n\n\\textbf{(4) 外力の仕事}　外力の仕事率は，磁場中の辺の起電力がする仕事率 $\\sum\\varepsilon\\times(\\text{その辺の電流})$ に等しい（電磁力が速度と逆向きにする仕事を外力が補う）．\n\n\\textbf{定常部分}：$q_{\\mathrm b}$ の値は $t=0\\sim T$：$-\\dfrac{C\\varepsilon}{2}$，$T\\sim3T$：$+\\dfrac{C\\varepsilon}{2}$，$3T\\sim4T$：$-\\dfrac{C\\varepsilon}{2}$（be が出た後は (1) と同じ計算），$4T$ 以降：$0$（解答図）．どの時間帯でも起電力のある辺に外周の電流 $\\dfrac{\\varepsilon}{6R}$ が流れるので，$0<t<4T$ の間，仕事率は $\\dfrac{\\varepsilon^2}{6R}$ で\n\\[ W_1=\\frac{\\varepsilon^2}{6R}\\cdot\\frac{4l}{v}=\\frac{2vB^2l^3}{3R}. \\]\n\n\\textbf{切り替わりの部分}：電荷が $\\Delta q$ 変化する短い間，be を $|\\Delta q|$ の電荷が流れ，それが b と e の間の 2 つの経路 b-a-f-e，b-c-d-e（どちらも $3R$）に半分ずつ分かれて流れる．起電力 $\\varepsilon$ の辺を電荷 $Q$ が起電力の向き（上→下）に通ると仕事 $\\varepsilon Q$，逆向きなら $-\\varepsilon Q$．\\\\\n・$t=0$：$q_{\\mathrm b}:0\\to-\\dfrac{C\\varepsilon}{2}$．電荷は be を上向き（e→b）に流れ，b から e へ戻る半分 $\\dfrac{C\\varepsilon}{4}$ が cd を下向きに通る：$+\\dfrac{C\\varepsilon^2}{4}$．\\\\\n・$t=T$：$q_{\\mathrm b}:-\\dfrac{C\\varepsilon}{2}\\to+\\dfrac{C\\varepsilon}{2}$．$C\\varepsilon$ が be を下向き（起電力の向き）に流れ $+C\\varepsilon^2$，e から b へ戻る半分 $\\dfrac{C\\varepsilon}{2}$ が cd を上向きに通り $-\\dfrac{C\\varepsilon^2}{2}$．計 $+\\dfrac{C\\varepsilon^2}{2}$．\\\\\n・$t=2T$：電荷は変化しないので 0．\\\\\n・$t=3T$：$q_{\\mathrm b}:+\\dfrac{C\\varepsilon}{2}\\to-\\dfrac{C\\varepsilon}{2}$．be（もう磁場外）を $C\\varepsilon$ が上向きに流れ，b から e へ戻る半分 $\\dfrac{C\\varepsilon}{2}$ が fa を下向きに通る：$+\\dfrac{C\\varepsilon^2}{2}$．\\\\\n・$t=4T$：起電力のある辺がないので 0．\\\\\n合計 $W_2=\\left(\\dfrac14+\\dfrac12+\\dfrac12\\right)C\\varepsilon^2=\\dfrac54C(vBl)^2$．\n\nよって\n\\[ W=W_1+W_2=\\boldsymbol{\\frac{2vB^2l^3}{3R}+\\frac{5}{4}C(vBl)^2}. \\]\n最初と最後でコンデンサーの静電エネルギーは 0 なので，$W$ はすべてジュール熱になる．$W_2$ は時定数をいくら短くしても 0 にならないことに注意．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　頂点が先に入る三角形では，磁場に入った部分の幅が時間に比例して増えるので，起電力が時間に比例して増える．$R$ と $C$ の直列回路にこの起電力が加わると，十分時間がたつと「起電力の増え方 × $C$」の一定の電流が流れる．入り終わった瞬間に起電力は $0$ になるが，コンデンサーの電圧は連続なので，今度はコンデンサーが放電する．\n\n\\textbf{(1)}　時刻 $t$ に K は $\\ell$ から $vt$ だけ入っている．磁場の中の部分は K を頂点とする直角三角形で，$\\ell$ に沿った幅は $\\frac{b}{a}vt$．よって\n\\[ \\Phi=B\\cdot\\frac12\\,vt\\cdot\\frac bavt=\\boldsymbol{\\frac{Bbv^2t^2}{2a}},\\qquad \\left|\\frac{d\\Phi}{dt}\\right|=\\boldsymbol{\\frac{Bbv^2t}{a}} \\]\n以下 $\\kappa=\\dfrac{Bbv^2}{a}$ とおく（起電力 $=\\kappa t$）．\n\n\\textbf{(2)}　回路の式は $R\\dfrac{dq}{dt}+\\dfrac qC=\\kappa t$．$y=q-C\\kappa(t-RC)$ とおくと $\\dfrac{dy}{dt}=\\dfrac{dq}{dt}-C\\kappa$ だから\n\\[ R\\frac{dy}{dt}+\\frac yC=0\\quad\\Rightarrow\\quad y=y_0e^{-\\frac{t}{RC}},\\qquad y_0=0-C\\kappa(0-RC)=RC^2\\kappa \\]\n\\[ q=\\boldsymbol{\\frac{CBbv^2}{a}\\left\\{t-RC\\left(1-e^{-\\frac{t}{RC}}\\right)\\right\\}},\\qquad I=\\frac{dq}{dt}=\\boldsymbol{\\frac{CBbv^2}{a}\\left(1-e^{-\\frac{t}{RC}}\\right)} \\]\n（十分時間がたつと電流は一定値 $C\\kappa$ になり，コンデンサーの電圧が起電力より $RC\\kappa$ だけ遅れて追いかける．）\n\n\\textbf{(3)}　磁場の中にある導線（K から $\\ell$ までの KL の部分と KM の部分）が受ける力の合力は，$\\ell$ 上の2つの端点を結ぶ長さ $\\frac bavt$ の線分に電流 $I$ が流れたときの力に等しく，運動をさまたげる向きで大きさ $BI\\frac bavt$．$t\\to\\frac av$ では幅 $b$，$I\\fallingdotseq C\\kappa$ だから，外力の大きさは\n\\[ B\\cdot C\\kappa\\cdot b=\\boldsymbol{\\frac{CB^2b^2v^2}{a}} \\]\n\n\\textbf{(4)}　入り終わるとコイル全体が一様な磁場の中にあり，$\\Phi$ は一定で起電力は $0$ になる．コンデンサーの電圧は連続で，(2) で $t=\\frac av$，$e^{-\\frac{a}{vRC}}=0$ として\n\\[ \\frac qC=\\kappa\\left(\\frac av-RC\\right)=Bbv\\left(1-\\frac{vRC}{a}\\right) \\]\n起電力がないので，この電圧がそのまま抵抗器にかかり，電流の大きさは $\\boldsymbol{\\dfrac{Bbv}{R}\\left(1-\\dfrac{vRC}{a}\\right)}$ で，コンデンサーが放電する向き（入り終わる前と逆向き）．\n\nコイル全体が一様な磁場の中にあるとき，閉じた回路の各部分が受ける力を合わせると，ちょうど打ち消し合って $0$ になる（(3) の考え方で，端点が一致して線分の長さが $0$）．よって外力は $\\boldsymbol{0}$．電流が流れていても，コイルの運動はさまたげられない．\n\n\\textbf{(5)}　外力の仕事率は (誘導起電力)×(電流) に等しく，外力の仕事は入る途中 $0<t<\\frac av$ にだけ生じる．その間に回路に入ったエネルギーは，入る途中のジュール熱とコンデンサーの静電エネルギーになり，入り終わった後の放電で静電エネルギーもすべてジュール熱になる．$RC\\to0$ の極限では，入る途中の電流 $C\\kappa$ による熱は $(C\\kappa)^2R\\cdot\\frac av\\to0$ で，コンデンサーの電圧は起電力 $\\kappa t$ にほぼ一致したまま $Bbv$ まで増えるので\n\\[ W=\\boldsymbol{\\frac12C(Bbv)^2}=\\frac12CB^2b^2v^2 \\]\n$R\\to0$ でも $W$ が $0$ にならないのは，入り終わった瞬間に起電力が $Bbv$ から急に $0$ に変わり，コンデンサーの電圧 $Bbv$ との差がすべて抵抗器にかかるからである．その後の放電では，$R$ が小さいほど電流は大きく時間は短くなるが，発生するジュール熱は $R$ によらず $\\frac12C(Bbv)^2$ で，外力がした仕事はここで熱になる．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "定常状態のコンデンサーは開放とみなせるので電流は外周だけを流れ，コンデンサーの電圧は「回路の電位差」と「コンデンサーと同じ辺にある誘導起電力」の和で決まる．幅の広い磁場では起電力をもつ辺の組合せが変わり，電流が逆転しても電荷が変わらない区間が生じる．切り替わりで移動する電荷が起電力のある辺を通る分だけ，外力は時定数によらない仕事をする．"
+  "tex": "頂点から磁場に入る三角形コイルでは起電力が時間に比例して増え，$RC$ 直列回路には $C\\times(\\text{起電力の増加率})$ の一定電流が流れる．入り終わると起電力は急に $0$ になるがコンデンサーの電圧は連続なので放電が起こり，コイルが一様磁場の中にあるため電流が流れても力は $0$ である．外力の仕事はこの放電のジュール熱として $R$ によらず $\\frac12C(Bbv)^2$ 残る．"
  },
  "concepts": [
   "electromagnetic-induction",
-  "work-energy",
-  "capacitor"
+  "capacitor",
+  "work-energy"
  ],
- "laws": [],
+ "laws": [
+  "faraday-law",
+  "capacitor-energy",
+  "joule-heat"
+ ],
  "misconceptions": [],
  "tags": [
   "誘導起電力",
-  "コンデンサー",
-  "定常電流",
-  "キルヒホッフの法則",
+  "三角形コイル",
+  "RC回路",
+  "過渡現象",
   "外力の仕事",
-  "過渡現象"
+  "ジュール熱"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

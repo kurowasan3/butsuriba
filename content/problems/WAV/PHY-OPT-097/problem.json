@@ -1,0 +1,129 @@
+{
+ "id": "PHY-OPT-097",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "鏡の上の液体の層の屈折率と厚さを，真上からの見かけの厚さと斜めに入れた光の2つの反射光の間隔から求める",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，水平な鏡（上面を銀めっきした板）の上に，厚さ $t$ の透明な液体の層があり，その上を屈折率 $n_{\\mathrm g}=1.50$，厚さ $t_{\\mathrm g}=0.30\\ \\mathrm{mm}$ の薄いガラス板が水平に覆っている．液体の屈折率 $n$ と厚さ $t$ を，次の2つの測定から求める．空気の屈折率は $1$ とする．\n\n【測定1】真上から顕微鏡で見て，ガラス板の上面につけた小さな印にピントを合わせたあと，鏡の面についた小さな傷にピントが合うまで顕微鏡を下げた．下げた距離は $D=0.875\\ \\mathrm{mm}$ であった．顕微鏡には，鉛直に近い向きの光だけが入るとする．\n\n【測定2】細いレーザー光を，入射角 $\\theta$（$\\sin\\theta=0.80$，$\\cos\\theta=0.60$）でガラス板の上面に当てた．ガラス板の上面で反射した光 A，ガラス板と液体の境界で反射した光 B，鏡で反射した光 C の3本の平行な光が出てきた．B と C の間隔（光の進む向きに垂直に測った距離）は $s=0.81\\ \\mathrm{mm}$ であった．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$D$ を $t_{\\mathrm g},\\ n_{\\mathrm g},\\ t,\\ n$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "液体の中でレーザー光が鉛直となす角を $\\varphi$ とする．$s$ を $t,\\ n,\\ \\theta$ で表せ．また，$s$ がガラス板の厚さや屈折率によらない理由を述べよ．"
+     },
+     {
+      "id": "3",
+      "tex": "測定1・2の結果から，$n$ と $t$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "測定2を小さな入射角 $\\theta$ で行うと，$s$ と $D-\\dfrac{t_{\\mathrm g}}{n_{\\mathrm g}}$ の比はどんな値に近づくか．このことから，入射角の小さい光で測定2を行っても $n$ と $t$ を別々に決められない理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "下から順に，水平な鏡，厚さ t の液体の層（屈折率 n），厚さ t_g のガラス板（屈折率 n_g）が重なる．左上からレーザー光が入射角 θ でガラス板の上面に当たり，上面で反射した光 A，ガラス板と液体の境界で反射した光 B，鏡で反射した光 C の3本の平行な光が右上へ出ていく．B と C の間隔が s．上方に顕微鏡がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$D=\\dfrac{t_{\\mathrm g}}{n_{\\mathrm g}}+\\dfrac tn$",
+    "grading": "D：t_g/n_g+t/n"
+   },
+   {
+    "id": "2",
+    "tex": "$s=2t\\tan\\varphi\\cos\\theta=\\dfrac{2t\\sin\\theta\\cos\\theta}{\\sqrt{n^2-\\sin^2\\theta}}$；B と C はガラス板の中を同じ角で平行に進み，ガラス板を通るときのずれが等しいので，間隔は液体の中でついた差だけで決まる",
+    "grading": "s：2t sin(θ) cos(θ)/sqrt(n^2-sin(θ)^2) ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$n=\\dfrac43\\fallingdotseq1.33$，$t=0.90\\ \\mathrm{mm}$",
+    "grading": "n：4/3 ; t：0.90 [mm]"
+   },
+   {
+    "id": "4",
+    "tex": "$2\\theta$ に近づく（$n$ によらない）；小さな入射角では，測定2も測定1と同じく $\\dfrac tn$ だけを測ることになるので，$n$ と $t$ の2つを分けられない",
+    "grading": "比：2θ ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　鉛直に近い向きで見ると，屈折率 $n'$ の層の厚さ $t'$ は $\\dfrac{t'}{n'}$ に見える（見かけの深さ）．ガラス板と液体の層を通して見る鏡の面の傷は，ガラス板の上面から $\\dfrac{t_{\\mathrm g}}{n_{\\mathrm g}}+\\dfrac tn$ の深さに見えるので，ピントを合わせ直すために下げる距離は\n\\[ D=\\boldsymbol{\\frac{t_{\\mathrm g}}{n_{\\mathrm g}}+\\frac tn} \\]\n\n\\textbf{(2)}　屈折の法則より，空気・ガラス・液体の各層で $\\sin\\theta=n_{\\mathrm g}\\sin\\theta_{\\mathrm g}=n\\sin\\varphi$ ．B はガラス板と液体の境界の点 $\\mathrm P_1$ で反射し，C は $\\mathrm P_1$ から液体に入って鏡で反射し，境界の点 $\\mathrm P_2$ に戻る．$\\mathrm P_1\\mathrm P_2=2t\\tan\\varphi$ ．\n$\\mathrm P_1,\\ \\mathrm P_2$ から上では，B と C はガラス板の中を同じ角 $\\theta_{\\mathrm g}$ で進み，上面で同じように屈折して空気中へ出る．2本は平行に同じだけ横にずれるので，水平方向の間隔は $2t\\tan\\varphi$ のまま変わらない．空気中では光が鉛直と $\\theta$ をなすので，光に垂直に測った間隔は\n\\[ s=2t\\tan\\varphi\\cos\\theta=\\boldsymbol{\\frac{2t\\sin\\theta\\cos\\theta}{\\sqrt{n^2-\\sin^2\\theta}}} \\]\n（$\\tan\\varphi=\\dfrac{\\sin\\varphi}{\\cos\\varphi}=\\dfrac{\\sin\\theta}{\\sqrt{n^2-\\sin^2\\theta}}$）．ガラス板は B と C に同じずれを与えるだけなので，$s$ はガラス板の厚さや屈折率によらない．\n\n\\textbf{(3)}　測定1より\n\\[ \\frac tn=D-\\frac{t_{\\mathrm g}}{n_{\\mathrm g}}=0.875-\\frac{0.30}{1.50}=0.675\\ \\mathrm{mm} \\]\n(2) の式をこれで割ると\n\\[ \\frac{s}{t/n}=\\frac{2n\\sin\\theta\\cos\\theta}{\\sqrt{n^2-\\sin^2\\theta}}=\\frac{0.96\\,n}{\\sqrt{n^2-0.64}}=\\frac{0.81}{0.675}=1.2 \\]\n両辺を2乗して $0.9216\\,n^2=1.44(n^2-0.64)$，すなわち $0.5184\\,n^2=0.9216$ ．\n\\[ n^2=\\frac{0.9216}{0.5184}=\\frac{16}{9},\\qquad n=\\boldsymbol{\\frac43}\\fallingdotseq1.33 \\]\n\\[ t=n\\times0.675\\ \\mathrm{mm}=\\boldsymbol{0.90\\ \\mathrm{mm}} \\]\n（液体は水と考えられる．確かめ：$\\sin\\varphi=\\dfrac{0.80}{4/3}=0.60$，$\\tan\\varphi=0.75$ で $s=2\\times0.90\\times0.75\\times0.60=0.81\\ \\mathrm{mm}$ ．）\n\n\\textbf{(4)}　$\\theta$ が小さいとき $\\sin\\theta\\fallingdotseq\\theta$，$\\cos\\theta\\fallingdotseq1$，$\\sqrt{n^2-\\sin^2\\theta}\\fallingdotseq n$ なので\n\\[ s\\fallingdotseq\\frac{2t\\theta}{n},\\qquad \\frac{s}{D-t_{\\mathrm g}/n_{\\mathrm g}}=\\frac{s}{t/n}\\to\\boldsymbol{2\\theta} \\]\nとなり，比は $n$ を含まない．入射角の小さい光では，液体の中の光の傾きは $\\varphi\\fallingdotseq\\dfrac\\theta n$ で，往復の横ずれ $2t\\varphi=2\\theta\\dfrac tn$ も見かけの厚さ $\\dfrac tn$ だけで決まる．つまり測定2も測定1と同じ量 $\\dfrac tn$ を測っているにすぎず，2つの式は独立にならない．$n$ と $t$ を分けるには，$\\sin\\theta$ が $n$ に比べて無視できない大きな入射角で測る必要がある（(3) の比 $1.2$ は，小さな角での値 $2\\theta$ からのずれに $n$ の情報が含まれている）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "真上から見た見かけの厚さは $\\dfrac tn$ だけを与え，斜めに入れた光の2つの反射光の間隔は $\\dfrac{2t\\sin\\theta\\cos\\theta}{\\sqrt{n^2-\\sin^2\\theta}}$ を与える．入射角が大きいと2つは $n,\\ t$ の異なる組合せになるので，連立して両方が決まる．上に重なる層は2本の光に同じずれを与えるので，間隔には影響しない．"
+ },
+ "concepts": [
+  "refraction-light"
+ ],
+ "laws": [
+  "refraction-law",
+  "relative-refractive-index-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "見かけの深さ",
+  "屈折の法則",
+  "多層膜",
+  "反射光の間隔",
+  "屈折率の測定",
+  "近似"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2023 Q5）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

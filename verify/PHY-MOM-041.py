@@ -1,86 +1,53 @@
-# PHY-MOM-041 : 摩擦の異なる2物体をつなぐひもが反発係数 e で張る運動（相対運動＝床ではずむ球）
-import sympy as sp
-import numpy as np
+# PHY-MOM-041 検算：物体をのせた台車が壁との衝突をくり返す
+# 運動方程式を事象つきで数値積分（すべり中・一体運動・壁で C の速度反転）し，衝突の時刻・力積・すべり距離を数える．
+import numpy as np, sympy as sp
+from scipy.integrate import solve_ivp
+m, M, mu, g, v0, n = sp.symbols('m M mu g v0 n', positive=True)
 
-e, l, k = sp.symbols('e ell kappa', positive=True)   # kappa = (muB-muA) g cos(theta)
-T1 = sp.sqrt(l/k); w1 = k*T1
-assert sp.simplify(sp.Rational(1, 2)*k*T1**2 - l/2) == 0
-# n回目と n+1 回目の間隔 2 e^n w1 / kappa
-n = sp.symbols('n', integer=True, nonnegative=True)
-Tinf = T1 + sp.summation(2*e**n*w1/k, (n, 1, sp.oo))
-Tinf = sp.simplify(Tinf)
-Tinf = Tinf.args[0][0] if isinstance(Tinf, sp.Piecewise) else Tinf
-print('T_inf =', sp.simplify(Tinf), ' expected', sp.simplify(T1*(1+e)/(1-e)))
-assert sp.simplify(Tinf - T1*(1+e)/(1-e)) == 0
-# 損失：換算質量 m/2
-m = sp.symbols('m', positive=True)
-q = sp.symbols('q', positive=True)  # q = e^2 < 1
-geo = sp.summation(q**n, (n, 0, sp.oo))
-geo = geo.args[0][0] if isinstance(geo, sp.Piecewise) else geo
-loss = sp.Rational(1, 2)*(m/2)*w1**2*(1-q)*geo
-loss = sp.simplify(loss)
-loss = sp.simplify(loss.args[0][0]) if isinstance(loss, sp.Piecewise) else loss
-print('loss =', loss)
-assert sp.simplify(loss - m*k*l/4) == 0
-# 最小間隔
-dmin = l - (e*w1)**2/(2*k)
-print('min sep', sp.simplify(dmin))
+def simulate(mv, Mv, muv, gv, v0v, ncol=90):
+    # 状態：xC（C の前面の位置，壁は 0，左が負），vC，xB（B の位置，基準は任意），vB
+    xC, vC, xB, vB = 0.0, v0v, 0.0, v0v
+    t = 0.0; times = []; impulse = 0.0; slide = 0.0; first = None; d1 = None; a_after = None; t1 = None; v1 = None
+    for k in range(ncol):
+        # 衝突（C の速度だけ反転）
+        times.append(t); impulse += 2*Mv*abs(vC); vC = -vC
+        # すべり中
+        f = muv*mv*gv
+        def rhs(tt, y): return [y[1], f/Mv, y[3], -f/mv]
+        same = lambda tt, y: y[3] - y[1]; same.terminal = True
+        hit = lambda tt, y: y[0] - 1e-300; hit.terminal = True; hit.direction = 1
+        s = solve_ivp(rhs, [0, 1e3], [xC, vC, xB, vB], events=[same, hit], rtol=1e-12, atol=1e-14)
+        assert len(s.t_events[1]) == 0, 'すべり中に壁に当たった'
+        y = s.y_events[0][0]; ts = s.t_events[0][0]
+        if k == 0: t1, v1, d1, a_after = ts, y[1], -y[0], (f/Mv, -f/mv)
+        slide += (y[2] - xB) - (y[0] - xC)
+        xC, vC, xB, vB = y; t += ts
+        if vC <= 1e-9*v0v: break
+        dt = -xC/vC; xB += vB*dt; xC = 0.0; t += dt
+    return dict(times=np.array(times), t1=t1, v1=v1, d1=d1, a=a_after, I=impulse, D=slide)
+vals = dict(m=2.6, M=1.1, mu=0.35, g=9.8, v0=1.7)
+r = simulate(*vals.values())
+T = np.diff(r['times'])
+print('T1', T[0], ' ratio', T[1]/T[0], (2.6-1.1)/(2.6+1.1), ' Tinf', r['times'][-1], ' I', r['I'], ' D', r['D'])
+Tinf_fn = lambda d: simulate(*[float(d[s]) for s in (m, M, mu, g, v0)])['times'][-1]
+assert abs(T[2]/T[1] - (2.6-1.1)/(2.6+1.1)) < 1e-6
+# m ≦ M では1回だけ
+assert len(simulate(1.0, 1.0, 0.3, 9.8, 1.0)['times']) == 1 and len(simulate(0.8, 1.5, 0.3, 9.8, 1.0)['times']) == 1
 
-# ---- 数値シミュレーション（イベント駆動，各区間は等加速度で厳密） ----
-def simulate(g=9.8, th=np.radians(30), muA=0.1, muB=0.4, L=1.0, v0=2.0, ee=0.6, mm=1.0, tmax=10):
-    aA = g*(np.sin(th)-muA*np.cos(th)); aB = g*(np.sin(th)-muB*np.cos(th))
-    kap = aA - aB
-    t = 0.0; xA = L/2; xB = 0.0; vA = v0; vB = v0
-    taut_times = []; Eloss = 0.0; minsep = 1e9; minvA = 1e9; minvB = 1e9
-    while t < tmax and len(taut_times) < 200:
-        # separation s = xA-xB, ds = vA-vB, dd = kap
-        s0 = xA-xB; w = vA-vB
-        # time until s = L : s0 + w t + kap t^2/2 = L
-        disc = w*w + 2*kap*(L-s0)
-        dt = (-w + np.sqrt(disc))/kap
-        # sample min separation & velocities in interval
-        ts = np.linspace(0, dt, 200)
-        minsep = min(minsep, np.min(s0 + w*ts + kap*ts**2/2))
-        minvA = min(minvA, np.min(vA + aA*ts)); minvB = min(minvB, np.min(vB + aB*ts))
-        xA += vA*dt + aA*dt**2/2; xB += vB*dt + aB*dt**2/2
-        vA += aA*dt; vB += aB*dt; t += dt
-        taut_times.append(t)
-        V = (vA+vB)/2; wr = vA-vB
-        KE0 = 0.5*mm*(vA**2+vB**2)
-        vA = V - ee*wr/2; vB = V + ee*wr/2
-        Eloss += KE0 - 0.5*mm*(vA**2+vB**2)
-        if wr < 1e-12:
-            break
-    return dict(kap=kap, taut=taut_times, Eloss=Eloss, minsep=minsep, minvA=minvA, minvB=minvB,
-                g=g, th=th, muA=muA, muB=muB, L=L, ee=ee, mm=mm)
-r = simulate()
-kap = r['kap']; L = 1.0; ee = 0.6
-T1n = np.sqrt(L/kap)
-print('first taut', r['taut'][0], 'theory', T1n)
-print('limit', r['taut'][-1], 'theory', T1n*(1+ee)/(1-ee))
-print('Eloss', r['Eloss'], 'theory', 1.0*kap*L/4)
-print('min sep', r['minsep'], ' min vA', r['minvA'], ' min vB', r['minvB'])
-assert abs(r['taut'][0]-T1n) < 1e-9
-assert abs(r['taut'][-1]-T1n*(1+ee)/(1-ee)) < 1e-6
-assert abs(r['Eloss']-kap*L/4) < 1e-8
-assert r['minsep'] >= L/2 - 1e-9 and r['minvA'] > 0 and r['minvB'] > 0
-# 間隔の比 e
-d = np.diff(r['taut'])
-print('interval ratios', d[1:5]/d[:4])
-# e=1：間隔一定 2T1
-r1 = simulate(ee=1.0, tmax=5)
-d1 = np.diff(r1['taut'])
-print('e=1 intervals', d1[:4], ' 2T1=', 2*T1n, ' loss', r1['Eloss'])
-assert np.allclose(d1, 2*T1n) and abs(r1['Eloss']) < 1e-9
-# 損失が e によらないことの確認
-for ee2 in [0.2, 0.5, 0.9]:
-    rr = simulate(ee=ee2, tmax=60)
-    assert abs(rr['Eloss']-kap*L/4) < 1e-6, (ee2, rr['Eloss'])
-# 一体運動のときの張力  A: m a = m g sin - muA m g cos - T, B: m a = m g sin - muB m g cos + T
-g = 9.8; th = np.radians(30)
-T = 0.5*(0.4-0.1)*g*np.cos(th)
-ac = g*np.sin(th) - 0.5*(0.1+0.4)*g*np.cos(th)
-assert abs((g*np.sin(th) - 0.1*g*np.cos(th) - T) - ac) < 1e-12 and abs((g*np.sin(th) - 0.4*g*np.cos(th) + T) - ac) < 1e-12
-# v0 条件  v0 > w1/2
-print('w1/2 =', np.sqrt(kap*L)/2)
-print('ALL OK')
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+cache = {}
+def S(fn):
+    def f(d):
+        k = tuple(float(d[s]) for s in (m, M, mu, g, v0))
+        if k not in cache: cache[k] = simulate(*k)
+        return fn(cache[k], d)
+    return f
+nn = 3
+T1s = sp.symbols('T1')
+_v = [{m: 2.6, M: 1.1, mu: 0.35, g: 9.8, v0: 1.7, n: nn}, {m: 5.3, M: 0.9, mu: 0.6, g: 9.8, v0: 0.8, n: nn}]
+for d in _v: d[T1s] = float(np.diff(simulate(*[float(d[q]) for q in (m, M, mu, g, v0)])['times'])[0])
+check(__file__, [('1', 'a_B', S(lambda r, d: r['a'][1])), ('1', 'a_C', S(lambda r, d: r['a'][0])), ('1', 't_1', S(lambda r, d: r['t1'])),
+                 ('1', 'v_1', S(lambda r, d: r['v1'])), ('2', 'd_1', S(lambda r, d: r['d1'])), ('2', 'T_1', S(lambda r, d: np.diff(r['times'])[0])),
+                 ('3', 'T_n', S(lambda r, d: np.diff(r['times'])[nn-1])), ('3', 'T_∞', S(lambda r, d: r['times'][-1])),
+                 ('4', 'I', S(lambda r, d: r['I'])), ('4', 'D', S(lambda r, d: r['D'])), ('5', '回数', 1)], vals=_v, tol=1e-5)

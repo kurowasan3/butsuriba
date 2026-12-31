@@ -1,0 +1,139 @@
+{
+ "id": "PHY-MOM-048",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-05",
+ "topic": "太陽電池飛行機のプロペラの推力と効率（運動量の流れ・空気に捨てる運動エネルギー・夜間の電池）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "太陽電池で飛ぶ無人の飛行機が，水平に一定の速さ $v$ で飛んでいる．機体が受ける空気の抵抗の大きさを $D$ とすると，プロペラの推力 $T$ は $D$ に等しい．\n\nプロペラのはたらきを次のように考える．機体とともに動く観測者から見ると，前方遠くから速さ $v$ で近づく空気のうち，面積 $A$ のプロペラ面を通る空気だけがプロペラに押されて，後方遠くでは速さが $v+u$ になる（図の破線の内側）．プロペラ面を通るときの空気の速さは，前方遠くと後方遠くの速さの平均 $v+\\dfrac u2$ である．空気の密度を $\\rho$ とし，流れは定常とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "単位時間にプロペラ面を通る空気の質量を求めよ．また，運動量の変化を考えて $T$ を $\\rho$，$A$，$v$，$u$ で表し，$u$ を $T$，$\\rho$，$A$，$v$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "地面に対して静止した観測者から見ると，プロペラを通った空気は後ろ向きに速さ $u$ で動き出す．プロペラが単位時間にする仕事 $P$（推力が機体にする仕事率と，空気に与える運動エネルギーの和）を $T$，$v$，$u$ で表せ．また，推進の効率 $\\eta=\\dfrac{Tv}{P}$ を $v$，$u$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\rho=1.2\\,\\mathrm{kg/m^3}$，$A=1.25\\,\\mathrm{m^2}$，$v=9.0\\,\\mathrm{m/s}$，$D=30\\,\\mathrm N$ のとき，$u$，$P$，$\\eta$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の飛行機が夜の 12 時間を電池だけで飛ぶには，少なくとも何 kg の電池が必要か．ただし，電池は $1\\,\\mathrm{kg}$ あたり $250\\,\\mathrm{Wh}$（$1\\,\\mathrm{Wh}=3600\\,\\mathrm J$）のエネルギーをたくわえられ，モーターなどの損失は無視する．また，昼の 12 時間に，飛行しながら夜の分を充電するには，太陽電池は平均して何 W の出力を出す必要があるか．"
+     },
+     {
+      "id": "5",
+      "tex": "$T$ と $v$ を変えずにプロペラ面の面積 $A$ を大きくすると $\\eta$ はどう変わるか．理由とともに答えよ．また，$v\\to0$（空中で静止する）の極限で $\\eta\\to0$ となるが，$P$ は有限の値に近づく．その値を $T$，$\\rho$，$A$ で表し，$\\eta=0$ なのに仕事率が必要な理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "機体とともに動く観測者から見た空気の流れ．前方遠くの速さ v の空気が面積 A のプロペラ面を通り，後方遠くで速さ v+u になる．プロペラを通る空気の範囲を破線で示す．機体は図の左向きに進む．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\rho A\\left(v+\\dfrac u2\\right)$，$T=\\rho A\\left(v+\\dfrac u2\\right)u$，$u=\\sqrt{v^2+\\dfrac{2T}{\\rho A}}-v$",
+    "grading": "質量：ρ A(v+u/2) ; T：ρ A(v+u/2)u ; u：sqrt(v^2+2T/(ρ A))-v"
+   },
+   {
+    "id": "2",
+    "tex": "$P=T\\left(v+\\dfrac u2\\right)$，$\\eta=\\dfrac{v}{v+\\frac u2}$",
+    "grading": "P：T(v+u/2) ; η：v/(v+u/2)"
+   },
+   {
+    "id": "3",
+    "tex": "$u=2.0\\,\\mathrm{m/s}$，$P=3.0\\times10^2\\,\\mathrm W$，$\\eta=0.90$",
+    "grading": "u：2.0 [m/s] ; P：300 [W] ; η：0.90"
+   },
+   {
+    "id": "4",
+    "tex": "$14\\,\\mathrm{kg}$，$6.0\\times10^2\\,\\mathrm W$",
+    "grading": "電池の質量：14 [kg] ; 出力：600 [W]"
+   },
+   {
+    "id": "5",
+    "tex": "$\\eta$ は大きくなる（同じ推力を，より多くの空気に小さな速さ $u$ を与えて得るので，空気に捨てる運動エネルギー $\\frac12Tu$ が減る）．$P\\to T\\sqrt{\\dfrac{T}{2\\rho A}}$．推力を保つには空気を押し続けて運動エネルギーを与え続ける必要があるが，機体が動かないので推力のする仕事は $0$ だから．",
+    "grading": "P：T sqrt(T/(2ρ A)) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 推力と速さの増加}\\\\\n単位時間にプロペラ面を通る空気の質量は $\\boldsymbol{\\rho A\\left(v+\\dfrac u2\\right)}$．この空気の速さが $u$ だけ増えるので，空気が単位時間に得る運動量は $\\rho A\\left(v+\\frac u2\\right)u$ で，その反作用が推力である：\n\\[ \\boldsymbol{T=\\rho A\\left(v+\\frac u2\\right)u} \\]\n$u$ について解くと $\\dfrac{u^2}{2}+vu-\\dfrac{T}{\\rho A}=0$，$u>0$ より\n\\[ \\boldsymbol{u=\\sqrt{v^2+\\frac{2T}{\\rho A}}-v} \\]\n\n\\textbf{(2) 仕事率と効率}\\\\\n地面から見ると，推力は速さ $v$ の機体に仕事率 $Tv$ の仕事をし，さらに単位時間に質量 $\\rho A\\left(v+\\frac u2\\right)$ の空気が静止から速さ $u$ になるので，空気に与える運動エネルギーは単位時間に $\\dfrac12\\rho A\\left(v+\\frac u2\\right)u^2=\\dfrac12Tu$．よって\n\\[ \\boldsymbol{P=Tv+\\frac12Tu=T\\left(v+\\frac u2\\right)},\\qquad \\boldsymbol{\\eta=\\frac{Tv}{P}=\\frac{v}{v+\\frac u2}} \\]\n（機体とともに動く観測者から見ても，空気の運動エネルギーの増加 $\\frac12\\rho A(v+\\frac u2)\\{(v+u)^2-v^2\\}=T(v+\\frac u2)$ となり一致する．）\n\n\\textbf{(3) 数値}\\\\\n$\\rho A=1.5\\,\\mathrm{kg/m^3\\cdot m^2}$，$\\dfrac{2T}{\\rho A}=40$ なので $u=\\sqrt{81+40}-9=11-9=\\boldsymbol{2.0\\,\\mathrm{m/s}}$．\n\\[ P=30\\times(9.0+1.0)=\\boldsymbol{3.0\\times10^2\\,\\mathrm W},\\qquad \\eta=\\frac{9.0}{10}=\\boldsymbol{0.90} \\]\n\n\\textbf{(4) 電池と太陽電池}\\\\\n夜に必要なエネルギーは $300\\,\\mathrm W\\times12\\,\\mathrm h=3600\\,\\mathrm{Wh}$ なので，電池の質量は $\\dfrac{3600}{250}=14.4$，少なくとも $\\boldsymbol{14\\,\\mathrm{kg}}$（実際には $14.4\\,\\mathrm{kg}$ 以上）．\n昼は飛行の $300\\,\\mathrm W$ に加えて，12 時間で $3600\\,\\mathrm{Wh}$ を充電する（平均 $300\\,\\mathrm W$）ので，平均 $\\boldsymbol{6.0\\times10^2\\,\\mathrm W}$ が必要である．\n\n\\textbf{(5) プロペラの大きさと静止の極限}\\\\\n$T$，$v$ を固定して $A$ を大きくすると，(1) より $u$ は小さくなり，$\\eta=\\dfrac{v}{v+u/2}$ は $\\boldsymbol{1}$ に近づくように大きくなる．推力は「単位時間に押す空気の質量 $\\times$ 速さの増加」なので，多くの空気を少しだけ加速する方が，空気に捨てる運動エネルギー $\\dfrac12Tu$ が小さくて済む（運動量は $mu$，運動エネルギーは $\\frac12mu^2$ だから）．\n$v\\to0$ では $u\\to\\sqrt{\\dfrac{2T}{\\rho A}}$，\n\\[ P\\to\\frac12Tu=\\boldsymbol{T\\sqrt{\\frac{T}{2\\rho A}}} \\]\n空中で静止していても，推力を保つには空気を下へ押し続けて運動量を与え続けなければならず，そのとき空気に運動エネルギーを与えることになる．一方，機体は動かないので推力のする仕事（$Tv$）は $0$ で，$\\eta=0$ となる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "プロペラの推力は，単位時間に通る空気の質量と速さの増加の積（運動量の流れ）で決まる．必要な仕事率は機体にする仕事 $Tv$ と空気に捨てる運動エネルギー $\\frac12Tu$ の和で，同じ推力なら多くの空気を少しだけ加速するほど効率がよい．"
+ },
+ "concepts": [
+  "momentum-conservation",
+  "work-energy"
+ ],
+ "laws": [
+  "impulse-momentum",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "運動量の流れ",
+  "推力",
+  "推進効率",
+  "仕事率",
+  "プロペラ",
+  "エネルギー収支"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1997 理論3（太陽電池飛行機））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

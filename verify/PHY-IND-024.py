@@ -1,49 +1,58 @@
-# T20222-1: coil cart with battery opposing ideal diode -> current only when BLv>V; energy split
+# PHY-IND-024: コンデンサー＋ダイオードを入れたコイルが磁場に落下する．小さな抵抗 r を入れた回路方程式を数値積分して確かめる
 import numpy as np, sympy as sp
 from scipy.integrate import solve_ivp
-# symbolic: exact identity dE_b = V I dt = -(V/BL) m dv  -> E_b = m u (v0-u); heat = KE loss - E_b
-m,v0,u=sp.symbols('m v0 u',positive=True)
-Eb=m*u*(v0-u); H=sp.Rational(1,2)*m*(v0**2-u**2)-Eb
-print('heat =',sp.factor(H))
-print('maximize Eb over u:',sp.solve(sp.diff(Eb,u),u),' Eb max=',sp.simplify(Eb.subs(u,v0/2)),' heat=',sp.simplify(H.subs(u,v0/2)))
-# small-change per strip: impulse = BL*(BLv-V)/R * d/v
-B,L,R,d,V,v=sp.symbols('B L R d V v',positive=True)
-print('Delta v per strip =',sp.simplify(B*L*(B*L*v-V)/R*(d/v)/m))
-# numeric: many strips, exact ODE (only front side conducts)
-Bn,Ln,Rn,dn,mn,Vn,v0n=0.5,0.2,0.05,0.02,0.1,0.2,4.0   # u=V/(BL)=2.0
-un=Vn/(Bn*Ln); gap=0.5   # strip period (>L)
-def rhs(t,y):
-    x,vv,Eb,Q=y
-    xs=(x+Ln/2)%gap   # front side position relative to strip start
-    I=0.0
-    if xs<dn:
-        I=max(Bn*Ln*vv-Vn,0)/Rn
-    return [vv,-Bn*Ln*I/mn,Vn*I,I*I*Rn]
-sol=solve_ivp(rhs,[0,400],[0,v0n,0,0],max_step=0.0005,rtol=1e-9,atol=1e-12)
-vf,Ebf,Qf=sol.y[1,-1],sol.y[2,-1],sol.y[3,-1]
-print('final v',vf,' u',un)
-print('E_b num',Ebf,' formula m u (v0-v_f)',mn*un*(v0n-vf), ' limit m u(v0-u)',mn*un*(v0n-un))
-print('heat num',Qf,' KEloss - Eb',0.5*mn*(v0n**2-vf**2)-mn*un*(v0n-vf),' limit',0.5*mn*(v0n-un)**2)
-# check per-strip small change formula on first strip
-k=Bn**2*Ln**2*dn/(mn*Rn); print('predicted first-strip dv',k*(1-un/v0n))
-i=np.argmax(sol.y[0]>gap-Ln/2+dn+1e-3); print('numeric first-strip dv',v0n-sol.y[1,i])
+m, C, B, l, g, H, h = sp.symbols('m C B l g H h', positive=True)
+# 記号：運動量と電荷の関係（解説とは別に，「有効質量」を使わず連立方程式で解く）
+v0 = sp.sqrt(2*g*H); v1s, q1 = sp.symbols('v1s q1')
+sol = sp.solve([sp.Eq(m*v0 - B*l*q1, m*v1s), sp.Eq(q1, C*B*l*v1s)], [v1s, q1], dict=True)[0]
+V1, Q1 = sol[v1s], sol[q1]
+W = sp.simplify(m*v0**2/2 - m*V1**2/2 - Q1**2/(2*C))
+aa = sp.Symbol('aa'); A = sp.solve(sp.Eq(m*aa, m*g - B*l*(C*B*l*aa)), aa)[0]
+I = C*B*l*A
+V2 = sp.sqrt(V1**2 + 2*A*h)
+Wp = (C*B*l*V2)**2/(2*C)
 
-# 登録した答えとの照合
+def sim(par, diode=True, r=1e-4):
+    mm, CC, BB, ll, gg, HH, hh = par
+    def rhs(t, y):
+        yl, v, q, Qj = y                      # 下の辺の高さ（境界=0），下向き速さ v，電荷 q
+        emf = BB*ll*v*(int(yl < 0) - int(yl + hh < 0))
+        i = (emf - q/CC)/r
+        if diode: i = max(i, 0.0)
+        F = BB*ll*i*(int(yl < 0) - int(yl + hh < 0))  # 上向きの力
+        return [-v, gg - F/mm, i, i*i*r]
+    out = {}
+    def ev_top(t, y): return y[0] + hh
+    ev_top.terminal = True
+    s = solve_ivp(rhs, [0, 50], [HH, 0, 0, 0], events=ev_top, max_step=2e-5, rtol=1e-9, atol=1e-12, method='LSODA')
+    # 突入直後（充電が終わった直後）：下の辺が境界を過ぎて少し後
+    k = np.argmax(s.y[0] < -1e-6*0 - 2e-4)
+    out['v1'] = s.y[1, k]; out['q1'] = s.y[2, k]; j = np.argmax(s.y[0] < -0.01); out['W'] = s.y[3, j]
+    out['v2'] = s.y[1, -1]; out['q2'] = s.y[2, -1]
+    # 全体が入った後をもう少し追う
+    s2 = solve_ivp(rhs, [s.t[-1], s.t[-1] + 0.05], s.y[:, -1] - np.array([1e-9, 0, 0, 0]), max_step=1e-5, rtol=1e-9, atol=1e-12, method='LSODA')
+    out['q3'] = s2.y[2, -1]; out['Wp'] = s2.y[3, -1] - s2.y[3, 0]; out['acc'] = (s2.y[1, -1] - s2.y[1, 0])/(s2.t[-1] - s2.t[0]); out['v3'] = s2.y[1, -1]
+    return out
+
+par = (0.05, 0.02, 0.8, 0.5, 9.8, 0.3, 0.4)
+sub = dict(zip((m, C, B, l, g, H, h), par))
+o = sim(par)
+print(o, float(V1.subs(sub)), float(V2.subs(sub)))
+assert abs(o['v1']/float(V1.subs(sub)) - 1) < 3e-3
+assert abs(o['q1']/float(Q1.subs(sub)) - 1) < 3e-3
+assert abs(o['v2']/float(V2.subs(sub)) - 1) < 3e-3
+assert abs(o['acc']/9.8 - 1) < 1e-3 and abs(o['q3'] - o['q2']) < 1e-9   # 全体が入ると自由落下，電荷は保たれる
+o2 = sim(par, diode=False)
+assert abs(o2['Wp']/float(Wp.subs(sub)) - 1) < 1e-3 and abs(o2['q3']) < 1e-6 and abs(o2['acc']/9.8 - 1) < 1e-3          # 導線にすると放電するが運動は変わらない
+# 抵抗を変えても突入の発熱は同じ：エネルギーの差で確かめる
+for r in (1e-3, 1e-4):
+    oo = sim(par, r=r)
+    Wn = oo['W']
+    assert abs(Wn/float(W.subs(sub)) - 1) < 1e-2, (r, Wn)
+
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
-# 運動方程式 m dv=−BLI dt、回路の式 RI=BLv−V から、電池 VI dt と抵抗 RI^2 dt を v の積分にする
-_us=sp.solve(sp.Eq(B*L*v-V,0),v)[0]                               # 電流が流れなくなる速さ
-_eb=sp.integrate(-V*m/(B*L),(v,v0,_us)); _hq=sp.integrate(-(B*L*v-V)*m/(B*L),(v,v0,_us))
-_Vm=sp.solve(sp.diff(_eb,V),V)[0]; assert sp.diff(_eb,V,2).is_negative
-_vals=[{m:.47,v0:4.3,B:.53,L:.37,V:.41,R:.71,d:.13,v:3.4}, {m:1.9,v0:2.7,B:1.3,L:.62,V:1.1,R:2.3,d:.29,v:2.1}]
-for _s in _vals: _s[u]=float(_us.subs(_s))
-check(__file__, [('3','E_b',_eb), ('3','Q',_hq), ('4','V',_Vm), ('4','E_b',_eb.subs(V,_Vm)), ('4','Q',_hq.subs(V,_Vm))], vals=_vals)
-# 記述の欄 (1)(2)
-_i=sp.Symbol('_i'); _i1=sp.solve(sp.Eq(B*L*v-V-R*_i,0),_i)[0]
-_desc=[('電流',B*L*(v-u)/R,_i1), ('Δv',B**2*L**2*d/(m*R)*(v-u)/v,B*L*_i1*(d/v)/m)]
-for _nm,_ans,_got in _desc:
-    for _s in _vals: assert _ok(sp.N(sp.sympify(_ans).subs(_s)),sp.N(sp.sympify(_got).subs(_s))), _nm
-# 数値積分（帯を1つずつ通る）と比べる
-_n={m:mn,v0:v0n,B:Bn,L:Ln,V:Vn,R:Rn,d:dn,v:v0n}
-assert _ok(vf,_us.subs(_n)) and _ok(Ebf,_eb.subs(_n)) and _ok(Qf,_hq.subs(_n)) and _ok(v0n-sol.y[1,i],_desc[1][2].subs(_n),.01)
+vals = [{m: .05, C: .02, B: .8, l: .5, g: 9.8, H: .3, h: .4}, {m: 1.3, C: .7, B: 1.9, l: .37, g: 9.8, H: 1.1, h: .23}]
+check(__file__, [('1', 'v_1', V1), ('1', 'Q_1', Q1), ('1', 'W', W), ('2', 'a', A), ('2', 'I', I),
+                 ('3', 'v_2', V2), ('3', 'V_D', B*l*V2), ('4', "W'", Wp)], vals=vals)
+print('OK')

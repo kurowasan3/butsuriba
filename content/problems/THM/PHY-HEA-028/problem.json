@@ -1,0 +1,142 @@
+{
+ "id": "PHY-HEA-028",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "支柱で熱が逃げる試料の加熱と冷却から熱容量の温度変化を求める（定常温度が熱容量によらないこと，ヒーターを切った直後の傾き，冷却時間と熱容量の見積もり）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "熱容量が温度によって変わる金属試料の熱容量を，加熱と冷却の様子から求める．真空容器の中で，試料は細い支柱で台に取りつけられ，台は一定の温度 $\\theta_0=20^\\circ$C に保たれている．試料の温度が $\\theta$ のとき，支柱を通って試料から台へ単位時間に $G(\\theta-\\theta_0)$ の熱が逃げる（$G=0.50\\,$W/K）．支柱の熱容量と放射による熱の出入りは無視し，試料の温度はつねに一様とする．試料にはヒーターがついていて，一定の仕事率 $P$ で加熱できる．\n\n試料の熱容量は，温度 $\\theta$ で\n\\[ C(\\theta)=C_0\\{1+\\alpha(\\theta-\\theta_0)\\} \\]\nと表される（$C_0$，$\\alpha$ は正の定数）．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$x>0$ で $\\displaystyle\\int\\frac{dx}{x}=\\log x+(\\text{定数})$ であること（$\\log$ は自然対数）と，$\\log3=1.10$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ヒーターで加熱しているとき，試料の温度の時間変化の割合 $\\dfrac{d\\theta}{dt}$ を求めよ．また，十分時間がたったときの試料の温度 $\\theta_{\\rm s}$ を求め，それが熱容量によるかどうかを答えよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$P=10\\,$W で十分加熱して温度が一定になったところでヒーターを切ると，切った直後の温度の下がる速さは $0.050\\,$K/s であった．$P=30\\,$W で同じことをすると，切った直後の温度の下がる速さは $0.125\\,$K/s であった．$C_0$ と $\\alpha$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$P=30\\,$W で温度が一定になったところでヒーターを切ってから，試料の温度が $40^\\circ$C に下がるまでの時間 $t$ を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "ヒーターを切ってから十分時間がたち，$\\theta-\\theta_0$ が十分小さくなると，$\\theta-\\theta_0$ はどのように減っていくか．減り方の目安となる時間 $\\tau$（$\\theta-\\theta_0$ が $1/e$ 倍になる時間）を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある生徒は (3) の時間を，熱容量を $80^\\circ$C での値 $C(80^\\circ\\text{C})$ に固定して計算し，「熱容量は温度とともに増えるので，実際の時間はこの値より長いはずだ」と考えた．生徒の計算した時間 $t'$ を有効数字2桁で求め，生徒の考えの誤りを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "真空容器の中に金属試料（温度 θ，熱容量 C(θ)）があり，ヒーター（仕事率 P）がついている．試料は細い支柱で温度 θ_0 の台に取りつけられ，支柱を通って G(θ−θ_0) の熱が台へ逃げる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac{d\\theta}{dt}=\\dfrac{P-G(\\theta-\\theta_0)}{C_0\\{1+\\alpha(\\theta-\\theta_0)\\}}$，$\\theta_{\\rm s}=\\theta_0+\\dfrac PG$（熱容量によらない）",
+    "grading": "dθ/dt：(P-G(θ-θ_0))/(C_0(1+α(θ-θ_0))) ; θ_s：θ_0+P/G ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$C_0=1.8\\times10^2\\,$J/K，$\\alpha=5.6\\times10^{-3}\\,$/K",
+    "grading": "C_0：180 [J/K] ; α：5.6*10^(-3)"
+   },
+   {
+    "id": "3",
+    "tex": "$t=4.8\\times10^2\\,$s",
+    "grading": "t：4.8*10^2 [s]"
+   },
+   {
+    "id": "4",
+    "tex": "指数関数的に減る．$\\tau=\\dfrac{C_0}{G}=3.6\\times10^2\\,$s",
+    "grading": "τ：3.6*10^2 [s] ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$t'=5.3\\times10^2\\,$s．$80^\\circ$C から $40^\\circ$C の間では熱容量は $C(80^\\circ\\text{C})$ 以下なので，たくわえている熱が少なく，実際の時間は $t'$ より短い．",
+    "grading": "t'：5.3*10^2 [s] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} 単位時間に試料に入る熱は $P-G(\\theta-\\theta_0)$ で，これが $C(\\theta)\\dfrac{d\\theta}{dt}$ に等しい：\n\\[ \\boldsymbol{\\frac{d\\theta}{dt}=\\frac{P-G(\\theta-\\theta_0)}{C_0\\{1+\\alpha(\\theta-\\theta_0)\\}}} \\]\n温度が一定になるのは分子が $0$ のときで，$\\boldsymbol{\\theta_{\\rm s}=\\theta_0+\\dfrac PG}$．これは\\textbf{熱容量によらない}．熱容量は温度が変わる速さ（$\\theta_{\\rm s}$ に達するまでの時間）を決めるだけで，到達する温度は加熱と熱の逃げのつり合いで決まる．\n\n\\textbf{(2)} 温度が一定のとき $G(\\theta_{\\rm s}-\\theta_0)=P$ である．ヒーターを切った直後は温度がまだ $\\theta_{\\rm s}$ なので，逃げる熱は $P$ のままで，温度の下がる速さは $\\dfrac{P}{C(\\theta_{\\rm s})}$．よって\n\\[ P=10\\,\\text{W}:\\ \\theta_{\\rm s}=40^\\circ\\text{C},\\ C(40^\\circ\\text{C})=\\frac{10}{0.050}=200\\,\\text{J/K};\\qquad P=30\\,\\text{W}:\\ \\theta_{\\rm s}=80^\\circ\\text{C},\\ C(80^\\circ\\text{C})=\\frac{30}{0.125}=240\\,\\text{J/K} \\]\n$C_0(1+20\\alpha)=200$，$C_0(1+60\\alpha)=240$ の差から $40C_0\\alpha=40$，$C_0\\alpha=1.0\\,$J/K$^2$．第1式に入れて $C_0=200-20=\\boldsymbol{1.8\\times10^2\\,\\text{J/K}}$，$\\alpha=\\dfrac{1}{180}=\\boldsymbol{5.6\\times10^{-3}\\,\\text{/K}}$．\n\n\\textbf{(3)} ヒーターを切った後は $u=\\theta-\\theta_0$ として $C_0(1+\\alpha u)\\dfrac{du}{dt}=-Gu$．変形して\n\\[ dt=-\\frac{C_0}{G}\\left(\\frac1u+\\alpha\\right)du \\]\n$u=60\\,$K から $20\\,$K まで積分すると\n\\[ t=\\frac{C_0}{G}\\left\\{\\log\\frac{60}{20}+\\alpha(60-20)\\right\\}=\\frac{180}{0.50}\\left(1.10+\\frac{40}{180}\\right)=360\\times1.32\\approx\\boldsymbol{4.8\\times10^2\\,\\text{s}} \\]\n\n\\textbf{(4)} $u$ が十分小さいと $\\alpha u\\ll1$ で $C\\approx C_0$ となり，$\\dfrac{du}{dt}=-\\dfrac{G}{C_0}u$．したがって $u$ は\\textbf{指数関数的に}減り，$u=u_1e^{-t/\\tau}$ の形になる．\n\\[ \\boldsymbol{\\tau=\\frac{C_0}{G}=\\frac{180}{0.50}=3.6\\times10^2\\,\\text{s}} \\]\n（$\\theta_0$ に近いところでは，熱容量の温度変化はもう効かない．）\n\n\\textbf{(5)} 熱容量を $C(80^\\circ\\text{C})=240\\,$J/K に固定すると，$du/dt=-\\dfrac{G}{240}u$ より\n\\[ t'=\\frac{240}{0.50}\\log3=480\\times1.10\\approx\\boldsymbol{5.3\\times10^2\\,\\text{s}} \\]\n冷える速さは「逃げる熱 $Gu$ ÷ 熱容量」で決まる．$80^\\circ$C から $40^\\circ$C までの途中では，熱容量は $C(80^\\circ\\text{C})$ より小さい（$C$ は温度とともに増えるので，低い温度ほど小さい）．同じ $Gu$ の熱が逃げても温度は速く下がり，また冷える間に失う熱の総量 $\\displaystyle\\int C\\,d\\theta$ も $C(80^\\circ\\text{C})\\times40$ より小さい．したがって実際の時間 $t\\approx4.8\\times10^2\\,$s は $t'$ より短い．生徒は「熱容量が温度とともに増える」ことを，冷却の途中でも $80^\\circ$C の値より大きいと取り違えている．冷却は高温から低温へ進むので，途中の熱容量は出発点の値以下である．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "定常温度は加熱と熱の逃げのつり合いで決まり熱容量によらないが，ヒーターを切った直後の温度の下がる速さ $P/C(\\theta_{\\rm s})$ からその温度での熱容量がわかる．冷却の時間は $C(\\theta)/\\{G(\\theta-\\theta_0)\\}$ を温度で積分して求める．"
+ },
+ "concepts": [
+  "heat-temperature",
+  "electric-power"
+ ],
+ "laws": [
+  "heat-capacity",
+  "thermal-capacity-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱容量の温度依存",
+  "定常状態",
+  "熱の逃げ",
+  "冷却曲線",
+  "実験",
+  "積分による時間"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPHO 2007 3 Heating a Metal Disc）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

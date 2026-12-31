@@ -1,0 +1,130 @@
+{
+ "id": "PHY-OPT-056",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "水中のチェレンコフ光がつくる環（光の角度から粒子の速さを決め，先に出た光ほど遅く届くこと）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "水（屈折率 $n=\\dfrac43$）の中を，荷電粒子が一定の速さ $v$ で直進する．$v$ が水中の光の速さより大きいと，粒子が通過した各点から，その瞬間に光の球面波が出て，それらが重なって円すい形の波面をつくる（チェレンコフ光）．真空中の光速を $c=3.0\\times10^8\\ \\mathrm{m/s}$ とする．\n\n図のように，大きな水槽の平らな壁に光の検出器が一面に並んでいる．壁から距離 $a$ の点で時刻 $0$ に生まれた粒子が，壁に垂直に壁へ向かって進み，壁から距離 $b$ の点で光を出さなくなった（それまで速さは変わらないとする）．壁上の点は，粒子の進路と壁の交点 O からの距離 $r$ で表す．光の反射は考えない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "光の進む向きが粒子の進む向きとなす角を $\\theta$ とする．$\\cos\\theta$ を $c,\\ n,\\ v$ で表せ．また，水中でチェレンコフ光が出るための粒子の速さの最小値を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "壁上では，光は O を中心とする幅をもった環の上に当たる．ある粒子では $a=8.0\\ \\mathrm m$ とわかっていて，環の外側の半径は $6.0\\ \\mathrm m$，内側の半径は $3.0\\ \\mathrm m$ であった．$\\cos\\theta$，粒子の速さ $v$，光を出しながら進んだ距離 $a-b$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "壁から距離 $z\\ (b\\leqq z\\leqq a)$ の点で出た光が壁に届く時刻 $t$ を，$a,\\ z,\\ v,\\ n,\\ c$ で表せ．また，(2) の粒子について，環の外側の縁と内側の縁に光が届く時刻の差を求め，どちらが先かを答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "「先に出た光ほど先に壁に届く」という考えは，チェレンコフ光では正しくない．(3) の結果をもとに，どんな粒子でも，チェレンコフ光が出ている限り，環は内側から外側へ向かって光ることを示せ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "右に検出器を並べた平らな壁がある．壁から距離 a の点で生まれた粒子が，壁に垂直に右へ速さ v で進み，壁から距離 b の点で光を出さなくなる．進路の延長と壁の交点が O．進路上の各点から，進む向きと角 θ をなす向きに光が出て壁に向かう．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\cos\\theta=\\dfrac{c}{nv}$，最小の速さ $\\dfrac cn=2.25\\times10^8\\ \\mathrm{m/s}$",
+    "grading": "cosθ：c/(n v) ; 速さ：2.25*10^8 [m/s]"
+   },
+   {
+    "id": "2",
+    "tex": "$\\cos\\theta=0.80$，$v=2.8\\times10^8\\ \\mathrm{m/s}$，$a-b=4.0\\ \\mathrm m$",
+    "grading": "cosθ：0.80 ; v：2.8125*10^8 [m/s] ; 長さ：4.0 [m]"
+   },
+   {
+    "id": "3",
+    "tex": "$t=\\dfrac{a-z}{v}+\\dfrac{n^2vz}{c^2}$，差 $8.0\\times10^{-9}\\ \\mathrm s$，内側の縁が先",
+    "grading": "t：(a-z)/v+n^2 v z/c^2 ; 差：8.0*10^(-9) [s] ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{dt}{dz}=\\dfrac{n^2v^2-c^2}{c^2v}$ で，チェレンコフ光が出る条件 $nv>c$ のもとで常に正．外側に当たる光ほど遠くで（先に）出た光で，遅く届く",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ホイヘンスの原理で円すい形の波面の開きを求める．壁上の位置は光を出した点の距離で決まり，届く時刻は「粒子がそこまで進む時間」と「光が壁まで進む時間」の和である．\n\n\\textbf{(1)}　粒子が時間 $\\Delta t$ に進む距離は $v\\Delta t$，その間に最初の点から出た光は $\\dfrac cn\\Delta t$ 進む．波面は各点から出た球面波の包絡面で，光の進む向きは波面に垂直なので\n\\[ \\cos\\theta=\\frac{(c/n)\\Delta t}{v\\Delta t}=\\boldsymbol{\\frac{c}{nv}} \\]\n$\\cos\\theta<1$ が必要なので $v>\\dfrac cn$．最小の速さは\n\\[ \\frac cn=\\frac{3.0\\times10^8}{4/3}=\\boldsymbol{2.25\\times10^8\\ \\mathrm{m/s}} \\]\n\n\\textbf{(2)}　壁から距離 $z$ の点で出た光は，O から $r=z\\tan\\theta$ の円上に当たる．$z$ が $b$ から $a$ まで変わるので，光は $b\\tan\\theta\\leqq r\\leqq a\\tan\\theta$ の環に当たる．外側の半径から\n\\[ \\tan\\theta=\\frac{6.0}{8.0}=0.75,\\qquad \\cos\\theta=\\boldsymbol{0.80} \\]\n\\[ v=\\frac{c}{n\\cos\\theta}=\\frac{3.0\\times10^8}{\\frac43\\times0.80}=\\boldsymbol{2.8\\times10^8\\ \\mathrm{m/s}}\\ \\left(=\\frac{15}{16}c\\right) \\]\n内側の半径から $b=\\dfrac{3.0}{0.75}=4.0\\ \\mathrm m$ で，$a-b=\\boldsymbol{4.0\\ \\mathrm m}$．\n\n\\textbf{(3)}　粒子が壁から $z$ の点に達するのは時刻 $\\dfrac{a-z}{v}$．そこから光は距離 $\\dfrac{z}{\\cos\\theta}$ を速さ $\\dfrac cn$ で進むので\n\\[ t=\\frac{a-z}{v}+\\frac{nz}{c\\cos\\theta}=\\boldsymbol{\\frac{a-z}{v}+\\frac{n^2vz}{c^2}} \\]\n外側の縁は $z=a$，内側の縁は $z=b$ の光なので，差は\n\\[ t(a)-t(b)=(a-b)\\left(\\frac{n^2v}{c^2}-\\frac1v\\right)=\\frac{a-b}{c}\\left(n^2\\frac vc-\\frac cv\\right)=\\frac{4.0}{3.0\\times10^8}\\left(\\frac{16}{9}\\cdot\\frac{15}{16}-\\frac{16}{15}\\right) \\]\n\\[ =\\frac{4.0}{3.0\\times10^8}\\times0.60=\\boldsymbol{8.0\\times10^{-9}\\ \\mathrm s} \\]\n$t(a)>t(b)$ なので，\\textbf{内側の縁が先}に光る．\n\n\\textbf{(4)}　(3) より\n\\[ \\frac{dt}{dz}=-\\frac1v+\\frac{n^2v}{c^2}=\\frac{n^2v^2-c^2}{c^2v} \\]\nチェレンコフ光が出る条件は $nv>c$ なので，これは常に正である．$z$ が大きい（壁から遠い）点で出た光ほど，先に出たにもかかわらず遅く届く．壁上では $r=z\\tan\\theta$ なので，遅く届く光ほど外側に当たり，環は内側から外側へ広がるように光る．粒子が光より速く進むので，あとから出た光の方が壁に近い所から出発して先に着くのである．$nv=c$（しきい値）ではちょうど $\\dfrac{dt}{dz}=0$ で，すべての光が同時に届く．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "チェレンコフ光は粒子の通過した各点から出た球面波の包絡面で，$\\cos\\theta=c/(nv)$．壁上の環の半径は光を出した点の距離に比例し，届く時刻は $t=\\frac{a-z}{v}+\\frac{n^2vz}{c^2}$．$nv>c$ のもとで $dt/dz>0$ なので，先に出た光ほど遅く届き，環は内側から光る．"
+ },
+ "concepts": [
+  "refraction-light",
+  "wave-basics"
+ ],
+ "laws": [
+  "refractive-index-def",
+  "wave-speed"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "チェレンコフ光",
+  "ホイヘンスの原理",
+  "屈折率",
+  "到着時刻",
+  "衝撃波",
+  "粒子検出器"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2008 T2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,141 @@
+{
+ "id": "PHY-ESF-051",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "原子核によるクーロン散乱（最接近距離と衝突径数，面積速度一定を使った力積の計算による散乱角）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "真空中で，電気量 $Q\\,(>0)$ の原子核が点 O に固定されている．十分遠くから，質量 $m$，電気量 $q\\,(>0)$ の粒子が速さ $v_0$ で $x$ 軸の正の向きに進んでくる．粒子の入射してくる直線と O との距離（衝突径数）を $b$ とする．粒子は O からの反発力を受けて曲がり，十分遠くでは入射の向きから角 $\\theta$ だけ曲がった向き（散乱角 $\\theta$）に，再びまっすぐ進んでいく．クーロンの法則の比例定数を $k$ とし，重力と電磁波の放射は無視する．以下，\n\\[ d=\\frac{2kqQ}{mv_0^2} \\]\nとおく．粒子の運動は O と入射の直線を含む平面内で起こり，粒子が O のまわりに描く面積速度は一定に保たれる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$b=0$（正面衝突）のとき，粒子が O に最も近づく距離が $d$ であることを示せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$b>0$ のとき，粒子が O に最も近づく距離 $r_{\\min}$ を $b,\\ d$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "粒子の位置を，O から見た $x$ 軸の正の向きからの角 $\\varphi$ で表す（入射前は $\\varphi\\fallingdotseq\\pi$，散乱後は $\\varphi\\fallingdotseq\\theta$）．面積速度が一定であることから，粒子が $\\varphi$ から $\\varphi+\\Delta\\varphi$ まで動く短い時間 $\\Delta t$ を，O からの距離 $r$ と $|\\Delta\\varphi|$ で表せ．これを用いて，粒子が受ける力の $y$ 成分の力積の合計を計算し，$\\tan\\dfrac\\theta2$ を $b,\\ d$ で表せ．必要なら $\\displaystyle\\int_\\theta^\\pi\\sin\\varphi\\,d\\varphi=1+\\cos\\theta$ を用いてよい．"
+     },
+     {
+      "id": "4",
+      "tex": "実験で，最も近づいた距離が $r_{\\min}=2d$ であったとする．衝突径数 $b$ と，散乱角の余弦 $\\cos\\theta$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$b\\gg d$ のとき，(3) の結果から $\\theta$ を $b,\\ d$ で表せ（$\\theta\\ll1$）．また，同じ極限を別の見方で確かめる．粒子はほとんど曲がらずに直線 $y=b$ に沿って速さ $v_0$ で進むとみなし，O から受ける力の $y$ 成分の力積から $\\theta$ を見積もると，(3) の極限と一致することを示せ．ただし，直線 $y=b$ に沿って速さ $v_0$ で進む粒子が受ける力の $y$ 成分の力積の合計は，(3) と同じ計算で $\\varphi$ を $\\pi$ から $0$ まで変えたものに等しいとしてよい．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "点Oに原子核（電気量Q）が固定されている．左の遠方から粒子（質量m，電気量q）がx軸の正の向きに速さv0で進んでくる．入射の直線とOの距離はbで，入射の直線はOより上にある．粒子はOから反発されて上向きに曲がり，右上へ散乱角θの向きに遠ざかる曲線（双曲線の一部）が描かれている．Oから粒子の位置への線と，x軸の正の向きとのなす角がφ．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "証明（$\\frac12mv_0^2=\\frac{kqQ}{r}$ より $r=d$）",
+    "grading": "証明"
+   },
+   {
+    "id": "2",
+    "tex": "$r_{\\min}=\\dfrac{d+\\sqrt{d^2+4b^2}}2$",
+    "grading": "r_min：(d+sqrt(d^2+4b^2))/2"
+   },
+   {
+    "id": "3",
+    "tex": "$\\Delta t=\\dfrac{r^2|\\Delta\\varphi|}{v_0b}$，$\\tan\\dfrac\\theta2=\\dfrac d{2b}$",
+    "grading": "Δt：r^2 |Δφ|/(v_0 b) ; tan(θ/2)：d/(2b)"
+   },
+   {
+    "id": "4",
+    "tex": "$b=\\sqrt2\\,d$，$\\cos\\theta=\\dfrac79$",
+    "grading": "b：sqrt(2) d ; cos(θ)：7/9"
+   },
+   {
+    "id": "5",
+    "tex": "$\\theta\\fallingdotseq\\dfrac db$．直線近似での力積は $\\dfrac{2kqQ}{v_0b}$ で，$\\theta\\fallingdotseq\\dfrac{2kqQ/(v_0b)}{mv_0}=\\dfrac db$ となり一致する",
+    "grading": "θ：d/b ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　最接近距離は，エネルギー保存則と面積速度一定（最接近点では速度が O からの方向に垂直）から求める．散乱角は，入射方向に垂直な向き（$y$ 方向）の運動量の変化を力積で計算する．時間の積分は，面積速度一定を使って角 $\\varphi$ の積分に直すと計算できる．\n\n\\textbf{(1)}　正面衝突では，最も近づいた点で速さが 0 になる．エネルギー保存則より\n\\[ \\frac12mv_0^2=\\frac{kqQ}{r}\\quad\\Rightarrow\\quad r=\\frac{2kqQ}{mv_0^2}=d \\]\n（証明終わり）\n\n\\textbf{(2)}　最接近点での速さを $v$ とすると，速度は O からの方向に垂直なので面積速度一定より $\\frac12r_{\\min}v=\\frac12bv_0$．エネルギー保存則より\n\\[ \\frac12mv_0^2=\\frac12mv^2+\\frac{kqQ}{r_{\\min}} \\]\n$v=\\frac{bv_0}{r_{\\min}}$ を代入し，$\\frac{2kqQ}{mv_0^2}=d$ を使うと\n\\[ 1=\\frac{b^2}{r_{\\min}^2}+\\frac d{r_{\\min}}\\quad\\Rightarrow\\quad r_{\\min}^2-dr_{\\min}-b^2=0 \\]\n$r_{\\min}>0$ より\n\\[ r_{\\min}=\\boldsymbol{\\frac{d+\\sqrt{d^2+4b^2}}2} \\]\n\n\\textbf{(3)}　O から距離 $r$ の粒子が角 $|\\Delta\\varphi|$ だけ回る間に描く面積は $\\frac12r^2|\\Delta\\varphi|$．面積速度は入射前の値 $\\frac12bv_0$ に等しいから\n\\[ \\frac12r^2|\\Delta\\varphi|=\\frac12bv_0\\Delta t\\quad\\Rightarrow\\quad \\Delta t=\\boldsymbol{\\frac{r^2|\\Delta\\varphi|}{v_0b}} \\]\n力は O から遠ざかる向きで大きさ $\\frac{kqQ}{r^2}$，その $y$ 成分は $\\frac{kqQ}{r^2}\\sin\\varphi$．この間の力積の $y$ 成分は\n\\[ \\frac{kqQ}{r^2}\\sin\\varphi\\cdot\\frac{r^2|\\Delta\\varphi|}{v_0b}=\\frac{kqQ}{v_0b}\\sin\\varphi\\,|\\Delta\\varphi| \\]\nとなり，$r$ が消える．$\\varphi$ は $\\pi$ から $\\theta$ まで変わるので，合計は\n\\[ \\frac{kqQ}{v_0b}\\int_\\theta^\\pi\\sin\\varphi\\,d\\varphi=\\frac{kqQ}{v_0b}(1+\\cos\\theta) \\]\n遠方での速さはエネルギー保存則より $v_0$ に戻るので，運動量の $y$ 成分は 0 から $mv_0\\sin\\theta$ に変わる．\n\\[ mv_0\\sin\\theta=\\frac{kqQ}{v_0b}(1+\\cos\\theta)\\quad\\Rightarrow\\quad\\frac{\\sin\\theta}{1+\\cos\\theta}=\\frac{kqQ}{mv_0^2b} \\]\n$\\frac{\\sin\\theta}{1+\\cos\\theta}=\\frac{2\\sin\\frac\\theta2\\cos\\frac\\theta2}{2\\cos^2\\frac\\theta2}=\\tan\\frac\\theta2$ だから\n\\[ \\tan\\frac\\theta2=\\boldsymbol{\\frac d{2b}} \\]\n\n\\textbf{(4)}　(2) の式 $r_{\\min}^2-dr_{\\min}-b^2=0$ に $r_{\\min}=2d$ を代入すると $4d^2-2d^2=b^2$，$b=\\boldsymbol{\\sqrt2\\,d}$．(3) より $\\tan\\frac\\theta2=\\frac{1}{2\\sqrt2}$，$\\tan^2\\frac\\theta2=\\frac18$．\n\\[ \\cos\\theta=\\frac{1-\\tan^2\\frac\\theta2}{1+\\tan^2\\frac\\theta2}=\\frac{1-\\frac18}{1+\\frac18}=\\boldsymbol{\\frac79} \\]\n\n\\textbf{(5)}　$b\\gg d$ では $\\theta\\ll1$ で $\\tan\\frac\\theta2\\fallingdotseq\\frac\\theta2$ だから $\\theta\\fallingdotseq\\boldsymbol{\\frac db}$．\n\n別の見方：粒子が直線 $y=b$ に沿って速さ $v_0$ で進むとみなすと，(3) と同じ計算で $\\varphi$ を $\\pi$ から $0$ まで変えればよく，力の $y$ 成分の力積の合計は\n\\[ \\frac{kqQ}{v_0b}\\int_0^\\pi\\sin\\varphi\\,d\\varphi=\\frac{2kqQ}{v_0b} \\]\nこの力積で粒子は $y$ 方向の運動量を得て，向きが $\\theta\\fallingdotseq\\frac{2kqQ/(v_0b)}{mv_0}=\\frac{2kqQ}{mv_0^2b}=\\frac db$ だけ変わる．これは (3) の結果の極限と一致する．衝突径数が大きいと粒子はほとんど曲がらないので，曲がらないとした近似で力積を計算してよいのである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "クーロン力による散乱では，最接近距離はエネルギー保存則と面積速度一定から，散乱角は入射方向に垂直な運動量の変化（力積）から求まる．面積速度一定を使うと時間の積分が角度の積分に変わり，距離 $r$ が消えて計算できる．衝突径数が大きい極限では，直線で通り過ぎるとした力積の見積もりと一致する．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "momentum-conservation",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "coulomb-law",
+  "kepler-2nd",
+  "impulse-momentum",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "クーロン散乱",
+  "散乱角",
+  "衝突径数",
+  "最接近距離",
+  "面積速度",
+  "力積"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2026 B2）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

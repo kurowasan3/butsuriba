@@ -1,0 +1,144 @@
+{
+ "id": "PHY-OSC-091",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "別々のばねでつながれた板と小物体の一体振動（必要な摩擦力，すべり出した後の中心のずれた単振動，摩擦が要らない条件）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 35,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "なめらかで水平な床の上に質量 $2m$ の板 P を置き，P の上に質量 $m$ の小物体 Q をのせる．P は左の壁とばね定数 $k$ のばね1で，Q は同じ壁とばね定数 $\\alpha k$（$\\alpha>0$）のばね2でつながれている（ばね2は P に触れない）．P と Q の間の静止摩擦係数と動摩擦係数はどちらも $\\mu$ とする．P，Q が静止しているとき2本のばねはどちらも自然長で，そのときの位置を原点として右向きに $x$ 軸をとる．P は十分に長く，Q が P から落ちることはない．重力加速度の大きさを $g$ とし，$c=\\dfrac{\\mu mg}{k}$ とおく．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "P と Q が一体となって振動するときの角振動数 $\\omega$ と，Q の位置が $x$ のときに Q が P から受ける摩擦力 $f$（右向きを正）を，$m,\\ k,\\ \\alpha,\\ x$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\alpha>\\dfrac12$ とする．P と Q が一体のまま振動できる振幅の最大値 $A_{\\rm c}$ を，$c$ と $\\alpha$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$\\alpha=2$ とする．P と Q を $x=3c$ の位置で静止させておき，同時に静かに放した．放した直後に Q が P の上をすべり出すことを確かめ，直後の P，Q の加速度 $a_{\\rm P}$，$a_{\\rm Q}$（右向きを正）を $\\mu,\\ g$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の運動で，Q がすべっている間，P と Q はそれぞれ単振動の一部の運動をする．放した時刻を $t=0$，$\\omega_{\\rm P}=\\sqrt{\\dfrac{k}{2m}}$ として，Q の P に対する速度が初めて 0 になる時刻 $t_1$ について $\\cos\\omega_{\\rm P}t_1$ の値を求めよ．また，$t=0$ から $t_1$ までに Q が P の上をすべった距離 $\\ell$ と，その間に発生した熱 $Q_{\\rm h}$ を，$c$ と $k$ を用いて表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "$\\alpha$ をある値にすると，$\\mu$ がどんなに小さくても，P と Q はどんな振幅でも一体のまま振動する．その $\\alpha$ の値を求め，そうなる理由を，P とともに動く観測者から見た Q にはたらく力をもとに説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "なめらかな床の上に質量2mの板Pがあり，その上に質量mの小物体Qがのる．Pは左の壁とばね定数kのばね1で，Qは同じ壁とばね定数αkのばね2でつながれる．右向きにx軸．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\omega=\\sqrt{\\dfrac{(1+\\alpha)k}{3m}}$，$f=\\dfrac{(2\\alpha-1)kx}{3}$",
+    "grading": "ω：sqrt((1+α) k/(3m)) ; f：(2α-1) k x/3"
+   },
+   {
+    "id": "2",
+    "tex": "$A_{\\rm c}=\\dfrac{3c}{2\\alpha-1}$",
+    "grading": "A_c：3c/(2α-1)"
+   },
+   {
+    "id": "3",
+    "tex": "$a_{\\rm P}=-2\\mu g$，$a_{\\rm Q}=-5\\mu g$（確かめは解説参照）",
+    "grading": "a_P：-2μ g ; a_Q：-5μ g"
+   },
+   {
+    "id": "4",
+    "tex": "$\\cos\\omega_{\\rm P}t_1=\\dfrac25$，$\\ell=\\dfrac{9}{5}c$，$Q_{\\rm h}=\\dfrac95kc^2$",
+    "grading": "cos(ω_P t_1)：2/5 ; ℓ：9c/5 ; Q_h：9k c^2/5"
+   },
+   {
+    "id": "5",
+    "tex": "$\\alpha=\\dfrac12$（理由は解説参照）",
+    "grading": "α：1/2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　一体で動くときは全体の運動方程式で加速度を出し，Q だけの運動方程式から必要な摩擦力を求める．すべっているときは，摩擦力が一定なので P，Q はそれぞれ中心のずれた単振動をする．\n\n\\textbf{(1)} 全体（質量 $3m$）にはたらく水平な力は $-kx-\\alpha kx$ なので，加速度は $a=-\\dfrac{(1+\\alpha)k}{3m}x$，\n\\[ \\omega=\\boldsymbol{\\sqrt{\\frac{(1+\\alpha)k}{3m}}}. \\]\nQ の運動方程式 $ma=-\\alpha kx+f$ より\n\\[ f=ma+\\alpha kx=-\\frac{(1+\\alpha)k}{3}x+\\alpha kx=\\boldsymbol{\\frac{(2\\alpha-1)kx}{3}}. \\]\n\n\\textbf{(2)} 振幅 $A$ のとき $|f|$ の最大値は $\\dfrac{(2\\alpha-1)kA}{3}$．これが最大摩擦力 $\\mu mg$ 以下であればよいので\n\\[ A_{\\rm c}=\\frac{3\\mu mg}{(2\\alpha-1)k}=\\boldsymbol{\\frac{3c}{2\\alpha-1}}. \\]\n\n\\textbf{(3)} $\\alpha=2$ では $A_{\\rm c}=c<3c$ なので，一体で動くには摩擦力が足りず，Q はすべり出す．ばねの力だけなら Q の加速度は $-\\dfrac{2k\\cdot3c}{m}=-6\\mu g$，P の加速度は $-\\dfrac{k\\cdot3c}{2m}=-\\dfrac32\\mu g$ で，Q の方が速く左に動こうとする．よって Q は P に対して左にすべり，Q には右向き，P には左向きに動摩擦力 $\\mu mg$ がはたらく：\n\\[ a_{\\rm Q}=-6\\mu g+\\mu g=\\boldsymbol{-5\\mu g},\\qquad a_{\\rm P}=\\frac{-3\\mu mg-\\mu mg}{2m}=\\boldsymbol{-2\\mu g}. \\]\n\n\\textbf{(4)} すべっている間の運動方程式は\n\\[ m\\ddot x_{\\rm Q}=-2k\\,x_{\\rm Q}+\\mu mg,\\qquad 2m\\ddot x_{\\rm P}=-k\\,x_{\\rm P}-\\mu mg. \\]\nQ は中心 $\\dfrac c2$，角振動数 $\\sqrt{\\dfrac{2k}{m}}=2\\omega_{\\rm P}$ の単振動，P は中心 $-c$，角振動数 $\\omega_{\\rm P}$ の単振動である．$\\theta=\\omega_{\\rm P}t$ とおくと\n\\[ x_{\\rm Q}=\\frac c2+\\frac52c\\cos2\\theta,\\qquad x_{\\rm P}=-c+4c\\cos\\theta. \\]\n速度の差は\n\\[ \\dot x_{\\rm Q}-\\dot x_{\\rm P}=-5c\\omega_{\\rm P}\\sin2\\theta+4c\\omega_{\\rm P}\\sin\\theta=2c\\omega_{\\rm P}\\sin\\theta\\,(2-5\\cos\\theta). \\]\n$0<\\theta<\\pi$ では $\\sin\\theta>0$ で，はじめは $\\cos\\theta\\fallingdotseq1$ なので負（Q が左にすべる）．初めて 0 になるのは $\\cos\\omega_{\\rm P}t_1=\\boldsymbol{\\dfrac25}$ のときである．\n\nこのとき $\\cos2\\theta=2\\cdot\\dfrac{4}{25}-1=-\\dfrac{17}{25}$ より\n\\[ x_{\\rm Q}=\\frac c2-\\frac{17}{10}c=-\\frac65c,\\qquad x_{\\rm P}=-c+\\frac85c=\\frac35c. \\]\nはじめ Q と P の位置は同じだったので，すべった距離は $\\ell=x_{\\rm P}-x_{\\rm Q}=\\boldsymbol{\\dfrac95c}$．熱は動摩擦力の大きさ×すべった距離で\n\\[ Q_{\\rm h}=\\mu mg\\cdot\\frac95c=\\boldsymbol{\\frac95kc^2}. \\]\n（確かめ：はじめの弾性エネルギーは $\\frac12k(3c)^2+\\frac12(2k)(3c)^2=\\frac{27}{2}kc^2$．$t_1$ では P，Q の速さは等しく $4c\\omega_{\\rm P}\\sin\\theta$，$\\sin^2\\theta=\\frac{21}{25}$ で，運動エネルギー $\\frac12(3m)\\cdot16c^2\\omega_{\\rm P}^2\\cdot\\frac{21}{25}=\\frac{252}{25}kc^2$，弾性エネルギー $\\frac12k\\left(\\frac35c\\right)^2+\\frac12(2k)\\left(\\frac65c\\right)^2=\\frac{81}{50}kc^2$．差は $\\frac{675-504-81}{50}kc^2=\\frac95kc^2$ で一致する．）\n\n\\textbf{(5)} (1) で $f=0$ となるのは $2\\alpha-1=0$，すなわち $\\alpha=\\boldsymbol{\\dfrac12}$ のときで，このとき $x$ によらず摩擦力は不要である．\n\nP とともに動く観測者から見ると，Q には，ばね2の力 $-\\alpha kx$ と，慣性力 $-ma_{\\rm P}$（$a_{\\rm P}$ は P の加速度）がはたらく．P が一体の振動 $a_{\\rm P}=-\\omega^2x$ をするとき慣性力は $m\\omega^2x$ である．$\\alpha=\\dfrac12$ のとき，ばね2だけで Q を単独に振動させた角振動数 $\\sqrt{\\dfrac{\\alpha k}{m}}=\\sqrt{\\dfrac{k}{2m}}$ が，ばね1だけで P を振動させた角振動数 $\\sqrt{\\dfrac{k}{2m}}$ と等しく，全体の $\\omega$ もこれに等しい．したがって慣性力 $m\\omega^2x=\\dfrac{k}{2}x$ とばね2の力 $-\\dfrac k2x$ がつねに打ち消し合い，Q は P の上で力を受けずに静止していられる．P と Q がそれぞれ「自分のばね」だけで同じ角振動数の振動をするので，互いに力をおよぼし合う必要がないのである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "一体で振動するときに必要な摩擦力は「Q の運動方程式−Q のばねの力」で決まり，$x$ に比例する．摩擦力が足りないと，P，Q はそれぞれ中心のずれた単振動をし，相対速度が 0 になるまですべる．P，Q が自分のばねだけで同じ角振動数をもつようにすれば，摩擦なしでも一体で振動する．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "static-friction",
+  "equation-of-motion"
+ ],
+ "laws": [
+  "newton-2nd",
+  "friction-law",
+  "hooke-law",
+  "shm-period"
+ ],
+ "misconceptions": [
+  "MC-FRICTION-MAX"
+ ],
+ "tags": [
+  "単振動",
+  "静止摩擦力",
+  "動摩擦力",
+  "慣性力",
+  "中心のずれた単振動",
+  "摩擦熱"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2015 A3）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,25 +1,34 @@
+# 断面積 S と 2S の U 字管：液体の各部分の重心・速さから直接エネルギーを作り、ラグランジュ形式（SymPy）で周期を出して照合
 import sympy as sp, numpy as np
 from scipy.integrate import solve_ivp
-rho,S,g,L,th,s,P,l,r=sp.symbols('rho S g L theta s P l r',positive=True)
-# potential energy method: move slug of length s from right top to left top
-# heights: left surface at h=0 rises; right surface along incline. Energy of slug: centre from -s sin(th)/2 to +s/2
-U=rho*S*s*g*(s/2+s*sp.sin(th)/2)
-F=-sp.diff(U,s); print('F',sp.simplify(F))
-w0=sp.sqrt(sp.diff(U,s,2)/(rho*S*L)); tau0=2*sp.pi/w0; print('tau0',sp.simplify(tau0))
-# closed arm isothermal: P l = (P+dP)(l-s)
-dP=sp.series(P*l/(l-s)-P,s,0,2).removeO(); print('dP',dP)
-k1=rho*S*g*(1+sp.sin(th))+S*sp.diff(dP,s); tau1=2*sp.pi*sp.sqrt(rho*S*L/k1); print('tau1',sp.simplify(tau1))
-Psol=sp.solve(sp.Eq((tau0/tau1)**2,r**2),P); print('P',Psol)
-val=Psol[0].subs({rho:1000,g:9.8,l:0.20,th:sp.pi/6,r:5.9}); print('P num',sp.N(val))
-# numeric ODE nonlinear isothermal, small amplitude
-vals=dict(rho=1000,g=9.8,L=0.8,th=np.pi/6,P=1.0e5,l=0.2,S=1e-4)
-def f(t,y):
-    s_,v=y; d=vals
-    Fg=-d['rho']*d['S']*d['g']*(1+np.sin(d['th']))*s_
-    Fp=-(d['P']*d['l']/(d['l']-s_)-d['P'])*d['S']
-    return [v,(Fg+Fp)/(d['rho']*d['S']*d['L'])]
-ev=lambda t,y:y[1]; ev.direction=-1
-sol=solve_ivp(f,[1e-7,5],[1e-5,-1e-12],events=ev,rtol=1e-11,atol=1e-16)
-Tnum=sol.t_events[0][0]
-Tan=float(tau1.subs({rho:1000,g:9.8,L:0.8,th:sp.pi/6,P:1e5,l:0.2}))
-print('tau1 numeric',Tnum,'analytic',Tan); assert abs(Tnum-Tan)/Tan<1e-4; print('OK')
+rho, S, g, l, x, v, a = sp.symbols('rho S g l x v a', positive=True)
+q, qd = sp.symbols('q qd')
+# 液面：左 l+q、右 l-q/2（連結部からの高さ）。位置エネルギーは各液柱の重心で
+U_full = rho * S * (l + q) * g * (l + q) / 2 + rho * 2 * S * (l - q / 2) * g * (l - q / 2) / 2
+U = sp.expand(U_full - U_full.subs(q, 0))
+K_full = sp.Rational(1, 2) * rho * S * (l + q) * qd**2 + sp.Rational(1, 2) * rho * 2 * S * (l - q / 2) * (qd / 2)**2
+K0 = K_full.subs(q, 0)                                  # 微小振動
+w2 = sp.simplify(sp.diff(U, q, 2).subs(q, 0) / sp.diff(K0, qd, 2))
+T = 2 * sp.pi / sp.sqrt(w2)
+V = a * sp.sqrt(w2) / 2
+# 一様な管（全長 3l）
+Tp = 2 * sp.pi * sp.sqrt(3 * rho * S * l / (2 * rho * g * S))
+# 数値：非線形のまま（K, U をそのまま）小振幅で積分し、周期を測る
+lv, gv, Sv, rv, av = 0.3, 9.8, 1.0, 1.0, 1e-4
+Kf = sp.lambdify((q, qd), K_full.subs({rho: rv, S: Sv, l: lv}))
+Mq = sp.lambdify(q, sp.diff(K_full, qd, 2).subs({rho: rv, S: Sv, l: lv}))
+dMq = sp.lambdify(q, sp.diff(sp.diff(K_full, qd, 2), q).subs({rho: rv, S: Sv, l: lv}))
+dU = sp.lambdify(q, sp.diff(U_full, q).subs({rho: rv, S: Sv, l: lv, g: gv}))
+f = lambda t, y: [y[1], (-dU(y[0]) - 0.5 * dMq(y[0]) * y[1]**2) / Mq(y[0])]
+ev = lambda t, y: y[1]; ev.direction = 1
+r = solve_ivp(f, [0, 5], [-av, 0], events=ev, rtol=1e-12, atol=1e-15, max_step=1e-3)
+Tn = r.t_events[0][1] - r.t_events[0][0]
+assert abs(Tn / float(T.subs({l: lv, g: gv})) - 1) < 1e-4
+vmax_right = max(abs(np.array(r.y[1]))) / 2
+assert abs(vmax_right / float(V.subs({a: av, l: lv, g: gv})) - 1) < 1e-3
+
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+vals = [{rho: 1000, S: 2e-4, g: 9.8, l: 0.3, x: 0.02, v: 0.4, a: 0.03}, {rho: 13600, S: 5e-5, g: 9.8, l: 0.17, x: 0.011, v: 0.13, a: 0.01}]
+check(__file__, [('1', '右の管の液面が下がる距離', x / 2), ('1', '高さの差', x + x / 2), ('2', 'U', U.subs(q, x)),
+                 ('3', 'K', K0.subs(qd, v)), ('4', 'T', T), ('5', 'V', V), ('6', "T/T'", T / Tp)], vals=vals)

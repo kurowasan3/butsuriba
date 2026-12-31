@@ -1,0 +1,140 @@
+{
+ "id": "PHY-OPT-070",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "光ファイバージャイロ（回転するコイルを逆向きに回る光の時間差，屈折率によらない理由と囲む面積の役割）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "光ファイバーを半径 $R$ の円形に $N$ 回巻いたコイルを使って，回転の速さを測る装置（光ファイバージャイロ）がある（図）．光源の光（真空中の波長 $\\lambda$）を，コイルとともに動く分岐点 S で2つに分け，一方はファイバーの中を時計回りに，他方は反時計回りに進ませて，同じ S に戻ったところで重ね合わせる．ファイバーのコアの屈折率を $n$，真空中の光速を $c$ とし，コイルの太さは無視する．\n\nコイルが静止していれば2つの光は同時に S に戻る．コイルとS が，コイルの中心を通りコイル面に垂直な軸のまわりに，時計回りに一定の角速度 $\\Omega$ で回転するときを考える．ファイバーの各部分の速さは $v=R\\Omega$ で，$v\\ll c$ とし，$\\dfrac vc$ の2次以上の項は無視する．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "はじめに，ファイバーの代わりに真空の円形の通路を1周（$N=1$）させる場合を考える．光は回転によらず速さ $c$ で進む．時計回りの光と反時計回りの光が，動いている S に戻るまでの時間をそれぞれ求め，その差 $\\Delta t$ を $R$，$\\Omega$，$c$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "ファイバーの中を光が進む場合，ファイバーが光の進む向きに速さ $v$ で動いているとき，静止した観測者から見た光の速さは $\\dfrac cn+v\\left(1-\\dfrac1{n^2}\\right)$，逆向きに動いているときは $\\dfrac cn-v\\left(1-\\dfrac1{n^2}\\right)$ になることが知られている（フレネルの引きずり）．これを用いて，$N$ 回巻きのコイルで2つの光が S に戻る時刻の差 $\\Delta t$ を求め，それが $n$ によらないことを示せ．"
+     },
+     {
+      "id": "3",
+      "tex": "S で重ね合わせる2つの光の位相差 $\\Delta\\phi$ を，ファイバーの全長 $\\ell=2\\pi RN$，$R$，$\\Omega$，$\\lambda$，$c$ で表せ．また，$\\ell=1.2\\ \\text{km}$，$R=5.0\\ \\text{cm}$，$\\lambda=1.5\\ \\mu\\text{m}$，$c=3.0\\times10^8\\ \\text{m/s}$ の装置で検出できる最小の位相差が $1.0\\times10^{-6}\\ \\text{rad}$ であるとき，検出できる最小の角速度を有効数字2桁で求めよ（$\\pi=3.14$ としてよい）．"
+     },
+     {
+      "id": "4",
+      "tex": "仮に，(2) の引きずりの式の代わりに次のように考えたとすると，2つの光が S に戻る時刻の差は，それぞれ (2) の $\\Delta t$ の何倍になるか．\n  (a) 光の速さはファイバーの動きによらず，静止した観測者から見ていつも $\\dfrac cn$ である．\n  (b) 光はファイバーに完全に運ばれ，静止した観測者から見た速さは $\\dfrac cn\\pm v$ である．"
+     },
+     {
+      "id": "5",
+      "tex": "ファイバーの全長 $\\ell$ を変えずに，コイルの半径を2倍にして巻く回数を半分にすると，$\\Delta\\phi$ は何倍になるか．巻く回数が減るのに $\\Delta\\phi$ がこのように変わる理由を，$\\Delta t$ がコイルのどんな量で決まるかに注目して説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "apparatus",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "半径 R の円形に N 回巻いた光ファイバーのコイル．コイルは中心のまわりに時計回りに角速度 Ω で回転している．コイルの下側に分岐点 S があり，左から光源の光が入って2つに分かれ，一方は時計回り，他方は反時計回りにファイバーを進む．S で重ね合わされた光は検出器へ向かう．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "時計回り $\\dfrac{2\\pi R}{c-R\\Omega}$，反時計回り $\\dfrac{2\\pi R}{c+R\\Omega}$，$\\Delta t=\\dfrac{4\\pi R^2\\Omega}{c^2}$",
+    "grading": "時計回り：2πR/(c-RΩ) ; 反時計回り：2πR/(c+RΩ) ; Δt：4πR^2 Ω/c^2"
+   },
+   {
+    "id": "2",
+    "tex": "$\\Delta t=\\dfrac{4\\pi NR^2\\Omega}{c^2}$（$n$ を含まない）",
+    "grading": "Δt：4πN R^2 Ω/c^2 ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$\\Delta\\phi=\\dfrac{4\\pi\\ell R\\Omega}{\\lambda c}$，$6.0\\times10^{-7}\\ \\text{rad/s}$",
+    "grading": "Δφ：4π ℓ R Ω/(λ c) ; Ω：6.0*10^(-7) [rad/s]"
+   },
+   {
+    "id": "4",
+    "tex": "(a) $n^2$ 倍，(b) $0$ 倍（差がない）",
+    "grading": "a：n^2 ; b：0"
+   },
+   {
+    "id": "5",
+    "tex": "$2$ 倍（$\\Delta t$ はコイルが囲む面積の合計 $N\\pi R^2=\\dfrac{\\ell R}{2}$ に比例するため）",
+    "grading": "倍率：2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 真空の通路}　時計回りの光は，S が同じ向きに逃げていくので，1周の長さ $2\\pi R$ に加えて S の進んだ距離 $R\\Omega t$ を進まなければならない．$ct_+=2\\pi R+R\\Omega t_+$ より\n\\[ t_+=\\boldsymbol{\\frac{2\\pi R}{c-R\\Omega}}. \\]\n反時計回りの光は S が向かってくるので $ct_-=2\\pi R-R\\Omega t_-$，$t_-=\\boldsymbol{\\dfrac{2\\pi R}{c+R\\Omega}}$．差は\n\\[ \\Delta t=2\\pi R\\cdot\\frac{2R\\Omega}{c^2-R^2\\Omega^2}\\fallingdotseq\\boldsymbol{\\frac{4\\pi R^2\\Omega}{c^2}}. \\]\n\n\\textbf{(2) ファイバーの中}　時計回り（ファイバーの動きと同じ向き）の光の速さは $u_+=\\dfrac cn+v\\left(1-\\dfrac1{n^2}\\right)$．S に対して近づく速さは $u_+-v=\\dfrac cn-\\dfrac v{n^2}$ で，S から見て長さ $\\ell=2\\pi RN$ を進めばよい（ファイバーの各部分も S も同じ速さで回っているので，追いかける距離は ℓ のまま）．反時計回りでは $u_-+v=\\dfrac cn+\\dfrac v{n^2}$．よって\n\\[ \\Delta t=\\frac{\\ell}{\\frac cn-\\frac v{n^2}}-\\frac{\\ell}{\\frac cn+\\frac v{n^2}}=\\frac{\\ell\\cdot\\frac{2v}{n^2}}{\\frac{c^2}{n^2}-\\frac{v^2}{n^4}}\\fallingdotseq\\frac{2\\ell v}{c^2}=\\boldsymbol{\\frac{4\\pi NR^2\\Omega}{c^2}}. \\]\n$n$ が消え，真空の通路を $N$ 周した場合と同じ結果になる．\n\n\\textbf{(3) 位相差}　光の振動数は $\\dfrac c\\lambda$ なので，時間の差 $\\Delta t$ は位相差 $2\\pi\\dfrac c\\lambda\\Delta t$ に相当する．$NR^2=\\dfrac{\\ell R}{2\\pi}$ を使うと\n\\[ \\Delta\\phi=\\frac{2\\pi c}{\\lambda}\\cdot\\frac{4\\pi NR^2\\Omega}{c^2}=\\boldsymbol{\\frac{4\\pi\\ell R\\Omega}{\\lambda c}}. \\]\n$\\Delta\\phi=1.0\\times10^{-6}\\ \\text{rad}$ となる角速度は\n\\[ \\Omega=\\frac{\\lambda c\\,\\Delta\\phi}{4\\pi\\ell R}=\\frac{1.5\\times10^{-6}\\times3.0\\times10^8\\times1.0\\times10^{-6}}{4\\times3.14\\times1.2\\times10^3\\times5.0\\times10^{-2}}\\ \\text{rad/s}=\\boldsymbol{6.0\\times10^{-7}\\ \\text{rad/s}}. \\]\n地球の自転の角速度（約 $7.3\\times10^{-5}\\ \\text{rad/s}$）の約 $\\dfrac1{120}$ で，自転も十分に検出できる．\n\n\\textbf{(4) ほかの考え方との比較}\n(a) 速さが $\\dfrac cn$ で一定なら，S に対して近づく速さは $\\dfrac cn-v$ と $\\dfrac cn+v$ で\n\\[ \\frac{\\ell}{\\frac cn-v}-\\frac{\\ell}{\\frac cn+v}\\fallingdotseq\\frac{2\\ell vn^2}{c^2}=n^2\\Delta t, \\]\nすなわち $\\boldsymbol{n^2}$ \\textbf{倍}．\n(b) 完全に運ばれるなら S に対する速さはどちらも $\\dfrac cn$ で，差は $0$（$\\boldsymbol{0}$ \\textbf{倍}）．\n実際の値は (2) の $\\Delta t$ で，(a) と (b) の中間にある．ファイバーの中では光が遅いから回転の効果が大きく現れる，という (a) の考えも，媒質といっしょに動くので回転の効果は消える，という (b) の考えも誤りで，引きずりの効果がちょうど $n$ の影響を打ち消している．\n\n\\textbf{(5) 半径と巻き数}　$\\Delta t=\\dfrac{4\\Omega}{c^2}\\times N\\pi R^2$ は，コイルが囲む面積の合計 $N\\pi R^2=\\dfrac{\\ell R}{2}$ で決まる．$\\ell$ が一定のまま $R$ を2倍，$N$ を $\\dfrac12$ 倍にすると，面積の合計は $\\dfrac12\\times2^2=2$ 倍になり，$\\Delta\\phi$ は $\\boldsymbol{2}$ \\textbf{倍}になる．1巻きの面積は $R^2$ に比例して増え，巻き数の減少（$R$ に反比例）を上回るからである．効果は光が回る道のりではなく，囲む面積に比例している．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "回転するループを逆向きに回る光は，戻るべき点が逃げるか近づくかで到着時刻がずれる（サニャック効果）．ファイバーの中では光の速さがフレネルの引きずりの分だけ変わり，屈折率の影響はちょうど打ち消されて，時刻の差 $\\dfrac{4\\Omega}{c^2}\\times$（囲む面積の合計）は真空と同じになる．"
+ },
+ "concepts": [
+  "light-interference",
+  "velocity-concept"
+ ],
+ "laws": [
+  "optical-path-def",
+  "interference-condition",
+  "phase-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "サニャック効果",
+  "光ファイバー",
+  "光の干渉",
+  "位相差",
+  "フレネルの引きずり",
+  "回転の測定"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：APhO 2024 T2 Fiber Optics）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

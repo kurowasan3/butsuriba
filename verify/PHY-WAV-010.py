@@ -1,44 +1,50 @@
-# T20073-1 elementary-wave (phasor) sum for openings in a wall, far point P in direction theta
+# PHY-WAV-010 単スリットの一部をふさぐ（数値：開いている部分の複素振幅を細かく足し合わせる）
+import sys, pathlib, math
 import numpy as np
-import sympy as sp
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
 
-w0 = 1.0                     # w0 = lambda/sin(theta)
-kap = 2*np.pi/w0             # phase per unit length along the wall
+N = 200000
+def amp(A0, a, lam, sth, blocks=()):
+    """θ方向の振幅。blocks はふさいだ区間 [(x1,x2),…]。全開・θ=0 で A0 になる規格化"""
+    x = (np.arange(N) + 0.5) / N * a
+    open_ = np.ones(N, bool)
+    for x1, x2 in blocks:
+        open_ &= ~((x >= x1) & (x < x2))
+    z = np.exp(-2j * math.pi * x * sth / lam)[open_].sum() * (a / N)
+    return A0 * abs(z) / a
 
-
-def amp(intervals, N=200001):
-    tot = 0j
-    for lo, hi in intervals:
-        if hi <= lo:
-            continue
-        x = np.linspace(lo, hi, N)
-        tot += np.trapezoid(np.exp(1j*kap*x), x)
-    return abs(tot)
-
-
-A1 = amp([(0, w0/2)])
-# (1),(2): A(w)/A1 = |sin(pi w/w0)|
-for w in [0.1, 0.25, 0.5, 0.8, 1.0, 1.3]:
-    print('w=%.2f  sim %.6f  claim %.6f' % (w, amp([(0, w)])/A1, abs(np.sin(np.pi*w/w0))))
-# smallest w>0 with zero amplitude
-ws = np.linspace(0.01, 1.5, 1491); As = [amp([(0, w)], 4001) for w in ws]
-print('first zero near', ws[int(np.argmin(As[:1200]))])
-# (3): opening [0,w0], block [p,p+h]
-for p, h in [(0.0, 0.3), (0.2, 0.3), (0.55, 0.3), (0.1, 0.5), (0.3, 0.7)]:
-    print('p=%.2f h=%.2f sim %.6f claim %.6f' % (p, h, amp([(0, p), (p + h, w0)])/A1, abs(np.sin(np.pi*h/w0))))
-# (4): opening [0, 3w0/2], block [p, p+w0/2], 0<=p<=w0
-for p in [0, 0.1, 0.25, 0.5, 0.7, 1.0]:
-    print('p=%.2f sim %.6f claim 2|sin(pi p/w0)| = %.6f' % (p, amp([(0, p), (p + 0.5, 1.5)])/A1, 2*abs(np.sin(np.pi*p/w0))))
-print('unblocked [0,3w0/2]:', amp([(0, 1.5)])/A1)
-# symbolic check of the chord formula
-x, w, k = sp.symbols('x w k', positive=True)
-S = sp.integrate(sp.exp(sp.I*k*x), (x, 0, w))
-print('|S|^2 simplify:', sp.simplify(sp.expand_complex(S*sp.conjugate(S)) - (2*sp.sin(k*w/2)/k)**2))
-# (5) brute force: any single strip [p,p+h] inside [0,1.5] -> max amplitude
-best = (0, None)
-for p in np.linspace(0, 1.5, 61):
-    for h in np.linspace(0, 1.5 - p, 61):
-        A = amp([(0, p), (p + h, 1.5)], 801)/A1
-        if A > best[0]:
-            best = (A, (round(p, 3), round(h, 3)))
-print('brute-force max over single blocked strip:', best)
+sets = [dict(A_0=1.3, a=2.1, λ=0.37, Φ=1.9, p=0.4, b=0.55), dict(A_0=0.7, a=1.2, λ=0.5, Φ=4.4, p=0.25, b=0.9)]
+def sth_of(s, Phi): return Phi * s['λ'] / (2 * math.pi * s['a'])
+# (3) の振幅を p の関数として。p の最大・0 を数値で探す
+def A3(s, p): a = s['a']; return amp(s['A_0'], a, s['λ'], 1.5 * s['λ'] / a, [(p, p + a / 3)])
+s0 = sets[0]; a0 = s0['a']
+ps = np.linspace(0, 2 * a0 / 3, 301)
+vals = np.array([A3(s0, p) for p in ps])
+pmax = ps[vals.argmax()]; zeros = ps[vals < 1e-3 * vals.max()]
+print('pmax/a =', pmax / a0, 'max/A0 =', vals.max() / s0['A_0'], 'zeros p/a =', zeros / a0)
+# (4) 位置によらない・それだけ開けたときと同じ
+def A4(s, p, b): a = s['a']; return amp(s['A_0'], a, s['λ'], s['λ'] / a, [(p, p + b)])
+def only(s, p, b): a = s['a']; return amp(s['A_0'], a, s['λ'], s['λ'] / a, [(0, p), (p + b, a)])
+s1 = sets[1]
+r = [A4(s1, p, s1['b']) for p in (0, 0.1, 0.2, s1['a'] - s1['b'])]
+assert max(r) - min(r) < 1e-6 and abs(only(s1, 0.13, s1['b']) - r[0]) < 1e-6, r
+# (5)(i) θ=0 ではふさぐと必ず減る
+assert all(amp(1, 1, 1, 0, [(q, q + w)]) < 1 for q in (0, .3, .7) for w in (.01, .2))
+# (5)(ii) 全方向で積分した強さは開いている幅に比例（sinθ を変数として積分：∫|z|^2 d(sinθ) = λ×開いている幅、の数値確認）
+def power(blocks, a=1.0, lam=0.05):
+    u = np.linspace(-1, 1, 4001)
+    I = np.array([amp(1, a, lam, uu, blocks)**2 for uu in u[::4]])
+    return np.trapezoid(I, u[::4])
+P0, P1 = power([]), power([(1/3, 2/3)])
+print('power ratio (middle third blocked) =', P1 / P0)
+assert abs(P1 / P0 - 2/3) < 0.03
+check(__file__, [
+    ('1', 'A', lambda s: amp(s['A_0'], s['a'], s['λ'], sth_of(s, s['Φ']))),
+    ('2', '振幅', lambda s: amp(s['A_0'], s['a'], s['λ'], 1.5 * s['λ'] / s['a'])),
+    ('3', '振幅', lambda s: A3(s, s['p'])),
+    ('3', '最大になる p', lambda s: pmax / a0 * s['a']),
+    ('3', '最大値', lambda s: vals.max() / s0['A_0'] * s['A_0']),
+    ('3', '振幅が 0 になる p', [lambda s: zeros.min() / a0 * s['a'], lambda s: zeros.max() / a0 * s['a']]),
+    ('4', '振幅', lambda s: A4(s, 0.3 * (s['a'] - s['b']), s['b'])),
+], vals=sets, tol=2e-6)

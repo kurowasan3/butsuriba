@@ -1,0 +1,143 @@
+{
+ "id": "PHY-ESF-059",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "イオン結晶の静電気力による位置エネルギー（交互に並ぶ 1 次元のイオンの和・数え過ぎの補正・反発の項とのつり合いによる結合エネルギー）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 20,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "イオン結晶の結合のエネルギーを，静電気力による位置エネルギーから見積もる．はじめに，電気量 $+e$ の陽イオンと $-e$ の陰イオンが，直線上に間隔 $a$ で交互に並んだ十分に長い 1 次元の結晶を考える（図）．イオンは点電荷とみなし，クーロンの法則の比例定数を $k$ とする．静電気力による位置エネルギーは，イオンどうしが十分に離れているときを基準とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$1-\\dfrac12+\\dfrac13-\\dfrac14+\\cdots=\\log2\\fallingdotseq0.693$（$\\log$ は自然対数）を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "1 つの陽イオンが，ほかのすべてのイオンとの間にもつ静電気力による位置エネルギーの和を $-\\alpha_1\\dfrac{ke^2}{a}$ と表すとき，$\\alpha_1$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "この結晶の $N$ 個（$N$ は十分大きい）のイオンの部分を，すべてのイオンが十分に離れた状態から組み立てるとき，静電気力による位置エネルギーの変化 $U_N$ を求めよ．両端の効果は無視してよい．"
+     },
+     {
+      "id": "3",
+      "tex": "実際の結晶では，イオンが近づきすぎると電子雲の重なりによる反発が強く効く．3 次元の結晶で，陽イオンと陰イオンの間隔が $r$ のとき，イオンの組 1 つあたりのエネルギーが\n\\[ u(r)=-\\alpha\\frac{ke^2}{r}+\\frac{B}{r^n} \\]\nで表されるとする（$\\alpha,\\ B,\\ n$ は正の定数，$n>1$）．$u(r)$ が最小になる間隔を $r_0$ とするとき，$B$ を $\\alpha,\\ k,\\ e,\\ r_0,\\ n$ で表し，結晶をばらばらのイオンにするのに必要なイオンの組 1 つあたりのエネルギー $E_{\\mathrm b}=-u(r_0)$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "塩化ナトリウムの結晶について，$\\alpha=1.75$，$r_0=0.28\\,\\mathrm{nm}$，$n=9$ とする．$ke^2=1.44\\,\\mathrm{eV\\cdot nm}$ を用いて，$E_{\\mathrm b}$ の値を eV の単位で有効数字 2 桁で求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある生徒は，1 次元の結晶で「静電気力は距離の 2 乗に反比例して急に弱まるので，位置エネルギーは隣り合う 2 つのイオンとの分だけで十分よく近似できる」と考えた．この近似による $\\alpha_1$ は，(1) の値の何倍になるか．また，この近似が不十分な理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "水平な直線上に，+eの陽イオン（白い円に＋）と−eの陰イオン（灰色の円に−）が間隔aで交互に並び，左右に点線で続いている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\alpha_1=2\\log2$",
+    "grading": "α_1：2log(2)"
+   },
+   {
+    "id": "2",
+    "tex": "$U_N=-N\\log2\\cdot\\dfrac{ke^2}{a}$",
+    "grading": "U_N：-N log(2) k e^2/a"
+   },
+   {
+    "id": "3",
+    "tex": "$B=\\dfrac{\\alpha ke^2r_0^{\\,n-1}}{n}$，$E_{\\mathrm b}=\\alpha\\dfrac{ke^2}{r_0}\\left(1-\\dfrac1n\\right)$",
+    "grading": "B：α k e^2 r_0^(n-1)/n ; E_b：α k e^2 (1-1/n)/r_0"
+   },
+   {
+    "id": "4",
+    "tex": "$E_{\\mathrm b}=8.0\\,\\mathrm{eV}$",
+    "grading": "E_b：8.0 [eV]"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac1{\\log2}\\fallingdotseq1.44$ 倍．位置エネルギーは距離に反比例するだけで，遠くのイオンの寄与もすぐには小さくならない．次に近い同符号のイオンとの反発などを無視すると，結合を大きく見積もりすぎる",
+    "grading": "倍：1/log(2) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　1 つのイオンの位置エネルギーは，距離 $a,2a,3a,\\dots$ にあるイオン（左右に 2 個ずつ，符号が交互）の寄与の和である．全体のエネルギーでは，各組を 2 回数えないように注意する．3 次元でも形は同じで，反発の項とのつり合いから結合エネルギーが決まる．\n\n\\textbf{(1)}　陽イオンから距離 $ja$ にあるイオンは左右に 1 個ずつあり，$j$ が奇数なら陰イオン，偶数なら陽イオンである．位置エネルギーの和は\n\\[ 2\\left(-\\frac{ke^2}{a}+\\frac{ke^2}{2a}-\\frac{ke^2}{3a}+\\cdots\\right)=-2\\left(1-\\frac12+\\frac13-\\cdots\\right)\\frac{ke^2}a=-2\\log2\\cdot\\frac{ke^2}a \\]\nよって $\\alpha_1=\\boldsymbol{2\\log2}$．（陰イオンについても同じ．）\n\n\\textbf{(2)}　$N$ 個のイオンそれぞれについて (1) の和を足すと $-N\\alpha_1\\frac{ke^2}a$ になるが，これは 2 つのイオンの組のエネルギーをそれぞれ 2 回ずつ数えている．よって\n\\[ U_N=\\frac12\\cdot\\left(-N\\cdot2\\log2\\cdot\\frac{ke^2}a\\right)=\\boldsymbol{-N\\log2\\cdot\\frac{ke^2}{a}} \\]\n\n\\textbf{(3)}　$u(r)$ が最小になる点では $\\frac{du}{dr}=0$：\n\\[ \\frac{\\alpha ke^2}{r_0^2}-\\frac{nB}{r_0^{\\,n+1}}=0\\quad\\Rightarrow\\quad B=\\boldsymbol{\\frac{\\alpha ke^2r_0^{\\,n-1}}{n}} \\]\nこのとき $\\frac{B}{r_0^n}=\\frac{\\alpha ke^2}{nr_0}$ だから\n\\[ E_{\\mathrm b}=-u(r_0)=\\frac{\\alpha ke^2}{r_0}-\\frac{\\alpha ke^2}{nr_0}=\\boldsymbol{\\alpha\\frac{ke^2}{r_0}\\left(1-\\frac1n\\right)} \\]\n（反発の項は結合エネルギーを $\\frac1n$ だけ減らす．$n$ が大きいほど反発は急に立ち上がり，影響は小さい．）\n\n\\textbf{(4)}\n\\[ E_{\\mathrm b}=1.75\\times\\frac{1.44}{0.28}\\times\\frac89=1.75\\times\\frac{36}7\\times\\frac89=\\boldsymbol{8.0\\,\\mathrm{eV}} \\]\n\n\\textbf{(5)}　隣り合う 2 つのイオンだけをとると，位置エネルギーは $-2\\frac{ke^2}a$ で $\\alpha_1=2$．(1) の値 $2\\log2$ との比は\n\\[ \\frac{2}{2\\log2}=\\boldsymbol{\\frac1{\\log2}}\\fallingdotseq1.44\\ \\text{倍} \\]\n静電気力は距離の 2 乗に反比例するが，位置エネルギーは距離に反比例するだけで，遠くのイオンの寄与 $\\frac{ke^2}{ja}$ は $j$ が大きくなってもゆっくりとしか小さくならない．その上，遠くのイオンの数は減らない（どの距離にも 2 個ずつある）．符号が交互なので和は有限の値にまとまるが，2 番目に近い同符号のイオンとの反発（$+\\frac{ke^2}{2a}$ が 2 個分）だけでも隣のイオンの寄与の半分に達し，無視できない．隣り合うイオンだけの近似は，結合を約 44\\% も大きく見積もってしまう．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "イオン結晶の静電気力による位置エネルギーは，すべてのイオンとの $\\pm\\frac{ke^2}{r}$ の和で，結晶の並び方だけで決まる係数（マーデルング定数）$\\alpha$ を使って $-\\alpha\\frac{ke^2}{r}$ と書ける．位置エネルギーは距離に反比例するだけなので遠くのイオンの寄与も効き，正負が交互に打ち消し合って有限の値になる．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "equilibrium"
+ ],
+ "laws": [
+  "coulomb-law",
+  "point-charge-potential",
+  "electron-volt-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "イオン結晶",
+  "マーデルング定数",
+  "静電気力による位置エネルギー",
+  "無限級数",
+  "結合エネルギー",
+  "近似の検討"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2021 T2 Thermodynamics of one-component plasma）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

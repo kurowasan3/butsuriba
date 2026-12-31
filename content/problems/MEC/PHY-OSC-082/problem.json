@@ -1,0 +1,141 @@
+{
+ "id": "PHY-OSC-082",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "ブランコを押すタイミング（最下点で押す場合と端で押す場合の定常振幅と，押す仕事）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "子どもが座ったブランコを，長さ $l$ の糸につるした質量 $m$ の質点の振り子とみなす．振れの角は小さく，振り子は角振動数 $\\omega=\\sqrt{\\dfrac gl}$ の単振動をするとしてよい（$g$ は重力加速度の大きさ）．空気抵抗などのため，何もしなければブランコの振れの角の振幅は1周期ごとに $r$ 倍（$0<r<1$）になる．周期は振幅によらないとする．\n\nブランコの後ろの人が，1周期に1回，ごく短い時間だけ水平に押して，ブランコに大きさ $J$ の力積を，ブランコが前に進む向きに与える．押し方として，次の2通りを考える．\n\n方法 A：ブランコが最下点を前向きに通過する瞬間に押す．\n方法 B：ブランコが後ろ側の端（振れが最大の位置）で一瞬止まった瞬間に押す．\n\n押した瞬間から次に押す直前までの1周期の間に，振幅が $r$ 倍になるとする．また，力積を受ける間のブランコの位置の変化は無視できる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "最下点を速さ $v$ で前向きに通過する瞬間に押した．押した直後の速さ $v'$ と，このとき押した人がブランコにした仕事 $W$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "方法 A で押し続けると，やがて押す直前の最下点での速さは毎回同じ値 $v_1$ になる．$v_1$ と，このときの押す直前の振れの角の振幅 $\\theta_{\\rm A}$ を，$m,\\ J,\\ r,\\ g,\\ l$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "方法 B で押し続けると，やがて押す直前の振れの角の振幅は毎回同じ値 $\\theta_{\\rm B}$ になる．$\\theta_{\\rm B}$ を $m,\\ J,\\ r,\\ g,\\ l$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$r=0.80$ のとき，$\\dfrac{\\theta_{\\rm A}}{\\theta_{\\rm B}}$ を求めよ．また，(2)，(3) の状態で，1回押すたびに押す人がする仕事 $W_{\\rm A}$，$W_{\\rm B}$ を $m,\\ J$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "同じ大きさの力積を与えるのに，方法 A の方がはるかに大きく振れるようになる理由を，「力がする仕事」の観点から説明せよ．また，方法 A で，押すタイミングを半周期ずらして最下点を後ろ向きに通過する瞬間に前向きに押すと，どうなるか．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "支点から長さlの糸でつるされた質量mのブランコ．方法Aでは最下点を前向きに通過する瞬間に，方法Bでは後ろ側の端で止まった瞬間に，前向きに力積Jを与える．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v'=v+\\dfrac Jm$，$W=Jv+\\dfrac{J^2}{2m}$",
+    "grading": "v'：v+J/m ; W：J v+J^2/(2m)"
+   },
+   {
+    "id": "2",
+    "tex": "$v_1=\\dfrac{rJ}{(1-r)m}$，$\\theta_{\\rm A}=\\dfrac{rJ}{(1-r)m\\sqrt{gl}}$",
+    "grading": "v_1：r J/((1-r) m) ; θ_A：r J/((1-r) m sqrt(g l))"
+   },
+   {
+    "id": "3",
+    "tex": "$\\theta_{\\rm B}=\\dfrac{rJ}{m\\sqrt{gl}\\sqrt{1-r^2}}$",
+    "grading": "θ_B：r J/(m sqrt(g l) sqrt(1-r^2))"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{\\theta_{\\rm A}}{\\theta_{\\rm B}}=3$，$W_{\\rm A}=\\dfrac{9J^2}{2m}$，$W_{\\rm B}=\\dfrac{J^2}{2m}$",
+    "grading": "θ_A/θ_B：3 ; W_A：9J^2/(2m) ; W_B：J^2/(2m)"
+   },
+   {
+    "id": "5",
+    "tex": "解説参照（同じ力積でも，速く動いているときに押すほど力の作用点が長く動き，仕事が大きい．逆向きに通過するときに押すと負の仕事になり，振幅は小さくなっていく）．",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　力積は運動量（速度）を変え，仕事は運動エネルギーを変える．ごく短い時間に押す場合，速度の変化は $J/m$ で決まるが，エネルギーの変化は押す瞬間の速度によって変わる．定常状態では，「押して増える分」と「1周期の間に減る分」がつり合う．単振動の振幅は，最下点の速さ $V$ から $V/\\omega$，振れの角の振幅は $\\dfrac{V}{l\\omega}=\\dfrac{V}{\\sqrt{gl}}$ である．\n\n\\textbf{(1)} 力積と運動量の関係 $mv'=mv+J$ より $v'=\\boldsymbol{v+\\dfrac Jm}$．仕事は運動エネルギーの変化で\n\\[ W=\\frac12m\\left(v+\\frac Jm\\right)^2-\\frac12mv^2=\\boldsymbol{Jv+\\frac{J^2}{2m}}. \\]\n\n\\textbf{(2)} 押した直後の最下点の速さは $v_1+\\dfrac Jm$．1周期後（次に押す直前）には振幅が $r$ 倍，すなわち最下点の速さが $r$ 倍になって $v_1$ に戻るので\n\\[ r\\left(v_1+\\frac Jm\\right)=v_1\\quad\\Longrightarrow\\quad v_1=\\boldsymbol{\\frac{rJ}{(1-r)m}}. \\]\n押す直前の振幅は $\\theta_{\\rm A}=\\dfrac{v_1}{\\sqrt{gl}}=\\boldsymbol{\\dfrac{rJ}{(1-r)m\\sqrt{gl}}}$．\n\n\\textbf{(3)} 端（変位 $x=l\\theta_{\\rm B}$，速さ 0）で速さ $\\dfrac Jm$ を与えると，単振動の振幅は $\\sqrt{x^2+\\left(\\dfrac{J}{m\\omega}\\right)^2}$ になる．角で表すと，押した直後の振幅は $\\sqrt{\\theta_{\\rm B}^2+\\left(\\dfrac{J}{m\\sqrt{gl}}\\right)^2}$．1周期後に $r$ 倍になって $\\theta_{\\rm B}$ に戻るので\n\\[ r^2\\left\\{\\theta_{\\rm B}^2+\\frac{J^2}{m^2gl}\\right\\}=\\theta_{\\rm B}^2\\quad\\Longrightarrow\\quad\\theta_{\\rm B}=\\boldsymbol{\\frac{rJ}{m\\sqrt{gl}\\sqrt{1-r^2}}}. \\]\n\n\\textbf{(4)} $\\dfrac{\\theta_{\\rm A}}{\\theta_{\\rm B}}=\\dfrac{\\sqrt{1-r^2}}{1-r}=\\dfrac{0.60}{0.20}=\\boldsymbol{3}$．\n\n方法 A では $v_1=\\dfrac{0.80}{0.20}\\dfrac Jm=\\dfrac{4J}{m}$ なので，(1) より\n\\[ W_{\\rm A}=J\\cdot\\frac{4J}{m}+\\frac{J^2}{2m}=\\boldsymbol{\\frac{9J^2}{2m}}. \\]\n方法 B では，押す瞬間の速さが 0 なので $W_{\\rm B}=\\boldsymbol{\\dfrac{J^2}{2m}}$．（確かめ：A の押した直後のエネルギー $\\frac12m(5J/m)^2=\\frac{25J^2}{2m}$ のうち，1周期で $1-r^2=0.36$ の割合 $\\frac{9J^2}{2m}$ が失われ，押す仕事と等しい．B でも直後のエネルギー $\\frac{J^2}{2m}\\cdot\\frac{1}{1-r^2}$ の $0.36$ 倍が $\\frac{J^2}{2m}$ になる．）\n\n\\textbf{(5)} 短い時間 $\\Delta t$ に力 $F$ で押すと，力積は $F\\Delta t$ だが，仕事は $F\\times$（その間に動いた距離）$=F\\,v\\,\\Delta t=Jv$（＋速度変化による $\\frac{J^2}{2m}$）であり，押す瞬間の速さ $v$ に比例する．方法 A では，ブランコが最も速く動く最下点で，運動と同じ向きに押すので，同じ力積でも大きな仕事ができる．振幅が大きいほど $v$ も大きくなり 1 回あたりの仕事も増えるので，失われる分とつり合う振幅が大きくなる．方法 B では止まっている物を押すので，仕事は $\\frac{J^2}{2m}$ しかない．\n\n最下点を後ろ向きに通過する瞬間に前向きに押すと，力と運動の向きが逆で，仕事は $-Jv+\\frac{J^2}{2m}$ となり，振れているうちは負になる．ブランコは押されるたびに減速され，振幅はさらに速く小さくなる（ブランコを止めるときのやり方である）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "短時間の力は，運動量を力積 $J$ だけ変えるが，運動エネルギーを $Jv+\\frac{J^2}{2m}$ だけ変え，押す瞬間の速さ $v$ に大きく依存する．定常状態は「押す仕事＝1周期の損失」で決まり，最下点で運動の向きに押すのが最も効率がよい．"
+ },
+ "concepts": [
+  "simple-pendulum",
+  "work-energy",
+  "simple-harmonic-motion"
+ ],
+ "laws": [
+  "impulse-momentum",
+  "work-energy-theorem",
+  "pendulum-period"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "単振り子",
+  "力積",
+  "仕事",
+  "定常状態",
+  "減衰振動",
+  "ブランコ"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2026 第3問（ブランコをこぐ））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

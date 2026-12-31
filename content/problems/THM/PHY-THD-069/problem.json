@@ -1,0 +1,129 @@
+{
+ "id": "PHY-THD-069",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-03",
+ "topic": "水中の小さな気泡が溶けて消えるまでの時間（窒素を含まない水と飽和した水，表面張力の役割）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，ゲル状の水（性質は水と同じで，泡は浮き上がらない）の中に，半径 $a$ の窒素の小さな球形の泡がある．泡のまわりの水の圧力は $P_0$，温度は $T$ で，どちらも一定である．泡の中は窒素だけで，窒素は理想気体とし，気体定数を $R$ とする．\n\n水に溶けた窒素の濃度（水の単位体積あたりの物質量）を $c$ とする．泡の表面のすぐ外側の水は泡の中の窒素と溶解平衡にあり，その濃度は $c_{\\rm s}=kp$（$p$ は泡の中の圧力，$k$ は定数）である．泡から遠く離れた水の濃度は $c_\\infty$ で一定である．泡の表面の単位面積を通って単位時間に水の中へ出ていく窒素の物質量は\n\\[ j=\\frac{D(c_{\\rm s}-c_\\infty)}{a} \\]\n（$D$ は拡散係数）で与えられ，泡がゆっくり変化する間はこの式がいつも成り立つとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "はじめ，泡の半径は $a_0$ であった．表面張力を無視し，$p=P_0$ とする．$c_\\infty=fkP_0$（$0\\leqq f<1$）とするとき，$a\\dfrac{\\Delta a}{\\Delta t}$ が一定になることを示してその値を求め，泡が消えるまでの時間 $t_1$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$f=0$（窒素をまったく含まない水），$D=2.0\\times10^{-9}$ m²/s，$kRT=0.020$，$a_0=1.2\\times10^{-4}$ m のときの $t_1$ の値を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "水が窒素で飽和している場合（$c_\\infty=kP_0$）を考える．このとき表面張力を無視すると泡は溶けないが，実際には表面張力 $\\sigma$ のため泡の中の圧力は $p=P_0+\\dfrac{2\\sigma}{a}$ となり，泡は溶けていく．泡の中の窒素の物質量を求めるときには $\\dfrac{2\\sigma}{a}\\ll P_0$ として $p\\fallingdotseq P_0$ としてよい．$a^2\\dfrac{\\Delta a}{\\Delta t}$ が一定になることを用いて，泡が消えるまでの時間 $t_2$ を求めよ．また，(2)の数値と $P_0=1.0\\times10^5$ Pa，$\\sigma=7.5\\times10^{-2}$ N/m のときの $t_2$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$t_2$ と，(1)で $f=0$ としたときの $t_1$ の比 $\\dfrac{t_2}{t_1}$ を $a_0$，$P_0$，$\\sigma$ で表せ．また，「水が窒素で飽和していれば泡は溶けない」という考えの誤りを指摘し，(3)で泡が小さくなるほど半径の減り方が速くなる理由を2つ挙げよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "ゲル状の水の中にある半径 a の窒素の泡．泡の表面から窒素が溶けて，まわりの水へ放射状に出ていく．遠くの水の濃度は c_∞，水の圧力は P_0，温度は T．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$a\\dfrac{\\Delta a}{\\Delta t}=-DkRT(1-f)$，$t_1=\\dfrac{a_0^2}{2DkRT(1-f)}$",
+    "grading": "a(Δa/Δt)：-D k R T (1-f) ; t_1：a_0^2/(2D k R T (1-f))"
+   },
+   {
+    "id": "2",
+    "tex": "$1.8\\times10^2$ s",
+    "grading": "t_1の値：1.8*10^2 [s]"
+   },
+   {
+    "id": "3",
+    "tex": "$t_2=\\dfrac{a_0^3P_0}{6DkRT\\sigma}$，$9.6\\times10^3$ s",
+    "grading": "t_2：a_0^3 P_0/(6D k R T σ) ; t_2の値：9.6*10^3 [s]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{t_2}{t_1}=\\dfrac{a_0P_0}{3\\sigma}$；表面張力のため泡の中の圧力が $P_0$ より高く，表面の濃度が飽和濃度より高くなるので溶ける．泡が小さいほど (i) 表面張力による圧力 $\\dfrac{2\\sigma}a$ が大きく濃度差が大きい，(ii) 濃度が変化する距離 $a$ が短く $j$ が大きい（さらに体積に対する表面積の割合も大きい）から",
+    "grading": "比：a_0 P_0/(3σ) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 表面張力を無視した場合}\n\n泡の中の窒素の物質量は $n=\\dfrac{P_0}{RT}\\cdot\\dfrac43\\pi a^3$．時間 $\\Delta t$ の間に半径が $\\Delta a$ 変わると $\\Delta n=\\dfrac{P_0}{RT}4\\pi a^2\\Delta a$．これが表面から出ていく量 $4\\pi a^2j\\Delta t$ に等しいので，$c_{\\rm s}-c_\\infty=kP_0(1-f)$ を用いて\n\\[ \\frac{P_0}{RT}4\\pi a^2\\Delta a=-4\\pi a^2\\cdot\\frac{DkP_0(1-f)}{a}\\Delta t \\]\n\\[ \\boldsymbol{a\\frac{\\Delta a}{\\Delta t}=-DkRT(1-f)} \\]\nで一定．$a\\Delta a=\\dfrac12\\Delta(a^2)$ だから，$a^2$ は時間に比例して減り，$a^2=a_0^2-2DkRT(1-f)t$．$a=0$ となる時間は\n\\[ \\boldsymbol{t_1=\\frac{a_0^2}{2DkRT(1-f)}} \\]\n（$kRT$ は，気体と水の中で窒素の濃度の比を表す無次元の量で，溶けやすさを表す．）\n\n\\textbf{(2) 数値}\n\\[ t_1=\\frac{(1.2\\times10^{-4})^2}{2\\times2.0\\times10^{-9}\\times0.020}=\\frac{1.44\\times10^{-8}}{8.0\\times10^{-11}}=\\boldsymbol{1.8\\times10^2\\ \\text{s}} \\]\n\n\\textbf{(3) 飽和した水の中の泡}\n\n表面の濃度は $c_{\\rm s}=k\\left(P_0+\\dfrac{2\\sigma}a\\right)$ なので $c_{\\rm s}-c_\\infty=\\dfrac{2k\\sigma}{a}$．(1)と同様に\n\\[ \\frac{P_0}{RT}4\\pi a^2\\Delta a=-4\\pi a^2\\cdot\\frac D a\\cdot\\frac{2k\\sigma}{a}\\Delta t\\qquad\\therefore\\ a^2\\frac{\\Delta a}{\\Delta t}=-\\frac{2DkRT\\sigma}{P_0} \\]\n$a^2\\Delta a=\\dfrac13\\Delta(a^3)$ だから $a^3$ が時間に比例して減り，$a^3=a_0^3-\\dfrac{6DkRT\\sigma}{P_0}t$．よって\n\\[ \\boldsymbol{t_2=\\frac{a_0^3P_0}{6DkRT\\sigma}} \\]\n（$\\dfrac{2\\sigma}{P_0}\\fallingdotseq1.5$ μm 程度まで小さくなると近似は悪くなるが，そこからの時間はわずかである．）数値は\n\\[ t_2=\\frac{(1.2\\times10^{-4})^3\\times1.0\\times10^5}{6\\times2.0\\times10^{-9}\\times0.020\\times7.5\\times10^{-2}}=\\frac{1.728\\times10^{-7}}{1.8\\times10^{-11}}=\\boldsymbol{9.6\\times10^3\\ \\text{s}} \\]\n（約2.7時間．窒素を含まない水では約3分．）\n\n\\textbf{(4) 時間の比と誤りの指摘}\n\\[ \\frac{t_2}{t_1}=\\frac{a_0^3P_0}{6DkRT\\sigma}\\cdot\\frac{2DkRT}{a_0^2}=\\boldsymbol{\\frac{a_0P_0}{3\\sigma}} \\]\n（数値では $\\dfrac{1.2\\times10^{-4}\\times1.0\\times10^5}{3\\times7.5\\times10^{-2}}\\fallingdotseq53$．）比は，泡の中の圧力のうち表面張力による分 $\\dfrac{2\\sigma}{a_0}$ が $P_0$ に比べてどれだけ小さいかで決まる．\n\n誤りの指摘：飽和しているのは「圧力 $P_0$ の窒素と平衡な濃度」であり，泡の中の圧力は表面張力のため $P_0+\\dfrac{2\\sigma}a$ と高い．そのため泡の表面のすぐ外の濃度は遠くの濃度より高く，窒素は泡から外へ拡散し続けるので，泡は溶けて消える．\n\n泡が小さくなるほど半径が速く減る理由：\n(i) 表面張力による圧力 $\\dfrac{2\\sigma}{a}$ が大きくなり，表面と遠くの濃度の差 $\\dfrac{2k\\sigma}a$ が大きくなる．\n(ii) $j=\\dfrac{D(c_{\\rm s}-c_\\infty)}{a}$ のとおり，濃度が変化する距離（およそ $a$）が短くなり，同じ濃度差でも流れ出す量が増える．さらに，泡の体積に比べて表面積の割合（$\\propto\\dfrac1a$）が大きくなるので，同じ $j$ でも半径が速く減る．\nこれらが重なって $\\dfrac{\\Delta a}{\\Delta t}\\propto-\\dfrac1{a^2}$ となり，泡は最後に一気に消える．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "泡の表面の濃度は泡の中の圧力で決まり，それと遠くの濃度の差によって窒素が拡散して出ていく．表面張力がなければ $a^2$ が，飽和した水の中で表面張力だけが原因なら $a^3$ が時間に比例して減る．表面張力のため，飽和した水の中でも小さな泡は溶けて消える．"
+ },
+ "concepts": [
+  "ideal-gas"
+ ],
+ "laws": [
+  "ideal-gas-law",
+  "pressure-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "気泡",
+  "溶解",
+  "拡散",
+  "表面張力",
+  "ヘンリーの法則",
+  "誤概念"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2025 T3 Part A）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

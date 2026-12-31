@@ -1,60 +1,39 @@
-# S0120-1 一定の速さで進む壁のばねに繰り返し押される物体（粗い床）：周期運動と平均仕事率
+# 改題（2026-12-30）：動くベルト上のばね付き物体のスティック・スリップ
 import sympy as sp, numpy as np
 from scipy.integrate import solve_ivp
-m,k,g,mu,mu2,v0=sp.symbols('m k g mu muprime v0',positive=True)
-x0=mu*m*g/k; x1=mu2*m*g/k
-u2=v0**2+k/m*((x0-x1)**2-x1**2)
-print('u^2 =',sp.expand(u2))
-A=sp.sqrt(m/k*v0**2+(x0-x1)**2); print('amplitude A=',A)
-# 数値シミュレーション（床の系，左向き正）
-def simulate(mv,kv,gv,muv,mu2v,v0v,tend):
-    # 状態: P の位置 X (左向き正), 速度 V；壁のばね自由端の位置 S(t)=s0+v0 t
-    # 接触: 圧縮 c = S - X > 0 のとき力 k c（左向き）
-    s0=-0.0   # t=0 で自由端が P に接する
-    t=0.0; X=0.0; V=0.0; work=0.0; out=[]
-    dt=2e-5
-    # 半陰的オイラーで静止摩擦を正確に扱う
-    n=int(tend/dt); Ws=0.0
-    for i in range(n):
-        S=s0+v0v*t; c=S-X; Fs=kv*c if c>0 else 0.0
-        if abs(V)<1e-12:
-            if Fs<=muv*mv*gv: a=0.0; V=0.0
-            else: a=(Fs-mu2v*mv*gv)/mv
+m,g,k,mu,mu2,V=sp.symbols("m g k mu mu' V",positive=True)
+x=sp.symbols('x',real=True)
+x0=sp.solve(k*x-mu*m*g,x)[0]; xc=sp.solve(-k*x+mu2*m*g,x)[0]; w=sp.sqrt(k/m)
+A=sp.sqrt((x0-xc)**2+V**2/w**2)
+x2=sp.solve(sp.Eq((x-xc)**2,(x0-xc)**2),x); x2=[r for r in x2 if sp.simplify(r-x0)!=0][0]
+def cycle(mv,gv,kv,mus,muk,Vv,tmax):
+    # 付着・すべりを状態で切り替えて数値で追う
+    t,X,stick=0.0,0.0,True; events=[]
+    while t<tmax:
+        if stick:
+            xs=mus*mv*gv/kv; dt=(xs-X)/Vv; t+=dt; X=xs; stick=False; events.append(('slip',t,X))
         else:
-            a=(Fs-np.sign(V)*mu2v*mv*gv)/mv
-        Vn=V+a*dt
-        if V>0 and Vn<0 and Fs<=muv*mv*gv: Vn=0.0
-        X+=Vn*dt; V=Vn; Ws+=Fs*v0v*dt; t+=dt
-        out.append((t,X,V,c))
-    return np.array(out),Ws
-mv,kv,gv,muv,mu2v,v0v=1.0,40.0,9.8,0.6,0.2,0.5
-arr,Ws=simulate(mv,kv,gv,muv,mu2v,v0v,12.0)
-tt,X,V,c=arr.T
-u=np.sqrt(v0v**2+muv*(muv-2*mu2v)*mv*gv**2/kv)
-il=[i for i in range(1,len(tt)) if c[i]<=0 and c[i-1]>0][0]
-print('theory leave speed',v0v+u,' numeric leave V',V[il])
-assert abs(V[il]-(v0v+u))<5e-3
-print('avg power numeric',Ws/tt[-1],' theory',mu2v*mv*gv*v0v)
-print('avg speed numeric',X[-1]/tt[-1])
-# 周期の比較（理論）
-w=np.sqrt(kv/mv); X0=muv*mv*gv/kv; X1=mu2v*mv*gv/kv; Aa=np.sqrt(v0v**2/w**2+(X0-X1)**2)
-psi0=np.arcsin((X0-X1)/Aa); psi1=np.pi+np.arcsin(X1/Aa)
-tp=(psi1-psi0)/w; ts=(v0v+u)/(mu2v*gv); sgap=u*ts-0.5*mu2v*gv*ts**2; tw=sgap/v0v
-Tc=X0/v0v+tp+ts+tw; print('cycle period theory',Tc)
-# 数値で静止開始時刻を検出
-starts=[tt[i] for i in range(1,len(tt)) if V[i]>0 and V[i-1]==0]
-print('numeric start times',starts[:4], 'diffs',np.diff(starts[:4]))
-# 長時間平均（整数周期で）
-n=int(tt[-1]//Tc); iend=np.searchsorted(tt,n*Tc)
-print('avg power over',n,'cycles',np.sum(kv*np.clip(c[:iend],0,None)*v0v)*2e-5/(tt[iend]),' theory',mu2v*mv*gv*v0v)
-assert abs(np.sum(kv*np.clip(c[:iend],0,None)*v0v)*2e-5/(tt[iend])-mu2v*mv*gv*v0v)<0.02*mu2v*mv*gv*v0v
-# mu/2<mu'<mu の場合
-mu2v=0.4; v0v=1.0
-arr,Ws=simulate(mv,kv,gv,muv,mu2v,v0v,15.0)
-tt,X,V,c=arr.T
-u1=np.sqrt(v0v**2-muv*(2*mu2v-muv)*mv*gv**2/kv)
-# 2回目以降の接触時の速さ
-cont=[i for i in range(1,len(tt)) if c[i]>0 and c[i-1]<=0]
-print('contact speeds',[V[i] for i in cont[:4]],' theory v0-u1',v0v-u1)
-assert all(abs(V[i]-(v0v-u1))<5e-3 for i in cont[1:4])
-print('avg power (mu2=0.4)',Ws/tt[-1],' theory',mu2v*mv*gv*v0v)
+            f=lambda tt,y:[y[1],(-kv*y[0]+muk*mv*gv*np.sign(Vv-y[1]+1e-300))/mv]
+            ev=lambda tt,y:y[1]-Vv; ev.terminal=True; ev.direction=1
+            s=solve_ivp(f,[0,100],[X,Vv*(1-1e-12)],events=ev,rtol=1e-12,atol=1e-14,max_step=1e-3)
+            t+=s.t_events[0][0]; X=s.y_events[0][0][0]
+            assert abs(kv*X)<=mus*mv*gv          # 再付着できる
+            stick=True; events.append(('stick',t,X))
+    return events
+mv,gv,kv,mus,muk=1.2,9.8,30.0,0.6,0.35
+Vv=float((sp.sqrt(3)*(mu-mu2)*g*sp.sqrt(m/k)).subs({m:mv,g:gv,k:kv,mu:mus,mu2:muk}))
+ev=cycle(mv,gv,kv,mus,muk,Vv,8)
+slips=[e[1] for e in ev if e[0]=='slip']; Tn=slips[2]-slips[1]
+Tsym=(sp.Rational(5,3)*sp.pi+2*sp.sqrt(3)/3)*sp.sqrt(m/k)
+NN={m:mv,g:gv,k:kv,mu:mus,mu2:muk,V:Vv}
+assert abs(Tn-float(Tsym.subs(NN)))<1e-6, (Tn,float(Tsym.subs(NN)))
+assert abs([e[2] for e in ev if e[0]=='stick'][0]-float(x2.subs(NN)))<1e-6
+assert abs(slips[0]-float((x0/V).subs(NN)))<1e-12
+# (6) μ'=μ：中心 x0 を速さ V で出発 → 振幅 V/ω の単振動（数値）
+f=lambda tt,y:[y[1],(-kv*y[0]+mus*mv*gv)/mv]
+s=solve_ivp(f,[0,3],[mus*mv*gv/kv,Vv],rtol=1e-12,atol=1e-14,max_step=1e-3)
+assert np.all(s.y[1]<=Vv+1e-9) and abs(s.y[0].max()-mus*mv*gv/kv-float((V/w).subs(NN)))<1e-6
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+vals=[{m:1.2,g:9.8,k:30.0,mu:0.6,mu2:0.35,V:0.7},{m:0.4,g:9.8,k:5.0,mu:0.8,mu2:0.2,V:1.9}]
+check(__file__,[('1','x_0',x0),('1','時刻',x0/V),('2','x_c',xc),('2','ω',w),('3','A',A),('4','x_2',x2),('5','T',Tsym),('6','振幅',V/w),('6','周期',2*sp.pi/w)],vals=vals)

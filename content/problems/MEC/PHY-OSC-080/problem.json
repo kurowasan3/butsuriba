@@ -1,0 +1,143 @@
+{
+ "id": "PHY-OSC-080",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "旋回する飛行機から投下する救援物資（荷重倍数と旋回半径，接線方向への水平投射，機内から見た落下）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "救援物資を投下する飛行機が，地上の点 C の真上を中心として，一定の高さ $h$ の水平面内を一定の速さ $v$ で円をえがいて旋回し続けている．旋回中，機体は進行方向を軸として水平から角 $\\alpha$ だけ傾いている（図の左は，機体を後ろから見た図）．機体には重力と，空気からの揚力，進行方向の推力と抵抗がはたらく．揚力は機体の床に垂直な向きにはたらき，推力と抵抗はつり合っている．揚力の大きさと重力の大きさの比 $n$ を荷重倍数という．\n\n旋回中の機体から，救援物資の箱を機体に対して静かに放す．箱にはたらく空気抵抗は無視でき，重力加速度の大きさを $g$ とする．地面は水平である．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "旋回の半径 $R$ と荷重倍数 $n$ を，$v,\\ g,\\ \\alpha$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "箱を放してから地面に着くまでの時間 $\\tau$ を求めよ．また，箱の着地点と C との距離 $D$ を $v,\\ g,\\ h,\\ \\alpha$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$v=49\\ {\\rm m/s}$，$h=490\\ {\\rm m}$，$\\alpha=45^\\circ$，$g=9.8\\ {\\rm m/s^2}$ とする．$D$ を有効数字3桁で求めよ．また，上から見て，C から箱を放した点の真下に向かう向きと，C から着地点に向かう向きのなす角を $\\beta$ とする．$\\tan\\beta$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "箱を放した直後に，機内の乗員（機体とともに運動する観測者）から見た箱の加速度の大きさを $g,\\ \\alpha$ で表し，その向きを答えよ．また，「旋回中の機体から放した物は，遠心力で旋回の外側へ飛ばされていくように見える」という考えの誤りを指摘せよ．"
+     },
+     {
+      "id": "5",
+      "tex": "機体の強度から荷重倍数は $n\\le2$ に制限されている．速さ $v$ と高さ $h$ を変えずに旋回の傾き $\\alpha$ を選ぶとき，$D$ の最小値 $D_{\\min}$ を $v,\\ g,\\ h$ で表せ．また，どのように旋回しても，旋回の中心の真下の点 C に箱を落とせない理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左は後ろから見た機体で，翼が水平から角αだけ傾き，揚力が床に垂直に，重力が鉛直下向きにはたらく．旋回の中心の向きは左．右は上から見た図で，点Cを中心とする半径Rの円の上を機体が速さvで反時計回りに旋回している．機体の高さはh．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$R=\\dfrac{v^2}{g\\tan\\alpha}$，$n=\\dfrac{1}{\\cos\\alpha}$",
+    "grading": "R：v^2/(g tan(α)) ; n：1/cos(α)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\tau=\\sqrt{\\dfrac{2h}{g}}$，$D=\\sqrt{\\dfrac{v^4}{g^2\\tan^2\\alpha}+\\dfrac{2hv^2}{g}}$",
+    "grading": "τ：sqrt(2h/g) ; D：sqrt(v^4/(g^2 tan(α)^2)+2h v^2/g)"
+   },
+   {
+    "id": "3",
+    "tex": "$D=245\\sqrt5\\ {\\rm m}\\fallingdotseq5.48\\times10^2\\ {\\rm m}$，$\\tan\\beta=2$",
+    "grading": "D：548 [m] ; tanβ：2"
+   },
+   {
+    "id": "4",
+    "tex": "大きさ $\\dfrac{g}{\\cos\\alpha}$，向きは機体の床に垂直に床へ向かう向き（乗員にとっての「真下」）．誤りの指摘は解説参照．",
+    "grading": "加速度の大きさ：g/cos(α) ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$D_{\\min}=\\sqrt{\\dfrac{v^4}{3g^2}+\\dfrac{2hv^2}{g}}$．理由は解説参照．",
+    "grading": "D_min：sqrt(v^4/(3g^2)+2h v^2/g) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　機体の旋回は，揚力の水平成分が向心力になる等速円運動である．放した箱は，その瞬間の機体の速度（円の接線方向，速さ $v$）をもつ水平投射になる．\n\n\\textbf{(1)} 機体の質量を $M$，揚力の大きさを $F$ とする．揚力は鉛直から角 $\\alpha$ だけ旋回の中心の側に傾いているので\n\\[ F\\cos\\alpha=Mg,\\qquad F\\sin\\alpha=M\\frac{v^2}{R}. \\]\nよって $R=\\boldsymbol{\\dfrac{v^2}{g\\tan\\alpha}}$，$n=\\dfrac{F}{Mg}=\\boldsymbol{\\dfrac1{\\cos\\alpha}}$．\n\n\\textbf{(2)} 箱は放した瞬間，機体と同じ水平な速度（円の接線方向，速さ $v$）をもち，鉛直方向の初速度は 0 である．よって落下時間は $\\tau=\\boldsymbol{\\sqrt{\\dfrac{2h}{g}}}$．この間に箱は接線方向に $v\\tau$ だけ水平に進む．上から見ると，放した点の真下 P は C から距離 $R$，そこから半径に垂直に $v\\tau$ 進むので\n\\[ D=\\sqrt{R^2+(v\\tau)^2}=\\boldsymbol{\\sqrt{\\frac{v^4}{g^2\\tan^2\\alpha}+\\frac{2hv^2}{g}}}. \\]\n\n\\textbf{(3)} $\\tau=\\sqrt{2\\times490/9.8}=10\\ {\\rm s}$，$R=\\dfrac{49^2}{9.8\\times1}=245\\ {\\rm m}$，$v\\tau=490\\ {\\rm m}$．よって\n\\[ D=\\sqrt{245^2+490^2}=245\\sqrt5\\fallingdotseq\\boldsymbol{5.48\\times10^2\\ {\\rm m}}. \\]\n着地点は CP に垂直な向きに P から $v\\tau$ 離れているので，$\\tan\\beta=\\dfrac{v\\tau}{R}=\\boldsymbol{2}$．地上の目標に当てるには，目標の向きより角 $\\beta$ だけ手前（旋回の向きと逆の側）で放せばよい．\n\n\\textbf{(4)} 機体の加速度 $\\vec a$ は C に向かう水平な向きで大きさ $\\dfrac{v^2}{R}=g\\tan\\alpha$．放した直後の箱の加速度は $\\vec g$ だから，機体から見た箱の加速度は\n\\[ \\vec g-\\vec a,\\qquad |\\vec g-\\vec a|=\\sqrt{g^2+g^2\\tan^2\\alpha}=\\boldsymbol{\\frac{g}{\\cos\\alpha}}. \\]\n一方，機体の運動方程式 $M\\vec a=M\\vec g+\\vec F$ より $\\vec g-\\vec a=-\\dfrac{\\vec F}{M}$ なので，この向きは揚力と逆向き，すなわち\\textbf{機体の床に垂直に床へ向かう向き}である．乗員にとっては，箱は「真下」に，大きさ $ng$ の見かけの重力で落ちていくように見える．\n\n乗員の立場では遠心力（旋回の外向き）がはたらくのは正しいが，それは重力と合わさって床に垂直な見かけの重力をつくるだけで，床の向きそのものも $\\alpha$ だけ傾いている．このため，箱は機内でコップの水がこぼれないのと同じように，床に対してまっすぐ落ち，外側へ横にずれていくようには見えない．床から見た外向きの成分は生じない．\n\n\\textbf{(5)} $n=\\dfrac1{\\cos\\alpha}\\le2$ より $\\cos\\alpha\\ge\\dfrac12$，すなわち $\\tan\\alpha\\le\\sqrt3$．$D$ は $\\tan\\alpha$ が大きいほど小さいので，$\\tan\\alpha=\\sqrt3$ のとき最小で\n\\[ D_{\\min}=\\boldsymbol{\\sqrt{\\frac{v^4}{3g^2}+\\frac{2hv^2}{g}}}. \\]\n着地点は放した点の真下 P から接線方向に $v\\tau$ だけ離れ，CP とは直交するので，$D=\\sqrt{R^2+v^2\\tau^2}>v\\tau>0$ である．どんなに急に旋回して $R$ を小さくしても，D は $v\\tau=v\\sqrt{2h/g}$ より小さくならない．箱は放した瞬間の速度で旋回の円の接線に沿って飛び，円の中心に向かう速度成分をもたないからである．C に落とすには，旋回をやめて C に向かって直進し，手前 $v\\tau$ の地点の上空で放す必要がある．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "放した箱は，その瞬間の機体の速度（旋回の円の接線方向）で水平投射される．着地点は放した点の真下から接線方向に $v\\tau$ ずれるので，C からの距離は $\\sqrt{R^2+v^2\\tau^2}$ で，C には届かない．機内から見ると，箱は重力と遠心力を合わせた見かけの重力 $g/\\cos\\alpha$ で床に垂直に落ちる．"
+ },
+ "concepts": [
+  "circular-motion",
+  "projectile-motion",
+  "force-decomposition"
+ ],
+ "laws": [
+  "centripetal-acceleration",
+  "newton-2nd",
+  "uniform-acceleration-eq"
+ ],
+ "misconceptions": [
+  "MC-FLY-OUTWARD"
+ ],
+ "tags": [
+  "等速円運動",
+  "向心力",
+  "水平投射",
+  "慣性力",
+  "見かけの重力",
+  "荷重倍数"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2022 第1問（Escape））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

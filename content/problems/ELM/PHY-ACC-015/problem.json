@@ -1,0 +1,161 @@
+{
+ "id": "PHY-ACC-015",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "ウィーン形の CR 回路と抵抗の分圧でつくるブリッジ：出力が 0 になる周波数，打ち消しの幅の広さ，分圧比がずれたときの最小値",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "numeric",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図の回路で，交流電源の電圧は振幅 $V_0$，角周波数 $\\omega$ で，$\\omega$ を自由に変えられる．左の枝は，抵抗 $R$ とコンデンサー $C$ の直列部分と，抵抗 $2R$ とコンデンサー $\\dfrac{C}{2}$ の並列部分を直列にしたもので，その間の点を P とする．右の枝は抵抗 $r_1$，$r_2$ を直列にしたもので，その間の点を Q とする．G は接地点である．P，Q には電流の流れない測定器がつながれ，P の電位 $v_{\\text P}$，Q の電位 $v_{\\text Q}$ と出力 $v_{\\text P}-v_{\\text Q}$ の振幅を測る．\n\n必要なら，交流の電圧・電流を複素数で表し，抵抗 $R$，電気容量 $C$ のコンデンサーのインピーダンスをそれぞれ $R$，$\\dfrac{1}{j\\omega C}$（$j$ は虚数単位）として計算してよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$v_{\\text P}$ が電源電圧と同位相になる角周波数 $\\omega_0$ を $R$，$C$ で表せ．また，そのときの $v_{\\text P}$ の振幅と $V_0$ の比を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$R=5.0\\ \\text{k}\\Omega$，$C=20\\ \\text{nF}$ のとき，$\\omega_0$ に対応する周波数 $f_0$ を有効数字2桁で求めよ．$\\pi=3.14$ とする．"
+     },
+     {
+      "id": "3",
+      "tex": "$r_1=r_2$ とすると，$\\omega=\\omega_0$ で出力が $0$ になる．$x=\\dfrac{\\omega}{\\omega_0}$（$x>1$）として，出力の振幅 $V_{\\text{out}}$ を $V_0$ と $x$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の回路で，$\\omega$ を $0$ から十分大きくまで変えると，出力の振幅は $\\dfrac{V_0}{2}$ から $0$ まで下がって再び $\\dfrac{V_0}{2}$ に近づく．出力の振幅が $\\dfrac{V_0}{2\\sqrt2}$ になる2つの角周波数 $\\omega_+$，$\\omega_-$（$\\omega_+>\\omega_-$）を $R$，$C$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "抵抗の値がずれて $r_1:r_2=11:9$ になった．$\\omega$ を変えたときの出力の振幅の最小値と，最小になる角周波数を求めよ．また，そう言える理由を，$\\omega$ を変えたときに複素数 $\\dfrac{v_{\\text P}}{v_{\\text{電源}}}$ が複素平面上でえがく図形をもとに説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に交流電源．上の導線から2つの枝が下の接地点 G につながる．左の枝は，抵抗 R とコンデンサー C の直列部分，点 P，抵抗 2R とコンデンサー C/2 の並列部分の順．右の枝は，抵抗 r_1，点 Q，抵抗 r_2 の順．P と Q の間に出力を測る測定器がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\omega_0=\\dfrac{1}{RC}$，$\\dfrac12$",
+    "grading": "ω_0：1/(R C) ; 比：1/2"
+   },
+   {
+    "id": "2",
+    "tex": "$f_0=1.6\\times10^3\\ \\text{Hz}$",
+    "grading": "f_0：1.6*10^3 [Hz]"
+   },
+   {
+    "id": "3",
+    "tex": "$V_{\\text{out}}=\\dfrac{V_0(x-1/x)}{2\\sqrt{16+(x-1/x)^2}}$",
+    "grading": "V_out：V_0(x-1/x)/(2sqrt(16+(x-1/x)^2))"
+   },
+   {
+    "id": "4",
+    "tex": "$\\omega_+=\\dfrac{\\sqrt5+2}{RC}$，$\\omega_-=\\dfrac{\\sqrt5-2}{RC}$",
+    "grading": "ω_+：(sqrt(5)+2)/(R C) ; ω_-：(sqrt(5)-2)/(R C)"
+   },
+   {
+    "id": "5",
+    "tex": "最小値 $\\dfrac{V_0}{20}$，角周波数 $\\dfrac{1}{RC}$．$\\dfrac{v_{\\text P}}{v_{\\text{電源}}}$ は $0$ と $\\frac12$ を直径の両端とする円をえがき，$\\frac{9}{20}$ からこの円までの最短距離は点 $\\frac12$ までの $\\frac{1}{20}$",
+    "grading": "最小値：V_0/20 ; 角周波数：1/(R C) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　左の枝は分圧回路で，$\\dfrac{v_{\\text P}}{v_{\\text{電源}}}=\\dfrac{Z_{\\text p}}{Z_{\\text s}+Z_{\\text p}}$（$Z_{\\text s}$：直列部分，$Z_{\\text p}$：並列部分）．逆数をとると，実部が一定で虚部だけが $\\omega$ とともに変わる形になる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　$Z_{\\text s}=R+\\dfrac{1}{j\\omega C}$，$Z_{\\text p}=\\dfrac{2R}{1+j\\omega RC}$ より\n\\[ \\frac{v_{\\text{電源}}}{v_{\\text P}}=1+\\frac{Z_{\\text s}}{Z_{\\text p}}=1+\\frac{(1+j\\omega RC)(1+j\\omega RC)}{2j\\omega RC}=2+\\frac{j}{2}\\left(\\omega RC-\\frac{1}{\\omega RC}\\right) \\]\n同位相になるのは虚部が $0$ のときで\n\\[ \\omega_0=\\boldsymbol{\\frac{1}{RC}},\\qquad\\frac{v_{\\text P}}{v_{\\text{電源}}}=\\boldsymbol{\\frac12} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　$RC=5.0\\times10^3\\times20\\times10^{-9}=1.0\\times10^{-4}\\ \\text{s}$ なので\n\\[ f_0=\\frac{1}{2\\pi RC}=\\frac{1}{2\\times3.14\\times1.0\\times10^{-4}}=\\boldsymbol{1.6\\times10^3\\ \\textbf{Hz}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　$y=x-\\dfrac1x$ とおくと $\\dfrac{v_{\\text P}}{v_{\\text{電源}}}=\\dfrac{1}{2+\\frac{j}{2}y}$，$\\dfrac{v_{\\text Q}}{v_{\\text{電源}}}=\\dfrac12$ なので\n\\[ \\frac{v_{\\text P}-v_{\\text Q}}{v_{\\text{電源}}}=\\frac{1}{2+\\frac{j}{2}y}-\\frac12=\\frac{-\\frac{j}{2}y}{2\\left(2+\\frac{j}{2}y\\right)}=\\frac{-jy}{2(4+jy)} \\]\n絶対値をとって（$x>1$ で $y>0$）\n\\[ V_{\\text{out}}=\\boldsymbol{\\frac{V_0(x-1/x)}{2\\sqrt{16+(x-1/x)^2}}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　$\\dfrac{|y|}{2\\sqrt{16+y^2}}=\\dfrac{1}{2\\sqrt2}$ より $2y^2=16+y^2$，$y=\\pm4$．$x-\\dfrac1x=\\pm4$ の正の解は $x=\\sqrt5\\pm2$ なので\n\\[ \\omega_+=\\boldsymbol{\\frac{\\sqrt5+2}{RC}},\\qquad\\omega_-=\\boldsymbol{\\frac{\\sqrt5-2}{RC}} \\]\n幅は $\\omega_+-\\omega_-=4\\omega_0$ で，$\\omega_0$ の4倍もある．（$\\omega_+\\omega_-=\\omega_0^2$ で，対数目盛りで $\\omega_0$ に対称．）LC の共振回路に比べて，CR だけの回路の打ち消しは幅の広いゆるやかなものになる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　$H=\\dfrac{v_{\\text P}}{v_{\\text{電源}}}=\\dfrac{1}{2+\\frac{j}{2}y}$ について，$\\dfrac1H=2+\\dfrac{j}{2}y$ は $y$ を変えると複素平面上の直線 $\\text{Re}=2$ を動く．その逆数 $H$ は，原点と $\\dfrac12$ を直径の両端とする円（中心 $\\dfrac14$，半径 $\\dfrac14$）の上を動く．実際，$\\left|H-\\dfrac14\\right|=\\dfrac14\\left|\\dfrac{2-\\frac{j}{2}y}{2+\\frac{j}{2}y}\\right|=\\dfrac14$．\n\n$r_1:r_2=11:9$ のとき $\\dfrac{v_{\\text Q}}{v_{\\text{電源}}}=\\dfrac{9}{20}$ で，出力の振幅は $V_0\\left|H-\\dfrac{9}{20}\\right|$，すなわち点 $\\dfrac{9}{20}$ と円の上の点 $H$ との距離に比例する．$\\dfrac{9}{20}$ は円の内側の実軸上にあり，中心 $\\dfrac14$ から $\\dfrac15$ はなれているので，円までの最短距離は $\\dfrac14-\\dfrac15=\\dfrac{1}{20}$ で，最も近い点は実軸上の $H=\\dfrac12$（$y=0$）である．よって\n\\[ \\text{最小値}=\\boldsymbol{\\frac{V_0}{20}},\\qquad\\text{そのときの角周波数}=\\boldsymbol{\\frac{1}{RC}}=\\omega_0 \\]\n分圧比がずれても最小になる周波数は変わらず，出力が $0$ まで下がらなくなるだけである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ウィーン形の CR 分圧回路の比 $H$ は，$1/H$ の実部が一定（$=2$）なので，$\\omega=1/RC$ で同位相・振幅 $\\frac12$ になり，複素平面上で $0$ と $\\frac12$ を直径とする円をえがく．抵抗の分圧 $\\frac12$ と引き算すると，その周波数で出力が $0$ になる．打ち消しの幅は $4\\omega_0$ と広く，分圧比がずれると出力の最小値は円までの最短距離になる．"
+ },
+ "concepts": [
+  "ac-circuit",
+  "series-parallel"
+ ],
+ "laws": [
+  "ac-reactance",
+  "resonance-frequency",
+  "kirchhoff-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ウィーンブリッジ",
+  "CR回路",
+  "インピーダンス",
+  "位相",
+  "複素平面",
+  "ノッチフィルター"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1984 T3 電気フィルター）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

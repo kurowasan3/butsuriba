@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "WAV",
  "unit": "WAV-01",
- "topic": "2層の板を伝わる縦波・横波の先頭波（モード変換を含む屈折と走時グラフの逆問題）",
+ "topic": "地震波の屈折法で地下の境界面を調べる（屈折波の走時と傾いた境界面の往復測定）",
  "course": "物理",
  "level": 5,
  "minutes": 35,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，厚さ $h$ の板 A を十分に厚い板 B の上にすきまなく貼り合わせた．板 A，B の中を伝わる縦波の速さをそれぞれ $V_{\\rm A},\\ V_{\\rm B}$ とし，どちらの物質でも横波の速さは縦波の速さの $\\dfrac1k$ 倍 $(k>1)$ である．また $\\dfrac{V_{\\rm B}}{k}>V_{\\rm A}$ とする．板 A の表面上の点 O に置いた発振器から，短い縦波のパルスを板 A の中へあらゆる向きに送り出し，O から距離 $x$ の表面上の点 D に置いた検出器で到達時刻 $t$ を測る．検出器は縦波だけを検出する．境界面に波が入射すると，縦波と横波の両方の反射波・屈折波が生じうる．表面や境界面に沿って伝わる特別な波（表面波）は考えない．"
+    "tex": "地下の構造を調べるため，水平な地表の点 O で小さな爆発を起こし，O を通る一直線上に並べた地震計で，P 波（縦波）が最初に届く時刻を測る．地表から深さ $H$ までの上層での P 波の速さを $v_1$，その下の下層での速さを $v_2$（$v_2>v_1$）とする．各層の中で波はまっすぐ進み，境界面では屈折の法則が成り立つ．時刻は爆発の瞬間から測る．\n上層から境界面に臨界角 $i_c$ で入射した波は，下層の中を境界面に沿って速さ $v_2$ で進み，その道筋の各点から上層の中へ，境界面の法線と角 $i_c$ をなす向きに波を送り出す．この波を屈折波とよぶ．(1)〜(3) では境界面は水平とする．"
    },
    {
     "type": "figure",
@@ -26,23 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "板 A から境界面に入射角 $\\alpha$ で縦波の平面波が入射するとき，波面と境界面の交線は境界面に沿って速さ $\\dfrac{V_{\\rm A}}{\\sin\\alpha}$ で動く．反射波・屈折波の波面もこの交線を共有することを用いて，板 B へ屈折する横波の屈折角 $\\phi'$ と，板 A へ反射する横波の反射角 $\\theta'$ について，$\\sin\\phi'$ と $\\sin\\theta'$ を求めよ．"
+      "tex": "$\\sin i_c$ を $v_1,\\ v_2$ で表せ．また，O から距離 $x$ の地震計に屈折波が届く時刻 $t$ を，$x,\\ H,\\ v_1,\\ v_2$ で表せ．屈折波が届くのは，$x$ がある値以上のときに限られる．その値を求めよ．"
      },
      {
       "id": "2",
-      "tex": "$\\alpha$ をしだいに大きくすると，板 B に屈折する縦波，横波がそれぞれ境界面に沿って進むようになる入射角 $\\alpha_{\\rm P},\\ \\alpha_{\\rm S}$ がある．$\\sin\\alpha_{\\rm P},\\ \\sin\\alpha_{\\rm S}$ を求め，どちらが大きいか答えよ．"
+      "tex": "O から地表に沿って直接届く波（直接波）と屈折波が同時に届く距離 $x_c$ を，$H,\\ v_1,\\ v_2$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "境界面に沿って板 B の中を速さ $c\\ (c>V_{\\rm A})$ で進む波は，その通り道の各点から板 A の中に縦波を送り出し，それらが重なって板 A の中を角 $\\alpha_c$（表面の法線となす角）の向きに進む平面波ができる．$\\sin\\alpha_c$ を求めよ．また，O から角 $\\alpha_c$ で下り，境界面に沿って速さ $c$ で進み，再び角 $\\alpha_c$ で上って D に届く波（先頭波）の到達時刻 $t$ を $x$ の関数として表し，この波が D に届くための $x$ の条件を求めよ．"
+      "tex": "ある地域で測ると，最初に届く P 波の時刻 $t$ は，$x<120\\ \\mathrm{km}$ では $t=\\dfrac{x}{4.8\\ \\mathrm{km/s}}$，$x>120\\ \\mathrm{km}$ では $t=\\dfrac{x}{8.0\\ \\mathrm{km/s}}+10\\ \\mathrm{s}$ であった．上層の厚さ $H$ を求め，$x=120\\ \\mathrm{km}$ で最初に届く波が入れかわることと矛盾しないことを確かめよ．"
      },
      {
       "id": "4",
-      "tex": "$x$ を変えて測定したところ，到達時刻が $x$ に対して直線的に変わる3種類の縦波が検出された：\n\\[ \\text{(a)}\\ t=\\frac{x}{3.0\\ {\\rm mm/\\mu s}},\\qquad \\text{(b)}\\ t=\\frac{x}{7.8\\ {\\rm mm/\\mu s}}+7.4\\ {\\rm \\mu s},\\qquad \\text{(c)}\\ \\text{傾きが}\\ \\frac{1}{5.0\\ {\\rm mm/\\mu s}}\\ \\text{の直線} \\]\nただし (b)，(c) は $x$ がある値以上のときだけ検出された．$V_{\\rm A},\\ V_{\\rm B},\\ k,\\ h$ を求め，(c) の直線の $t$ 切片と，(b)，(c) が検出され始める $x$ の値を求めよ．有効数字2桁で答えよ．"
+      "tex": "別の地域では，境界面が水平から小さな角 $\\delta$（$0<\\delta<i_c$）だけ傾いていて，$x$ の正の向きに深くなっている．O で爆発を起こし，O より $x$ の正の側の地震計で屈折波を測ると，その到達時刻は $x$ に比例して増え，地表に沿って速さ $v_{\\rm d}$ で伝わっていくように見えた．次に，O から $x$ の正の側に十分離れた点 Q で爆発を起こし，Q と O の間の地震計で測ると，屈折波は $x$ の負の向きに速さ $v_{\\rm u}$ で伝わっていくように見えた．\n境界面から上層へ出ていく屈折波の向きに注意して，$v_{\\rm d},\\ v_{\\rm u}$ を $v_1,\\ i_c,\\ \\delta$ で表せ．さらに，$v_2$ を $v_{\\rm u},\\ v_{\\rm d},\\ \\delta$ で表せ．"
      },
      {
       "id": "5",
-      "tex": "(4) の板で，最初に届く波（初動）は $x$ によってどれになるか．(c) が初動になることはあるか．"
+      "tex": "(4) の地域で，境界面が傾いていることを知らずに，O の爆発による測定だけから「見かけの速さ $v_{\\rm d}$ が下層の速さである」と考えると，$v_2$ を大きく見積もるか，小さく見積もるか．Q の爆発だけを使った場合はどうか．また，仮に $\\delta$ が $i_c$ に等しかったとすると，Q の爆発による屈折波は O と Q の間の地震計にどのように届くか．理由とともに答えよ．"
      }
     ]
    }
@@ -55,45 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "厚さhの板Aが厚い板Bの上に貼り合わされている．板Aの表面の点Oから，法線と角α_cをなして右下へ境界まで進み，境界に沿って速さcで右へ進み，再び斜めに右上へ進んで表面の検出器Dに届く波の道筋が描かれている．OとDの距離はx．",
+   "alt": "水平な地表の点Oで爆発を起こし，右方向の地表に地震計を並べる．深さHの水平な境界面の上が速さv1の上層，下が速さv2の下層．Oから臨界角icで下った波が境界面に沿って進み，再び角icで上って距離xの地震計に届く道筋と，地表に沿って届く直接波が描かれている．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸x[mm]，縦軸t[μs]のグラフ．(a)直接波は原点を通る最も急な直線．(b)縦波の先頭波は切片7.4で最も傾きが小さく，x=10から実線．(c)横波の先頭波は切片6.4で傾きは中間，x=18から実線．(a)と(b)はx=36で交わり，それより左では(a)，右では(b)が最も下にある．(c)が最も下になる区間はない．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$\\sin\\phi'=\\dfrac{V_{\\rm B}\\sin\\alpha}{kV_{\\rm A}}$，$\\sin\\theta'=\\dfrac{\\sin\\alpha}{k}$",
-    "grading": "sin(φ')：V_B sin(α)/(k V_A) ; sin(θ')：sin(α)/k"
+    "tex": "$\\sin i_c=\\dfrac{v_1}{v_2}$，$t=\\dfrac{x}{v_2}+2H\\sqrt{\\dfrac1{v_1^2}-\\dfrac1{v_2^2}}$，$x\\ge\\dfrac{2Hv_1}{\\sqrt{v_2^2-v_1^2}}$",
+    "grading": "sin(i_c)：v_1/v_2 ; t：x/v_2+2H sqrt(1/v_1^2-1/v_2^2) ; 届き始める x：2H v_1/sqrt(v_2^2-v_1^2)"
    },
    {
     "id": "2",
-    "tex": "$\\sin\\alpha_{\\rm P}=\\dfrac{V_{\\rm A}}{V_{\\rm B}}$，$\\sin\\alpha_{\\rm S}=\\dfrac{kV_{\\rm A}}{V_{\\rm B}}$，$\\alpha_{\\rm S}$ の方が大きい",
-    "grading": "sin(α_P)：V_A/V_B ; sin(α_S)：k V_A/V_B ; 記述"
+    "tex": "$x_c=2H\\sqrt{\\dfrac{v_2+v_1}{v_2-v_1}}$",
+    "grading": "x_c：2H sqrt((v_2+v_1)/(v_2-v_1))"
    },
    {
     "id": "3",
-    "tex": "$\\sin\\alpha_c=\\dfrac{V_{\\rm A}}{c}$，$t=\\dfrac{x}{c}+2h\\sqrt{\\dfrac{1}{V_{\\rm A}^2}-\\dfrac{1}{c^2}}$，$x\\ge2h\\tan\\alpha_c=\\dfrac{2hV_{\\rm A}}{\\sqrt{c^2-V_{\\rm A}^2}}$",
-    "grading": "sin(α_c)：V_A/c ; 記述"
+    "tex": "$H=30\\ \\mathrm{km}$（$x_c=4H=120\\ \\mathrm{km}$ で一致）",
+    "grading": "H：30 [km] ; 記述"
    },
    {
     "id": "4",
-    "tex": "$V_{\\rm A}=3.0\\times10^3\\ {\\rm m/s}$，$V_{\\rm B}=7.8\\times10^3\\ {\\rm m/s}$，$k=1.6\\ (=1.56)$，$h=12\\ {\\rm mm}$，(c) の切片 $6.4\\ {\\rm \\mu s}$，(b) は $x\\ge10\\ {\\rm mm}$，(c) は $x\\ge18\\ {\\rm mm}$ で検出される",
-    "grading": "k：1.6 ; h：12 [mm] ; （b）が検出され始める x：10 [mm] ; （c）が検出され始める x：18 [mm] ; 記述"
+    "tex": "$v_{\\rm d}=\\dfrac{v_1}{\\sin(i_c+\\delta)}$，$v_{\\rm u}=\\dfrac{v_1}{\\sin(i_c-\\delta)}$，$v_2=\\dfrac{2v_{\\rm u}v_{\\rm d}\\cos\\delta}{v_{\\rm u}+v_{\\rm d}}$",
+    "grading": "v_d：v_1/sin(i_c+δ) ; v_u：v_1/sin(i_c-δ) ; v_2：2v_u v_d cos(δ)/(v_u+v_d)"
    },
    {
     "id": "5",
-    "tex": "$x<36\\ {\\rm mm}$ では (a)，$x>36\\ {\\rm mm}$ では (b)．(c) が初動になることはない",
-    "grading": "初動が入れかわる x：36 [mm] ; 記述"
+    "tex": "O だけなら小さく，Q だけなら大きく見積もる．$\\delta=i_c$ なら O と Q の間のすべての地震計に同時に届く（解説参照）",
+    "grading": "記述"
    }
   ]
  },
@@ -103,36 +94,35 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1) 境界に沿った交線の速さの一致}　入射波の波面と境界面の交線は速さ $\\dfrac{V_{\\rm A}}{\\sin\\alpha}$ で境界面に沿って動く．反射波・屈折波はこの交線から生まれるので，それぞれの波面と境界面の交線も同じ速さで動く必要がある．速さ $V$ の波が角 $\\beta$ で進むとき交線の速さは $\\dfrac{V}{\\sin\\beta}$ なので，\n\\[ \\frac{V_{\\rm A}}{\\sin\\alpha}=\\frac{V_{\\rm B}/k}{\\sin\\phi'}=\\frac{V_{\\rm A}/k}{\\sin\\theta'} \\]\nよって $\\sin\\phi'=\\boldsymbol{\\dfrac{V_{\\rm B}\\sin\\alpha}{kV_{\\rm A}}}$，$\\sin\\theta'=\\boldsymbol{\\dfrac{\\sin\\alpha}{k}}$．波の種類が変わっても，「速さ$/\\sin$（角）」が共通という屈折の法則が成り立つ．\\hfill$\\square$\n\n\\textbf{(2) 臨界角}　屈折縦波は $\\dfrac{V_{\\rm A}}{\\sin\\alpha}=\\dfrac{V_{\\rm B}}{\\sin90^\\circ}$ のとき境界面に沿うので $\\sin\\alpha_{\\rm P}=\\boldsymbol{\\dfrac{V_{\\rm A}}{V_{\\rm B}}}$．屈折横波は $\\sin\\alpha_{\\rm S}=\\boldsymbol{\\dfrac{kV_{\\rm A}}{V_{\\rm B}}}$（$\\dfrac{V_{\\rm B}}{k}>V_{\\rm A}$ なので $1$ より小さく，この角は存在する）．$k>1$ なので \\textbf{$\\alpha_{\\rm S}$ の方が大きい}．$\\alpha_{\\rm P}<\\alpha<\\alpha_{\\rm S}$ では板 B に横波だけが屈折し，$\\alpha>\\alpha_{\\rm S}$ では板 B へは何も屈折しない．\\hfill$\\square$\n\n\\textbf{(3) 先頭波}　境界面上の波が速さ $c$ で進むと，各点が送り出す素元波（半径 $V_{\\rm A}\\tau$）の包絡面は，(1) の逆向きの関係から交線の速さが $c$ となる平面波で，$\\dfrac{V_{\\rm A}}{\\sin\\alpha_c}=c$，すなわち\n\\[ \\sin\\alpha_c=\\boldsymbol{\\frac{V_{\\rm A}}{c}} \\]\n（これは臨界角そのもの．臨界角で入射した波が境界面に沿う波をつくり，その波が同じ角で板 A に波を送り返す．）\n\n到達時刻は，板 A を斜めに下る・上る部分（各 $\\dfrac{h}{\\cos\\alpha_c}$，速さ $V_{\\rm A}$）と境界面に沿う部分（$x-2h\\tan\\alpha_c$，速さ $c$）の和で\n\\[ t=\\frac{2h}{V_{\\rm A}\\cos\\alpha_c}+\\frac{x-2h\\tan\\alpha_c}{c}=\\frac xc+\\frac{2h}{V_{\\rm A}\\cos\\alpha_c}\\left(1-\\frac{V_{\\rm A}\\sin\\alpha_c}{c}\\right)=\\frac xc+\\frac{2h\\cos\\alpha_c}{V_{\\rm A}} \\]\n\\[ \\therefore\\ t=\\boldsymbol{\\frac xc+2h\\sqrt{\\frac{1}{V_{\\rm A}^2}-\\frac{1}{c^2}}} \\]\n（この経路は，境界面に沿う区間の長さを変えたときの所要時間が最小となる経路でもある．）境界面に沿う区間の長さが負にならないことが条件で\n\\[ x\\ \\boldsymbol{\\ge\\ 2h\\tan\\alpha_c=\\frac{2hV_{\\rm A}}{\\sqrt{c^2-V_{\\rm A}^2}}} \\]\n$t$ は $x$ の1次式で，傾きが $\\dfrac1c$，切片が $2h\\sqrt{\\dfrac1{V_{\\rm A}^2}-\\dfrac1{c^2}}$ である．\\hfill$\\square$\n\n\\textbf{(4) 測定からの決定}（以下，速さは ${\\rm mm/\\mu s}={\\rm km/s}$ で計算する）\n\n(a) は原点を通るので，板 A の表面に沿って O から D へ直接進む縦波で，$V_{\\rm A}=\\boldsymbol{3.0\\times10^3\\ {\\rm m/s}}$．\n\n(b)，(c) は (3) の形の先頭波で，境界面に沿う速さは $7.8$ と $5.0$．板 B の縦波の速さ $V_{\\rm B}$ と横波の速さ $\\dfrac{V_{\\rm B}}{k}$ $(<V_{\\rm B})$ のうち，速い方が (b) である．よって $V_{\\rm B}=\\boldsymbol{7.8\\times10^3\\ {\\rm m/s}}$，$k=\\dfrac{7.8}{5.0}=1.56\\fallingdotseq\\boldsymbol{1.6}$．(c) は「縦波で下り，板 B の中は横波として境界面に沿って進み，再び縦波として上る」波である．\n\n(b) の切片から\n\\[ 2h\\sqrt{\\frac1{3.0^2}-\\frac1{7.8^2}}=2h\\cdot\\frac{4}{13}=7.4\\quad\\Longrightarrow\\quad h=12.0\\cdots\\fallingdotseq\\boldsymbol{12\\ {\\rm mm}} \\]\n(c) の切片は $2h\\sqrt{\\dfrac1{3.0^2}-\\dfrac1{5.0^2}}=24\\times\\dfrac{4}{15}=\\boldsymbol{6.4\\ {\\rm \\mu s}}$．\n\n検出され始める $x$：(b) は $\\sin\\alpha_{\\rm P}=\\dfrac{3.0}{7.8}=\\dfrac5{13}$，$\\tan\\alpha_{\\rm P}=\\dfrac5{12}$ より $x\\ge2\\times12\\times\\dfrac5{12}=\\boldsymbol{10\\ {\\rm mm}}$．(c) は $\\sin\\alpha_{\\rm S}=\\dfrac{3.0}{5.0}=\\dfrac35$，$\\tan\\alpha_{\\rm S}=\\dfrac34$ より $x\\ge2\\times12\\times\\dfrac34=\\boldsymbol{18\\ {\\rm mm}}$．\\hfill$\\square$\n\n\\textbf{(5) 初動}　3本の直線（解答図）を比べる（$t$ は ${\\rm \\mu s}$，$x$ は ${\\rm mm}$）．\n・(a) と (b)：$\\dfrac x{3.0}=\\dfrac x{7.8}+7.4$ より $x\\fallingdotseq36$．$x>36$ で (b) が早い．\n\n・(a) と (c)：$\\dfrac x{3.0}<\\dfrac{x}{5.0}+6.4 \\iff x<48$．$x<48$ では (a) の方が早い．\n\n・(b) と (c)：$\\dfrac x{7.8}+7.4<\\dfrac{x}{5.0}+6.4\\iff x>13.9\\cdots$．(c) が存在する $x\\ge18$ では (b) の方が早い．\n\nしたがって初動は \\textbf{$x<36\\ {\\rm mm}$ では (a)，$x>36\\ {\\rm mm}$ では (b)} で，\\textbf{(c) が初動になることはない}（$x<48$ では (a) に，$x\\ge18$ では (b) に負ける）．なお，境界面で反射して戻る縦波の到達時刻 $\\dfrac{2}{V_{\\rm A}}\\sqrt{h^2+\\left(\\dfrac x2\\right)^2}$ は常に (a) より遅く，初動にはならない．(c) は初動のあとに届く「後続の波」として観測され，その傾きから横波の速さ，すなわち $k$ が分かる．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　屈折波の道筋は「臨界角で下る→境界面に沿って $v_2$ で進む→臨界角で上る」である．地表を通過する平面的な波面が地表をなぞる速さは，波の進む向きと鉛直のなす角を $\\beta$ として $\\dfrac{v_1}{\\sin\\beta}$ になる．\n\n\\textbf{(1)}　屈折角が $90^\\circ$ になる入射角が臨界角なので，$\\dfrac{\\sin i_c}{\\sin90^\\circ}=\\dfrac{v_1}{v_2}$ より\n\\[ \\sin i_c=\\boldsymbol{\\frac{v_1}{v_2}} \\]\n下る区間と上る区間はどちらも長さ $\\dfrac{H}{\\cos i_c}$，水平距離 $H\\tan i_c$ で，境界面に沿う区間の長さは $x-2H\\tan i_c$ である．よって\n\\[ t=\\frac{2H}{v_1\\cos i_c}+\\frac{x-2H\\tan i_c}{v_2}=\\frac{x}{v_2}+\\frac{2H}{\\cos i_c}\\left(\\frac1{v_1}-\\frac{\\sin i_c}{v_2}\\right) \\]\n$\\dfrac{\\sin i_c}{v_2}=\\dfrac{\\sin^2 i_c}{v_1}$ を用いると，かっこの中は $\\dfrac{\\cos^2 i_c}{v_1}$ となり\n\\[ t=\\frac{x}{v_2}+\\frac{2H\\cos i_c}{v_1}=\\boldsymbol{\\frac{x}{v_2}+2H\\sqrt{\\frac1{v_1^2}-\\frac1{v_2^2}}} \\]\n境界面に沿う区間の長さが負にならないことが必要なので，屈折波が届くのは\n\\[ x\\ge2H\\tan i_c=\\boldsymbol{\\frac{2Hv_1}{\\sqrt{v_2^2-v_1^2}}} \\]\nのときである．\n\n\\textbf{(2)}　直接波は $t=\\dfrac{x}{v_1}$．これと (1) が等しいとき\n\\[ x\\left(\\frac1{v_1}-\\frac1{v_2}\\right)=\\frac{2H\\sqrt{v_2^2-v_1^2}}{v_1v_2}\\quad\\Longrightarrow\\quad x_c=\\boldsymbol{2H\\sqrt{\\frac{v_2+v_1}{v_2-v_1}}} \\]\n$x_c$ は (1) で求めた屈折波が届き始める距離の $\\dfrac{v_2+v_1}{v_1}$ 倍で，必ずそれより遠い．$x>x_c$ では，遅い上層を短く通って速い下層を長く通る屈折波が先に届く．\n\n\\textbf{(3)}　$x<120\\ \\mathrm{km}$ の直線は直接波，$x>120\\ \\mathrm{km}$ の直線は屈折波で，傾きから $v_1=4.8\\ \\mathrm{km/s}$，$v_2=8.0\\ \\mathrm{km/s}$．このとき\n\\[ \\sqrt{\\frac1{v_1^2}-\\frac1{v_2^2}}=\\frac1{4.8}\\sqrt{1-\\left(\\frac{4.8}{8.0}\\right)^2}=\\frac{0.80}{4.8}=\\frac1{6.0}\\ \\mathrm{s/km} \\]\nなので，縦軸の切片について $\\dfrac{2H}{6.0}=10$ より $H=\\boldsymbol{30\\ \\mathrm{km}}$．\n(2) より $x_c=2\\times30\\times\\sqrt{\\dfrac{12.8}{3.2}}=120\\ \\mathrm{km}$ となり，最初に届く波が入れかわる距離と一致する．\n\n\\textbf{(4)}　境界面は $x$ の正の向きに深くなるので，境界面の法線（上層の側を向くもの）は鉛直から $x$ の正の側へ $\\delta$ だけ傾いている．\nO の爆発による屈折波は，境界面に沿って $x$ の正の向きに進み，法線から進む向きの側（$x$ の正の側）へ $i_c$ だけ傾いた向きに上層へ出ていく．この向きは鉛直から $i_c+\\delta$ 傾いている．同じ向きに進む平面波の波面が地表と交わる線は，時間 $\\Delta t$ の間に $\\dfrac{v_1\\Delta t}{\\sin(i_c+\\delta)}$ だけ地表を移動するので\n\\[ v_{\\rm d}=\\boldsymbol{\\frac{v_1}{\\sin(i_c+\\delta)}} \\]\nQ の爆発による屈折波は $x$ の負の向きに進み，法線から $x$ の負の側へ $i_c$ だけ傾いた向きに出ていく．鉛直となす角は $i_c-\\delta$ なので\n\\[ v_{\\rm u}=\\boldsymbol{\\frac{v_1}{\\sin(i_c-\\delta)}} \\]\n2式の逆数の和をとると\n\\[ \\frac1{v_{\\rm d}}+\\frac1{v_{\\rm u}}=\\frac{\\sin(i_c+\\delta)+\\sin(i_c-\\delta)}{v_1}=\\frac{2\\sin i_c\\cos\\delta}{v_1}=\\frac{2\\cos\\delta}{v_2} \\]\n\\[ v_2=\\boldsymbol{\\frac{2v_{\\rm u}v_{\\rm d}\\cos\\delta}{v_{\\rm u}+v_{\\rm d}}} \\]\n（$\\delta$ が小さければ $\\cos\\delta\\fallingdotseq1$ で，$v_2$ は2つの見かけの速さの調和平均になる．また，逆数の差 $\\dfrac1{v_{\\rm d}}-\\dfrac1{v_{\\rm u}}=\\dfrac{2\\cos i_c\\sin\\delta}{v_1}$ から $\\delta$ も求められる．）\n\n\\textbf{(5)}　$0<\\delta<i_c$ では $\\sin(i_c-\\delta)<\\sin i_c<\\sin(i_c+\\delta)$（$i_c+\\delta<90^\\circ$ とする）なので，$v_{\\rm d}<v_2<v_{\\rm u}$ である．よって O の爆発だけを使うと $v_2$ を\\textbf{小さく}，Q の爆発だけを使うと\\textbf{大きく}見積もってしまう．片方向の測定だけでは「速さ」と「傾き」の2つを分けられないので，両方向から測る必要がある．\n$\\delta=i_c$ のとき，Q の爆発による屈折波が上層へ出ていく向きは鉛直上向き（鉛直となす角 $i_c-\\delta=0$）になる．波面は地表に平行なまま上ってくるので，O と Q の間のすべての地震計に\\textbf{同時に}届き，見かけの速さは限りなく大きくなる（$v_{\\rm u}\\to\\infty$）．これは波が地表に沿って無限に速く伝わったのではなく，地表の各点に別々の道筋を通った波が同時に着いただけである．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "境界面で生じる反射波・屈折波は波の種類（縦波・横波）によらず，波面と境界面の交線の速さ（速さ$/\\sin$角）が入射波と共通になる．屈折波が境界面に沿う臨界角で入射すると，境界に沿って速さ $c$ で進む波ができ，それが同じ臨界角で送り返す波（先頭波）の到達時刻は $x/c+2h\\sqrt{1/V_{\\rm A}^2-1/c^2}$ と $x$ の1次式になる．到達時刻の直線の傾きと切片から，下の層の縦波・横波の速さと上の層の厚さが決まる．"
+  "tex": "屈折波の走時は $t=\\dfrac{x}{v_2}+2H\\sqrt{\\dfrac1{v_1^2}-\\dfrac1{v_2^2}}$ の直線になり，傾きから下層の速さ，切片から層の厚さがわかる．境界面が傾くと，地表に出てくる波の向きが鉛直から $i_c\\pm\\delta$ になり，見かけの速さ $\\dfrac{v_1}{\\sin(i_c\\pm\\delta)}$ が方向によって変わる．両方向から測り，見かけの速さの逆数を平均すれば下層の速さが求まる．"
  },
  "concepts": [
   "wave-basics",
   "refraction-light"
  ],
- "laws": [],
+ "laws": [
+  "refraction-law",
+  "critical-angle"
+ ],
  "misconceptions": [],
  "tags": [
+  "地震波",
   "屈折の法則",
   "臨界角",
-  "ホイヘンスの原理",
-  "縦波と横波",
-  "先頭波",
-  "走時"
+  "屈折法",
+  "走時",
+  "見かけの速さ"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

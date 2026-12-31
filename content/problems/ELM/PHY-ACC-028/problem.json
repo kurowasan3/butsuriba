@@ -1,0 +1,141 @@
+{
+ "id": "PHY-ACC-028",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-06",
+ "topic": "ソレノイドに入れた金属の棒の渦電流による損失：等価抵抗・Q 値が最大になる周波数と，近似が成り立つ条件",
+ "course": "物理",
+ "level": 5,
+ "minutes": 40,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，半径 $b$，長さ $\\ell$ で単位長さあたり $n$ 回巻いた長いソレノイドの中に，半径 $a$（$a<b$），長さ $\\ell$，抵抗率 $\\rho$ の金属の棒（磁性はない）を同じ軸で入れる．ソレノイドの導線の抵抗を $R_w$ とし，ソレノイドに電流 $I_0\\sin\\omega t$ を流す．真空の透磁率を $\\mu_0$ とし，端の効果は無視する．(1)〜(3) では，ソレノイドの内部の磁場は棒の中も含めて一様な $B=\\mu_0nI_0\\sin\\omega t$ であり，棒に流れる渦電流がつくる磁場は無視できるものとする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ソレノイドの自己インダクタンス $L$ を求めよ．また，棒の中で中心軸から距離 $r$ の位置の円周に沿って流れる渦電流の電流密度（単位面積あたりの電流）の振幅 $j_0(r)$ を求めよ．半径 $r$，厚さ $\\Delta r$ の薄い円筒の殻を考え，その殻を円周に沿って1周する道の電気抵抗を用いよ．"
+     },
+     {
+      "id": "2",
+      "tex": "棒の中で消費される電力の時間平均 $P$ を求めよ．必要なら $\\displaystyle\\int_0^ar^3dr=\\frac{a^4}{4}$ を用いてよい．また，この損失をソレノイドに直列に入った抵抗（等価抵抗）$R_e$ での消費と見なすとき，$R_e$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "ソレノイドの Q 値を $Q=\\dfrac{\\omega L}{R_w+R_e}$ とする．$\\omega$ を変えたとき $Q$ が最大になる角周波数 $\\omega_m$ と，$Q$ の最大値 $Q_{\\max}$ を，$\\mu_0$，$n$，$a$，$b$，$\\ell$，$\\rho$，$R_w$ のうち必要なもので表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "棒の中の半径 $r$，厚さ $\\Delta r$ の殻を流れる渦電流は，単位長さあたり $j\\Delta r$ の電流が流れる1巻きのソレノイドとみなせる．すべての殻の渦電流が棒の中心軸上につくる磁場の振幅 $\\Delta B_0$ と，もとの磁場の振幅 $B_0=\\mu_0nI_0$ の比 $\\varepsilon=\\dfrac{\\Delta B_0}{B_0}$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "渦電流の損失だけで決まる Q 値 $Q_e=\\dfrac{\\omega L}{R_e}$ を，$\\varepsilon$，$a$，$b$ で表せ．また，この結果をもとに，(1)〜(3) の扱いが正しい範囲での $Q_e$ の大きさについて述べ，$\\omega$ を大きくして $\\varepsilon$ が 1 程度以上になると棒の内部の磁場・損失・自己インダクタンスがどうなるかを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "単位長さあたり n 回巻き，半径 b，長さ ℓ のソレノイドの中に，半径 a，抵抗率 ρ の金属の棒が同じ軸で入っている．ソレノイドには電流 I0 sin ωt が流れ，導線の抵抗は Rw．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$L=\\mu_0n^2\\pi b^2\\ell$，$j_0(r)=\\dfrac{\\mu_0n\\omega I_0r}{2\\rho}$",
+    "grading": "L：μ_0 n^2 π b^2 ℓ ; j_0：μ_0 n ω I_0 r/(2ρ)"
+   },
+   {
+    "id": "2",
+    "tex": "$P=\\dfrac{\\pi\\ell a^4\\mu_0^{\\,2}n^2\\omega^2I_0^{\\,2}}{16\\rho}$，$R_e=\\dfrac{\\pi\\ell a^4\\mu_0^{\\,2}n^2\\omega^2}{8\\rho}$",
+    "grading": "P：π ℓ a^4 μ_0^2 n^2 ω^2 I_0^2/(16ρ) ; R_e：π ℓ a^4 μ_0^2 n^2 ω^2/(8ρ)"
+   },
+   {
+    "id": "3",
+    "tex": "$\\omega_m=\\dfrac{1}{\\mu_0na^2}\\sqrt{\\dfrac{8\\rho R_w}{\\pi\\ell}}$，$Q_{\\max}=\\dfrac{nb^2}{a^2}\\sqrt{\\dfrac{2\\pi\\rho\\ell}{R_w}}$",
+    "grading": "ω_m：sqrt(8ρ R_w/(π ℓ))/(μ_0 n a^2) ; Q_max：(n b^2/a^2) sqrt(2π ρ ℓ/R_w)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\varepsilon=\\dfrac{\\mu_0\\omega a^2}{4\\rho}$",
+    "grading": "ε：μ_0 ω a^2/(4ρ)"
+   },
+   {
+    "id": "5",
+    "tex": "$Q_e=\\dfrac{2b^2}{a^2\\varepsilon}$；説明は解説",
+    "grading": "Q_e：2b^2/(a^2 ε) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　コイルの内部の磁束は $\\mu_0nI\\cdot\\pi b^2$，巻数は $n\\ell$ なので，$L=\\dfrac{n\\ell\\cdot\\mu_0nI\\pi b^2}{I}=\\boldsymbol{\\mu_0n^2\\pi b^2\\ell}$．\n半径 $r$ の円が囲む磁束は $\\Phi=\\pi r^2B$，$B=\\mu_0nI_0\\sin\\omega t$ なので，この円に沿った誘導起電力は\n\\[ \\mathcal E(r)=\\pi r^2\\frac{dB}{dt}=\\pi r^2\\mu_0n\\omega I_0\\cos\\omega t \\]\n半径 $r$，厚さ $\\Delta r$，長さ $\\ell$ の円筒の殻を円周に沿って回る道の抵抗は $\\rho\\dfrac{2\\pi r}{\\ell\\Delta r}$．殻を流れる電流は $\\dfrac{\\mathcal E\\,\\ell\\Delta r}{2\\pi r\\rho}$ で，これを断面積 $\\ell\\Delta r$ で割って電流密度の振幅は\n\\[ \\boldsymbol{j_0(r)=\\frac{\\mu_0n\\omega I_0r}{2\\rho}} \\]\n中心からの距離に比例し，表面近くほど大きい．\n\n\\textbf{(2)}　殻での消費電力は\n\\[ \\Delta P=\\frac{\\mathcal E^2}{\\rho\\frac{2\\pi r}{\\ell\\Delta r}}=\\frac{\\pi\\ell\\,(\\mu_0n\\omega I_0)^2\\cos^2\\omega t}{2\\rho}\\,r^3\\Delta r \\]\n$r$ について $0$ から $a$ まで足し合わせ（$\\displaystyle\\int_0^ar^3dr=\\frac{a^4}{4}$），$\\cos^2\\omega t$ の時間平均 $\\dfrac12$ をとると\n\\[ \\boldsymbol{P=\\frac{\\pi\\ell a^4\\mu_0^{\\,2}n^2\\omega^2I_0^{\\,2}}{16\\rho}} \\]\n$P=\\dfrac12R_eI_0^{\\,2}$ とおいて\n\\[ \\boldsymbol{R_e=\\frac{\\pi\\ell a^4\\mu_0^{\\,2}n^2\\omega^2}{8\\rho}} \\]\n導線の抵抗と違って，$R_e$ は $\\omega^2$ に比例して増える．\n\n\\textbf{(3)}　$R_e=\\beta\\omega^2$，$\\beta=\\dfrac{\\pi\\ell a^4\\mu_0^{\\,2}n^2}{8\\rho}$ とおくと\n\\[ Q=\\frac{\\omega L}{R_w+\\beta\\omega^2}=\\frac{L}{\\dfrac{R_w}{\\omega}+\\beta\\omega} \\]\n相加平均と相乗平均の関係より，分母は $\\dfrac{R_w}{\\omega}=\\beta\\omega$ のとき最小値 $2\\sqrt{R_w\\beta}$ をとる．よって\n\\[ \\boldsymbol{\\omega_m=\\sqrt{\\frac{R_w}{\\beta}}=\\frac{1}{\\mu_0na^2}\\sqrt{\\frac{8\\rho R_w}{\\pi\\ell}}} \\]\n\\[ Q_{\\max}=\\frac{L}{2\\sqrt{R_w\\beta}}=\\frac{\\mu_0n^2\\pi b^2\\ell}{2\\mu_0na^2}\\sqrt{\\frac{8\\rho}{\\pi\\ell R_w}}=\\boldsymbol{\\frac{nb^2}{a^2}\\sqrt{\\frac{2\\pi\\rho\\ell}{R_w}}} \\]\n$\\omega<\\omega_m$ では導線の損失が，$\\omega>\\omega_m$ では渦電流の損失が Q を決める．$\\omega=\\omega_m$ では2つの損失が等しい．\n\n\\textbf{(4)}　半径 $r$，厚さ $\\Delta r$ の殻は，単位長さあたり $j\\Delta r$ の電流が流れる「1巻きのソレノイド」とみなせる．これが内側（中心軸上）につくる磁場は $\\mu_0j\\Delta r$ で，中心軸上の磁場はすべての殻の寄与を足して\n\\[ \\Delta B=\\mu_0\\int_0^aj\\,dr=\\mu_0\\cdot\\frac{\\mu_0n\\omega I_0\\cos\\omega t}{2\\rho}\\cdot\\frac{a^2}{2} \\]\n振幅の比は\n\\[ \\boldsymbol{\\varepsilon=\\frac{\\Delta B_0}{B_0}=\\frac{\\mu_0\\omega a^2}{4\\rho}} \\]\n渦電流の磁場は，もとの磁場の変化を打ち消す向き（$\\cos\\omega t$ の位相）である．(1)〜(3) の扱いは $\\varepsilon\\ll1$ のときに正しい．\n\n\\textbf{(5)}　渦電流だけによる Q は\n\\[ Q_e=\\frac{\\omega L}{R_e}=\\frac{\\omega\\mu_0n^2\\pi b^2\\ell\\cdot8\\rho}{\\pi\\ell a^4\\mu_0^{\\,2}n^2\\omega^2}=\\frac{8\\rho b^2}{\\mu_0\\omega a^4}=\\frac{2b^2}{a^2}\\cdot\\frac{4\\rho}{\\mu_0\\omega a^2}=\\boldsymbol{\\frac{2b^2}{a^2\\varepsilon}} \\]\n(1)〜(3) の近似が成り立つ範囲（$\\varepsilon\\ll1$）では $Q_e\\gg\\dfrac{2b^2}{a^2}\\ge2$ で，渦電流の損失は1周期で蓄えたエネルギーのごく一部にとどまる．$\\omega$ を大きくして $\\varepsilon$ が 1 に近づくと，渦電流の磁場がもとの磁場を打ち消して棒の内部に磁場が入りにくくなる（電流も表面近くに集まる）．このため $R_e\\propto\\omega^2$ という結果はもう使えず，損失は $\\omega^2$ ほどには増えない．$\\omega\\to\\infty$ の極限では棒の内部の磁場は 0 になり，磁束は棒と巻線の間（断面積 $\\pi(b^2-a^2)$）だけを通るので，自己インダクタンスは $\\mu_0n^2\\pi(b^2-a^2)\\ell$ に下がり，棒は損失の原因ではなく「磁場を押し出す導体」としてはたらく．したがって「周波数を上げるほど渦電流の損失は $\\omega^2$ に比例していくらでも増える」とはいえない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "半径 $r$ の円に沿った誘導起電力 $\\pi r^2\\dot B$ と円筒の殻の抵抗から渦電流を求め，その消費電力を足し合わせて等価抵抗 $R_e\\propto\\omega^2$ を得る．導線の抵抗（一定）と渦電流の等価抵抗（$\\omega^2$ に比例）の兼ね合いで Q が最大になる周波数が決まる．渦電流自身の磁場の大きさ $\\varepsilon=\\dfrac{\\mu_0\\omega a^2}{4\\rho}$ が近似の目安で，$Q_e=\\dfrac{2b^2}{a^2\\varepsilon}$ と結びつく．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "electric-power",
+  "ac-circuit"
+ ],
+ "laws": [
+  "faraday-law",
+  "joule-heat",
+  "ac-reactance"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "渦電流",
+  "等価抵抗",
+  "Q値",
+  "ソレノイド",
+  "相加相乗平均",
+  "表皮効果"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2026 B3 The Trojan Cylinder）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

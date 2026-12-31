@@ -7,7 +7,7 @@
 
 Lemma との違い：解法カード（`cards`）・計算トレーニング（`drill`）・グラフの式（`graph*Exprs`）は無い。
 代わりに CELESTIA の `predictions`（予測 → 実験の記録）・`misc`（誤概念の検出）・`simPrefs`（シミュレーションの条件）がある。
-保存キー・控え・バックアップの形式名・サーバーの関数とエラーの code は、すべて CELESTIA だけのもの（同じドメインの Lemma・ぶつりば、同じ Supabase プロジェクトの Lemma と混ざらない）。
+保存キー・控え・バックアップの形式名・サーバーの関数とエラーの code は、すべてこのアプリ（旧名 CELESTIA）だけのもの（同じドメインの Lemma・SPINOZA（旧名ぶつりば）、同じ Supabase プロジェクトの Lemma と混ざらない）。
 
 ## 1. 保存しているもの
 

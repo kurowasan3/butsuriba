@@ -2,7 +2,7 @@
 //   一覧 data/index.json、本文 data/f-<単元ID>.json、概念・法則・誤概念・シミュレーション data/knowledge.json
 import { retrievability, dueAt, TARGET_R } from './scheduler.js';
 
-export const FILE_VERSION = '0.7.2';
+export const FILE_VERSION = '0.8.0';
 
 // 難易度（data/index.json の levels で上書きされる。v0.6 で Lemma と同じ考え方の名前に変更）
 export let LEVELS = { 0: '基礎', 1: '標準', 2: '入試基礎', 3: '入試標準', 4: '入試発展', 5: '物理探究' };
@@ -10,7 +10,7 @@ export let LEVELS = { 0: '基礎', 1: '標準', 2: '入試基礎', 3: '入試標
 export const VALUES = { 1: '低', 2: '中', 3: '高' };
 export const valueOf = (e) => (e && [1, 2, 3].includes(e.v) ? e.v : 2);
 // 分野（力学・熱力学…）の並び。画面では「分野 → 単元」の2段で出す（FIELDS は単元）
-export let SUBJECT_ORDER = ['力学', '力学総合', '熱力学', '波動', '電磁気', '電磁気学総合', '原子'];
+export let SUBJECT_ORDER = ['力学', '熱力学', '波動', '電磁気', '原子'];   // 理系物理の5分野（力学総合・電磁気学総合は各分野の中の単元）
 
 export let FIELDS = [];        // 単元 { key: 'MEC-02', subject: '力学', fieldKey: 'MEC', name: '力とつり合い' }
 export let ENTRIES = [];       // { id, f: 単元ID, lv, t?, th?, tg?, fm?, c?, m?, sim?, pr?, in?, v?（頻出度）, ch?（選択肢あり）, kind: 'bank' }

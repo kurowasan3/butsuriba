@@ -1,75 +1,63 @@
-# K20261-1: neutral ball from free wedge merges with gyrating charge
-import sympy as sp, numpy as np
+# 磁場中で回る帯電導体球 1 と静止した導体球 2 の弾性衝突（電荷の等分）を，ローレンツ力の数値積分で追う
+import numpy as np, sympy as sp
 from scipy.integrate import solve_ivp
-m,M,g,h,v,u,V,R=sp.symbols('m M g h v u V R',positive=True)
-s=sp.solve([sp.Eq(m*v-M*u,0),sp.Eq(m*v**2/2+M*u**2/2,m*g*h)],[v,u],dict=True)[0]
-print('(1) v=',sp.simplify(s[v]))
-# merged velocity (x, right +): A +v, C -V
-vF=(m*v-m*V)/(2*m); print('(2) vF=',sp.simplify(vF))
-q,B=sp.symbols('q B',positive=True)
-RF=sp.simplify(2*m*sp.Abs(vF)/(q*B)).subs(q*B,m*V/R); print('    R_F=',sp.simplify(2*m*sp.Abs(vF)/(q*B)),'with qB=mV/R ->',sp.simplify(RF))
-for vv in (V/2,3*V/2):
-    hh=sp.solve(sp.Eq(s[v],vv),h)[0]; print('(3) v=',vv,' h=',sp.simplify(hh))
-# (4) energy fraction for v=V/2
-KEb=m*(V/2)**2/2+m*V**2/2; KEa=2*m*(V/4)**2/2; print('(4) KE after/before =',sp.simplify(KEa/KEb))
-# numeric: Lorentz force integration of F, units m=1,q=1,B=1,V=1 -> R=1, O at (0,1), P at origin
-def run(vA):
-    vx=(vA-1.0)/2; mF=2.0; qF=1.0; Bz=1.0
-    f=lambda t,y:[y[2],y[3],qF*(y[3]*Bz)/mF,qF*(-y[2]*Bz)/mF]
-    sol=solve_ivp(f,[0,4*np.pi],[0,0,vx,0],rtol=1e-11,atol=1e-12,dense_output=True)
-    ts=np.linspace(0,4*np.pi,200001); Y=sol.sol(ts)
-    dO=np.hypot(Y[0],Y[1]-1.0); i=np.argmin(dO)
-    return Y, ts[i], dO[i]
-Y,tO,dmin=run(0.5)
-print('    v=V/2: closest approach to O =',dmin,' at t=',tO,' (2πR/V=',2*np.pi,')', ' ymin,ymax=',Y[1].min(),Y[1].max())
-Y2,_,d2=run(1.5); print('    v=3V/2: y range',Y2[1].min(),Y2[1].max(),' x range',Y2[0].min(),Y2[0].max())
-# check C's original sense: q>0, B up, velocity -x at P(0,0) -> force direction
-vC=np.array([-1,0,0]); Bv=np.array([0,0,1]); print('    force on C at P:',np.cross(vC,Bv),'(+y: toward O, ok)')
-# rotation sense of F (v=V/2): angular momentum about its centre (0,0.5)
-x,y=Y[0][1000],Y[1][1000]; 
+from scipy.optimize import minimize_scalar
+m,q,B,u=sp.symbols('m q B u',positive=True)
 
-# 登録した答えとの照合
+def fly(st, T):
+    """st = [(mass, charge, pos, vel), ...]。B は -z（鉛直下向き）。dense 解を返す"""
+    def rhs(t,Y):
+        out=[]
+        for i,(M,Q,_,_) in enumerate(st):
+            vx,vy=Y[4*i+2],Y[4*i+3]
+            F=Q*np.cross([vx,vy,0],[0,0,-Bn])
+            out+= [vx,vy,F[0]/M,F[1]/M]
+        return out
+    Y0=sum([[*p,*v] for (_,_,p,v) in st],[])
+    return solve_ivp(rhs,[0,T],Y0,rtol=1e-11,atol=1e-13,dense_output=True)
+
+def meet(sol,T):                                     # 2球の距離が 0 になる最初の時刻
+    ts=np.linspace(1e-6*T,T,20001); Y=sol.sol(ts); d=np.hypot(Y[0]-Y[4],Y[1]-Y[5])
+    for i in range(1,len(ts)-1):
+        if d[i]<=d[i-1] and d[i]<=d[i+1] and d[i]<0.05*r0n:
+            r=minimize_scalar(lambda t: np.hypot(*(sol.sol(t)[0:2]-sol.sol(t)[4:6])),bounds=(ts[i-1],ts[i+1]),method='bounded',options={'xatol':1e-12})
+            if r.fun<1e-5*r0n: return r.x
+    raise RuntimeError('出会わない')
+
+def elastic(m1,v1,m2,v2):                            # 1次元の弾性衝突（運動量保存・エネルギー保存を連立して解く）
+    a,b=sp.symbols('a b'); s=sp.solve([m1*v1+m2*v2-m1*a-m2*b, m1*v1**2+m2*v2**2-m1*a**2-m2*b**2],[a,b])
+    s=[x for x in s if abs(float(x[0])-v1)>1e-12][0]; return float(s[0]),float(s[1])
+
+res=[]
+for mn,qn,Bn,un in [(1.3,0.7,2.1,1.9),(0.6,2.2,0.8,3.1)]:
+    r0n=mn*un/(qn*Bn); T0=2*np.pi*mn/(qn*Bn)
+    # 小球 1 の円：K=(0,0)、O=(0,r0)、K を +x 向きに通るか確かめる（ローレンツ力が O を向く向き）
+    F=qn*np.cross([un,0,0],[0,0,-Bn]); assert F[1]>0
+    # 上から見た回転の向き：角運動量の z 成分（O まわり）が正なら反時計回り
+    Lz=np.cross([0,-r0n,0],[un,0,0])[2]; assert Lz>0
+    # 1回目の衝突（K で，小球 1 は +x 向き u）
+    a1,a2=elastic(mn,un,3*mn,0.0); q1=q2=qn/2
+    st=[(mn,q1,(0,0),(a1,0)),(3*mn,q2,(0,0),(a2,0))]
+    # 衝突後の半径：数値積分した軌道の中心と半径
+    sol=fly(st,1.2*6*T0); ts=np.linspace(0,2*T0,4001); Y=sol.sol(ts)
+    c1=((Y[0].max()+Y[0].min())/2,(Y[1].max()+Y[1].min())/2); R1=(Y[0].max()-Y[0].min())/2
+    c2t=np.linspace(0,6*T0,8001); Y2=sol.sol(c2t); R2=(Y2[4].max()-Y2[4].min())/2; c2=(Y2[5].max()+Y2[5].min())/2
+    assert c1[1]<0 and c2>0                           # 小球 1 の中心は O と反対側、小球 2 は O の側
+    t2=meet(sol,1.2*6*T0)
+    Yc=sol.sol(t2); assert np.hypot(Yc[0],Yc[1])<1e-5*r0n   # 出会う点は K
+    b1,b2=elastic(mn,Yc[2],3*mn,Yc[6]); assert abs(Yc[3])<1e-6 and abs(Yc[7])<1e-6
+    # 2回目の後：小球 1 だけが回る。3回目の衝突までの時間
+    sol2=fly([(mn,q1,(0,0),(b1,0)),(3*mn,q2,(0,0),(b2,0))],1.5*2*T0); t3=meet(sol2,1.5*2*T0)
+    Y3=sol2.sol(t3); c1_,c2_=elastic(mn,Y3[2],3*mn,Y3[6])
+    assert abs(c1_-a1)<1e-6 and abs(c2_-a2)<1e-6       # 3回目の直後は1回目の直後と同じ（電荷も q/2 ずつで同じ）
+    res.append(dict(r0=r0n,T0=T0,v1=a1,v2=a2,r1=R1,r2=R2,t2=t2,v1p=b1,v2p=b2,Trep=t2+t3))
+    print('r1/r0=%.6f r2/r0=%.6f t2/T0=%.6f t3/T0=%.6f v1p/u=%.6f v2p/u=%.2e'%(R1/r0n,R2/r0n,t2/T0,t3/T0,b1/un,b2/un))
+
+vals=[{m:1.3,q:0.7,B:2.1,u:1.9},{m:0.6,q:2.2,B:0.8,u:3.1}]
+_r0=sp.Symbol('r_0'); 
+for s,R in zip(vals,res): s[_r0]=R['r0']
+at=lambda k:(lambda s: res[vals.index(s)][k])
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-from scipy.optimize import brentq
-_vh=s[v]                                            # 水平方向の運動量保存と力学的エネルギー保存の解
-_qB=sp.solve(sp.Eq(m*V**2/R,V*q*B),B)[0]*q          # C の円運動から qB
-_vals=[{m:.7,M:1.9,g:9.8,h:.63,V:2.7,R:1.3},{m:1.6,M:2.3,g:9.8,h:1.7,V:6.1,R:.57}]
-for _s in _vals: _s[v]=float(_vh.subs(_s))          # v<V の組と v>V の組を1つずつ
-assert {_s[v]>_s[V] for _s in _vals}=={True,False}
-_vx=sp.symbols('vx',real=True); _vFx=sp.solve(sp.Eq(m*v+m*(-V),2*m*_vx),_vx)[0]
-_RF=2*m*sp.Abs(_vFx)/_qB
-def _orbit(vx,ms,qBn):                              # P=(0,0) から速度 (vx,0)。力 q v×B（B は +z）の向きに中心
-    F=qBn*np.cross([vx,0,0],[0,0,1.])[:2]; c=F/np.linalg.norm(F)*ms*vx**2/np.linalg.norm(F)
-    return c, np.cross([*(-c),0],[vx,0,0])[2]       # 中心、回転の向き（負なら時計回り）
-_tex=[]; _hs=[]; _KE=[]; _tm=[]
-for _s in _vals:
-    _qBn=float(_qB.subs(_s)); _mn,_Vn,_Rn=_s[m],_s[V],_s[R]
-    _cc=[(vx,*_orbit(vx,_mn,_qBn)) for vx in (-_Vn,_Vn)]
-    assert np.allclose(_cc[0][1],[0,_Rn]) and _cc[0][2]<0 and np.allclose(_cc[1][1],[0,-_Rn])    # O が +y 側になるのは -x 向き＝時計回りだけ
-    _vf=lambda hh: float(_vFx.subs(v,_vh).subs({**_s,h:hh}|{v:0}))
-    _rr=lambda hh: 2*_mn*abs(_vf(hh))/_qBn-_Rn/2
-    _hc=_Vn**2/(2*9.8)*(1+_mn/_s[M]); _g=np.linspace(1e-4,12,1500)*_hc; _y=np.array([_rr(c) for c in _g]); _i=np.flatnonzero(_y[:-1]*_y[1:]<0)
-    assert len(_i)==2 and _y[-1]>0                  # h は2つだけ（R_F は v>V で増え続ける）
-    _h2=[brentq(_rr,_g[j],_g[j+1],xtol=1e-15) for j in _i]; _hs.append(_h2)
-    for _hh,_yc,_thru in zip(_h2,(.5,-.5),(True,False)):
-        _vfn=_vf(_hh); _c,_sg=_orbit(_vfn,2*_mn,_qBn); assert _sg<0 and abs(_c[0])<1e-12       # F はどちらも時計回り
-        _tex.append(('(3) 中心のy座標',_c[1],_yc*_Rn))
-        _T=2*np.pi*2*_mn/_qBn
-        _o=solve_ivp(lambda t,y:[y[2],y[3],*(_qBn*np.cross([y[2],y[3],0],[0,0,1.])[:2]/(2*_mn))],[0,_T],[0,0,_vfn,0],rtol=1e-11,atol=1e-13,dense_output=True)
-        _t=np.linspace(0,_T,40001); _d=np.hypot(_o.sol(_t)[0],_o.sol(_t)[1]-_Rn); assert (_d.min()<1e-6*_Rn)==_thru
-        if _thru:
-            _vA=float(_vh.subs({**_s,h:_hh})); _tm.append(_t[np.argmin(_d)]); _KE.append((2*_mn*_vfn**2)/(_mn*_vA**2+_mn*_Vn**2))
-_at=lambda L_: (lambda s: L_[_vals.index(s)])
-check(__file__, [('1','v',_vh), ('2','Fの速度のx成分',_vFx), ('2','R_F',_RF), ('3','h',[lambda s:_hs[_vals.index(s)][0],lambda s:_hs[_vals.index(s)][1]]),
-                 ('4','運動エネルギーの倍率',_at(_KE)), ('4','時間',_at(_tm))], vals=_vals)
-for _n,_c,_a in _tex: assert abs(_c-_a)<=1e-6*abs(_a), _n
-# (1) 曲がった斜面 y=h(1-ξ/l)^2 をすべる運動を、台と A の運動方程式（垂直抗力つき）で数値積分
-for _s in _vals:
-    _mn,_Mn,_hn,_l=_s[m],_s[M],_s[h],1.4
-    def _rhs(t,Y):                                  # Y=[ξ, ξ', 台の速度]。ξ は台から見た A の水平位置
-        y1,y2=-2*_hn/_l*(1-Y[0]/_l),2*_hn/_l**2
-        lam=(9.8+y2*Y[1]**2)/(1/_mn+y1**2*(1/_mn+1/_Mn)); ax,AX=-lam*y1/_mn,lam*y1/_Mn; return [Y[1],ax-AX,AX]
-    _ev=lambda t,Y:Y[0]-_l; _ev.terminal=True
-    _o=solve_ivp(_rhs,[0,30],[0,0,0],events=_ev,rtol=1e-10,atol=1e-12); _e=_o.y_events[0][0]; assert abs((_e[1]+_e[2])/_s[v]-1)<1e-7
-print('PHY-MAG-016：記述欄の式 2 個と一致')
+check(__file__, [('1','r_0',at('r0')),('1','T_0',at('T0')),('2','v_1',at('v1')),('2','v_2',at('v2')),('2','r_1',at('r1')),('2','r_2',at('r2')),
+                 ('3','t_2',at('t2')),('4','v_1′',at('v1p')),('4','v_2′',at('v2p')),('5','T_rep',at('Trep'))], vals=vals, tol=2e-5)

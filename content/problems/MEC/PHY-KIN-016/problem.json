@@ -1,0 +1,132 @@
+{
+ "id": "PHY-KIN-016",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-01",
+ "topic": "時間ごとに音を出す飛行機の見かけの動き（届く間隔の縮みと見かけの横の速さから速度を決める，音速を超えると順序が逆転すること）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "夜空を無人飛行機 D が一定の速度で直線上を飛んでいる．D の速さを $v$ とする．D は時間 $T$ ごとに短い電子音を出す．地上の観測者 O には D は見えないが，向きのわかるマイクの組で，届いた音がどの向きから来たかを測ることができる．また，O から D までの距離はおよそ $R$ であることがわかっている．\n\n図のように，D の速度の向きと，D から O へ向かう向きとのなす角を $\\varphi$ とする．音の速さを $V$ とし，風は無い．$R$ は，D が音を数回出す間に進む距離よりも十分大きく，その間の $\\varphi$ と距離 $R$ の変化は無視できる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$v<V$ とする．O で続けて聞こえる2つの電子音の時間間隔 $T_1$ を，$T,\\ v,\\ V,\\ \\varphi$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "O は，マイクで測った音の来る向きの変化を，D の向きの変化とみなす．こうして測られる，O から見た D の向きが変わる角速度 $\\omega$ を，$v,\\ \\varphi,\\ V,\\ R$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "$V=340\\ \\mathrm{m/s}$，$T=0.50\\ \\mathrm s$，$R=850\\ \\mathrm m$ とする．O で測ると，電子音の間隔は $T_1=0.40\\ \\mathrm s$，音の来る向きの角速度は $\\omega=0.075\\ \\mathrm{rad/s}$ であった．D の速さ $v$ と $\\cos\\varphi$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "同じ電子音を出す機体が音速より速く，$v=2V$ で飛ぶとする．どのような $\\varphi$ の範囲で O に届く電子音の順序が出した順序と逆になるか．また，その範囲の境目の $\\varphi$ では O に何が起こるか．理由とともに説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "直線上を速さ v で飛ぶ無人飛行機 D と，地上の観測者 O．D の速度の向きと，D から O へ向かう向きのなす角が φ で，O から D までの距離は R．D は時間 T ごとに電子音を出す．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$T_1=T\\left(1-\\dfrac{v\\cos\\varphi}{V}\\right)$",
+    "grading": "T_1：T(1-v cos(φ)/V)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\omega=\\dfrac{v\\sin\\varphi}{R\\left(1-\\dfrac{v\\cos\\varphi}{V}\\right)}$",
+    "grading": "ω：v sin(φ)/(R(1-v cos(φ)/V))"
+   },
+   {
+    "id": "3",
+    "tex": "$v=85\\ \\mathrm{m/s}$，$\\cos\\varphi=0.80$",
+    "grading": "v：85 [m/s] ; cosφ：0.80"
+   },
+   {
+    "id": "4",
+    "tex": "$0^\\circ\\le\\varphi<60^\\circ$ で順序が逆になる．$\\varphi=60^\\circ$ ではすべての電子音が同時に届き，大きな音（衝撃波）として聞こえる",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　ある電子音を出してから次の電子音を出すまでの時間 $T$ の間に，D は $vT$ 進み，そのうち O に向かう向きの成分は $vT\\cos\\varphi$ である．$R$ が十分大きいので，2つ目の音が O まで伝わる距離は1つ目より $vT\\cos\\varphi$ だけ短く，伝わる時間は $\\dfrac{vT\\cos\\varphi}{V}$ だけ短い．よって\n\\[ \\boldsymbol{T_1=T-\\frac{vT\\cos\\varphi}{V}=T\\left(1-\\frac{v\\cos\\varphi}{V}\\right)} \\]\n（音源が近づく向きの成分をもつと間隔が縮む．ドップラー効果で振動数が高くなるのと同じ理由である．）\n\n\\textbf{(2)}　2つの電子音を出した位置は，O から見る向きに垂直な方向に $vT\\sin\\varphi$ だけ離れている．距離 $R$ から見ると，向きの差は $\\dfrac{vT\\sin\\varphi}{R}$ である．O はこの向きの変化を時間 $T_1$ の間に観測するので\n\\[ \\boldsymbol{\\omega=\\frac{vT\\sin\\varphi}{RT_1}=\\frac{v\\sin\\varphi}{R\\left(1-\\dfrac{v\\cos\\varphi}{V}\\right)}} \\]\nO が「D は横向きに $R\\omega$ の速さで動いている」と考えると，本当の横向きの速さ $v\\sin\\varphi$ より大きく見積もることになる．\n\n\\textbf{(3)}　(1) より\n\\[ v\\cos\\varphi=V\\left(1-\\frac{T_1}{T}\\right)=340\\times(1-0.80)=68\\ \\mathrm{m/s} \\]\n(2) より\n\\[ v\\sin\\varphi=R\\omega\\cdot\\frac{T_1}{T}=850\\times0.075\\times0.80=51\\ \\mathrm{m/s} \\]\nしたがって\n\\[ v=\\sqrt{68^2+51^2}=17\\sqrt{4^2+3^2}=\\boldsymbol{85\\ \\mathrm{m/s}},\\qquad \\cos\\varphi=\\frac{68}{85}=\\boldsymbol{0.80} \\]\n音の来る向きから見積もった横向きの速さ $R\\omega\\fallingdotseq64\\ \\mathrm{m/s}$ は，本当の横向きの速さ $51\\ \\mathrm{m/s}$ より大きい．音が届くまでの時間の差を考えないと，速さを見誤る．\n\n\\textbf{(4)}　(1) の式は $v>V$ でも同じ考え方で成り立ち，$v=2V$ では\n\\[ T_1=T(1-2\\cos\\varphi) \\]\nとなる．$T_1<0$ は，後から出した電子音のほうが先に届くことを表す．よって $\\cos\\varphi>\\dfrac12$，すなわち $\\boldsymbol{0^\\circ\\le\\varphi<60^\\circ}$ \\textbf{で順序が逆になる}．機体が O に向かう向きの速度成分 $v\\cos\\varphi$ が音速 $V$ より大きいと，後の音ほど O に近い所で出され，前の音を追い越して届くからである．\n\n境目の $\\boldsymbol{\\varphi=60^\\circ}$ では $T_1=0$ で，O に向かう向きの速度成分がちょうど音速に等しい．このとき\\textbf{続けて出した音が O に同時に届き，重なって大きな音（衝撃波，ソニックブーム）として聞こえる}．実際には $\\varphi$ はゆっくり変わるので，O を $\\varphi$ が $60^\\circ$ になる瞬間の音がまとめて通り過ぎる．これは，機体の進む向きと $90^\\circ-60^\\circ=30^\\circ$ をなす円錐（$\\sin30^\\circ=\\dfrac{V}{v}$ のマッハ円錐）の面が O を通過することに対応する．\\hfill$\\square$"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "音が観測者に届くまでの時間は音源の位置で変わるので，音源が近づく向きの速度成分 $v\\cos\\varphi$ をもつと，届く音の間隔は $1-\\dfrac{v\\cos\\varphi}{V}$ 倍に縮む．音の来る向きの変化をこの縮んだ時間で割るので，横向きの見かけの速さは本当の $v\\sin\\varphi$ より大きくなる．間隔の比と向きの変化から $v\\cos\\varphi$ と $v\\sin\\varphi$ が別々に決まる．$v\\cos\\varphi>V$ なら届く順序が逆転し，$v\\cos\\varphi=V$ で音が重なる．"
+ },
+ "concepts": [
+  "velocity-concept",
+  "kinematics-components",
+  "doppler"
+ ],
+ "laws": [
+  "velocity-def",
+  "doppler"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "伝わる時間の差",
+  "見かけの速さ",
+  "速度の分解",
+  "音源の移動",
+  "衝撃波",
+  "逆問題"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1998 T3 Faster than Light?）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

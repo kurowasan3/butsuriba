@@ -1,0 +1,146 @@
+{
+ "id": "PHY-OSC-093",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "洗濯機の脱水ドラムの網目から水滴が離れる条件（回転数の設計，飛ばせない小さな水滴，ドラム式での重力の影響）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "洗濯機の脱水では，洗濯物を入れた円筒形のドラムを高速で回転させ，ドラムの側面にあいた多数の小さな穴（網目）から水を外へ飛ばす．ドラムの内側の半径を $R$ とする．\n\n側面の穴に引っかかった水滴を考える．水滴を半径 $r$ の球とみなし，その質量を $\\dfrac43\\pi r^3\\rho$（$\\rho$ は水の密度）とする．水滴は穴（半径 $r$）の縁に表面張力で付着しており，縁が水滴を引きとめる力は，水滴をドラムの内側（ドラムの中心軸に向かう向き）に引く向きにはたらく．その大きさは最大で $2\\pi r\\gamma$（$\\gamma$ は水の表面張力）である．水滴の大きさはドラムの半径に比べて十分小さく，水滴はドラムの側面にあるとみなしてよい．洗濯物から水滴にはたらく力は考えない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\pi=3.14$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ドラムが鉛直な軸のまわりに角速度 $\\omega$ で回転している．重力の影響は考えなくてよいとする．ドラムとともに回る水滴が穴から離れて飛んでいくための $\\omega$ の条件を，$\\omega>\\omega_{\\rm c}$ の形で求め，$\\omega_{\\rm c}$ を $\\gamma,\\ \\rho,\\ r,\\ R$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$\\gamma=7.2\\times10^{-2}\\ {\\rm N/m}$，$\\rho=1.0\\times10^3\\ {\\rm kg/m^3}$，$R=0.27\\ {\\rm m}$，$r=1.0\\ {\\rm mm}$ のとき，$\\omega_{\\rm c}$ の値を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "ドラムを毎分 1200 回転させる．(2) の $\\gamma,\\ \\rho,\\ R$ のもとで，穴から飛ばすことのできる最も小さい水滴の半径 $r_{\\min}$ を，有効数字2桁で mm の単位で求めよ．また，回転数を2倍にすると $r_{\\min}$ は何倍になるか．"
+     },
+     {
+      "id": "4",
+      "tex": "ドラムの回転軸が水平な洗濯機（ドラム式）では，重力も考える必要がある．ドラムが水平な軸のまわりに一定の角速度 $\\omega$ で回転するとき，水滴が最も離れやすいのはドラムのどの位置か．また，その位置で水滴が離れるための $\\omega$ の条件を，(1) の $\\omega_{\\rm c}$ と $g,\\ R$ を用いて $\\omega>\\omega_{\\rm b}$ の形で表せ（$\\omega_{\\rm c}^2>\\dfrac gR$ とする）．$g$ は重力加速度の大きさである．"
+     },
+     {
+      "id": "5",
+      "tex": "(1) の状況で，水滴が穴から離れた直後の，ドラムの外の静止した観測者から見た水滴の速さを求め，速度の向きを答えよ．また，「水滴は遠心力によって，ドラムの中心から外向き（半径の向き）に飛び出す」という説明の誤りを指摘せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から見た脱水ドラム．中心Oのまわりに角速度ωで回る半径Rの円筒の側面に多数の小さな穴があり，その一つに半径rの水滴が付着している．拡大図では，水滴が穴の縁に表面張力で引きとめられている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\omega_{\\rm c}=\\sqrt{\\dfrac{3\\gamma}{2\\rho r^2R}}$",
+    "grading": "ω_c：sqrt(3γ/(2ρ r^2 R))"
+   },
+   {
+    "id": "2",
+    "tex": "$\\omega_{\\rm c}=20\\ {\\rm rad/s}$",
+    "grading": "ω_c：20 [rad/s]"
+   },
+   {
+    "id": "3",
+    "tex": "$r_{\\min}\\fallingdotseq0.16\\ {\\rm mm}$，$\\dfrac12$ 倍",
+    "grading": "r_min：0.16 [mm] ; 倍率：1/2"
+   },
+   {
+    "id": "4",
+    "tex": "最下点．$\\omega_{\\rm b}=\\sqrt{\\omega_{\\rm c}^2-\\dfrac gR}$",
+    "grading": "記述 ; ω_b：sqrt(ω_c^2-g/R)"
+   },
+   {
+    "id": "5",
+    "tex": "速さ $\\omega R$，向きはその点でのドラムの円の接線方向（回転の向き）．誤りの指摘は解説参照．",
+    "grading": "速さ：ω R ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ドラムとともに回る水滴が円運動を続けるには，中心向きに $m\\omega^2R$ の力が必要で，それを表面張力が担う．表面張力の最大値が足りなくなると水滴は離れる．離れた水滴は，その瞬間の速度で直進する．\n\n\\textbf{(1)} 水滴の質量 $m=\\dfrac43\\pi r^3\\rho$．円運動に必要な向心力 $m\\omega^2R$ が，表面張力の最大値 $2\\pi r\\gamma$ を超えると離れるので\n\\[ \\frac43\\pi r^3\\rho\\,\\omega^2R>2\\pi r\\gamma\\quad\\Longleftrightarrow\\quad\\omega^2>\\frac{3\\gamma}{2\\rho r^2R}. \\]\nよって $\\omega_{\\rm c}=\\boldsymbol{\\sqrt{\\dfrac{3\\gamma}{2\\rho r^2R}}}$．\n\n\\textbf{(2)}\n\\[ \\omega_{\\rm c}^2=\\frac{3\\times7.2\\times10^{-2}}{2\\times1.0\\times10^3\\times(1.0\\times10^{-3})^2\\times0.27}=\\frac{0.216}{5.4\\times10^{-4}}=400 \\]\nより $\\omega_{\\rm c}=\\boldsymbol{20\\ {\\rm rad/s}}$（毎秒約 3.2 回転）．\n\n\\textbf{(3)} 毎分 1200 回転は毎秒 20 回転なので，$\\omega=2\\pi\\times20=40\\pi\\ {\\rm rad/s}\\fallingdotseq126\\ {\\rm rad/s}$．$\\omega_{\\rm c}\\propto\\dfrac1r$ なので，$\\omega_{\\rm c}=\\omega$ となる半径は\n\\[ r_{\\min}=1.0\\ {\\rm mm}\\times\\frac{20}{40\\pi}=\\frac{1}{2\\pi}\\ {\\rm mm}\\fallingdotseq\\boldsymbol{0.16\\ {\\rm mm}}. \\]\nこれより小さい水滴は飛ばせない．$r_{\\min}\\propto\\dfrac1\\omega$ なので，回転数を2倍にすると $r_{\\min}$ は $\\boldsymbol{\\dfrac12}$ 倍になる．水滴の質量（遠心力）は $r^3$ に比例するが，引きとめる力は $r$ に比例するので，小さな水滴ほど飛ばしにくい．脱水しても洗濯物が完全には乾かないのはこのためである．\n\n\\textbf{(4)} 水滴が中心からの距離 $R$ の円運動を続けるには，中心向きの合力が $m\\omega^2R$ でなければならない．最下点では重力が中心から外向き（下向き）にはたらくので，表面張力が担うべき力は $m\\omega^2R+mg$ で最も大きい．最上点では重力が中心向きなので $m\\omega^2R-mg$ で済む．よって最も離れやすいのは\\textbf{最下点}である．そこで離れる条件は\n\\[ m\\omega^2R+mg>2\\pi r\\gamma=m\\omega_{\\rm c}^2R\\quad\\Longleftrightarrow\\quad\\omega>\\omega_{\\rm b}=\\boldsymbol{\\sqrt{\\omega_{\\rm c}^2-\\frac gR}}. \\]\n\n\\textbf{(5)} 離れる直前，水滴はドラムとともに半径 $R$ の円運動をしており，その速度は円の接線方向で大きさは $\\boldsymbol{\\omega R}$ である．離れた直後は，水平方向に力を受けないので，この速度のまま\\textbf{接線方向}に直進する．\n\n「遠心力で外向きに飛び出す」という説明は，遠心力がドラムとともに回る観測者にとっての見かけの力であることを無視し，さらに離れた後もその力がはたらき続けるかのように考えている点が誤りである．静止した観測者から見ると，水滴には外向きの力ははたらいておらず，円運動に必要な中心向きの力（表面張力）が足りなくなったため，それ以上曲がれずに接線方向にまっすぐ進む．ドラムとともに回る観測者から見ると，水滴は穴から外向きに離れていくように見えるが，それは観測者自身が回転しているためである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "回転するドラムの網目に付いた水滴は，表面張力の最大値 $2\\pi r\\gamma$ が向心力 $m\\omega^2R$ に足りなくなると離れる．質量は $r^3$，表面張力は $r$ に比例するので，飛ばせる最小の水滴の半径は $1/\\omega$ に比例する．離れた水滴は外向きではなく接線方向に直進する．"
+ },
+ "concepts": [
+  "circular-motion",
+  "force-concept"
+ ],
+ "laws": [
+  "centripetal-acceleration",
+  "newton-2nd",
+  "newton-1st"
+ ],
+ "misconceptions": [
+  "MC-FLY-OUTWARD"
+ ],
+ "tags": [
+  "等速円運動",
+  "向心力",
+  "表面張力",
+  "相似則",
+  "遠心力",
+  "誤概念"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：USAPhO 2025 A1（Shake It））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

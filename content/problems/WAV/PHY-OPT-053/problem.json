@@ -1,0 +1,130 @@
+{
+ "id": "PHY-OPT-053",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "屈折率が高さとともに一定の割合で変わる空気の中の逃げ水（放物線の光線・道路が見える範囲・沈んで見える車）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "calc",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "晴れた日の平らな舗装道路の上では，地面に近い空気ほど温度が高く，屈折率が小さい．地面からの高さ $y$ での空気の屈折率 $n$ が\n\\[ n^2=n_0^2(1+\\beta y) \\]\nと表されるものとする（$n_0$ は地面での屈折率，$\\beta=4.0\\times10^{-5}\\ /\\mathrm m$）．道路に沿って水平に $x$ 軸をとる．光線が水平となす角を $\\varphi$ とすると，屈折率が高さだけによる媒質の中では，$n\\cos\\varphi$ が光線に沿って一定に保たれる．考える光線はすべて水平に近く，$\\varphi\\ll1$，$\\beta y\\ll1$ として近似してよい．\n\n道路の上に立つ人の眼は地面から高さ $h=1.6\\ \\mathrm m$ にあり，道路の前方を見ている．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "高さ $y_{\\mathrm v}$，位置 $x_{\\mathrm v}$ で水平になる光線の形は，$y=y_{\\mathrm v}+k(x-x_{\\mathrm v})^2$ と表されることを示し，$k$ を $\\beta$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "眼から水平より角 $\\theta$ だけ下を見る．$\\theta$ がある角 $\\theta_{\\mathrm c}$ より小さいと，その方向には道路ではなく空が見える（「逃げ水」）．$\\theta_{\\mathrm c}$ と，眼から見える道路の最も遠い点までの水平距離 $D$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "前方 $L=600\\ \\mathrm m$ に，高さ $1.5\\ \\mathrm m$ の車が止まっている．車の前面（$x=L$ の鉛直な面）のうち，眼から見える最も低い点の高さを求めよ．また，車の上端は，水平より何 rad 下に見えるか．"
+     },
+     {
+      "id": "4",
+      "tex": "この屈折率の分布では，(3) の車の上下が逆さまになった像（倒立像）は見えない．その理由を，眼と物体の 1 点を結ぶ光線の数に注目して説明せよ．また，倒立像が見えるためには，地面付近の屈折率の分布がどのようになっていればよいか．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "平らな道路の上，高さ h に眼がある．眼から前方へ出る光線（逆にたどったもの）が上に開いた放物線として描かれ，その1本は眼から距離 D の点で道路に接してから上へ曲がる．もう1本（破線）は前方距離 L に止まっている高さ 1.5 m の車の上端に届く．高さ方向は拡大して描いてある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$k=\\dfrac\\beta4$",
+    "grading": "k：β/4"
+   },
+   {
+    "id": "2",
+    "tex": "$\\theta_{\\mathrm c}=\\sqrt{\\beta h}=8.0\\times10^{-3}\\ \\mathrm{rad}$，$D=2\\sqrt{\\dfrac h\\beta}=4.0\\times10^2\\ \\mathrm m$",
+    "grading": "θ_c：8.0*10^(-3) [rad] ; D：4.0*10^2 [m]"
+   },
+   {
+    "id": "3",
+    "tex": "$0.40\\ \\mathrm m$，$6.2\\times10^{-3}\\ \\mathrm{rad}$ 下",
+    "grading": "高さ：0.40 [m] ; 角：6.17*10^(-3) [rad]"
+   },
+   {
+    "id": "4",
+    "tex": "光線の曲がり方（$k$）が一定なので，2 点を通る光線はただ 1 本で，像は 1 つしかできない．地面に近いほど屈折率の勾配が大きく，光線が地面近くで強く曲がる分布が必要",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　$n\\cos\\varphi$ 一定の関係から光線の傾きと高さの関係を求めると，光線は一定の重力のもとで投げた物体の軌道と同じ放物線になる．\n\n\\textbf{(1)}　水平になる点（$\\varphi=0$）での屈折率を $n_{\\mathrm v}$ とすると $n\\cos\\varphi=n_{\\mathrm v}$．\n\\[ \\tan^2\\varphi=\\frac{1}{\\cos^2\\varphi}-1=\\frac{n^2}{n_{\\mathrm v}^2}-1=\\frac{1+\\beta y}{1+\\beta y_{\\mathrm v}}-1=\\frac{\\beta(y-y_{\\mathrm v})}{1+\\beta y_{\\mathrm v}}\\approx\\beta(y-y_{\\mathrm v}) \\]\n$\\tan\\varphi=\\left|\\dfrac{dy}{dx}\\right|$ なので $\\dfrac{dy}{dx}=\\pm\\sqrt{\\beta(y-y_{\\mathrm v})}$．$y=y_{\\mathrm v}+k(x-x_{\\mathrm v})^2$ とおくと $\\dfrac{dy}{dx}=2k(x-x_{\\mathrm v})$，$\\sqrt{\\beta(y-y_{\\mathrm v})}=\\sqrt{\\beta k}\\,|x-x_{\\mathrm v}|$ で，$2k=\\sqrt{\\beta k}$ より\n\\[ k=\\boldsymbol{\\frac\\beta4} \\]\n光線は上に開いた放物線で，地面近くを通る光線は上へ曲がる．\n\n\\textbf{(2)}　眼から下向きに角 $\\theta$ で出る（逆にたどる）光線は，(1) の放物線のうち $x=0$ で $y=h$，傾き $-\\theta$ のもので\n\\[ y=h-\\theta x+\\frac\\beta4x^2 \\]\n最も低い点の高さは $h-\\dfrac{\\theta^2}{\\beta}$．これが $0$ 以上なら光線は地面に届かずに上へ曲がり，空から来た光となる．境界は\n\\[ \\theta_{\\mathrm c}=\\sqrt{\\beta h}=\\sqrt{4.0\\times10^{-5}\\times1.6}=\\boldsymbol{8.0\\times10^{-3}\\ \\mathrm{rad}} \\]\n$\\theta>\\theta_{\\mathrm c}$ の光線は地面に当たり，当たる点は $\\theta\\to\\theta_{\\mathrm c}$ で最も遠くなる．$\\theta=\\theta_{\\mathrm c}$ の光線は $x=\\dfrac{2\\theta_{\\mathrm c}}{\\beta}$ で地面に接するので\n\\[ D=\\frac{2\\sqrt{\\beta h}}{\\beta}=2\\sqrt{\\frac h\\beta}=2\\sqrt{\\frac{1.6}{4.0\\times10^{-5}}}=\\boldsymbol{4.0\\times10^2\\ \\mathrm m} \\]\nそれより先の道路の位置には空の光が見え，水たまりのように見える．\n\n\\textbf{(3)}　$x=L$ で高さ $y$ の点と眼を結ぶ光線は，$y=h-\\theta L+\\dfrac\\beta4L^2$ より $\\theta=\\dfrac{h-y}{L}+\\dfrac{\\beta L}{4}$ のただ 1 本である．この光線が途中で地面より下に入らなければ見える．最も低く見える点は，地面に $x=D$ で接する光線 $y=\\dfrac\\beta4(x-D)^2$ が $x=L$ で達する高さで\n\\[ \\frac\\beta4(L-D)^2=\\frac{4.0\\times10^{-5}}{4}\\times200^2=\\boldsymbol{0.40\\ \\mathrm m} \\]\nこれより低い部分は見えず，その位置には空の光が見える（車が水に浮かんで見える）．\n車の上端 $y=1.5\\ \\mathrm m$ に向かう光線は\n\\[ \\theta=\\frac{1.6-1.5}{600}+\\frac{4.0\\times10^{-5}\\times600}{4}=1.7\\times10^{-4}+6.0\\times10^{-3}=\\boldsymbol{6.2\\times10^{-3}\\ \\mathrm{rad}} \\]\nで，この光線の最も低い点は $1.6-\\dfrac{(6.17\\times10^{-3})^2}{4.0\\times10^{-5}}=0.65\\ \\mathrm m>0$ なので，地面に当たらず届く．屈折がなければ $1.7\\times10^{-4}\\ \\mathrm{rad}$ 下に見えるはずなので，車全体が大きく沈んで見える．\n\n\\textbf{(4)}　(1) より，どの光線も同じ $k=\\dfrac\\beta4$ の放物線である．眼と物体の 1 点の 2 点を通り，$x^2$ の係数が決まった放物線は (3) のようにただ 1 本しかないので，1 つの点からの光は 1 つの方向からしか届かず，像は 1 つ（正立）しかできない．\n倒立像ができるには，物体の 1 点から，地面の近くを通って上へ曲がる光線と，それより上を通る光線の 2 本が眼に届く必要がある．そのためには，下を通る光線ほど強く曲がる，すなわち地面に近いほど屈折率の勾配が大きい（地面のすぐ上の薄い層で急に温度が高くなる）分布でなければならない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "高さだけで屈折率が変わる媒質では $n\\cos\\varphi$ が一定で，$n^2$ が高さの一次関数なら光線は一定の重力のもとの物体の軌道と同じ放物線 $y=y_{\\mathrm v}+\\frac\\beta4(x-x_{\\mathrm v})^2$ になる．地面に接する光線が見える範囲の境界で，その先には空が見える．放物線の形が 1 つに決まるので 2 点を結ぶ光線は 1 本で，倒立像はできない．"
+ },
+ "concepts": [
+  "refraction-light"
+ ],
+ "laws": [
+  "refraction-law",
+  "refractive-index-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "屈折",
+  "逃げ水",
+  "蜃気楼",
+  "屈折率の勾配",
+  "光線の放物線",
+  "見える範囲"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1984 T1）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

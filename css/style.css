@@ -1,5 +1,5 @@
 :root {
-  --celestia-version: '0.7.2';
+  --celestia-version: '0.8.0';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -603,6 +603,10 @@ figure.pfig .fig-body.loading { min-height: 120px; background: var(--line); opac
 figure.pfig figcaption { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.6; text-align: center; }
 figure.pfig.fig-answer { border: 1px dashed var(--line); border-radius: 12px; padding: 10px 8px 8px; background: color-mix(in srgb, var(--accent-soft) 35%, transparent); }
 figure.pfig .fig-missing { color: var(--bad); font-size: 13px; padding: 12px; }
+/* 発展的な近似モデルのグラフ（v0.7.3）：注記と、近似を使えない条件の説明 */
+figure.pfig .fig-notice { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); border-left: 3px solid var(--accent); padding: 2px 0 2px 8px; }
+figure.pfig .fig-notice b { display: inline-block; margin-right: 6px; font-size: 11px; color: var(--accent); border: 1px solid var(--accent); border-radius: 4px; padding: 0 5px; }
+figure.pfig .fig-blocked { margin: 6px 0 0; font-size: 13px; line-height: 1.6; color: var(--ink); background: var(--sec-sub); border-radius: 6px; padding: 8px 10px; }
 figure.pfig .fig-pending { padding: 24px 12px; border: 1px dashed var(--line); border-radius: 10px; color: var(--ink-2); font-size: 13px; }
 figure.pfig .fig-pending small { display: block; margin-top: 4px; color: var(--ink-3); }
 .pfig .f-force { color: var(--fig-force); }
@@ -774,6 +778,9 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 .ansrow > .aa { display: table-cell; padding: 3px 10px; }
 .ansrow.big { display: table; width: 100%; margin: 0; }
 .ansrow.big > .aa { padding: 6px 12px; }
+/* 答の行に別行立ての数式があるとき：枠を本文の幅に収め、はみ出す数式は数式の中で横にスクロールさせる（スマートフォンで枠の外にはみ出さないように。v0.7.2） */
+.ansrow:has(.dm) { width: 100%; table-layout: fixed; }
+.ansrow:has(.dm) > .aa { overflow: hidden; }
 .solution.anskey-box { padding: 0; border: 0; background: none; }
 :root { --sec-head: #808080; --sec-sub: #dadada; --sec-line: #9a9a9a; --ans-line: coral; --ans-ink: tomato; --ans-bg: #ffe6dc; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --sec-head: #5f636e; --sec-sub: #2c2f36; --sec-line: #5f636e; --ans-line: #d9785a; --ans-ink: #ff9b7d; --ans-bg: #3a2620; } }
@@ -838,3 +845,131 @@ details.howto ol { margin: 8px 0 0; padding-left: 1.2em; line-height: 1.8; }
 /* リンクで作ったボタン（a.btn）に下線と文字色を付けない（v0.7） */
 a.btn { text-decoration: none; color: inherit; }
 a.btn.primary { color: var(--on-accent); }
+
+/* 解説ブロック（v0.7.2・Phase 2-1。tools/xblocks.py が作る） */
+.sol .xb { margin: 8px 0; border: 1px solid var(--sec-line); border-radius: 6px; background: var(--card); }
+.sol .xb > .xh { padding: 1px 10px; font-size: 13px; color: var(--ink-2); background: var(--sec-sub); border-bottom: 1px solid var(--sec-line); border-radius: 6px 6px 0 0; }
+.sol .xb > .xbody { padding: 6px 10px; }
+.sol .xb-warning { border-color: var(--ans-line); }
+.sol .xb-warning > .xh { color: var(--ans-ink); background: var(--ans-bg); border-bottom-color: var(--ans-line); }
+.sol .xb-equation { padding: 4px 10px; }
+.sol .xb-equation .xeq { display: flex; align-items: center; gap: 10px; }
+.sol .xb-equation .xeq .dm { flex: 1; min-width: 0; }
+.sol .xb-equation .xeql { flex: none; font-size: 13px; color: var(--ink-2); }
+.sol .xb-equation .xnote { font-size: 13px; color: var(--ink-2); }
+.sol .xb.flash { animation: xbflash 1.2s ease-out; }
+@keyframes xbflash { from { box-shadow: 0 0 0 3px var(--ans-line); } to { box-shadow: 0 0 0 0 transparent; } }
+.sol .eqref { text-decoration: underline dotted; cursor: pointer; }
+.sol .xsteps { margin: 0; padding-left: 1.4em; }
+.sol .xsteps li { margin: 2px 0; }
+.sol .xsteps .xwhy { font-size: 13px; color: var(--ink-2); }
+.sol .xcmp { border-collapse: collapse; width: 100%; }
+.sol .xcmp th, .sol .xcmp td { border: 1px solid var(--sec-line); padding: 3px 8px; text-align: left; vertical-align: top; }
+.sol .xcmp th { background: var(--sec-sub); font-weight: normal; }
+.sol .xb-comparison > .xbody { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+@media (min-width: 761px) { .sol .xcmp th { white-space: nowrap; } }
+.sol .xannot { margin: 4px 0 0; padding-left: 1.2em; font-size: 14px; }
+.sol .xlinks { margin-top: 4px; }
+.sol .xtry { font-size: 13px; color: var(--ink-2); padding: 0 10px 6px; }
+/* AI が補った説明（未確認）：人が確かめた説明と見分けられるように、点線の枠と印 */
+.sol .xb-ai { border-style: dashed; }
+.sol .xai { display: inline-block; margin-left: 8px; padding: 0 6px; font-size: 11px; line-height: 1.6; color: var(--ink-2); border: 1px dashed var(--ink-2); border-radius: 4px; vertical-align: 1px; }
+.sol .xb-equation .xai { margin: 2px 0 0; }
+
+/* 場面から描く物理図（js/figs/）とグラフ（js/sim/plot/svgplot.js）（v0.7.2・Phase 2-2/2-3）。currentColor と変数でライト・ダークの両方に */
+.fig-scene svg, .fig-svplot svg { display: block; width: 100%; height: auto; max-width: 560px; margin: 0 auto; color: var(--ink); }
+.fg text { font: 13px -apple-system, "Hiragino Sans", sans-serif; fill: currentColor; }
+.fg .fg-sym { font: italic 15px "Times New Roman", serif; }
+.fg .fg-small { font-size: 11.5px; fill: var(--ink-2); }
+.fg .fg-ground, .fg .fg-axis, .fg .fg-wire, .fg .fg-elem, .fg .fg-object, .fg .fg-lens, .fg .fg-process { stroke: currentColor; fill: none; stroke-width: 1.6; }
+.fg .fg-ground { fill: var(--sec-sub); }
+.fg .fg-axis { stroke-width: 1.1; }
+.fg .fg-ref, .fg .fg-iso, .fg .fg-env { stroke: var(--ink-3); fill: none; stroke-width: 1.1; stroke-dasharray: 4 3; }
+.fg .fg-body { fill: var(--card); stroke: currentColor; stroke-width: 1.6; }
+.fg .fg-spring { stroke: currentColor; fill: none; stroke-width: 1.4; }
+.fg .fg-wave { stroke: var(--accent); fill: none; stroke-width: 2; }
+.fg .fg-arrow line { stroke-width: 2.4; }
+.fg .fg-force line { stroke: var(--fig-force, #c2412f); } .fg .fg-force polygon { fill: var(--fig-force, #c2412f); }
+.fg .fg-comp line { stroke: var(--fig-comp, #7a5bc7); stroke-dasharray: 5 3; } .fg .fg-comp polygon { fill: var(--fig-comp, #7a5bc7); }
+.fg .fg-velocity line { stroke: var(--fig-vel, #2f5bd3); } .fg .fg-velocity polygon { fill: var(--fig-vel, #2f5bd3); }
+.fg .fg-acceleration line { stroke: var(--good, #1f8a52); } .fg .fg-acceleration polygon { fill: var(--good, #1f8a52); }
+.fg .fg-displacement line, .fg .fg-dim line { stroke: var(--ink-2); stroke-width: 1.6; } .fg .fg-displacement polygon, .fg .fg-dim polygon { fill: var(--ink-2); }
+.fg .fg-current line { stroke: var(--fig-cur, #b7791f); } .fg .fg-current polygon { fill: var(--fig-cur, #b7791f); }
+.fg .fg-field line { stroke: var(--accent); stroke-width: 2.4; } .fg .fg-field polygon { fill: var(--accent); }
+.fg .fg-force-e line { stroke: var(--fig-comp, #7a5bc7); } .fg .fg-force-e polygon { fill: var(--fig-comp, #7a5bc7); }
+.fg .fg-bsym { fill: none; stroke: var(--ink-3); stroke-width: 1.1; } .fg .fg-bdot { fill: var(--ink-3); } .fg .fg-bx { stroke: var(--ink-3); stroke-width: 1.2; }
+.fg .fg-level { stroke: currentColor; stroke-width: 1.8; } .fg .fg-level.fg-ref { stroke: var(--ink-3); stroke-width: 1.2; }
+.fg .fg-emission line { stroke: var(--fig-force, #c2412f); stroke-width: 2.6; } .fg .fg-emission polygon { fill: var(--fig-force, #c2412f); }
+.fg .fg-absorption line { stroke: var(--fig-vel, #2f5bd3); stroke-width: 2.6; } .fg .fg-absorption polygon { fill: var(--fig-vel, #2f5bd3); }
+.fg .fg-ionization line { stroke: var(--accent); stroke-width: 2.6; stroke-dasharray: 7 3; } .fg .fg-ionization polygon { fill: var(--accent); }
+.fg .fg-continuum { fill: var(--accent); fill-opacity: .08; stroke: none; }
+.fg .fg-front { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-opacity: .7; } .fg .fg-front-obs { stroke: var(--accent); stroke-width: 2; stroke-opacity: 1; }
+.fg .fg-observer { fill: var(--accent); }
+.fg .fg-road { stroke-width: 3; } .fg .fg-halo { paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.fg .fg-process-dir line { stroke: currentColor; stroke-width: 2; } .fg .fg-process-dir polygon { fill: currentColor; }
+.fg .fg-heat-in line { stroke: var(--fig-force, #c2412f); stroke-width: 2.2; } .fg .fg-heat-in polygon { fill: var(--fig-force, #c2412f); }
+.fg .fg-heat-out line { stroke: var(--fig-vel, #2f5bd3); stroke-width: 2.2; } .fg .fg-heat-out polygon { fill: var(--fig-vel, #2f5bd3); }
+.fg .fg-photon { stroke: var(--fig-cur, #b7791f); fill: none; stroke-width: 1.6; }
+.fg .fg-photon-dir line { stroke: var(--fig-cur, #b7791f); stroke-width: 1.6; } .fg .fg-photon-dir polygon { fill: var(--fig-cur, #b7791f); }
+.fg .fg-plate { fill: var(--sec-sub); } .fg .fg-high { fill: var(--accent); font-weight: 600; }
+.fg .fg-proc-dir line { stroke: currentColor; } .fg .fg-proc-dir polygon { fill: currentColor; }
+.fg line.fg-dim { stroke: var(--ink-2); stroke-width: 1.2; }
+.fg .fg-point, .fg .fg-state, .fg .fg-node, .fg .fg-focus, .fg .fg-term { fill: currentColor; }
+.fg .fg-term { fill: var(--card); stroke: currentColor; stroke-width: 1.4; }
+.fg .fg-ray { stroke: var(--fig-force, #c2412f); stroke-width: 1.5; }
+.fg .fg-ray-ext { stroke: var(--fig-force, #c2412f); stroke-width: 1.2; stroke-dasharray: 5 4; opacity: .8; }
+.fg .fg-object, .fg .fg-image { stroke-width: 3; }
+.fg .fg-image.fg-real { stroke: var(--accent); }
+.fg .fg-image.fg-virtual { stroke: var(--accent); stroke-dasharray: 5 4; }
+.fg .fg-lens { stroke-width: 2.4; }
+.fg .fg-switch { stroke: currentColor; stroke-width: 2; }
+.fg .fg-batt-plus, .fg .fg-batt-minus { stroke-width: 2.4; }
+.fg .fg-charge { font-size: 12px; fill: var(--fig-force, #c2412f); }
+.fg .fg-work-pos { fill: var(--accent); fill-opacity: .15; stroke: none; }
+.fg .fg-work-neg { fill: var(--fig-force, #c2412f); fill-opacity: .15; stroke: none; }
+.svp text { font: 11px -apple-system, "Hiragino Sans", sans-serif; fill: var(--ink-2); }
+.svp .svp-label { font-size: 12.5px; fill: currentColor; }
+.svp .svp-note { font-size: 12px; fill: currentColor; }
+.svp .svp-legend { font-size: 12px; fill: currentColor; }
+.svp .svp-grid { stroke: var(--line); stroke-width: 1; }
+.svp .svp-axis { stroke: var(--ink-3); stroke-width: 1; }
+.svp .svp-frame { fill: none; stroke: var(--line); }
+.svp .svp-line { fill: none; stroke-width: 2; stroke-linejoin: round; }
+.svp .svp-s0 { stroke: var(--accent); } .svp .svp-s1 { stroke: var(--fig-force, #c2412f); } .svp .svp-s2 { stroke: var(--fig-comp, #7a5bc7); } .svp .svp-s3 { stroke: var(--fig-cur, #b7791f); }
+.svp .svp-dash { stroke-dasharray: 6 4; }
+.svp .svp-fn { stroke: var(--good, #1f8a52); stroke-dasharray: 2 3; stroke-width: 2.4; }
+.svp .svp-area { fill: var(--accent); fill-opacity: .14; stroke: none; }
+.svp .svp-tan { stroke: var(--fig-force, #c2412f); stroke-width: 1.6; }
+.svp .svp-asym { stroke: var(--ink-3); stroke-dasharray: 4 3; }
+.svp .svp-mark { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 5 3; }
+.svp .svp-pt { fill: var(--fig-force, #c2412f); }
+
+/* AI の下書きの図（content/proposals。v0.7.2）：点線の枠と印 */
+figure.pfig.fig-ai { outline: 1px dashed var(--ink-3); outline-offset: 4px; border-radius: 4px; }
+figure.pfig.fig-ai figcaption .xai, .sol figure.fig-ai .xai { display: inline-block; margin-right: 6px; padding: 0 6px; font-size: 11px; line-height: 1.6; color: var(--ink-2); border: 1px dashed var(--ink-2); border-radius: 4px; }
+
+/* 解説の縦書き式（v0.7.4。Lemma の見本にそろえる）：場合分けの見出し・別行立ての式 */
+.sol .case { font-weight: 800; color: var(--accent, #1b2552); margin: 10px 0 2px; }
+.sol .sb > .case:first-child { margin-top: 0; }
+.sol .katex-display { margin: 6px 0; }
+
+/* 途切れる答えを横にスワイプして読めるように（v0.7.4。Lemma と同じ）
+   答の枠は本文の幅に収め、はみ出す答えは枠の中で横にスクロールする。
+   右端にはみ出していることが分かるよう、スクロールできるときだけ右端を薄くぼかす */
+.ansrow, .ansrow.big { display: flex; max-width: 100%; width: auto; }
+.ansrow.big { width: 100%; }
+.ansrow > .al { display: flex; align-items: center; justify-content: center; flex: none; }
+.ansrow > .aa { display: block; flex: 1 1 auto; min-width: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.ansrow:has(.dm) > .aa { overflow-x: auto; }
+.anskey, .akrow { min-width: 0; }
+.akrow > span:last-child { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+.anskey .akf { max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
+.ans, .sol .sb, .question { overflow-wrap: anywhere; }
+.ans .katex, .anskey .katex { white-space: nowrap; }
+.scroll-hint { mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
+.scroll-hint.at-end { mask-image: none; -webkit-mask-image: none; }
+
+/* 定義・法則の一覧の種類の見出し（v0.7.4） */
+.law-kind { font-size: .95rem; margin: 14px 0 6px; color: var(--ink-3); display: flex; gap: 8px; align-items: baseline; }
+.law-kind small { font-weight: 400; }
+.origin.o-definition { background: var(--line); color: var(--ink-2, inherit); }

@@ -1,0 +1,103 @@
+{
+ "format": "butsuriba.proposal/1",
+ "id": "MEC-PRJ-003",
+ "author": "ai",
+ "status": "shown",
+ "created": "2026-12-20",
+ "basis": "67ac255bc2fcf954",
+ "note": "Phase 2-4 第2段階：vy-t グラフの読み取りを軌道の図（trajectory）に対応させる補足。人の確認はまだ",
+ "blocks": [
+  {
+   "type": "diagram",
+   "part": "5",
+   "ref": "ai-traj",
+   "tex": "グラフから読み取った値を，運動の様子に対応させる．点は $0.5\\,\\mathrm{s}$ ごとの位置．水平方向は等速度（$v_x=10\\sqrt3\\,\\mathrm{m/s}$ 一定）なので，点の横の間隔はすべて等しい．鉛直方向は $v_y$ がグラフのとおり一定の割合で減るので，上りでは点の縦の間隔が縮み，下りでは伸びる．$t=0.5\\,\\mathrm{s}$ の速度は $v_x=10\\sqrt3\\,\\mathrm{m/s}$，$v_y=10-10\\times0.5=5\\,\\mathrm{m/s}$ で，その向きは軌道の接線の向き．最高点（$t=1.0\\,\\mathrm{s}$，(2)）では $v_y=0$ で，速度は水平になる．最高点の高さ $5.0\\,\\mathrm{m}$ は (4) のグラフの面積，落下点までの距離 $20\\sqrt3\\,\\mathrm{m}$ は (5) の値と一致する．"
+  }
+ ],
+ "figures": [
+  {
+   "id": "ai-traj",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "小球の軌道の図。0.5 s ごとの位置の点、t = 0.5 s の速度ベクトルとその水平成分・鉛直成分、最高点（t = 1.0 s、高さ 5.0 m）、落下点（20√3 m）",
+   "caption": "$t=0.5\\,\\mathrm{s}$ の速度と成分．点は $0.5\\,\\mathrm{s}$ ごとの位置",
+   "sim": {
+    "id": "mech.projectile",
+    "preset": {
+     "v0": 20,
+     "theta": 30,
+     "h0": 0,
+     "g": 10
+    },
+    "t": 0.5
+   },
+   "figure": {
+    "type": "trajectory",
+    "marks": 4
+   },
+   "matches": [
+    {
+     "param": "v0",
+     "value": 20,
+     "source": "derived",
+     "formula": "sqrt(v_x^2+(g*T/2)^2)",
+     "inputs": {
+      "v_x": {
+       "value": 17.32050807568877,
+       "source": "statement",
+       "quote": "10\\sqrt3"
+      },
+      "T": {
+       "value": 2,
+       "source": "statement",
+       "quote": "2.0"
+      },
+      "g": {
+       "value": 10,
+       "source": "answer",
+       "quote": "10\\,\\mathrm{m/s^2}"
+      }
+     },
+     "note": "初速の大きさ：水平成分 10√3 m/s と、鉛直成分 gT/2 = 10 m/s（落下時刻 2.0 s・(3) の g から）"
+    },
+    {
+     "param": "theta",
+     "value": 30,
+     "source": "derived",
+     "formula": "atan((g*T/2)/v_x)*180/pi",
+     "inputs": {
+      "v_x": {
+       "value": 17.32050807568877,
+       "source": "statement",
+       "quote": "10\\sqrt3"
+      },
+      "T": {
+       "value": 2,
+       "source": "statement",
+       "quote": "2.0"
+      },
+      "g": {
+       "value": 10,
+       "source": "answer",
+       "quote": "10\\,\\mathrm{m/s^2}"
+      }
+     },
+     "note": "投射角：tan θ = vy0/vx0 = 10/(10√3)"
+    },
+    {
+     "param": "h0",
+     "value": 0,
+     "source": "statement",
+     "quote": "水平な地面上の点から"
+    },
+    {
+     "param": "g",
+     "value": 10,
+     "source": "answer",
+     "quote": "10\\,\\mathrm{m/s^2}",
+     "note": "(3) でグラフの傾きから求めた値"
+    }
+   ]
+  }
+ ]
+}

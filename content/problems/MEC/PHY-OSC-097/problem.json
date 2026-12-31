@@ -1,0 +1,145 @@
+{
+ "id": "PHY-OSC-097",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "べき乗の中心力 U=kr^n のもとでの運動（円運動の周期から n を決める，近点・遠点の速さ，軌道が閉じる条件）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 35,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "なめらかな水平面上で，質量 $m$ の小物体が，点 O に固定された中心から力を受けて運動する．小物体が O から距離 $r$ の位置にあるときの位置エネルギーは $U=kr^n$（$k>0$，$n$ は正の整数）で，力は O に向かう向きで大きさ $nkr^{n-1}$ である．$n$ の値は，はじめはわかっていない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$\\sqrt6=2.45$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "小物体が O を中心とする半径 $r$ の等速円運動をするときの速さ $v$ と周期 $T$ を，$m,\\ k,\\ n,\\ r$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "半径 $r_0$ と $2r_0$ の円運動の周期を測ると，半径 $2r_0$ の方が周期が $\\dfrac12$ 倍であった．$n$ を求めよ．また，このときの円運動での運動エネルギー $K$ と位置エネルギー $U$ の比 $\\dfrac KU$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "以下，$n$ は (2) で求めた値とする．小物体が，O からの距離が最小 $r_0$，最大 $2r_0$ の範囲を往復しながら O のまわりを回る運動をしている．距離が $r_0$ のときの速さ $v_1$ と $2r_0$ のときの速さ $v_2$ を，半径 $r_0$ の円運動の速さ $v_{\\rm c}$ を用いて表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "O のまわりの面積速度が一定であることから $h=r^2\\dfrac{d\\varphi}{dt}$（$\\varphi$ は O のまわりの角）は一定で，O からの距離 $r$ の変化は，O から遠ざかる向きに $F(r)=\\dfrac{mh^2}{r^3}-nkr^{n-1}$ の力を受ける直線上の運動と同じになる（示さなくてよい）．半径 $r_0$ の円運動からわずかにずれた運動で，$r$ が $r_0$ のまわりに単振動するときの角振動数 $\\omega_r$ と，円運動の角速度 $\\Omega$ の比 $\\dfrac{\\omega_r}{\\Omega}$ を $n$ で表せ．また，O に最も近づく点から次に最も近づく点までに，小物体は O のまわりに何度回るか．整数で答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$n$ がいろいろな正の整数をとる場合を考える．円運動からわずかにずれた運動の軌道が，何周かすると必ず閉じる（はじめの状態に戻る）ような $n$ のうち，最小のものを求めよ．また，そのとき小物体が O のまわりを1周する間に O に最も近づく回数を求め，その軌道がどのような形になるかを，$x,\\ y$ 方向の運動に分けて説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "点Oのまわりの小物体の軌道．破線は半径r₀の円．実線の軌道はOからの距離がr₀と2r₀の間を往復しながらOのまわりを回る．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v=\\sqrt{\\dfrac{nkr^n}{m}}$，$T=2\\pi\\sqrt{\\dfrac{m}{nk}}\\,r^{1-\\frac n2}$",
+    "grading": "v：sqrt(n k r^n/m) ; T：2π sqrt(m/(n k)) r^(1-n/2)"
+   },
+   {
+    "id": "2",
+    "tex": "$n=4$，$\\dfrac KU=2$",
+    "grading": "n：4 ; K/U：2"
+   },
+   {
+    "id": "3",
+    "tex": "$v_1=\\sqrt{10}\\,v_{\\rm c}$，$v_2=\\dfrac{\\sqrt{10}}{2}v_{\\rm c}$",
+    "grading": "v_1：sqrt(10) v_c ; v_2：sqrt(10) v_c/2"
+   },
+   {
+    "id": "4",
+    "tex": "$\\dfrac{\\omega_r}{\\Omega}=\\sqrt{n+2}$，$147^\\circ$",
+    "grading": "ω_r/Ω：sqrt(n+2) ; 角：147 [°]"
+   },
+   {
+    "id": "5",
+    "tex": "$n=2$，2回，O を中心とする楕円（説明は解説参照）",
+    "grading": "n：2 ; 回数：2 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　円運動では「中心力＝向心力」から速さと周期が決まり，周期の $r$ 依存性から $n$ がわかる．円でない運動では，力が O を向くので面積速度一定と力学的エネルギー保存を使う．円からわずかにずれた運動の形は，$r$ の振動の角振動数と回転の角速度の比で決まる．\n\n\\textbf{(1)} $m\\dfrac{v^2}{r}=nkr^{n-1}$ より $v=\\boldsymbol{\\sqrt{\\dfrac{nkr^n}{m}}}$．\n\\[ T=\\frac{2\\pi r}{v}=\\boldsymbol{2\\pi\\sqrt{\\frac{m}{nk}}\\,r^{1-\\frac n2}}. \\]\n\n\\textbf{(2)} $\\dfrac{T(2r_0)}{T(r_0)}=2^{1-\\frac n2}=\\dfrac12=2^{-1}$ より $1-\\dfrac n2=-1$，$n=\\boldsymbol{4}$．\n円運動では $K=\\dfrac12mv^2=\\dfrac n2kr^n$ なので $\\dfrac KU=\\dfrac n2=\\boldsymbol{2}$．\n\n\\textbf{(3)} O から最も近い点と最も遠い点では，O からの距離が極値をとるので，速度は O と結ぶ線分に垂直である．面積速度一定より $r_0v_1=2r_0v_2$，すなわち $v_2=\\dfrac{v_1}{2}$．力学的エネルギー保存より\n\\[ \\frac12mv_1^2+kr_0^4=\\frac12m\\frac{v_1^2}{4}+k(2r_0)^4\\quad\\Longrightarrow\\quad\\frac38mv_1^2=15kr_0^4,\\quad v_1^2=\\frac{40kr_0^4}{m}. \\]\n一方，(1) より $v_{\\rm c}^2=\\dfrac{4kr_0^4}{m}$ なので $v_1^2=10v_{\\rm c}^2$．\n\\[ v_1=\\boldsymbol{\\sqrt{10}\\,v_{\\rm c}},\\qquad v_2=\\boldsymbol{\\frac{\\sqrt{10}}{2}v_{\\rm c}}. \\]\n\n\\textbf{(4)} 円運動では $F(r_0)=0$ なので $\\dfrac{mh^2}{r_0^3}=nkr_0^{n-1}$．$r=r_0+x$（$|x|\\ll r_0$）として1次まで展開すると\n\\[ F\\fallingdotseq\\frac{mh^2}{r_0^3}\\left(1-\\frac{3x}{r_0}\\right)-nkr_0^{n-1}\\left(1+\\frac{(n-1)x}{r_0}\\right)=-n(n+2)kr_0^{n-2}\\,x. \\]\nよって $\\omega_r^2=\\dfrac{n(n+2)kr_0^{n-2}}{m}$．一方，円運動の角速度は $\\Omega^2=\\dfrac{v^2}{r_0^2}=\\dfrac{nkr_0^{n-2}}{m}$ なので\n\\[ \\frac{\\omega_r}{\\Omega}=\\boldsymbol{\\sqrt{n+2}}. \\]\nO に最も近づく点から次に最も近づく点までの時間は $\\dfrac{2\\pi}{\\omega_r}$ で，その間に回る角は\n\\[ \\Omega\\cdot\\frac{2\\pi}{\\omega_r}=\\frac{360^\\circ}{\\sqrt6}=\\frac{360^\\circ}{2.45}\\fallingdotseq\\boldsymbol{147^\\circ}. \\]\n\n\\textbf{(5)} 軌道が閉じるには，$r$ の振動 $p$ 回の間にちょうど $q$ 周する（$p,q$ は正の整数）こと，すなわち $\\dfrac{\\omega_r}{\\Omega}=\\sqrt{n+2}=\\dfrac pq$ が有理数であることが必要である．$n+2$ は整数なので，$\\sqrt{n+2}$ が有理数になるのは $n+2$ が平方数のときで，正の整数 $n$ の最小は $n+2=4$，すなわち $n=\\boldsymbol{2}$．このとき $\\dfrac{\\omega_r}{\\Omega}=2$ で，1周の間に $r$ は2回振動するので，O に最も近づく回数は $\\boldsymbol{2}$ 回である．\n\n$n=2$ の力は $-2k\\vec r$，すなわち $x$ 成分 $-2kx$，$y$ 成分 $-2ky$ で，$x$，$y$ 方向はそれぞれ角振動数 $\\sqrt{\\dfrac{2k}{m}}$ の独立な単振動になる．同じ角振動数の単振動を合わせると，軌道は O を中心とする楕円になる（円からわずかにずれたときに限らず閉じる）．楕円の中心が O なので，O に最も近い点は短軸の両端の2か所にあり，1周で2回近づくことと一致する．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "中心力 $nkr^{n-1}$ の円運動の周期は $r^{1-n/2}$ に比例し，周期の比から $n$ がわかる．面積速度一定とエネルギー保存で近点・遠点の速さが決まる．円からのわずかなずれは角振動数 $\\sqrt{n+2}\\,\\Omega$ で振動し，この比が有理数のときだけ軌道が閉じる．$n=2$ では O を中心とする楕円になる．"
+ },
+ "concepts": [
+  "circular-motion",
+  "mechanical-energy",
+  "simple-harmonic-motion"
+ ],
+ "laws": [
+  "centripetal-acceleration",
+  "kepler-2nd",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "中心力",
+  "面積速度一定",
+  "円運動",
+  "微小振動",
+  "軌道が閉じる条件",
+  "エネルギー保存"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2026 第5問（ケプラーの記録から））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

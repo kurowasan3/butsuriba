@@ -1,0 +1,143 @@
+{
+ "id": "PHY-OSC-076",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-06",
+ "topic": "ばねでつないだ2物体の前の物体が静止した物体にくっつく（重心の運動と相対振動，後ろの物体が逆向きに動く条件）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "なめらかな水平な床の上で，質量 $m$ の2つの小物体 A，B がばね定数 $k$ の軽いばねでつながれ，ばねが自然の長さのまま，一緒に右向きに速さ $v_0$ で進んでいる．A の前方には質量 $M$ の物体 C が静止している．A は C に衝突し，瞬間的に C にくっついて一体となった（以下，一体となったものを AC とよぶ）．物体はすべて一直線上を動き，右向きを正とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "衝突直後の AC の速度 $V_{\\rm AC}$ と，衝突で失われた運動エネルギーを求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "衝突後の A，B，C 全体の重心の速度 $V_{\\rm G}$ を求めよ．また，ばねの縮みの最大値 $X_{\\max}$ と，衝突からばねがはじめて最も縮むまでの時間を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "衝突後の B の速度の最小値を求めよ．また，B が左向きに動く瞬間があるための $M$ の条件を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "衝突後，ばねの伸び縮みの振動として残るエネルギー $E_{\\rm vib}$ を求めよ．また，$E_{\\rm vib}$ は衝突前の運動エネルギー $mv_0^2$ の何倍か．"
+     },
+     {
+      "id": "5",
+      "tex": "$M\\to\\infty$ のとき，(3) の B の速度の最小値，(4) の倍率，振動の周期はそれぞれどうなるか．また，その極限がどのような状況を表しているかを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "なめらかな床の上で，左の小物体B（質量m）と右の小物体A（質量m）がばね定数kのばねでつながれ，右向きに速さv0で進む．右前方に質量Mの物体Cが静止している．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$V_{\\rm AC}=\\dfrac{mv_0}{m+M}$，失われた運動エネルギー $\\dfrac{mMv_0^2}{2(m+M)}$",
+    "grading": "V_AC：m v_0/(m+M) ; 失われた運動エネルギー：m M v_0^2/(2(m+M))"
+   },
+   {
+    "id": "2",
+    "tex": "$V_{\\rm G}=\\dfrac{2mv_0}{2m+M}$，$X_{\\max}=Mv_0\\sqrt{\\dfrac{m}{k(m+M)(2m+M)}}$，時間 $\\dfrac\\pi2\\sqrt{\\dfrac{m(m+M)}{k(2m+M)}}$",
+    "grading": "V_G：2m v_0/(2m+M) ; X_max：M v_0 sqrt(m/(k(m+M)(2m+M))) ; 時間：(π/2)sqrt(m(m+M)/(k(2m+M)))"
+   },
+   {
+    "id": "3",
+    "tex": "最小値 $\\dfrac{(2m-M)v_0}{2m+M}$，条件 $M>2m$",
+    "grading": "Bの速度の最小値：(2m-M)v_0/(2m+M) ; 条件：M>2m"
+   },
+   {
+    "id": "4",
+    "tex": "$E_{\\rm vib}=\\dfrac{mM^2v_0^2}{2(m+M)(2m+M)}$，$\\dfrac{M^2}{2(m+M)(2m+M)}$ 倍",
+    "grading": "E_vib：m M^2 v_0^2/(2(m+M)(2m+M)) ; 倍率：M^2/(2(m+M)(2m+M))"
+   },
+   {
+    "id": "5",
+    "tex": "$-v_0$，$\\dfrac12$，$2\\pi\\sqrt{\\dfrac mk}$（説明は解説）",
+    "grading": "Bの速度の最小値の極限：-v_0 ; 倍率の極限：1/2 ; 周期の極限：2π sqrt(m/k) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　衝突は瞬間的なので，その間にばねは伸び縮みせず，ばねの力は $0$ のままで B は関与しない．A と C の運動量保存より\n\\[ mv_0=(m+M)V_{\\rm AC}\\qquad\\Longrightarrow\\qquad V_{\\rm AC}=\\boldsymbol{\\frac{mv_0}{m+M}}. \\]\n失われた運動エネルギーは $\\dfrac12mv_0^2-\\dfrac12(m+M)V_{\\rm AC}^2=\\boldsymbol{\\dfrac{mMv_0^2}{2(m+M)}}$．\n\n\\textbf{(2)}　全体の運動量は $2mv_0$ で，衝突後は外力がないので一定：$V_{\\rm G}=\\boldsymbol{\\dfrac{2mv_0}{2m+M}}$．\n衝突直後，B の AC に対する相対速度は $u_0=v_0-\\dfrac{mv_0}{m+M}=\\dfrac{Mv_0}{m+M}$（近づく向き）である．ばねの縮み $X$ について，AC と B の運動方程式から\n\\[ \\text{(相対加速度)}=-k\\left(\\frac1m+\\frac1{m+M}\\right)X=-\\frac{k}{\\mu}X,\\qquad \\mu=\\frac{m(m+M)}{2m+M} \\]\nとなり，$X$ は角振動数 $\\omega=\\sqrt{\\dfrac k\\mu}$ の単振動をする．$X=0$ で相対速さ $u_0$ なので，縮みの最大値は\n\\[ X_{\\max}=\\frac{u_0}{\\omega}=\\boldsymbol{Mv_0\\sqrt{\\frac{m}{k(m+M)(2m+M)}}}, \\]\n最も縮むまでの時間は周期の $\\dfrac14$ で $\\boldsymbol{\\dfrac\\pi2\\sqrt{\\dfrac{m(m+M)}{k(2m+M)}}}$．\n\n\\textbf{(3)}　重心から見ると，B と AC は逆向きに動き，B は相対速度の $\\dfrac{m+M}{2m+M}$ 倍を受け持つ．相対速度は $u_0\\cos\\omega t$ と変化するので\n\\[ v_{\\rm B}=V_{\\rm G}+\\frac{m+M}{2m+M}u_0\\cos\\omega t=\\frac{2mv_0}{2m+M}+\\frac{Mv_0}{2m+M}\\cos\\omega t. \\]\n最小値は $\\cos\\omega t=-1$ のときで $\\boldsymbol{\\dfrac{(2m-M)v_0}{2m+M}}$．これが負になる条件は $\\boldsymbol{M>2m}$．\n\n\\textbf{(4)}　振動のエネルギーは相対運動の運動エネルギー（$X=0$ のとき）で\n\\[ E_{\\rm vib}=\\frac12\\mu u_0^2=\\boldsymbol{\\frac{mM^2v_0^2}{2(m+M)(2m+M)}},\\qquad \\frac{E_{\\rm vib}}{mv_0^2}=\\boldsymbol{\\frac{M^2}{2(m+M)(2m+M)}}. \\]\n（重心の運動エネルギー $\\dfrac12(2m+M)V_{\\rm G}^2=\\dfrac{2m^2v_0^2}{2m+M}$ と $E_{\\rm vib}$ と (1) の損失の和が $mv_0^2$ になる．）\n\n\\textbf{(5)}　$M\\to\\infty$ では，B の速度の最小値 $\\to\\boldsymbol{-v_0}$，倍率 $\\to\\boldsymbol{\\dfrac12}$，周期 $2\\pi\\sqrt{\\dfrac{\\mu}{k}}\\to\\boldsymbol{2\\pi\\sqrt{\\dfrac mk}}$．\nこれは，A が動かない壁にくっついて止まった状況にあたる．A の運動エネルギー $\\dfrac12mv_0^2$ はくっつくときにすべて失われ，B の運動エネルギー $\\dfrac12mv_0^2$ はそのまま，固定点につながれたばね振り子の振動のエネルギーになる．B は壁に固定された A のまわりで振幅 $v_0\\sqrt{\\dfrac mk}$ の単振動をし，速度は $+v_0$ と $-v_0$ の間を往復する．$M$ が有限のときは AC も少し動き，重心が右へ動き続ける分だけ B の逆走は弱まり，$M\\leqq2m$ では B は一度も左向きに動かない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "瞬間的な衝突ではばねの力は効かないので，まず衝突する2物体だけで運動量保存を考える．その後は外力がなく，全体の重心は等速で動き，ばねの伸び縮みは換算質量 $\\mu$ の単振動になる．各物体の速度は「重心の速度」と「相対速度を質量の逆比で分けたもの」の和で，その最小値から逆向きに動く条件が決まる．"
+ },
+ "concepts": [
+  "simple-harmonic-motion",
+  "momentum-conservation"
+ ],
+ "laws": [
+  "momentum-conservation",
+  "center-of-mass",
+  "shm-period",
+  "hooke-law"
+ ],
+ "misconceptions": [
+  "MC-KE-ALWAYS-CONSERVED"
+ ],
+ "tags": [
+  "完全非弾性衝突",
+  "重心運動と相対運動",
+  "換算質量",
+  "単振動",
+  "条件",
+  "極限"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2010 問1（Charges in E））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

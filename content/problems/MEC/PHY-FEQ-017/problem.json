@@ -1,0 +1,140 @@
+{
+ "id": "PHY-FEQ-017",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-02",
+ "topic": "水銀気圧計の管を支える力（上端の大気の力と水銀柱の重さ，傾けたときの水銀柱，空気が入ったときの感度の低下）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，一端を閉じたまっすぐなガラス管（質量 $M$，内部の断面積 $A$）に水銀を満たし，開いた端を下にして，広い容器の水銀の中に立てる．管の閉じた端（上端）は力のセンサーにつながれ，管はセンサーによって動かないように支えられている．管の中の水銀は，容器の水銀面から高さ $h$ のところまで下がり，その上は真空になった．\n\n水銀の密度を $\\rho$，大気圧を $p_0$，重力加速度の大きさを $g$ とする．ガラスの厚さと体積，水銀の蒸気圧，表面張力は無視し，容器の水銀面の高さは変わらないとする．数値を求めるときは $\\rho=1.36\\times10^{4}\\ \\mathrm{kg/m^3}$，$p_0=1.00\\times10^{5}\\ \\mathrm{Pa}$，$g=9.8\\ \\mathrm{m/s^2}$，$M=0.20\\ \\mathrm{kg}$，$A=1.0\\ \\mathrm{cm^2}$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$h$ を $p_0,\\ \\rho,\\ g$ で表し，その値を cm で求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "管を鉛直に保ったとき，センサーが管を支える力の大きさ $F$ を求めよ．管にはたらく力を考えて導き，値も求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "容器の水銀面より上に出ている管の長さ（管に沿って測る）を $90\\ \\mathrm{cm}$ に保ったまま，管を鉛直から角 $\\theta$ だけ傾けていく．管の上端の真空の部分がなくなるときの角を $\\theta_c$ とする．$\\cos\\theta_c$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "管を鉛直に戻した．台風が近づいて大気圧が $2.0\\times10^{3}\\ \\mathrm{Pa}$ 下がったとき，$h$ の変化 $\\Delta h$ と，センサーが支える力の変化 $\\Delta F$ を求めよ（増えるなら正）．"
+     },
+     {
+      "id": "5",
+      "tex": "管の上端に少量の空気が入ってしまった．管を鉛直に保ち，大気圧 $p_0$ のとき，上端の空気の柱の長さは $L$，圧力は $p_a$ であった．大気圧がわずかに変わって $p_0+\\delta$ になったときの $F$ の変化 $\\Delta F$ を，$A,\\ \\delta,\\ \\rho,\\ g,\\ L,\\ p_a$ で表せ．空気の温度は一定とし，$\\delta$ の2乗以上の項は無視する．また，この結果から，空気が入ると気圧の変化を測る装置としてどうなるかを述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "広い容器の水銀に，上端を閉じたガラス管が開いた端を下にして立てられている．管の上端は力のセンサーにつながれて支えられている．管の中の水銀は容器の水銀面から高さ h まで上がり，その上は真空．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$h=\\dfrac{p_0}{\\rho g}=75\\ \\mathrm{cm}$",
+    "grading": "h：p_0/(ρ g) ; hの値：75 [cm]"
+   },
+   {
+    "id": "2",
+    "tex": "$F=Mg+p_0A=12\\ \\mathrm N$",
+    "grading": "F：M g+p_0 A ; Fの値：12 [N]"
+   },
+   {
+    "id": "3",
+    "tex": "$\\cos\\theta_c=\\dfrac56$",
+    "grading": "cosθ_c：5/6"
+   },
+   {
+    "id": "4",
+    "tex": "$\\Delta h=-1.5\\ \\mathrm{cm}$，$\\Delta F=-0.20\\ \\mathrm N$",
+    "grading": "Δh：-1.5 [cm] ; ΔF：-0.20 [N]"
+   },
+   {
+    "id": "5",
+    "tex": "$\\Delta F=\\dfrac{A\\delta\\,\\rho gL}{\\rho gL+p_a}$．$\\Delta F$ が $A\\delta$ より小さくなり，気圧の変化に対する感度が下がる（解説参照）",
+    "grading": "ΔF：A δ ρ g L/(ρ g L+p_a) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　容器の水銀面と同じ高さの管内の点の圧力は大気圧 $p_0$ に等しい．その点の圧力は，上の真空（圧力 $0$）と高さ $h$ の水銀柱の重さで決まるので\n\\[ p_0=\\rho gh\\quad\\therefore\\quad \\boldsymbol{h=\\frac{p_0}{\\rho g}}=\\frac{1.00\\times10^{5}}{1.36\\times10^{4}\\times9.8}\\fallingdotseq0.750\\ \\mathrm m=\\boldsymbol{75\\ \\mathrm{cm}} \\]\n\n\\textbf{(2)}　ガラス管だけにはたらく力を考える．重力 $Mg$（下向き），センサーの力 $F$（上向き），上端の外側を大気が押す力 $p_0A$（下向き），上端の内側の真空からの力 $0$ である．側面にはたらく圧力は水平で，つり合いに関係しない．よって\n\\[ \\boldsymbol{F=Mg+p_0A}=0.20\\times9.8+1.00\\times10^{5}\\times1.0\\times10^{-4}=1.96+10\\fallingdotseq\\boldsymbol{12\\ \\mathrm N} \\]\n（管と中の水銀をまとめて考えると，下端の開口で容器の水銀から受ける上向きの力と水銀柱の重さを含めて $F=Mg+\\rho ghA$ となり，(1) より同じ結果になる．）センサーは管の重さに加えて，管の中の水銀柱の重さ $\\rho ghA=p_0A$ を支えていることになる．\n\n\\textbf{(3)}　管を傾けても，真空の部分がある間は水銀柱の\\textbf{鉛直方向の高さ}は $h$ のままである（(1) の理由はそのまま成り立つ）．管に沿った水銀柱の長さは $\\dfrac{h}{\\cos\\theta}$ で，傾けるほど長くなる．真空の部分がなくなるのは，これが水銀面から上の管の長さ $90\\ \\mathrm{cm}$ に等しくなるときなので\n\\[ \\frac{h}{\\cos\\theta_c}=90\\ \\mathrm{cm}\\quad\\therefore\\quad \\boldsymbol{\\cos\\theta_c=\\frac{75}{90}=\\frac56} \\]\nこれより傾けると管は水銀で満たされ，上端の内側を水銀が押すようになる．\n\n\\textbf{(4)}　(1) より $\\Delta h=\\dfrac{\\Delta p_0}{\\rho g}=\\dfrac{-2.0\\times10^{3}}{1.36\\times10^{4}\\times9.8}\\fallingdotseq\\boldsymbol{-1.5\\ \\mathrm{cm}}$．(2) より\n\\[ \\Delta F=A\\,\\Delta p_0=1.0\\times10^{-4}\\times(-2.0\\times10^{3})=\\boldsymbol{-0.20\\ \\mathrm N} \\]\nセンサーの力は大気圧に比例して変わるので，この装置は気圧計として使える（管をばねでつるせば，管の位置が気圧に応じて上下する）．\n\n\\textbf{(5)}　上端の空気の圧力が $p_a$ になると，(2) と同様に管にはたらく力から\n\\[ F=Mg+(p_0-p_a)A \\]\n水銀柱の高さを $h'$ とすると $p_0=p_a+\\rho gh'$ なので，$F=Mg+\\rho gh'A$ である．管は動かないので，水面より上の管の長さ $L+h'$ は一定である．大気圧が $\\delta$ 変わって水銀柱が $x$ 伸びると，空気の柱は $x$ 縮む．温度が一定なので，ボイルの法則から\n\\[ (p_a+\\Delta p_a)(L-x)=p_aL\\quad\\therefore\\quad \\Delta p_a\\fallingdotseq\\frac{p_a}{L}x \\]\nまた，$p_0+\\delta=(p_a+\\Delta p_a)+\\rho g(h'+x)$ より $\\delta=\\Delta p_a+\\rho gx=\\left(\\rho g+\\dfrac{p_a}{L}\\right)x$．よって\n\\[ x=\\frac{\\delta}{\\rho g+p_a/L},\\qquad \\boldsymbol{\\Delta F=\\rho gAx=\\frac{A\\delta\\,\\rho gL}{\\rho gL+p_a}} \\]\n$\\dfrac{\\rho gL}{\\rho gL+p_a}<1$ なので，\\textbf{$\\Delta F$ は真空のとき（(4) の $A\\delta$）より小さくなる}．大気圧が上がると水銀柱が伸びるが，その分だけ空気が圧縮されて $p_a$ も上がり，水銀柱の伸びを妨げるからである．空気が多い（$p_a$ が大きく $L$ が小さい）ほど感度が下がり，そのうえ空気の圧力は温度でも変わるので，\\textbf{気圧の変化を正しく測れなくなる}．気圧計の上端が真空でなければならないのはこのためである．\\hfill$\\square$"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "上端が真空の水銀柱は，大気圧で $h=\\dfrac{p_0}{\\rho g}$ まで押し上げられる．管を支える力は，管の重さに上端を外から押す大気の力 $p_0A$ を加えたもので，これは管内の水銀柱の重さに等しい．傾けても水銀柱の鉛直の高さは変わらず，管に沿った長さが伸びる．上端に空気が入ると，気圧の変化の一部を空気の圧縮が吸収し，力の変化が小さくなる．"
+ },
+ "concepts": [
+  "equilibrium",
+  "ideal-gas"
+ ],
+ "laws": [
+  "pressure-def",
+  "ideal-gas-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "大気圧",
+  "水銀気圧計",
+  "圧力と力",
+  "ボイルの法則",
+  "つり合い",
+  "感度"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 2025 T2 Cox's Timepiece）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

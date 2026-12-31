@@ -1,0 +1,141 @@
+{
+ "id": "PHY-MOM-052",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-05",
+ "topic": "ちょうつがいでつないだ3球の両端に同じ向きの速度を与える（折れ曲がって衝突するときの相対速さと，棒の張力の変化）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "重力の無視できる宇宙空間で，質量 $m$ の小球 A，C と質量 $M$ の小球 B を，長さ $\\ell$ の2本の軽い棒 AB，BC でつなぐ．2本の棒は B でちょうつがいによってつながれ，B のまわりに自由に回転できる．棒どうし，球どうしは衝突するまで互いに妨げない．はじめ A，B，C は一直線上に静止している．時刻 $t=0$ に A と C を同時にたたき，どちらにも，棒に垂直で同じ向きの速さ $v$ を与えた．以後の運動は，A，B，C を含む平面内で，B を通り棒に垂直な直線に関して対称である．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "3球の重心の速さ $V_{\\rm G}$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "たたいた直後の棒 AB の張力の大きさ $T_0$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "その後，A と C は近づいていき，やがて衝突する．衝突する直前の，A に対する C の相対速度の大きさ $w$ と，B の速さ $V_{\\rm B}$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "衝突する直前の棒 AB の張力の大きさ $T_1$ を求め，$\\dfrac{T_1}{T_0}$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3)，(4) の結果で $M\\to\\infty$ としたときと $M\\to0$ としたときの $w$，$T_1$ の極限をそれぞれ求め，それぞれの極限で3球がどのような運動をするかを，B が受ける力に注目して説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "一直線上に左から小球A（質量m），ちょうつがいのある小球B（質量M），小球C（質量m）が長さℓの軽い棒でつながれている．AとCには棒に垂直で同じ上向きの速さvの矢印がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$V_{\\rm G}=\\dfrac{2mv}{2m+M}$",
+    "grading": "V_G：2m v/(2m+M)"
+   },
+   {
+    "id": "2",
+    "tex": "$T_0=\\dfrac{mv^2}{\\ell}$",
+    "grading": "T_0：m v^2/ℓ"
+   },
+   {
+    "id": "3",
+    "tex": "$w=2v\\sqrt{\\dfrac{M}{2m+M}}$，$V_{\\rm B}=\\dfrac{2mv}{2m+M}$",
+    "grading": "w：2v sqrt(M/(2m+M)) ; V_B：2m v/(2m+M)"
+   },
+   {
+    "id": "4",
+    "tex": "$T_1=\\dfrac{mM^2v^2}{(2m+M)^2\\ell}$，$\\dfrac{T_1}{T_0}=\\left(\\dfrac{M}{2m+M}\\right)^2$",
+    "grading": "T_1：m M^2 v^2/((2m+M)^2 ℓ) ; T_1/T_0：(M/(2m+M))^2"
+   },
+   {
+    "id": "5",
+    "tex": "$M\\to\\infty$：$w\\to2v$，$T_1\\to\\dfrac{mv^2}{\\ell}$．$M\\to0$：$w\\to0$，$T_1\\to0$（説明は解説）",
+    "grading": "M→∞ での w：2v ; M→∞ での T_1：m v^2/ℓ ; M→0 での w：0 ; M→0 での T_1：0 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "棒に垂直で $v$ の向きを $y$ 軸，はじめの棒の方向を $x$ 軸とし，B から A へ向かう棒が $y$ 軸の正の向きとなす角を $\\theta$ とする（はじめ $\\theta=90^\\circ$）．対称性から B は $y$ 方向にだけ動き，C は A を $y$ 軸に関して折り返した位置にある．\n\n\\textbf{(1)}　外力ははたらかないので，重心の速度ははじめの値のまま一定である：\n\\[ V_{\\rm G}=\\frac{mv+mv}{2m+M}=\\boldsymbol{\\frac{2mv}{2m+M}}. \\]\n\n\\textbf{(2)}　たたいた直後，B は静止していて，A は B に対して棒に垂直に速さ $v$ で動くので，A の B に対する相対運動は半径 $\\ell$ の円運動で，棒の方向の相対加速度は $\\dfrac{v^2}{\\ell}$（B へ向かう向き）である．棒の方向（$x$ 方向）には，A は張力 $T_0$ を受け，B は2本の棒から逆向きで等しい大きさの力を受けて打ち消し合うので，B の $x$ 方向の加速度は $0$ である．よって $\\dfrac{T_0}{m}=\\dfrac{v^2}{\\ell}$，すなわち\n\\[ T_0=\\boldsymbol{\\frac{mv^2}{\\ell}}. \\]\n\n\\textbf{(3)}　重心とともに動く観測者から見た運動エネルギー（内部の運動エネルギー）$K'$ は保存する．はじめ\n\\[ K'=\\frac12\\cdot2mv^2-\\frac12(2m+M)V_{\\rm G}^2=\\frac{mMv^2}{2m+M}. \\]\n一方，角 $\\theta$ が変わる速さを $\\omega=\\left|\\dfrac{\\Delta\\theta}{\\Delta t}\\right|$ とすると，A の B に対する相対速度は大きさ $\\ell\\omega$ で棒に垂直である．重心系では運動量の和が $0$ なので，$y$ 方向の速度は A，C が $\\dfrac{M}{2m+M}$，B が $-\\dfrac{2m}{2m+M}$ の割合で相対速度の $y$ 成分 $\\ell\\omega\\sin\\theta$ を分け合い，$x$ 方向は A，C が $\\pm\\ell\\omega\\cos\\theta$ である．これから\n\\[ K'=m\\ell^2\\omega^2\\left(\\cos^2\\theta+\\frac{M}{2m+M}\\sin^2\\theta\\right). \\]\n右辺のかっこは正なので $\\omega$ が $0$ になることはなく，$\\theta$ は減り続けて $0$ に達する．このとき A と C は同じ点に来て衝突する．$\\theta=0$ では $K'=m\\ell^2\\omega^2$ なので $\\ell\\omega=v\\sqrt{\\dfrac{M}{2m+M}}$．A と C はこのとき $x$ 方向に逆向きに速さ $\\ell\\omega$ で動いているので\n\\[ w=2\\ell\\omega=\\boldsymbol{2v\\sqrt{\\frac{M}{2m+M}}}. \\]\nまたこのとき A，C の $y$ 方向の速度は B と等しく（棒が $y$ 方向を向き，相対速度が $x$ 方向だから），3球の $y$ 方向の速度がそろうので，B の速度は重心の速度に等しい：$V_{\\rm B}=\\boldsymbol{\\dfrac{2mv}{2m+M}}$．\n\n\\textbf{(4)}　衝突直前には，重心系で B は静止し，A は B に対して半径 $\\ell$，速さ $\\ell\\omega$ の円運動をしている．棒の方向（$y$ 方向）に，A は B へ向かう張力 $T_1$ を，B は A，C の側へ向かう $2T_1$ を受けるので，棒の方向の相対加速度について\n\\[ \\frac{T_1}{m}+\\frac{2T_1}{M}=\\frac{(\\ell\\omega)^2}{\\ell}=\\frac{Mv^2}{(2m+M)\\ell}\\qquad\\Longrightarrow\\qquad T_1=\\boldsymbol{\\frac{mM^2v^2}{(2m+M)^2\\ell}}. \\]\nよって $\\dfrac{T_1}{T_0}=\\boldsymbol{\\left(\\dfrac{M}{2m+M}\\right)^2}$ で，張力ははじめより小さくなっている．\n\n\\textbf{(5)}　(i) $M\\to\\infty$ では $w\\to\\boldsymbol{2v}$，$T_1\\to\\boldsymbol{\\dfrac{mv^2}{\\ell}}$．B は動かない固定点とみなせ，A，C は B を中心に半径 $\\ell$，速さ $v$ の等速円運動をして，4分の1周したところで正面から速さ $v$ どうしで衝突する．張力は向心力 $\\dfrac{mv^2}{\\ell}$ のまま一定である．\n(ii) $M\\to0$ では $w\\to\\boldsymbol{0}$，$T_1\\to\\boldsymbol0$．質量の無い B にはたらく力の合力は常に $0$ でなければならないが，2本の棒の力は折れ曲がった状態では打ち消し合えないので，棒の張力は $0$ になる．すると A，C は力を受けずに速さ $v$ で平行に進むだけで，棒は一直線のまま B も一緒に動き，A と C は近づかない（衝突までの時間は限りなく長くなる）．$w\\to0$ はこのことを表している．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "外力がないので重心は等速で動き，重心系での運動エネルギー（内部の運動エネルギー）が保存する．折れ曲がる速さ $\\omega$ を使って内部の運動エネルギーを表すと $\\omega$ が $0$ にならないことがわかり，A と C は必ず衝突する．張力は，棒に沿った相対加速度が $(\\text{相対速さ})^2/\\ell$ であることと，B の受ける力から求める．質量の無い B は合力 $0$ しか受けられないことが $M\\to0$ の極限の意味である．"
+ },
+ "concepts": [
+  "momentum-conservation",
+  "circular-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "momentum-conservation",
+  "center-of-mass",
+  "centripetal-acceleration",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "重心系",
+  "内部の運動エネルギー",
+  "張力",
+  "相対運動",
+  "極限"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：EuPhO 2018 T1（Three balls））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

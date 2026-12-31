@@ -1,0 +1,142 @@
+{
+ "id": "PHY-MOM-049",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-05",
+ "topic": "段差の角に当たって上る車輪（角から受ける撃力の向き・上るための最小の速さと角から離れない条件）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，半径 $r$ の車輪が水平な床の上をすべらずに転がり，高さ $h$ $(h<r)$ の段差の角 E に当たる．車輪の輪とスポークは軽く，質量 $M$ はすべて中心 C に集まっているとみなす．車輪が角に当たる直前の C の速さは $v_0$（水平）である．\n\n車輪は角 E ではね返らず，E ですべらないものとする．衝突の後，車輪は床から離れ，E を中心に回転しながら段差を上ろうとする．衝突は瞬間的で，その間に床から受ける力積は無視できる．重力加速度の大きさを $g$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "車輪は軽いので，衝突の間に E から受ける撃力は，E から C の向きにはたらく．その理由を述べよ．また，衝突の直後の C の速さ $v_1$ を求め，その向きを述べよ．"
+     },
+     {
+      "id": "2",
+      "tex": "衝突で E から受けた力積の大きさを求めよ．また，衝突で失われた運動エネルギーの，はじめの運動エネルギーに対する割合を $r$，$h$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "車輪が E に接したまま回転して段差の上に上るためには，C が E の真上に達するまで速さが $0$ にならないことが必要である．このための $v_0$ の最小値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "車輪が E から離れずに回転するためには，E から C の向きの抗力（垂直抗力）が負にならないことが必要である．この条件が最も厳しいのは衝突の直後であることを示し，車輪が E から離れないための $v_0$ の最大値を求めよ．また，(3) と (4) の条件を両方満たす $v_0$ があるための $h$ の上限を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$h=\\dfrac{r}{4}$ のとき，車輪が E から離れずに段差を上るための $v_0$ の範囲を $g$，$r$ で表せ．また，$h$ が (4) の上限より大きい場合，段差を上るのに十分な速さで当たった車輪はどのような運動をするか述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "半径 r の車輪（質量 M は中心 C に集中）が水平な床の上を右へ速さ v₀ で転がり，高さ h の段差の角 E に当たる瞬間．C と E を結ぶ線を破線で示す．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "軽い車輪にはたらく撃力は，C の質量との間の力とつり合い，力のモーメントもつり合うので，同じ直線 EC 上にあるから．$v_1=\\dfrac{r-h}{r}v_0$，向きは EC に垂直で，水平から角 $\\beta$（$\\cos\\beta=\\dfrac{r-h}{r}$）だけ上向き．",
+    "grading": "v_1：(r-h)v_0/r ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "力積 $\\dfrac{Mv_0\\sqrt{2rh-h^2}}{r}$，割合 $\\dfrac{h(2r-h)}{r^2}$",
+    "grading": "力積の大きさ：M v_0 sqrt(2r h-h^2)/r ; 割合：h(2r-h)/r^2"
+   },
+   {
+    "id": "3",
+    "tex": "$v_0=\\dfrac{r\\sqrt{2gh}}{r-h}$",
+    "grading": "v_0の最小値：r sqrt(2g h)/(r-h)"
+   },
+   {
+    "id": "4",
+    "tex": "$v_0=r\\sqrt{\\dfrac{g}{r-h}}$，$h\\le\\dfrac{r}{3}$",
+    "grading": "v_0の最大値：r sqrt(g/(r-h)) ; hの上限：r/3 ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{2\\sqrt2}{3}\\sqrt{gr}\\le v_0\\le\\dfrac{2}{\\sqrt3}\\sqrt{gr}$．$h>\\dfrac r3$ では，上れる速さで当たると衝突の直後に E から離れて飛び出し，放物運動をする．",
+    "grading": "v_0の最小値：(2sqrt(2)/3)sqrt(g r) ; v_0の最大値：(2/sqrt(3))sqrt(g r) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 撃力の向きと衝突直後の速度}\\\\\n軽い輪とスポーク（質量 $0$）には，E からの撃力と，中心 C の質量との間の撃力だけがはたらく（床からの力積は無視）．質量 $0$ の物体では，力の和も力のモーメントの和も $0$ でなければならないので，2つの撃力は大きさが等しく逆向きで，同じ直線，すなわち直線 EC の上にある．よって C の質量は E から C の向き（EC に沿う向き）の力積だけを受ける．\nEC が鉛直となす角を $\\beta$ とすると $\\cos\\beta=\\dfrac{r-h}{r}$．C の速度のうち，EC に垂直な成分は撃力で変わらず，EC に沿う成分は，はね返らずすべらないので $0$ になる（その後 C は E を中心に円運動を始める）．水平な速度 $v_0$ の EC に垂直な成分は $v_0\\cos\\beta$ なので\n\\[ \\boldsymbol{v_1=v_0\\cos\\beta=\\frac{r-h}{r}v_0} \\]\n向きは EC に垂直で，水平から角 $\\beta$ だけ上向き．\n\n\\textbf{(2) 力積と失われるエネルギー}\\\\\n失われた速度の成分は EC に沿う $v_0\\sin\\beta$ で，$\\sin\\beta=\\dfrac{\\sqrt{r^2-(r-h)^2}}{r}=\\dfrac{\\sqrt{2rh-h^2}}{r}$．力積の大きさは\n\\[ \\boldsymbol{Mv_0\\sin\\beta=\\frac{Mv_0\\sqrt{2rh-h^2}}{r}} \\]\n失われた運動エネルギーの割合は\n\\[ 1-\\cos^2\\beta=\\sin^2\\beta=\\boldsymbol{\\frac{h(2r-h)}{r^2}} \\]\n\n\\textbf{(3) 上るための最小の速さ}\\\\\nE のまわりの回転では，E からの力は速度に垂直で仕事をしないので，力学的エネルギーが保存される．C が E の真上に達するまでに C は $h$ だけ上がる（$r-h$ の高さから $r$ の高さへ）ので，$\\dfrac12Mv_1^2\\ge Mgh$：\n\\[ \\frac{r-h}{r}v_0\\ge\\sqrt{2gh}\\quad\\Rightarrow\\quad \\boldsymbol{v_0\\ge\\frac{r\\sqrt{2gh}}{r-h}} \\]\n\n\\textbf{(4) E から離れない条件}\\\\\nEC が鉛直となす角が $\\theta$ $(0\\le\\theta\\le\\beta)$ のときの速さを $v$，E から C の向きの抗力を $N$ とすると，C の円運動の運動方程式（中心 E の向き）は\n\\[ M\\frac{v^2}{r}=Mg\\cos\\theta-N \\]\nエネルギー保存より $v^2=v_1^2-2gr(\\cos\\theta-\\cos\\beta)$ なので\n\\[ N=Mg\\cos\\theta-\\frac{Mv^2}{r}=3Mg\\cos\\theta-2Mg\\cos\\beta-\\frac{Mv_1^2}{r} \\]\n$\\theta$ が $\\beta$ から $0$ に減るにつれて $\\cos\\theta$ は増えるので，$N$ は増える．よって最も厳しいのは衝突の直後（$\\theta=\\beta$）で，$N\\ge0$ は $v_1^2\\le gr\\cos\\beta=g(r-h)$．\n\\[ \\frac{(r-h)^2}{r^2}v_0^2\\le g(r-h)\\quad\\Rightarrow\\quad \\boldsymbol{v_0\\le r\\sqrt{\\frac{g}{r-h}}} \\]\n(3) と両立するには $2gh\\le v_1^2\\le g(r-h)$ より $2h\\le r-h$，$\\boldsymbol{h\\le\\dfrac r3}$．\n\n\\textbf{(5) $h=r/4$ の場合と，それより高い段差}\\\\\n$r-h=\\dfrac34r$ なので\n\\[ v_0\\ge\\frac{r\\sqrt{gr/2}}{\\frac34r}=\\frac{2\\sqrt2}{3}\\sqrt{gr},\\qquad v_0\\le r\\sqrt{\\frac{4g}{3r}}=\\frac{2}{\\sqrt3}\\sqrt{gr} \\]\n\\[ \\boldsymbol{\\frac{2\\sqrt2}{3}\\sqrt{gr}\\le v_0\\le\\frac{2}{\\sqrt3}\\sqrt{gr}} \\]\n（$0.94\\sqrt{gr}\\le v_0\\le1.15\\sqrt{gr}$．）\n$h>\\dfrac r3$ では，(3) を満たす速さで当たると衝突の直後に $N<0$ となるので，車輪は E に接したまま回ることができず，衝突の直後に E から離れ，速度 $v_1$（水平から $\\beta$ 上向き）で投げ出された放物運動をする．段差の上に乗れるかどうかは，その後の放物運動と着地しだいになる．段差が高いほど，上るのに必要な速さが大きくなる一方，衝突で速度が上向きに大きく曲げられ，円運動を続けるための向心力（重力の EC 方向の成分 $Mg\\cos\\beta$）は小さくなるためである．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "質量が中心に集まった軽い車輪では，角から受ける撃力は角と中心を結ぶ直線に沿うので，衝突の直後には速度のその直線に垂直な成分だけが残る．その後は角のまわりの円運動で，上り切るためのエネルギーの条件と，角から離れないための向心力の条件の両方が必要になる．"
+ },
+ "concepts": [
+  "momentum-conservation",
+  "circular-motion",
+  "mechanical-energy"
+ ],
+ "laws": [
+  "impulse-momentum",
+  "centripetal-acceleration",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "撃力",
+  "力積",
+  "段差",
+  "円運動",
+  "垂直抗力が0になる条件",
+  "エネルギー損失"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1998 理論1（六角柱の転がり））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

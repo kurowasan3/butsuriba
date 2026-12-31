@@ -1,0 +1,143 @@
+{
+ "id": "PHY-ESF-040",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-01",
+ "topic": "点電荷が引き上げる接地した導電性の液面（鏡像法による誘導電荷，盛り上がりの高さ・幅と，作用・反作用で求める体積）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，広い容器に密度 $\\rho$ の導電性の液体を入れて接地し，液面の上方，高さ $H$ の点 P に電気量 $q$（$q>0$）の点電荷を固定する．液面は，点電荷の真下の点 O のまわりでわずかに盛り上がる．真空の誘電率を $\\varepsilon_0$，重力加速度の大きさを $g$ とする．液面の盛り上がりの高さは $H$ に比べて十分小さく，電場を求めるときは液面を平面とみなしてよい．表面張力，液面より上の気体の影響は無視する．\n\n接地した導体の平らな面の上に点電荷 $q$ があるとき，面より上の電場は，導体を取り除き，面について点電荷と対称な位置に点電荷 $-q$ を置いたときの電場と同じになる（鏡像法）．また，導体の表面に面密度 $\\sigma$ の電荷があるとき，表面は単位面積あたり $\\dfrac{\\sigma^2}{2\\varepsilon_0}$ の力で外向き（導体の外へ向かう向き）に引かれる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$2^{1/3}=1.26$，$\\sqrt{0.26}=0.51$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "液面上で，O から距離 $r$ の点のすぐ上の電場の強さ $E(r)$ を，$q$，$H$，$r$，$\\varepsilon_0$ で表せ．また，その点の液面の電荷の面密度 $\\sigma(r)$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "液面は，電荷が引かれる力と，盛り上がった液体の重さがつり合うように盛り上がる．O での盛り上がりの高さ $h_0$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "盛り上がりの高さが $\\dfrac{h_0}{2}$ となる点の O からの距離 $r_{1/2}$ を $H$ で表し，その値を $H$ の何倍かで答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "盛り上がった液体の体積の合計 $V$ を，点電荷が受ける力に注目して，積分を使わずに求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(i) 点電荷の高さを $\\dfrac H2$ にすると，$h_0$ と $V$ はそれぞれ何倍になるか．\n  (ii) ある人が「$q$ を負にすると，液面には正の電荷が集まるので，液面は盛り上がらずにへこむ」と考えた．この考えは正しいか．理由とともに答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "広い容器に入れた導電性の液体が接地され，液面の上方の高さ H の点 P に点電荷 q が固定されている．P の真下の液面の点 O のまわりで，液面がわずかに盛り上がっている．O から液面に沿った距離を r とする．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$E(r)=\\dfrac{qH}{2\\pi\\varepsilon_0(r^2+H^2)^{3/2}}$，$\\sigma(r)=-\\dfrac{qH}{2\\pi(r^2+H^2)^{3/2}}$",
+    "grading": "E：q H/(2π ε_0 (r^2+H^2)^(3/2)) ; σ：-q H/(2π (r^2+H^2)^(3/2))"
+   },
+   {
+    "id": "2",
+    "tex": "$h_0=\\dfrac{q^2}{8\\pi^2\\varepsilon_0\\rho gH^4}$",
+    "grading": "h_0：q^2/(8π^2 ε_0 ρ g H^4)"
+   },
+   {
+    "id": "3",
+    "tex": "$r_{1/2}=H\\sqrt{2^{1/3}-1}\\fallingdotseq0.51H$",
+    "grading": "r_1/2：H sqrt(2^(1/3)-1) ; 倍：0.51"
+   },
+   {
+    "id": "4",
+    "tex": "$V=\\dfrac{q^2}{16\\pi\\varepsilon_0\\rho gH^2}$",
+    "grading": "V：q^2/(16π ε_0 ρ g H^2)"
+   },
+   {
+    "id": "5",
+    "tex": "(i) $h_0$ は 16 倍，$V$ は 4 倍　(ii) 誤り．力は $\\sigma^2$ に比例し，符号によらず液面は引き上げられる",
+    "grading": "h_0の倍：16 ; Vの倍：4 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　液面上の点（O から距離 $r$）は，$q$ と鏡像 $-q$ からどちらも距離 $\\sqrt{r^2+H^2}$ にある．2つの電場の大きさはともに $\\dfrac{q}{4\\pi\\varepsilon_0(r^2+H^2)}$ で，液面に平行な成分は打ち消し合い，液面に垂直な成分（下向き）は加え合わさる．垂直成分は大きさに $\\dfrac{H}{\\sqrt{r^2+H^2}}$ をかけたものなので\n\\[ \\boldsymbol{E(r)=2\\cdot\\frac{q}{4\\pi\\varepsilon_0(r^2+H^2)}\\cdot\\frac{H}{\\sqrt{r^2+H^2}}=\\frac{qH}{2\\pi\\varepsilon_0(r^2+H^2)^{3/2}}} \\]\n電場は液面に向かう向き（下向き）なので，液面には負の電荷が誘導され，ガウスの法則より\n\\[ \\boldsymbol{\\sigma(r)=-\\varepsilon_0E(r)=-\\frac{qH}{2\\pi(r^2+H^2)^{3/2}}} \\]\n\n\\textbf{(2)}　液面の高さ $h(r)$ の所の液体は，単位面積あたり上向きに $\\dfrac{\\sigma^2}{2\\varepsilon_0}$ で引かれ，これが液柱の重さによる圧力 $\\rho gh$ とつり合う（盛り上がっていない遠くの液面と同じ深さでの圧力が等しい）．$\\sigma(0)=-\\dfrac{q}{2\\pi H^2}$ より\n\\[ \\rho gh_0=\\frac{1}{2\\varepsilon_0}\\left(\\frac{q}{2\\pi H^2}\\right)^2\\qquad\\therefore\\ \\boldsymbol{h_0=\\frac{q^2}{8\\pi^2\\varepsilon_0\\rho gH^4}} \\]\n\n\\textbf{(3)}　$h(r)=\\dfrac{\\sigma(r)^2}{2\\varepsilon_0\\rho g}$ なので\n\\[ \\frac{h(r)}{h_0}=\\left(\\frac{H^2}{r^2+H^2}\\right)^3 \\]\nこれが $\\dfrac12$ になるのは $r^2+H^2=2^{1/3}H^2$ のときで\n\\[ \\boldsymbol{r_{1/2}=H\\sqrt{2^{1/3}-1}}=H\\sqrt{0.26}=\\boldsymbol{0.51}H \\]\n盛り上がりの幅は $H$ と同じ程度である．\n\n\\textbf{(4)}　点電荷 $q$ は，液面の誘導電荷から，鏡像 $-q$ から受けるのと同じ力\n\\[ \\frac{q^2}{4\\pi\\varepsilon_0(2H)^2}=\\frac{q^2}{16\\pi\\varepsilon_0H^2} \\]\nで下向きに引かれる．作用・反作用の法則より，液面の誘導電荷全体は点電荷から同じ大きさの力で上向きに引かれる．これは (2) の $\\dfrac{\\sigma^2}{2\\varepsilon_0}$ を液面全体で足し合わせたもので，盛り上がった液体の重さ $\\rho gV$ とつり合う．よって\n\\[ \\rho gV=\\frac{q^2}{16\\pi\\varepsilon_0H^2}\\qquad\\therefore\\ \\boldsymbol{V=\\frac{q^2}{16\\pi\\varepsilon_0\\rho gH^2}} \\]\n（$h(r)$ を液面全体で積分しても同じ結果になる．）\n\n\\textbf{(5)}　(i)　$h_0\\propto H^{-4}$ より $h_0$ は $2^4=\\boldsymbol{16}$ \\textbf{倍}，$V\\propto H^{-2}$ より $V$ は $2^2=\\boldsymbol{4}$ \\textbf{倍}．(3) より盛り上がりの幅は $H$ に比例して半分になるので，体積が 4 倍でも幅が狭くなる分，真下の高さは 16 倍と急激に大きくなり，盛り上がりは細くとがっていく．\n(ii)　\\textbf{正しくない．}$q<0$ にすると，液面に集まる電荷は正になり電場の向きも逆になるが，表面が引かれる力 $\\dfrac{\\sigma^2}{2\\varepsilon_0}$ は $\\sigma$ の2乗で決まり，向きはつねに導体の外（上向き）である．これは，点電荷と，それが誘導した逆符号の電荷とがつねに引き合うことと同じである．したがって液面は $q$ の符号によらず，同じように盛り上がる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "鏡像法で液面のすぐ上の電場と誘導電荷の面密度を求め，表面を引く力 $\\dfrac{\\sigma^2}{2\\varepsilon_0}$ と液柱の圧力 $\\rho gh$ のつり合いで盛り上がりの形を決める．盛り上がり全体の重さは，点電荷と鏡像の引力と作用・反作用で結びつくので，積分なしに体積がわかる．"
+ },
+ "concepts": [
+  "coulomb-field",
+  "equilibrium"
+ ],
+ "laws": [
+  "point-charge-field",
+  "newton-3rd",
+  "coulomb-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "鏡像法",
+  "誘導電荷",
+  "導体表面の力",
+  "液面の盛り上がり",
+  "作用・反作用",
+  "静電気力"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPHO 2006 3 Sucking）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

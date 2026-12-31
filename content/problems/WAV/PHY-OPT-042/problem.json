@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "WAV",
  "unit": "WAV-03",
- "topic": "点光源で照らしたCDに見える虹色の輪（光源と目の位置で決まる輪の半径）",
+ "topic": "回折格子のシートでランプの光を分ける（次数の重なりと格子を傾けたときの最小の偏角）",
  "course": "物理",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "derivation"
  ],
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "CD の記録面では，反射膜上の溝（トラック）が中心 P のまわりに間隔 $d=1.60\\ \\mu\\mathrm m$ の同心円状に並んでおり，狭い範囲では間隔 $d$ の反射型回折格子とみなせる．反射膜は屈折率 $n$ の透明基板（厚さは無視できる）でおおわれている．記録のある部分は P からの距離が $23\\ \\mathrm{mm}$ 以上 $58\\ \\mathrm{mm}$ 以下の範囲である．\n\n図のように，CD を水平に置き，P を通る鉛直線（CD の軸）上で，記録面からの高さ $a$ の点 S に白色の点光源を，高さ $b=150\\ \\mathrm{mm}$ の点 Q に目を置く（光源は目の視界をさえぎらないものとする）．すると記録面上に，P を中心とする虹色の輪が見えた．P からの距離 $r$ の溝に入射する光が鉛直線となす角を $\\alpha$，そこから Q へ向かう光が鉛直線となす角を $\\beta$ とする．"
+    "tex": "1 mm あたり 500 本の細い溝を等間隔に刻んだ透過型の回折格子のシートがある．図のように，十分遠くのランプからの光を格子面に垂直に当て，格子から距離 $L=1.0\\ \\mathrm m$ のところに格子と平行に置いた十分広いスクリーン上に明点をつくる．格子に垂直な線とスクリーンの交点を O とし，格子を通った光が格子の法線となす角を $\\theta$，スクリーン上の明点の O からの距離を $x$ とする．ランプの光には，波長 $\\lambda_{\\mathrm A}=6.0\\times10^{-7}\\ \\mathrm m$ の光と，波長のわからない可視光（波長 $3.8\\times10^{-7}\\ \\mathrm m$〜$7.7\\times10^{-7}\\ \\mathrm m$ の範囲）B だけがふくまれている．"
    },
    {
     "type": "figure",
@@ -26,23 +26,19 @@
     "items": [
      {
       "id": "1",
-      "tex": "基板内では光の角度は $\\alpha_n,\\ \\beta_n$（$\\sin\\alpha=n\\sin\\alpha_n$，$\\sin\\beta=n\\sin\\beta_n$）になる．隣り合う溝で反射して Q へ向かう光が強め合う条件を，基板内の光路差から求め，$n$ を含まない形 $d(\\sin\\alpha+\\sin\\beta)=m\\lambda$（$m$ は正の整数，$\\lambda$ は空気中の波長）になることを示せ．S と Q がともに軸上にあるため，入射光と回折光がどちらも溝に対して P 側にあることに注意せよ．"
+      "tex": "格子の溝の間隔 $d$ を求め，隣り合う溝を通った光が強め合う条件を書け．また，波長 $\\lambda_{\\mathrm A}$ の光による明点は，O の明点もふくめてスクリーン上に全部で何個できるか．"
      },
      {
       "id": "2",
-      "tex": "$r\\ll a,\\ b$ として，波長 $\\lambda$ の $m$ 次の輪の半径 $r$ を $a,\\ b,\\ d,\\ m,\\ \\lambda$ で表せ．"
+      "tex": "$\\lambda_{\\mathrm A}$ の光の 2 次の明点の位置に，B の光の明点がちょうど重なっていた．B の波長を求めよ．また，この明点の $x$ を求めよ．"
      },
      {
       "id": "3",
-      "tex": "波長 $0.64\\ \\mu\\mathrm m$ の赤色の1次の輪が，ちょうど $r=40.0\\ \\mathrm{mm}$ に見えるようにしたい．近似を用いずに $a$ を有効数字3桁で求めよ．また，(2) の近似式を使うと $a$ はいくらと見積もられるか．"
+      "tex": "格子を溝に平行な軸のまわりに回して，光が格子面に入射角 $\\varphi$ で当たるようにする．角は格子の法線から測り，入射光と同じ側に傾く向きを正とする．\n(a) 強め合う向き $\\theta$ が満たす条件を，$d,\\ \\varphi,\\ \\lambda$ と整数 $m$ で表せ．\n(b) $\\varphi=30^\\circ$ のとき，$\\lambda_{\\mathrm A}$ の光の $m=+1$ と $m=-1$ の明点の向き $\\sin\\theta$ をそれぞれ求めよ．\n(c) ある人は「格子を傾けると，光から見た溝の間隔が $d\\cos\\varphi$ に縮むので，$d\\cos\\varphi\\sin\\theta=m\\lambda$ となる」と考えた．この考えの誤りを指摘せよ．"
      },
      {
       "id": "4",
-      "tex": "(3) の配置で，紫（$0.40\\ \\mu\\mathrm m$）から赤（$0.64\\ \\mu\\mathrm m$）までの光による1次の輪が見える範囲（$r$ の範囲）を求めよ．また，2次の輪は記録面のどの範囲に，どの波長範囲の光で見えるか．数値は有効数字2桁でよい．"
-     },
-     {
-      "id": "5",
-      "tex": "光源を十分遠くに移し，平行光を CD に垂直に当てると（目の位置は同じ），1次の輪のうち記録面上に見えるのはどの波長範囲か．(4) との違いの理由を (2) の式から説明せよ．"
+      "tex": "(3) の配置で，1 次（$m=+1$）の光の進む向きが入射光の向きから曲がる角（偏角）$D=\\theta-\\varphi$ を考える．$\\varphi$ を変えると $D$ は $\\theta=-\\varphi$ のとき最小になることを示し，最小の偏角 $D_{\\min}$ と $\\lambda$ の関係を求めよ．また，$\\lambda_{\\mathrm A}$ の光について $\\sin\\dfrac{D_{\\min}}{2}$ の値を求めよ．さらに，波長を精密に測るとき，最小の偏角を測ると都合がよい理由を述べよ．"
      }
     ]
    }
@@ -55,7 +51,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "水平な CD の記録面の中心 P を通る鉛直な軸上に，高さ a の光源 S と，高さ b の目 Q がある（図では S が Q より高い）．P から距離 r の溝に S から光が当たり，そこから Q へ光が向かう．溝を通る鉛直線と入射光のなす角が α，Q へ向かう光のなす角が β で，どちらの光も鉛直線に対して P 側にある．",
+   "alt": "左から来るランプの光が，縦に置いた回折格子のシートに垂直に当たる．格子から距離 L のところに格子と平行なスクリーンがあり，格子の法線とスクリーンの交点 O に 0 次の明点，その上に 1 次と 2 次の明点がある．格子から 2 次の明点へ向かう光が法線となす角が θ，2 次の明点の O からの距離が x．",
    "caption": ""
   }
  ],
@@ -63,28 +59,23 @@
   "parts": [
    {
     "id": "1",
-    "tex": "解説参照",
-    "grading": "記述"
+    "tex": "$d=2.0\\times10^{-6}\\ \\mathrm m$，$d\\sin\\theta=m\\lambda$（$m$ は整数），$7$ 個",
+    "grading": "d：2.0*10^(-6) [m] ; 明点の数：7個 ; 記述"
    },
    {
     "id": "2",
-    "tex": "$r=\\dfrac{m\\lambda}{d}\\cdot\\dfrac{ab}{a+b}$",
-    "grading": "r：(mλ/d) a b/(a+b)"
+    "tex": "B の波長 $4.0\\times10^{-7}\\ \\mathrm m$（B の 3 次），$x=0.75\\ \\mathrm m$",
+    "grading": "B の波長：4.0*10^(-7) [m] ; x：0.75 [m]"
    },
    {
     "id": "3",
-    "tex": "$a=278\\ \\mathrm{mm}$（近似式では $300\\ \\mathrm{mm}$）",
-    "grading": "a：278 [mm] ; 近似式による a：300 [mm]"
+    "tex": "(a) $d(\\sin\\theta-\\sin\\varphi)=m\\lambda$　(b) $m=+1$ で $0.80$，$m=-1$ で $0.20$　(c) 経路差は格子の前後の両方で生じ，入射側の経路差 $d\\sin\\varphi$ を引くのが正しい．溝の間隔を $d\\cos\\varphi$ にしても入射側の経路差は表せない",
+    "grading": "m=+1 の sin(θ)：0.80 ; m=-1 の sin(θ)：0.20 ; 記述"
    },
    {
     "id": "4",
-    "tex": "1次：$r=25\\ \\mathrm{mm}$（紫）〜 $40\\ \\mathrm{mm}$（赤）．2次：紫の輪が $r=51\\ \\mathrm{mm}$ に現れ，$58\\ \\mathrm{mm}$ の縁までに $0.40$〜$0.45\\ \\mu\\mathrm m$ の紫〜青の部分だけが見える",
-    "grading": "1次の輪の r の最小値：25 [mm] ; 1次の輪の r の最大値：40 [mm] ; 記述"
-   },
-   {
-    "id": "5",
-    "tex": "$0.40$〜$0.58\\ \\mu\\mathrm m$（紫〜黄）．平行光は $a\\to\\infty$ にあたり，$\\dfrac{ab}{a+b}$ が大きくなって輪が外へ広がり，赤が記録面の外に出るため",
-    "grading": "見える最長の波長：0.58 [μm] ; 記述"
+    "tex": "$2d\\sin\\dfrac{D_{\\min}}{2}=\\lambda$，$\\sin\\dfrac{D_{\\min}}{2}=0.15$．最小の偏角の近くでは格子の向きが少しずれても偏角がほとんど変わらないので，格子の向きを正確に合わせなくても $D_{\\min}$ を精密に測れるから",
+    "grading": "λ：2 d sin(D_min/2) ; sin(D_min/2)：0.15 ; 記述"
    }
   ]
  },
@@ -95,31 +86,33 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1) 強め合いの条件}\n\n隣り合う溝 K（P に近い方）と L（P から遠い方）に，S からの光がほぼ平行に入るとする．S が軸上（P 側の上方）にあるので，入射光は P 側から外向きに進み，K に先に，L に後で届く．基板内で入射光の波面に沿って測ると，L に届く光は K に届く光より $d\\sin\\alpha_n$ だけ長く基板内を進む．一方 Q も P 側の上方にあるので，回折光は内向き（P の方へ）に進み，L からの光は K からの光より $d\\sin\\beta_n$ だけ長く進む．したがって光路差は\n\\[ n\\,d(\\sin\\alpha_n+\\sin\\beta_n)=d(n\\sin\\alpha_n+n\\sin\\beta_n)=d(\\sin\\alpha+\\sin\\beta) \\]\nとなり，強め合う条件は $\\boldsymbol{d(\\sin\\alpha+\\sin\\beta)=m\\lambda}$．屈折の法則 $\\sin\\alpha=n\\sin\\alpha_n$ により\\textbf{基板の屈折率は打ち消し合う}（基板内では波長が $1/n$ になるが，同じ割合で角度の正弦も小さくなる）．\n\n\\textbf{(2) 近軸近似}\n\n$\\sin\\alpha=\\dfrac{r}{\\sqrt{r^2+a^2}}\\fallingdotseq\\dfrac ra$，$\\sin\\beta\\fallingdotseq\\dfrac rb$ より $r\\Bigl(\\dfrac1a+\\dfrac1b\\Bigr)=\\dfrac{m\\lambda}{d}$，\n\\[ \\boldsymbol{r=\\frac{m\\lambda}{d}\\cdot\\frac{ab}{a+b}}. \\]\nレンズの式に似て，光源までの距離と目までの距離の「調和平均の半分」が輪の大きさを決める．\n\n\\textbf{(3) 光源の高さ}\n\n$\\sin\\beta=\\dfrac{40.0}{\\sqrt{40.0^2+150^2}}=0.2577$，$m=1$ で $\\sin\\alpha+\\sin\\beta=\\dfrac{0.64}{1.60}=0.400$ だから $\\sin\\alpha=0.1423$．$\\tan\\alpha=\\dfrac{0.1423}{\\sqrt{1-0.1423^2}}=0.1438=\\dfrac{40.0}{a}$ より\n\\[ \\boldsymbol{a=278\\ \\mathrm{mm}}. \\]\n近似式では $\\dfrac1a=\\dfrac{0.64\\times10^{-3}}{1.60\\times10^{-3}\\times40.0}-\\dfrac1{150}=\\dfrac1{300}$ より $\\boldsymbol{a=300\\ \\mathrm{mm}}$ となり，約 $8\\%$ ずれる（$\\sin\\beta$ を $r/b$ と近似した誤差が大きい）．\n\n\\textbf{(4) 見える輪の範囲}\n\n$a=278\\ \\mathrm{mm}$，$b=150\\ \\mathrm{mm}$ のもとで，$f(r)=\\dfrac{r}{\\sqrt{r^2+a^2}}+\\dfrac{r}{\\sqrt{r^2+b^2}}$ は $r$ の増加関数なので，$f(r)=m\\lambda/d$ の解は $\\lambda$ が大きいほど外側にある．\n\\begin{itemize}\n  \\item 1次の紫：$f(r)=0.250$ を解くと $r\\fallingdotseq25\\ \\mathrm{mm}$．1次の赤は (3) より $40\\ \\mathrm{mm}$．よって1次の輪は $\\boldsymbol{25\\ \\mathrm{mm}}$（紫，内側）から $\\boldsymbol{40\\ \\mathrm{mm}}$（赤，外側）に並び，すべて記録面上にある．\n  \\item 2次の紫：$f(r)=0.500$ より $r\\fallingdotseq51\\ \\mathrm{mm}$．縁 $r=58\\ \\mathrm{mm}$ では $f(58)=\\dfrac{58}{284}+\\dfrac{58}{161}=0.565$ なので，そこに来る2次の波長は $\\lambda=\\dfrac{0.565\\times1.60}{2}=0.45\\ \\mu\\mathrm m$．2次の輪は $\\boldsymbol{51\\ \\mathrm{mm}}$ から縁までに，$\\boldsymbol{0.40\\sim0.45\\ \\mu\\mathrm m}$ の紫〜青の部分だけが見える（赤の2次は $87\\ \\mathrm{mm}$ で CD の外）．\n\\end{itemize}\n\n\\textbf{(5) 平行光の場合}\n\n垂直入射では $\\alpha=0$ なので条件は $d\\sin\\beta=m\\lambda$．縁 $r=58\\ \\mathrm{mm}$ で $\\sin\\beta=\\dfrac{58}{\\sqrt{58^2+150^2}}=0.361$，そこに来る1次の波長は $\\lambda=d\\sin\\beta=0.58\\ \\mu\\mathrm m$．紫の1次は $\\sin\\beta=0.25$ で $r=39\\ \\mathrm{mm}$ にあるから，見えるのは $\\boldsymbol{0.40\\sim0.58\\ \\mu\\mathrm m}$（紫〜黄）で，赤の1次（$r=65\\ \\mathrm{mm}$）は記録面の外に出て見えない．\n\n平行光は $a\\to\\infty$ にあたり，(2) の $\\dfrac{ab}{a+b}$ が $b$ まで大きくなる．光源が近いと入射光自身が外向きに傾いていて $\\sin\\alpha$ の分だけ回折に「助走」がつくので，同じ波長が内側で条件を満たし輪が縮む．光源を目の近くに置くほど輪は小さくなり，$a=b$ では平行光の約半分になる．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　隣り合う溝を通る 2 つの光の経路差を，格子の前（入射側）と後（出射側）の両方で考える．\n\n\\textbf{(1)}　$d=\\dfrac{1\\ \\mathrm{mm}}{500}=\\boldsymbol{2.0\\times10^{-6}\\ \\mathrm m}$．垂直入射では入射側の経路差はなく，出射側の経路差は $d\\sin\\theta$ なので，強め合う条件は\n\\[ d\\sin\\theta=m\\lambda\\quad(m\\text{ は整数}) \\]\n$|\\sin\\theta|<1$ より $|m|<\\dfrac{d}{\\lambda_{\\mathrm A}}=\\dfrac{2.0\\times10^{-6}}{6.0\\times10^{-7}}=3.3$ なので $m=0,\\ \\pm1,\\ \\pm2,\\ \\pm3$ の $\\boldsymbol{7}$ 個（スクリーンは十分広いので，すべてスクリーンに当たる）．\n\n\\textbf{(2)}　$\\lambda_{\\mathrm A}$ の 2 次は $\\sin\\theta=\\dfrac{2\\lambda_{\\mathrm A}}{d}=0.60$．B の $n$ 次がここに重なるとすると $n\\lambda_{\\mathrm B}=2\\lambda_{\\mathrm A}=1.2\\times10^{-6}\\ \\mathrm m$．$n=1$ では $1.2\\times10^{-6}\\ \\mathrm m$，$n=2$ では $\\lambda_{\\mathrm A}$ そのもの，$n=4$ では $3.0\\times10^{-7}\\ \\mathrm m$ で，可視光の範囲にあって $\\lambda_{\\mathrm A}$ と異なるのは $n=3$ だけである．よって\n\\[ \\lambda_{\\mathrm B}=\\boldsymbol{4.0\\times10^{-7}\\ \\mathrm m} \\]\n$\\cos\\theta=0.80$ より $\\tan\\theta=0.75$ で，$x=L\\tan\\theta=\\boldsymbol{0.75\\ \\mathrm m}$．\n\n\\textbf{(3)}\n(a) 入射光が角 $\\varphi$ で斜めに当たると，隣り合う溝に届くまでに入射側で経路差 $d\\sin\\varphi$ が生じる．出射側の経路差は $d\\sin\\theta$ で，両者は角の符号の決め方から逆の向きにはたらく（$\\theta=\\varphi$ のまっすぐ進む光では打ち消し合って $0$）．よって\n\\[ \\boldsymbol{d(\\sin\\theta-\\sin\\varphi)=m\\lambda} \\]\n(b) $\\sin\\theta=\\sin\\varphi+\\dfrac{m\\lambda_{\\mathrm A}}{d}=0.50\\pm0.30$ より，$m=+1$ で $\\boldsymbol{0.80}$，$m=-1$ で $\\boldsymbol{0.20}$．\n(c) 隣り合う溝を通る 2 つの光の経路差は，格子に届く前に生じる $d\\sin\\varphi$ と，通った後に生じる $d\\sin\\theta$ の差である．溝の間隔を入射光に垂直な面に射影して $d\\cos\\varphi$ としても，この入射側の経路差 $d\\sin\\varphi$ は表されず，出射側の経路差も正しく表されない．実際，この考えでは $\\varphi=30^\\circ$ の $m=\\pm1$ が $\\sin\\theta=\\pm\\dfrac{0.30}{0.87}=\\pm0.35$ となり，左右対称な向きになってしまうが，(b) のとおり実際の明点は非対称に並ぶ．\n\n\\textbf{(4)}　$\\sin\\theta=\\sin\\varphi+\\dfrac\\lambda d$ を $\\varphi$ で微分すると $\\cos\\theta\\dfrac{d\\theta}{d\\varphi}=\\cos\\varphi$ なので\n\\[ \\frac{dD}{d\\varphi}=\\frac{\\cos\\varphi}{\\cos\\theta}-1 \\]\nこれが $0$ となるのは $\\cos\\theta=\\cos\\varphi$，1 次の光では $\\theta\\neq\\varphi$ なので $\\theta=-\\varphi$．このとき $\\varphi$ が負から増えるにつれ $\\dfrac{dD}{d\\varphi}$ は負から正に変わるので $D$ は最小になる．$\\theta=-\\varphi=\\dfrac{D_{\\min}}{2}$ を条件式に代入すると $d\\left(\\sin\\dfrac{D_{\\min}}2+\\sin\\dfrac{D_{\\min}}2\\right)=\\lambda$，すなわち\n\\[ \\boldsymbol{2d\\sin\\frac{D_{\\min}}{2}=\\lambda},\\qquad \\sin\\frac{D_{\\min}}{2}=\\frac{\\lambda_{\\mathrm A}}{2d}=\\boldsymbol{0.15} \\]\n最小の偏角では $\\dfrac{dD}{d\\varphi}=0$ なので，格子の向き $\\varphi$ が少しずれても $D$ はそのずれの 2 乗の程度しか変わらない．格子の向きを正確に知らなくても，格子を回して光の曲がりが最も小さくなるところを探し，そのときの偏角（入射光と出射光の向きの差）だけを測れば $\\lambda$ が精密に決まる．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "反射型格子に光源と目が同じ側の軸上から向かうと強め合いの条件は $d(\\sin\\alpha+\\sin\\beta)=m\\lambda$ となり，基板の屈折率は屈折の法則で打ち消される．近軸では輪の半径が $\\frac{m\\lambda}{d}\\frac{ab}{a+b}$ と光源と目の距離の「レンズの式」型の組み合わせで決まるので，光源を近づけると輪が縮み，どの次数・どの色が記録面に入るかが変わる．"
+  "tex": "格子を通る光の強め合いでは，隣り合う溝の間の経路差が入射側（$d\\sin\\varphi$）と出射側（$d\\sin\\theta$）の両方で生じ，条件は $d(\\sin\\theta-\\sin\\varphi)=m\\lambda$ となる．異なる波長の異なる次数の明点は重なりうる．偏角は $\\theta=-\\varphi$ の対称な配置で最小となり，$2d\\sin(D_{\\min}/2)=\\lambda$ が成り立つ．最小の近くでは格子の向きのずれに鈍いので，精密な測定に向く．"
  },
  "concepts": [
   "light-interference",
-  "refraction-light",
-  "lens-imaging"
+  "interference"
  ],
- "laws": [],
+ "laws": [
+  "interference-condition"
+ ],
  "misconceptions": [],
  "tags": [
   "回折格子",
-  "反射型格子",
-  "CD",
-  "屈折率の打ち消し",
-  "近軸近似"
+  "透過型格子",
+  "斜め入射",
+  "最小の偏角",
+  "次数の重なり",
+  "経路差"
  ],
  "provenance": {
   "created": "2026-11-08",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

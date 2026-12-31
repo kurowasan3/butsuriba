@@ -1,0 +1,164 @@
+{
+ "id": "PHY-IND-073",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "同軸ケーブルを進む電圧の波：単位長さの電気容量・自己インダクタンスから決まる速さと特性インピーダンス，開いた端での反射とエネルギー",
+ "course": "物理",
+ "level": 5,
+ "minutes": 35,
+ "format": [
+  "derivation",
+  "written",
+  "numeric"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "半径 $a$ の導体の円柱（内導体）と，それと同じ軸をもつ内半径 $b$ の導体の円筒（外導体）からなる，長さ $l$ の同軸ケーブルがある．導体の間は真空で，真空の誘電率を $\\varepsilon_0$，透磁率を $\\mu_0$ とする．導体の抵抗は無視し，$l$ は $b$ より十分長い．\n・内導体に単位長さあたり $\\lambda$，外導体に $-\\lambda$ の電荷があるとき，導体の間の軸から距離 $\\rho$ の点の電場の強さは $\\dfrac{\\lambda}{2\\pi\\varepsilon_0\\rho}$ である．\n・内導体に電流 $I$，外導体に逆向きの電流 $I$ が流れるとき，導体の間の軸から距離 $\\rho$ の点の磁場の強さは $\\dfrac{\\mu_0I}{2\\pi\\rho}$ で，導体の外側（外導体の外，内導体の中）の磁場は無視できる．\n\n図のように，ケーブルの左端で，起電力 $E$，内部抵抗 $r$ の電池をスイッチ S を通して内導体と外導体の間につなぐ．ケーブルの右端は何もつながず開いておく．はじめケーブルに電荷も電流もない．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "ケーブルの単位長さあたりの電気容量 $C'$ と，単位長さあたりの自己インダクタンス $L'$（単位長さの部分で，軸をふくむ平面のうち導体の間の部分を貫く磁束を $L'I$ と表す）を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "S を閉じると，内導体と外導体の間の電圧が $V$，内導体の電流が $I$ である部分が，その先端（波面）を一定の速さ $u$ で右へ広げていく．波面より先は電圧も電流も $0$ である．時間 $\\Delta t$ の間に新しく電圧 $V$ になる部分に必要な電荷と，波面をまたぐ長方形の回路についての電磁誘導の法則を考えて，$u$ と，比 $Z=\\dfrac{V}{I}$（特性インピーダンス）を，$\\varepsilon_0$，$\\mu_0$，$a$，$b$ で表せ．また，$\\sqrt{\\dfrac{\\mu_0}{\\varepsilon_0}}=120\\pi\\ \\Omega$，$\\log\\dfrac{b}{a}=1.25$ のとき，$Z$ の値を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "S を閉じた直後に波面が右端に達するまでの間の，ケーブルの電圧 $V_1$ と電流 $I_1$ を，$E$，$r$，$Z$ で表せ．また，電圧 $V_1$ になった部分の，単位長さあたりの電場のエネルギーと磁場のエネルギーの比（電場：磁場）を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "$r=Z$ の場合を考える．波面は右端で反射してもどってくる．開いた端では電流が $0$ でなければならないので，反射して左へ進む波は電流を打ち消し，電圧を加える．S を閉じてから，左端の電圧が初めて $E$ になる時刻と，その後のケーブルの各点の電圧を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$r\\neq Z$ のときは，波は両端で反射をくり返し，最終的にケーブル全体の電圧は $E$，電流は $0$ になる．S を閉じてから最終的な状態になるまでに内部抵抗 $r$ で発生する熱の合計を求めよ．また，それが $r$ によらない理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左：同軸ケーブルの断面．半径 a の内導体と，内半径 b の外導体が同じ中心をもつ．右：長さ l の同軸ケーブルを横から見た図．左端で，起電力 E，内部抵抗 r の電池とスイッチ S が内導体と外導体の間につながれ，右端は開いている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$C'=\\dfrac{2\\pi\\varepsilon_0}{\\log(b/a)}$，$L'=\\dfrac{\\mu_0}{2\\pi}\\log\\dfrac{b}{a}$",
+    "grading": "C'：2π ε_0/log(b/a) ; L'：μ_0 log(b/a)/(2π)"
+   },
+   {
+    "id": "2",
+    "tex": "$u=\\dfrac{1}{\\sqrt{\\varepsilon_0\\mu_0}}$，$Z=\\dfrac{1}{2\\pi}\\sqrt{\\dfrac{\\mu_0}{\\varepsilon_0}}\\log\\dfrac{b}{a}$，$75\\ \\Omega$",
+    "grading": "u：1/sqrt(ε_0 μ_0) ; Z：sqrt(μ_0/ε_0) log(b/a)/(2π) ; 値：75 [Ω]"
+   },
+   {
+    "id": "3",
+    "tex": "$V_1=\\dfrac{ZE}{Z+r}$，$I_1=\\dfrac{E}{Z+r}$，$1:1$",
+    "grading": "V_1：Z E/(Z+r) ; I_1：E/(Z+r) ; 比：1"
+   },
+   {
+    "id": "4",
+    "tex": "時刻 $2l\\sqrt{\\varepsilon_0\\mu_0}$．その後はどの点も電圧 $E$（電流 $0$）",
+    "grading": "時刻：2l sqrt(ε_0 μ_0) ; 電圧：E"
+   },
+   {
+    "id": "5",
+    "tex": "$\\dfrac{\\pi\\varepsilon_0lE^2}{\\log(b/a)}$（$=\\frac12C'lE^2$）．電池が送り出す電荷は最終状態だけで決まる $C'lE$ で，電池の仕事 $C'lE^2$ の半分がたくわえられ，残りの半分が熱になるから",
+    "grading": "熱：π ε_0 l E^2/log(b/a) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　ケーブルは，単位長さあたり $C'$ のコンデンサーと $L'$ のコイルが連続にならんだものとみなせる．波面が $u\\Delta t$ 進むと，その部分を電圧 $V$ に充電する電荷 $C'Vu\\Delta t$ が電流 $I$ で運ばれ，その部分に電流 $I$ の磁束 $L'Iu\\Delta t$ が新しく生じる．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　内導体と外導体の電位差は\n\\[ V=\\int_a^b\\frac{\\lambda}{2\\pi\\varepsilon_0\\rho}d\\rho=\\frac{\\lambda}{2\\pi\\varepsilon_0}\\log\\frac{b}{a}\\qquad\\therefore\\quad C'=\\frac{\\lambda}{V}=\\boldsymbol{\\frac{2\\pi\\varepsilon_0}{\\log(b/a)}} \\]\n軸をふくむ平面の，導体の間の部分（幅 $b-a$，長さ $1$）を貫く磁束は\n\\[ \\int_a^b\\frac{\\mu_0I}{2\\pi\\rho}d\\rho=\\frac{\\mu_0I}{2\\pi}\\log\\frac{b}{a}\\qquad\\therefore\\quad L'=\\boldsymbol{\\frac{\\mu_0}{2\\pi}\\log\\frac{b}{a}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　時間 $\\Delta t$ に新しく電圧 $V$ になる長さ $u\\Delta t$ の部分には電荷 $C'Vu\\Delta t$ が必要で，これを電流 $I$ が運ぶので $I\\Delta t=C'Vu\\Delta t$，すなわち $I=C'uV$．\n\n波面の前後をまたぐ，軸をふくむ平面内の長方形の回路（左の辺で電圧 $V$，右の辺で電圧 $0$）を考える．この回路を貫く磁束は時間 $\\Delta t$ に $L'Iu\\Delta t$ 増えるので，電磁誘導の法則より $V=L'uI$．2式から\n\\[ u^2=\\frac{1}{L'C'}\\qquad\\therefore\\quad u=\\boldsymbol{\\frac{1}{\\sqrt{\\varepsilon_0\\mu_0}}},\\qquad Z=\\frac{V}{I}=\\sqrt{\\frac{L'}{C'}}=\\boldsymbol{\\frac{1}{2\\pi}\\sqrt{\\frac{\\mu_0}{\\varepsilon_0}}\\log\\frac{b}{a}} \\]\n$u$ は光の速さである．数値は $Z=\\dfrac{120\\pi}{2\\pi}\\times1.25=\\boldsymbol{75\\ \\Omega}$．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　電池から見ると，ケーブルは抵抗 $Z$ と同じにふるまう（$V=ZI$）．$E=rI_1+V_1$，$V_1=ZI_1$ より\n\\[ V_1=\\boldsymbol{\\frac{ZE}{Z+r}},\\qquad I_1=\\boldsymbol{\\frac{E}{Z+r}} \\]\n単位長さあたりの電場のエネルギーは $\\dfrac12C'V_1^2$，磁場のエネルギーは $\\dfrac12L'I_1^2=\\dfrac12L'\\dfrac{V_1^2}{Z^2}=\\dfrac12C'V_1^2$ なので，比は $\\boldsymbol{1:1}$．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　$r=Z$ なので $V_1=\\dfrac{E}{2}$，$I_1=\\dfrac{E}{2Z}$．右端に達した波は，電流 $-I_1$，電圧 $+\\dfrac{E}{2}$ の波となって左へもどり，その通った部分は電圧 $E$，電流 $0$ になる．もどる波が左端に達するのは時刻\n\\[ \\frac{2l}{u}=\\boldsymbol{2l\\sqrt{\\varepsilon_0\\mu_0}} \\]\nこのとき電池の電流は $0$，内部抵抗の電圧降下も $0$ なので，左端の電圧は $E$ で，電池から見て新しい波は生じない（$r=Z$ なので反射もない）．その後は\\textbf{どの点も電圧 $E$}，電流 $0$ のままである．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　最終状態ではケーブル全体（電気容量 $C'l$）が電圧 $E$ で，電流は $0$ なので磁場のエネルギーはない．電池が送り出した電荷の合計は，途中の反射のしかたによらず $C'lE$ なので，電池の仕事は $C'lE^2$．たくわえられたのは $\\dfrac12C'lE^2$ だから，熱は\n\\[ C'lE^2-\\frac12C'lE^2=\\frac12C'lE^2=\\boldsymbol{\\frac{\\pi\\varepsilon_0lE^2}{\\log(b/a)}} \\]\n$r$ によらない．$r$ は「どれだけの回数の反射でどれだけの時間をかけて充電が終わるか」を変えるだけで，電池の仕事とたくわえられるエネルギーはどちらも最終状態だけで決まるからである（ふつうのコンデンサーを抵抗を通して充電するとき，抵抗の値によらず半分が熱になるのと同じ）．(4) の $r=Z$ のときも，$0\\le t\\le\\dfrac{2l}{u}$ の間の熱 $Z\\left(\\dfrac{E}{2Z}\\right)^2\\dfrac{2l}{u}=\\dfrac12C'lE^2$ で一致する．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "同軸ケーブルは単位長さあたり $C'$，$L'$ をもつ．波面での電荷の保存 $I=C'uV$ と電磁誘導 $V=L'uI$ から $u=1/\\sqrt{L'C'}$（光速），$Z=\\sqrt{L'/C'}$．電池からはケーブルが抵抗 $Z$ に見え，開いた端では電流を打ち消す波が反射する．最終的な熱は反射のしかたによらず，コンデンサーの充電と同じく電池の仕事の半分．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "capacitor",
+  "wave-basics"
+ ],
+ "laws": [
+  "capacitance",
+  "faraday-law",
+  "capacitor-energy",
+  "wave-speed"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "同軸ケーブル",
+  "特性インピーダンス",
+  "電圧の波",
+  "反射",
+  "電気容量",
+  "自己インダクタンス",
+  "エネルギー"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：RMPh 2017 T3 帯線路）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

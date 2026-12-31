@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "THM",
  "unit": "THM-03",
- "topic": "再生器でつないだ2温度シリンダーの機関（長方形サイクルの熱効率がカルノー効率になる理由）",
+ "topic": "p–V 図で与えたスターリングサイクルの熱効率（再生器の効果，回収率，体積比を大きくしたときの極限）",
  "course": "物理",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "derivation"
  ],
@@ -15,34 +15,38 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，高温物体に接して絶対温度 $3T$ に保たれたシリンダー H と，低温物体に接して絶対温度 $T$ に保たれたシリンダー C を，再生器 G を含む細い管でつなぎ，全体に $1$ mol の理想気体を封入した．H，C にはなめらかに動くピストン $\\mathrm{P_H}$，$\\mathrm{P_C}$ がついていて，H，C 内の気体の体積をそれぞれ $V_{\\rm H}$，$V_{\\rm C}$ とする．管と再生器の体積は無視でき，気体の圧力 $p$ は装置内のどこでも等しい．H 内の気体はつねに温度 $3T$，C 内の気体はつねに温度 $T$ である．再生器 G は，C から H へ移る気体を温度 $T$ から $3T$ まで加熱し，H から C へ移る気体を $3T$ から $T$ まで冷却する．G は気体とだけ熱をやりとりし，1 サイクルの間に G が気体とやりとりする熱量の合計は $0$ である．気体定数を $R$ とする．\n\nピストンをゆっくり動かして，装置の状態を次のサイクル 1 → 2 → 3 → 4 → 1 に沿って変える（$V_0$ は正の定数）．\n1 → 2：$\\mathrm{P_C}$ を止めたまま $\\mathrm{P_H}$ を動かし，$(V_{\\rm H},V_{\\rm C})$ を $(V_0,\\,V_0)$ から $(4V_0,\\,V_0)$ へ．\n\n2 → 3：$\\mathrm{P_H}$ を止めたまま $\\mathrm{P_C}$ を動かし，$(4V_0,\\,V_0)$ から $(4V_0,\\,2V_0)$ へ．\n\n3 → 4：$\\mathrm{P_C}$ を止めたまま，$(4V_0,\\,2V_0)$ から $(V_0,\\,2V_0)$ へ．\n\n4 → 1：$\\mathrm{P_H}$ を止めたまま，$(V_0,\\,2V_0)$ から $(V_0,\\,V_0)$ へ．\n\n必要なら，$a>0$ として $\\displaystyle\\int_{x_1}^{x_2}\\frac{dx}{ax+b}=\\frac1a\\log\\frac{ax_2+b}{ax_1+b}$（$\\log$ は自然対数）を用いてよい．"
+    "tex": "なめらかに動くピストンのついた1つのシリンダーに，$n$ [mol] の単原子分子理想気体を閉じこめる．シリンダーを高温の熱源に触れさせたり低温の熱源に触れさせたりしながらピストンを動かし，気体の状態を図の $p$–$V$ 図のように A→B→C→D→A と1巡させる．A→B と C→D は等温変化，B→C と D→A は体積一定の変化であり，各状態の体積と圧力は図に示したとおりである．気体定数を $R$ とし，$T_0=\\dfrac{p_0V_0}{nR}$ とおく．以下，熱量は気体が吸収する向きを正とする．"
    },
    {
     "type": "figure",
     "ref": "q-fig"
    },
    {
+    "type": "text",
+    "tex": "必要なら，$\\log_e2\\approx0.693$ を用いてよい．"
+   },
+   {
     "type": "parts",
     "items": [
      {
       "id": "1",
-      "tex": "圧力 $p$ を $V_{\\rm H}$，$V_{\\rm C}$，$R$，$T$ で表せ．"
+      "tex": "状態 A と C の温度 $T_{\\rm A}$，$T_{\\rm C}$ を $T_0$ で表せ．また，各過程で気体が吸収する熱量 $Q_{\\rm AB}$，$Q_{\\rm BC}$，$Q_{\\rm CD}$，$Q_{\\rm DA}$ を $p_0V_0$ を用いて表せ．"
      },
      {
       "id": "2",
-      "tex": "1 サイクルの間に気体がピストン $\\mathrm{P_H}$ にした仕事 $Y$ と，ピストン $\\mathrm{P_C}$ にした仕事 $Z$ を求めよ．"
+      "tex": "1巡の間に気体が外にした正味の仕事 $W$ を求めよ．また，熱効率 $\\eta$（気体が吸収した熱量の和に対する $W$ の割合）を求め，その値を有効数字2桁で答えよ．"
      },
      {
       "id": "3",
-      "tex": "H 内の気体の物質量が $\\Delta n_{\\rm H}$ だけ変化し，$\\mathrm{P_H}$ が $\\Delta V_{\\rm H}$ だけ動く微小な変化の間に，H 内の気体が高温物体から受け取る熱量は\n\\[ \\Delta Q=p\\,\\Delta V_{\\rm H}-3RT\\,\\Delta n_{\\rm H} \\]\nで与えられる（第 2 項は，H と管の境目で H 内の気体が管の気体を押し出す，または管の気体に押し込まれるときの仕事を表す）．1 サイクルの間に気体が高温物体から受け取る熱量 $Q_{\\rm H}$，低温物体へ放出する熱量 $Q_{\\rm C}$，およびこの機関の熱効率 $\\eta$ を求めよ．"
+      "tex": "シリンダーとは別に，熱をたくわえておける装置（再生器）を用意し，B→C で気体が放出する熱をすべて再生器にたくわえ，D→A ではその熱をそのまま気体に戻すことにする．このとき高温の熱源から気体が受け取る熱量 $Q_{\\rm in}$ と，熱効率 $\\eta'$ を求めよ．また，$\\eta'$ を，温度 $T_{\\rm A}$ と $T_{\\rm C}$ の熱源の間ではたらくカルノー機関の効率 $1-\\dfrac{T_{\\rm C}}{T_{\\rm A}}$ と比べよ．"
      },
      {
       "id": "4",
-      "tex": "2 → 3 の過程では $\\mathrm{P_H}$ は止まっているが，H 内の気体は高温物体と熱をやりとりする．この過程で H 内の気体が高温物体から受け取る熱量を求め，それが正である理由を説明せよ．"
+      "tex": "実際の再生器は，B→C で放出された熱のうち割合 $\\varepsilon$（$0\\le\\varepsilon\\le1$）しか D→A で気体に戻せず，不足分は高温の熱源から補う．熱効率を $0.40$ にするのに必要な $\\varepsilon$ を有効数字2桁で求めよ．"
      },
      {
       "id": "5",
-      "tex": "状態 1 を $(V_{\\rm H},V_{\\rm C})=(a,\\,b)$ とし，$V_{\\rm H}$ を $a\\to a'$，$V_{\\rm C}$ を $b\\to b'$（$a<a'$，$b<b'$）と変える同じ形の長方形サイクルを考える．$a,\\,a',\\,b,\\,b'$ の値によらず，熱効率が(3)の $\\eta$ に等しいことを示せ．"
+      "tex": "再生器を使わずに，高温側の等温変化の温度を $T_{\\rm H}$，低温側を $T_{\\rm L}$，体積の比を $r=\\dfrac{V_{\\rm B}}{V_{\\rm A}}$ としたときの熱効率 $\\eta(r)$ を求めよ．$r$ を限りなく大きくしたときの $\\eta(r)$ の極限を求め，再生器がなくても $r$ を大きくすると効率がこの値に近づく理由と，$r$ をどれほど大きくしてもこの値をこえない理由を述べよ．"
      }
     ]
    }
@@ -55,45 +59,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "左に高温物体（温度 3T）に接したシリンダー H，右に低温物体（温度 T）に接したシリンダー C があり，下部どうしが再生器 G を含む細い管でつながれている．H の上にはピストン P_H，C の上にはピストン P_C があり，気体の体積は V_H，V_C．気体は全体で 1 mol，圧力 p は装置内で共通である．",
+   "alt": "横軸 V，縦軸 p の図．A（V₀，2p₀）から等温曲線で B（4V₀，p₀/2）へ，体積一定で C（4V₀，p₀/4）へ，等温曲線で D（V₀，p₀）へ，体積一定で A へ戻る1巡の経路．矢印で向きが示されている．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸 V_H，縦軸 V_C の長方形のサイクル．1（V₀，V₀）から2（4V₀，V₀）へ P_H だけで膨張，3（4V₀，2V₀）へ P_C だけ，4（V₀，2V₀）へ P_H だけで圧縮，1へ P_C だけで戻る．赤い破線は V_H+3V_C=一定 の右下がりの等圧線で，2と4は同じ等圧線上にあり，3を通る線はその右上にある．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$p=\\dfrac{3RT}{V_{\\rm H}+3V_{\\rm C}}$",
-    "grading": "p：3 R T/(V_H+3 V_C)"
+    "tex": "$T_{\\rm A}=2T_0$，$T_{\\rm C}=T_0$；$Q_{\\rm AB}=4p_0V_0\\log_e2$，$Q_{\\rm BC}=-\\dfrac32p_0V_0$，$Q_{\\rm CD}=-2p_0V_0\\log_e2$，$Q_{\\rm DA}=\\dfrac32p_0V_0$",
+    "grading": "T_A：2 T_0 ; T_C：T_0 ; Q_AB：4 log(2) p_0 V_0 ; Q_BC：-(3/2) p_0 V_0 ; Q_CD：-2 log(2) p_0 V_0 ; Q_DA：(3/2) p_0 V_0"
    },
    {
     "id": "2",
-    "tex": "$Y=3RT\\log\\dfrac{49}{40}$，$Z=-RT\\log\\dfrac{49}{40}$",
-    "grading": "Y：3 R T log(49/40) ; Z：-R T log(49/40)"
+    "tex": "$W=2p_0V_0\\log_e2$，$\\eta=\\dfrac{2\\log_e2}{4\\log_e2+\\frac32}\\approx0.32$",
+    "grading": "W：2 log(2) p_0 V_0 ; η：2 log(2)/(4 log(2)+3/2) ; η の値：0.32"
    },
    {
     "id": "3",
-    "tex": "$Q_{\\rm H}=3RT\\log\\dfrac{49}{40}$，$Q_{\\rm C}=RT\\log\\dfrac{49}{40}$，$\\eta=\\dfrac23$",
-    "grading": "Q_H：3 R T log(49/40) ; Q_C：R T log(49/40) ; η：2/3"
+    "tex": "$Q_{\\rm in}=4p_0V_0\\log_e2$，$\\eta'=\\dfrac12$（カルノー機関の効率 $\\dfrac12$ に等しい）",
+    "grading": "Q_in：4 log(2) p_0 V_0 ; η'：1/2 ; 記述"
    },
    {
     "id": "4",
-    "tex": "$\\dfrac{18}{35}RT$（C の膨張で圧力が下がり，H から気体が押し出されるので，H 内の気体は温度一定のまま外へ仕事をし，その分の熱を吸収する）",
-    "grading": "受け取る熱量：(18/35) R T ; 記述"
+    "tex": "$\\varepsilon\\approx0.54$",
+    "grading": "ε：0.54"
    },
    {
     "id": "5",
-    "tex": "どの長方形でも $Z=-\\dfrac13Y$ となるので $\\eta=1-\\dfrac13=\\dfrac23$",
-    "grading": "記述"
+    "tex": "$\\eta(r)=\\dfrac{(T_{\\rm H}-T_{\\rm L})\\log_er}{T_{\\rm H}\\log_er+\\frac32(T_{\\rm H}-T_{\\rm L})}$，極限は $1-\\dfrac{T_{\\rm L}}{T_{\\rm H}}$．$r$ が大きいと等温変化の熱に比べて定積変化の熱が無視でき，効率はカルノー機関の効率に近づくが，定積変化の熱がつねに加わるのでこえない",
+    "grading": "η(r)：(T_H-T_L) log(r)/(T_H log(r)+(3/2) (T_H-T_L)) ; 極限：1-T_L/T_H ; 記述"
    }
   ]
  },
@@ -103,36 +98,36 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1) 圧力}\n\nH 内，C 内の物質量を $n_{\\rm H}$，$n_{\\rm C}$ とすると，状態方程式 $pV_{\\rm H}=n_{\\rm H}R\\cdot3T$，$pV_{\\rm C}=n_{\\rm C}RT$ と $n_{\\rm H}+n_{\\rm C}=1$ より\n\\[ \\frac{pV_{\\rm H}}{3RT}+\\frac{pV_{\\rm C}}{RT}=1 \\quad\\therefore\\quad p=\\boldsymbol{\\frac{3RT}{V_{\\rm H}+3V_{\\rm C}}} \\]\n圧力は $V_{\\rm H}+3V_{\\rm C}$ だけで決まる．H の気体は温度が 3 倍なので，同じ体積に入る物質量が $\\frac13$ になり，体積の「効き方」が C の $\\frac13$ になるのである．このため $V_{\\rm H}$–$V_{\\rm C}$ 平面上で等圧線は $V_{\\rm H}+3V_{\\rm C}=$一定 の直線になる（解答図）．\nまた $n_{\\rm H}=\\dfrac{pV_{\\rm H}}{3RT}=\\dfrac{V_{\\rm H}}{V_{\\rm H}+3V_{\\rm C}}$ で，状態 1，2，3，4 では $n_{\\rm H}=\\frac14,\\ \\frac47,\\ \\frac25,\\ \\frac17$ である．\n\n\\textbf{(2) 各ピストンにした仕事}\n\n$\\mathrm{P_H}$ が動くのは 1 → 2（$V_{\\rm C}=V_0$）と 3 → 4（$V_{\\rm C}=2V_0$）である．\n\\[ Y_{12}=\\int_{V_0}^{4V_0}\\frac{3RT\\,dV_{\\rm H}}{V_{\\rm H}+3V_0}=3RT\\log\\frac74,\\qquad Y_{34}=\\int_{4V_0}^{V_0}\\frac{3RT\\,dV_{\\rm H}}{V_{\\rm H}+6V_0}=3RT\\log\\frac7{10} \\]\n\\[ Y=Y_{12}+Y_{34}=3RT\\log\\frac{49}{40}=\\boldsymbol{3RT\\log\\frac{49}{40}}\\ (>0) \\]\n$\\mathrm{P_C}$ が動くのは 2 → 3（$V_{\\rm H}=4V_0$）と 4 → 1（$V_{\\rm H}=V_0$）である．\n\\[ Z_{23}=\\int_{V_0}^{2V_0}\\frac{3RT\\,dV_{\\rm C}}{4V_0+3V_{\\rm C}}=RT\\log\\frac{10}{7},\\qquad Z_{41}=\\int_{2V_0}^{V_0}\\frac{3RT\\,dV_{\\rm C}}{V_0+3V_{\\rm C}}=RT\\log\\frac47 \\]\n\\[ Z=RT\\log\\frac{40}{49}=\\boldsymbol{-RT\\log\\frac{49}{40}} \\]\n$\\mathrm{P_H}$ は圧力の高いとき（$V_{\\rm C}$ が小さいとき）に押し出され，低いときに押し戻されるので $Y>0$，$\\mathrm{P_C}$ はその逆なので $Z<0$ である．\n\n\\textbf{(3) 吸収する熱量と効率}\n\n与えられた式を 1 サイクルにわたって足し合わせると，\n\\[ Q_{\\rm H}=\\sum p\\,\\Delta V_{\\rm H}-3RT\\sum\\Delta n_{\\rm H}=Y-3RT\\times0=\\boldsymbol{3RT\\log\\frac{49}{40}} \\]\n1 サイクルで $n_{\\rm H}$ はもとに戻る（$\\sum\\Delta n_{\\rm H}=0$）からである．H に出入りする気体はどちらも温度 $3T$ なので，押し出しの仕事と押し込まれる仕事は 1 サイクルで打ち消し合う．\n\n次に装置全体（気体と G）のエネルギー保存を考える．1 サイクルで気体の状態はもとに戻り（内部エネルギーの変化 $0$），G が気体とやりとりする熱の合計も $0$ なので，熱力学第一法則より\n\\[ Q_{\\rm H}-Q_{\\rm C}=Y+Z \\quad\\therefore\\quad Q_{\\rm C}=Q_{\\rm H}-(Y+Z)=-Z=\\boldsymbol{RT\\log\\frac{49}{40}} \\]\nしたがって\n\\[ \\eta=\\frac{Y+Z}{Q_{\\rm H}}=\\frac{3RT\\log\\frac{49}{40}-RT\\log\\frac{49}{40}}{3RT\\log\\frac{49}{40}}=\\boldsymbol{\\frac23} \\]\nこれは温度 $3T$ と $T$ の間のカルノー効率 $1-\\dfrac{T}{3T}$ に等しい．\n\n\\textbf{(4) 2 → 3 で H が受け取る熱量}\n\n$\\Delta V_{\\rm H}=0$ なので $Q_{23}=-3RT\\,(n_{\\rm H3}-n_{\\rm H2})=-3RT\\left(\\frac25-\\frac47\\right)=\\boldsymbol{\\frac{18}{35}RT}$．\nC を膨張させると圧力が下がる．温度一定の H 内の気体は圧力が下がる分だけ膨張しようとして，管の側へ気体を押し出す（$n_{\\rm H}$ が減る）．H 内の気体は外へ仕事をするが温度（内部エネルギー）は変わらないので，その分の熱を高温物体から吸収する．ピストンが止まっていても熱の出入りがあることに注意する．\n\n（参考：各過程の $Q$ は $Q_{12}=3RT\\left(\\log\\frac74-\\frac{9}{28}\\right)$，$Q_{23}=\\frac{18}{35}RT$，$Q_{34}=3RT\\left(\\log\\frac7{10}+\\frac{9}{35}\\right)$，$Q_{41}=-\\frac{9}{28}RT$ で，$\\log$ を含まない部分の和は $0$ になる．）\n\n\\textbf{(5) 一般の長方形サイクル}\n\n(2)と同様に\n\\[ Y=3RT\\left(\\log\\frac{a'+3b}{a+3b}-\\log\\frac{a'+3b'}{a+3b'}\\right)=3RT\\log\\frac{(a'+3b)(a+3b')}{(a+3b)(a'+3b')} \\]\n\\[ Z=RT\\left(\\log\\frac{a'+3b'}{a'+3b}-\\log\\frac{a+3b'}{a+3b}\\right)=RT\\log\\frac{(a'+3b')(a+3b)}{(a'+3b)(a+3b')}=-\\frac13Y \\]\n(3)と同じ理由で $Q_{\\rm H}=Y$ なので，$\\eta=\\dfrac{Y+Z}{Y}=1-\\dfrac13=\\boldsymbol{\\frac23}$ となり，$a,a',b,b'$ によらない．\n\n圧力が $V_{\\rm H}+3V_{\\rm C}$ だけの関数であることから，$\\mathrm{P_C}$ への仕事は $\\mathrm{P_H}$ への仕事のちょうど $-\\dfrac{T}{3T}$ 倍になる．H と C の気体はそれぞれ一定温度で熱をやりとりし，G は気体を温度差なく加熱・冷却するので，この機関は可逆機関であり，サイクルの形によらずカルノー効率になる．\\hfill$\\square$"
+     "tex": "\\textbf{方針}\\quad 等温変化では内部エネルギーが変わらず，吸収した熱がすべて仕事になる．定積変化では仕事がなく，熱は内部エネルギーの変化に等しい．\n\n\\textbf{(1)}\\quad $T=\\dfrac{pV}{nR}$ より $T_{\\rm A}=\\dfrac{2p_0V_0}{nR}=\\boldsymbol{2T_0}$（B も同じ），$T_{\\rm C}=\\dfrac{\\frac14p_0\\cdot4V_0}{nR}=\\boldsymbol{T_0}$（D も同じ）．\n等温膨張 A→B：$Q_{\\rm AB}=nR(2T_0)\\log_e\\dfrac{4V_0}{V_0}=\\boldsymbol{4p_0V_0\\log_e2}$．\n定積 B→C：$Q_{\\rm BC}=\\dfrac32nR(T_0-2T_0)=\\boldsymbol{-\\dfrac32p_0V_0}$．\n等温圧縮 C→D：$Q_{\\rm CD}=nRT_0\\log_e\\dfrac{V_0}{4V_0}=\\boldsymbol{-2p_0V_0\\log_e2}$．\n定積 D→A：$Q_{\\rm DA}=\\dfrac32nR(2T_0-T_0)=\\boldsymbol{\\dfrac32p_0V_0}$．\n\n\\textbf{(2)}\\quad 1巡で内部エネルギーは元に戻るので，$W$ は熱の合計：\n\\[ W=Q_{\\rm AB}+Q_{\\rm BC}+Q_{\\rm CD}+Q_{\\rm DA}=\\boldsymbol{2p_0V_0\\log_e2}. \\]\n吸収した熱は $Q_{\\rm AB}+Q_{\\rm DA}$ なので\n\\[ \\eta=\\frac{2\\log_e2}{4\\log_e2+\\frac32}=\\boldsymbol{\\frac{2\\log_e2}{4\\log_e2+\\frac32}}\\approx\\frac{1.386}{4.272}\\approx\\boldsymbol{0.32}. \\]\n\n\\textbf{(3)}\\quad D→A で必要な $\\dfrac32p_0V_0$ は再生器が B→C でたくわえた熱でまかなえるので，熱源から受け取る熱は A→B の分だけで $Q_{\\rm in}=\\boldsymbol{4p_0V_0\\log_e2}$．仕事 $W$ は変わらないので\n\\[ \\eta'=\\frac{2p_0V_0\\log_e2}{4p_0V_0\\log_e2}=\\boldsymbol{\\frac12}. \\]\nカルノー機関の効率は $1-\\dfrac{T_0}{2T_0}=\\dfrac12$ で，$\\eta'$ はこれに\\textbf{等しい}．熱源とやりとりする熱が，温度 $2T_0$ での吸熱と温度 $T_0$ での放熱だけになるからである．\n\n\\textbf{(4)}\\quad 高温の熱源から受け取る熱は $4p_0V_0\\log_e2+(1-\\varepsilon)\\dfrac32p_0V_0$ なので\n\\[ \\frac{2\\log_e2}{4\\log_e2+\\frac32(1-\\varepsilon)}=0.40\\quad\\Longrightarrow\\quad 1-\\varepsilon=\\frac{2\\log_e2}{3}\\approx0.462,\\qquad \\varepsilon\\approx\\boldsymbol{0.54}. \\]\n\n\\textbf{(5)}\\quad 吸収する熱は高温での等温膨張 $nRT_{\\rm H}\\log_er$ と定積での加熱 $\\dfrac32nR(T_{\\rm H}-T_{\\rm L})$，仕事は $nR(T_{\\rm H}-T_{\\rm L})\\log_er$ なので\n\\[ \\eta(r)=\\boldsymbol{\\frac{(T_{\\rm H}-T_{\\rm L})\\log_er}{T_{\\rm H}\\log_er+\\frac32(T_{\\rm H}-T_{\\rm L})}}. \\]\n分母・分子を $\\log_er$ で割ると，$r\\to\\infty$ で $\\dfrac{3}{2\\log_er}\\to0$ なので\n\\[ \\lim_{r\\to\\infty}\\eta(r)=\\boldsymbol{1-\\frac{T_{\\rm L}}{T_{\\rm H}}}. \\]\n$r$ を大きくすると，等温変化でやりとりする熱は $\\log_er$ に比例して増えるが，定積変化の熱は $r$ によらない．効率を下げている「定積で温めるための熱」の割合が相対的に小さくなるので，カルノー機関の効率に近づく．しかし $r$ が有限である限り分母に $\\dfrac32(T_{\\rm H}-T_{\\rm L})>0$ が残るので，$\\eta(r)<1-\\dfrac{T_{\\rm L}}{T_{\\rm H}}$ であり，この値をこえることはない（同じ2つの温度の間ではたらく熱機関の効率はカルノー機関の効率をこえられない）．再生器は，この定積の熱を内部でやりとりすることで，有限の $r$ でもカルノー機関の効率を実現する．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "高温部と低温部に分かれた気体の圧力は $V_{\\rm H}/T_{\\rm H}+V_{\\rm C}/T_{\\rm C}$ だけで決まるので，低温側ピストンへの仕事は高温側ピストンへの仕事の $-T_{\\rm C}/T_{\\rm H}$ 倍になる．H に出入りする気体は同じ温度なので押し出しの仕事は1サイクルで打ち消し合い，吸熱量は高温側ピストンへの仕事に等しく，熱効率はサイクルの形によらずカルノー効率になる．"
+  "tex": "スターリングサイクルでは，等温変化の熱が仕事を生み，定積変化の熱は効率を下げるだけである．定積で放出する熱をたくわえて定積で温めるのに回せば（再生器），熱源との熱のやりとりは2つの温度での等温変化だけになり，効率はカルノー機関の効率に等しくなる．"
  },
  "concepts": [
   "first-law",
-  "work-energy",
-  "heat-temperature"
+  "heat-engine"
  ],
- "laws": [],
+ "laws": [
+  "first-law",
+  "thermal-efficiency",
+  "internal-energy"
+ ],
  "misconceptions": [],
  "tags": [
+  "スターリングサイクル",
   "再生器",
-  "スターリング機関",
   "熱効率",
   "カルノー効率",
-  "押し出し仕事"
+  "等温変化",
+  "定積変化"
  ],
  "provenance": {
   "created": "2026-11-08",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

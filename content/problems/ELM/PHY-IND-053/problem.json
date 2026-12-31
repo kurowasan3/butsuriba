@@ -1,0 +1,141 @@
+{
+ "id": "PHY-IND-053",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "超伝導コイルの永久電流を安全に 0 にする手順（超伝導スイッチの電流と減らす速さの上限，発熱とエネルギーの行方）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のように，自己インダクタンス $L$ の超伝導コイルと超伝導スイッチ S を並列につなぎ，その両端に，出力電流 $I_{\\mathrm P}$ を自由に変えられる直流電源をつなぐ．コイルの抵抗は $0$ である．S はヒーターで温めない間は超伝導状態で抵抗が $0$，ヒーターで温めると常伝導状態になって抵抗 $r$ の抵抗器としてはたらく．常伝導状態の S に流してよい電流は $I_{\\max}$ 以下で，それを超えると S が焼き切れる（超伝導状態の S にはいくら電流を流してもよい）．はじめ，電源の出力は $I_{\\mathrm P}=0$ で，S は超伝導状態，コイルとスイッチの閉じた回路には一定の電流 $I_0$ が流れ続けている（永久電流）．この永久電流を，S を焼き切らずに $0$ にしたい．導線の抵抗は無視する．数値は $L=6.0\\ \\mathrm H$，$r=3.0\\ \\Omega$，$I_{\\max}=0.40\\ \\mathrm A$，$I_0=40\\ \\mathrm A$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "はじめの状態で，S に流れている電流の大きさを求めよ．また，S を温めて常伝導にする前に，S を流れる電流を $0$ にしておくには，S が超伝導状態のまま電源の出力電流をいくらにすればよいか．このとき，コイルの電流が変わらない理由も述べよ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1) の操作の後で S を常伝導状態にし，電源の出力電流を一定の割合 $\\alpha$（単位時間あたりの減少）でゆっくり減らし始める．S を流れる電流の大きさは，ある時定数で一定の値 $I_{\\mathrm S}$ に近づく．$I_{\\mathrm S}$ と時定数，そのときコイルの両端に現れる電圧の大きさ $V$ を $L,\\ r,\\ \\alpha$ のうち必要なもので表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "S を焼き切らないための $\\alpha$ の最大値 $\\alpha_{\\max}$ を，単位を $\\mathrm{A/s}$ として求めよ．また，$\\alpha=\\alpha_{\\max}$ で電源の電流を $I_0$ から $0$ まで減らすのにかかる時間 $t_1$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(3) の操作の間に S で発生するジュール熱 $Q$ を，S の電流がはじめから $I_{\\mathrm S}$ であるとみなして，$L,\\ r,\\ \\alpha,\\ I_0$ で表し，その値を求めよ．また，はじめにコイルに蓄えられていた磁場のエネルギー $U_0$ の値を求め，その大部分がどこへ移ったかを答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "ある人は「手間を省くため，$I_{\\mathrm P}=0$ のまま S を温めて常伝導にすれば，永久電流は抵抗 $r$ で減衰して $0$ になる」と考えた．この方法で S を常伝導にした直後に S を流れる電流の大きさ $I_1$ と，電流が $0$ になるまでに S で発生する熱 $Q_1$ を求めよ．また，この方法が許されない理由を答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "回路図．左に直流電源（出力電流I_P），右にコイルL（超伝導）と超伝導スイッチS（ヒーター付き，常伝導で抵抗r）が並列につながれ，その並列部分の両端に電源がつながっている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$40\\ \\mathrm A$，$I_{\\mathrm P}=40\\ \\mathrm A$，理由は解説",
+    "grading": "Sの電流の大きさ：40 [A] ; I_P：40 [A] ; 記述"
+   },
+   {
+    "id": "2",
+    "tex": "$I_{\\mathrm S}=\\dfrac{L\\alpha}r$，時定数 $\\dfrac Lr$，$V=L\\alpha$",
+    "grading": "I_S：L α/r ; 時定数：L/r ; V：L α"
+   },
+   {
+    "id": "3",
+    "tex": "$\\alpha_{\\max}=0.20\\ \\mathrm{A/s}$，$t_1=2.0\\times10^2\\ \\mathrm s$",
+    "grading": "α_max：0.20 ; t_1：2.0*10^2 [s]"
+   },
+   {
+    "id": "4",
+    "tex": "$Q=\\dfrac{L^2\\alpha I_0}{r}=96\\ \\mathrm J$，$U_0=4.8\\times10^3\\ \\mathrm J$，大部分は電源へ戻る",
+    "grading": "Q：L^2 α I_0/r ; Qの値：96 [J] ; U_0：4.8*10^3 [J] ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$I_1=40\\ \\mathrm A$，$Q_1=4.8\\times10^3\\ \\mathrm J$，理由は解説",
+    "grading": "I_1：40 [A] ; Q_1：4.8*10^3 [J] ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　電源から並列部分に流れ込む電流 $I_{\\mathrm P}$ は，コイルの電流 $I_L$ と S の電流 $I_{\\mathrm S}'$ に分かれる：$I_{\\mathrm P}=I_L+I_{\\mathrm S}'$（どちらも同じ向きを正とする）．コイルと S の両端の電圧は等しく，$L\\dfrac{dI_L}{dt}=($S の両端の電圧$)$．S が超伝導ならこれは $0$ で，コイルの電流は変わらない．\n\n\\textbf{(1)}　はじめ $I_{\\mathrm P}=0$ なので $I_{\\mathrm S}'=-I_L=-I_0$ で，永久電流はコイルと S を一周している．S の電流の大きさは $\\boldsymbol{40\\ \\mathrm A}$．\nS が超伝導の間，S の両端の電圧は $0$ なので $L\\dfrac{dI_L}{dt}=0$ で，電源の出力を変えても $I_L=I_0$ のまま変わらない（閉じた超伝導回路を貫く磁束は変わらない）．よって $I_{\\mathrm S}'=I_{\\mathrm P}-I_0$ で，これを $0$ にするには\n\\[ I_{\\mathrm P}=I_0=\\boldsymbol{40\\ \\mathrm A} \\]\n\n\\textbf{(2)}　S が常伝導のとき，S の両端の電圧は $rI_{\\mathrm S}'$ なので\n\\[ L\\frac{dI_L}{dt}=r(I_{\\mathrm P}-I_L) \\]\n$I_{\\mathrm P}=I_0-\\alpha t$ のとき，$I_{\\mathrm S}'=I_{\\mathrm P}-I_L$ について $\\dfrac{dI_{\\mathrm S}'}{dt}=-\\alpha-\\dfrac rLI_{\\mathrm S}'$ が成り立ち，$I_{\\mathrm S}'(0)=0$ から\n\\[ I_{\\mathrm S}'=-\\frac{L\\alpha}r\\left(1-e^{-rt/L}\\right) \\]\nS の電流は時定数 $\\boldsymbol{\\dfrac Lr}$ で大きさ\n\\[ I_{\\mathrm S}=\\boldsymbol{\\frac{L\\alpha}r} \\]\nに近づく．このときコイルの電流も割合 $\\alpha$ で減り，コイルの両端の電圧の大きさは $V=rI_{\\mathrm S}=\\boldsymbol{L\\alpha}$．\n\n\\textbf{(3)}　$I_{\\mathrm S}=\\dfrac{L\\alpha}r\\leqq I_{\\max}$（$I_{\\mathrm S}'$ の大きさは単調に増えて $\\dfrac{L\\alpha}{r}$ をこえない）より\n\\[ \\alpha_{\\max}=\\frac{rI_{\\max}}L=\\frac{3.0\\times0.40}{6.0}=\\boldsymbol{0.20\\ \\mathrm{A/s}} \\]\n\\[ t_1=\\frac{I_0}{\\alpha_{\\max}}=\\frac{40}{0.20}=\\boldsymbol{2.0\\times10^2\\ \\mathrm s} \\]\n（時定数 $\\dfrac Lr=2.0\\ \\mathrm s$ は $t_1$ より十分短い．$I_{\\mathrm P}=0$ になった後もコイルには $I_{\\mathrm S}=0.40\\ \\mathrm A$ ほどの電流が残るが，それは S を通して時定数 $2.0\\ \\mathrm s$ で減衰する．）\n\n\\textbf{(4)}　S の電流を $I_{\\mathrm S}=\\dfrac{L\\alpha}r$ とすると，ジュール熱は\n\\[ Q=rI_{\\mathrm S}^2\\cdot\\frac{I_0}\\alpha=r\\left(\\frac{L\\alpha}r\\right)^2\\frac{I_0}\\alpha=\\boldsymbol{\\frac{L^2\\alpha I_0}r} \\]\n\\[ Q=\\frac{6.0^2\\times0.20\\times40}{3.0}=\\boldsymbol{96\\ \\mathrm J} \\]\n（はじめの立ち上がりと最後の減衰を考えに入れても約 $95\\ \\mathrm J$ で，ほとんど変わらない．）\nはじめの磁場のエネルギーは\n\\[ U_0=\\frac12LI_0^2=\\frac12\\times6.0\\times40^2=\\boldsymbol{4.8\\times10^3\\ \\mathrm J} \\]\n$Q$ はその $2\\%$ にすぎない．残りは\\textbf{電源に戻る}：電源の電流 $I_{\\mathrm P}>0$ に対し，並列部分の電圧は電流を流そうとする向きと逆向きの $V=L\\alpha$（コイルが電流を保とうとして起電力を生じる）なので，電源は仕事率 $VI_{\\mathrm P}$ でエネルギーを受け取る（回生）．コイルから出ていくエネルギー $U_0$ のうち，S に流れる分 $Q$ を除いた $U_0-Q$ が電源に戻る．\n\n\\textbf{(5)}　S を常伝導にした直後もコイルの電流は $I_0$ のまま連続で，$I_{\\mathrm P}=0$ なのでこれがすべて S を流れる．\n\\[ I_1=I_0=\\boldsymbol{40\\ \\mathrm A} \\]\nその後，電流は時定数 $\\dfrac Lr=2.0\\ \\mathrm s$ で減衰し，コイルの磁場のエネルギーはすべて S で熱になる．\n\\[ Q_1=\\frac12LI_0^2=\\boldsymbol{4.8\\times10^3\\ \\mathrm J} \\]\n$I_1$ は許される電流 $I_{\\max}=0.40\\ \\mathrm A$ の $100$ 倍で，しかも数秒の間に $4.8\\times10^3\\ \\mathrm J$ もの熱が S の中で出るので，S は焼き切れてしまう．コイルの電流は急には変えられないため，先に電源で S の電流を $0$ にし，常伝導の S には小さな電流しか流れないように，ゆっくりとコイルの電流を電源側へ移さなければならない．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "超伝導スイッチが超伝導の間はコイルの電流は変わらないので，電源で電流を肩代わりさせてからスイッチを常伝導にする．電源の電流を割合 $\\alpha$ で減らすと，スイッチには $L\\alpha/r$ の電流が流れ，これが許容電流を決める．ゆっくり減らすほど発熱は小さく，磁場のエネルギーの大部分は電源へ戻る．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "electric-power",
+  "current-conservation"
+ ],
+ "laws": [
+  "faraday-law",
+  "joule-heat",
+  "kirchhoff-1st",
+  "kirchhoff-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "超伝導",
+  "永久電流",
+  "自己誘導",
+  "時定数",
+  "ジュール熱",
+  "コイルの電流の連続性"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1994 T2 Superconducting Magnet）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,55 +1,29 @@
-# M12-1: mass M at string midpoint, masses m at ends over smooth pegs (separation 2a)
-import sympy as sp, numpy as np
+# 棒に通した輪と滑車・ばね：束縛つきの運動方程式（ラグランジュの方法でなく力のつり合いから）を数値積分して確かめる
+import numpy as np, sympy as sp
 from scipy.integrate import solve_ivp
-m,M,g,a,y = sp.symbols('m M g a y', positive=True)
-r = sp.sqrt(a**2+y**2)
-U = -M*g*y + 2*m*g*(r-a)
-y0 = sp.solve(sp.diff(U,y),y); print('(1) y0=',y0)
-y0e = M*a/sp.sqrt(4*m**2-M**2)
-y1 = [s for s in sp.solve(sp.Eq(M*y, 2*m*(r-a)),y) if s!=0]; print('(2) y1=',[sp.simplify(s) for s in y1])
-y1e = 4*m*M*a/(4*m**2-M**2)
-assert any(sp.simplify(s-y1e)==0 for s in y1)
-# force-balance alternative for y0: 2 m g cos(th) = M g, cos=y/r
-assert abs(float((2*m*y/r - M).subs(y,y0e).subs({m:1.3,M:1.1,a:0.7})))<1e-12
-q = sp.symbols('q',positive=True)  # q = M/m
-ratio = sp.simplify((y1e/y0e).subs(M,q*m)); print('ratio y1/y0=',ratio)
-qs = sp.solve(sp.Eq(ratio,4),q); print('(3) M/m=',qs)
-sub={M:sp.sqrt(3)*m}
-Y0=sp.simplify(y0e.subs(sub)); Y1=sp.simplify(y1e.subs(sub)); print('y0,y1=',Y0,Y1)
-# (4) speed at y0: KE = 1/2 M v^2 + 2*1/2 m (v y/r)^2
-v=sp.symbols('v',positive=True)
-KE = sp.Rational(1,2)*M*v**2 + m*(v*y/r)**2
-vs = sp.solve(sp.Eq(KE, -U).subs(sub).subs(y,Y0), v)[0]
-print('(4) v=',sp.nsimplify(sp.simplify(vs)), float(vs.subs({g:1,a:1})))
-vexp = 2*sp.sqrt((2*sp.sqrt(3)-3)*g*a/3)
-assert abs(float((vs-vexp).subs({g:9.8,a:0.7,m:1})))<1e-12
-# (5) A rise = r(y1)-a ; hanging initially l/2 - a -> need l/2 - a - (r1-a) > 0
-r1 = sp.simplify(r.subs(y,Y1)); print('(5) r1=',r1,' l_min=',2*r1)
-# numeric: Lagrangian EOM for y
-mv,Mv,gv,av = 1.0, np.sqrt(3), 9.8, 1.0
-def f(t,s):
-    yy,vv=s; R=np.sqrt(av**2+yy**2); c=yy/R
-    # L = 1/2 (M + 2m c^2) ydot^2 - U ; d/dt: (M+2m c^2) ydd + 2m c dc/dy ydot^2 - ... 
-    dc = av**2/R**3
-    meff = Mv+2*mv*c**2
-    ydd = (Mv*gv - 2*mv*gv*c - 2*mv*c*dc*vv**2)/meff
-    return [vv,ydd]
-ev=lambda t,s: s[1] if t>1e-6 else 1
-ev.terminal=True; ev.direction=-1
-sol=solve_ivp(f,[0,20],[0,0],events=ev,rtol=1e-11,atol=1e-12,dense_output=True)
-y1n=sol.y_events[0][0][0]; print('num y1',y1n,' sym',float(Y1.subs(a,1)))
-assert abs(y1n-4*np.sqrt(3))<1e-6
-# speed when passing y0 = sqrt3
-ev2=lambda t,s: s[0]-np.sqrt(3); ev2.terminal=True
-s2=solve_ivp(f,[0,20],[0,0],events=ev2,rtol=1e-11,atol=1e-12)
-print('num v at y0',s2.y_events[0][0][1],' sym',float(vexp.subs({g:9.8,a:1})))
-assert abs(s2.y_events[0][0][1]-float(vexp.subs({g:9.8,a:1})))<1e-6
-print('ALL OK')
-# tension check: T = m(g + rddot), rddot = c*ydd + a^2/R^3 * ydot^2 (A,C rise by r-a)
-ts=np.linspace(0,sol.t_events[0][0],2000); S=sol.sol(ts)
-Tmin=1e9
-for yy,vv in S.T:
-    R=np.sqrt(av**2+yy**2); c=yy/R; ydd=f(0,[yy,vv])[1]
-    Tmin=min(Tmin, mv*(gv + c*ydd + av**2/R**3*vv**2))
-print('min tension / mg =',Tmin/(mv*gv)); assert Tmin>0
-print('TENSION OK')
+from scipy.optimize import brentq
+m,g,a,y,v,k=sp.symbols('m g a y v k',positive=True)
+# (1) 糸の長さ一定：PA の長さ ℓ(y)=sqrt(a^2+y^2)，ばねの伸び = ℓ(y)-a，上端の速さ = dℓ/dt = ℓ'(y) v
+ell=sp.sqrt(a**2+y**2); x_=ell-a; w_=sp.diff(ell,y)*v
+def sim(mn,gn,an):
+    kn=6*mn*gn/an
+    def f(t,Y):                                       # A の鉛直方向：m y'' = m g - T sinβ（T=k(ℓ-a)，sinβ=y/ℓ は糸の鉛直成分の割合）
+        yy=Y[0]; L=np.hypot(an,yy); T=kn*(L-an); return [Y[1], gn - T*yy/L/mn]
+    low=lambda t,Y:Y[1] if t>1e-9 else 1.0; low.direction=-1; low.terminal=True
+    return solve_ivp(f,[0,100*np.sqrt(an/gn)],[0,0],events=low,rtol=1e-12,atol=1e-14,dense_output=True), kn
+vals=[{m:0.7,g:9.8,a:0.45,y:0.3,v:1.3},{m:1.9,g:9.8,a:1.6,y:2.1,v:0.6}]
+R=[]
+for s in vals:
+    so,kn=sim(s[m],s[g],s[a]); t1=so.t_events[0][0]; y1=so.sol(t1)[0]
+    tA=brentq(lambda t:so.sol(t)[0]-s[a],0,t1); vA=so.sol(tA)[1]
+    L1=np.hypot(s[a],y1); T=kn*(L1-s[a]); N=T*s[a]/L1; acc=(s[m]*s[g]-T*y1/L1)/s[m]
+    assert acc<0                                      # 下向きを正にとったので，負＝上向き
+    # 戻ってくる高さ：その後も積分して y の最小値
+    so2=solve_ivp(lambda t,Y:[Y[1], s[g]-kn*(np.hypot(s[a],Y[0])-s[a])*Y[0]/np.hypot(s[a],Y[0])/s[m]],[t1,3*t1],so.sol(t1),rtol=1e-12,atol=1e-14,max_step=t1/2000)
+    assert abs(so2.y[0].min())<1e-6*s[a]
+    R.append(dict(vA=vA,y1=y1,T=T,N=N,acc=-acc))
+    print({kk:round(float(x),8) for kk,x in R[-1].items()})
+at=lambda kk:(lambda s: R[vals.index(s)][kk])
+import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
+from anscheck import check
+check(__file__, [('1','x',x_),('1','w',w_),('2','v',at('vA')),('3','y_1',at('y1')),('4','T',at('T')),('4','N',at('N')),('4','加速度の大きさ',at('acc'))], vals=vals, tol=1e-7)

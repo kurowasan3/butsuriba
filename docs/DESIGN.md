@@ -1,4 +1,5 @@
 # CELESTIA（高校物理版 Lemma）— 設計
+> **名前の注意（2026-12-19）**：この文書は改名前に書いた。文中の「CELESTIA」は今の高校物理アプリ「ぶつりば」のこと。文中の「ぶつりば」は大学物理アプリ（今の名前は SPINOZA、`lemma-physics.v1`）のこと。内部の名前（`celestia.v1`・`celestia_*`・`celestia-`）は変えていない。
 
 > 2026-11-07 決定：新リポジトリ「CELESTIA」で作る／正規データは `content/` の JSON／Supabase は既存プロジェクト lemma に表 `celestia_state` を追加。
 > 実装後の名前：保存キー `celestia.v1`・`celestia.auth`、キャッシュ接頭辞 `celestia-`。Phase 2・3 は実装済み（README 参照）。

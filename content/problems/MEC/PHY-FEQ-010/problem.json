@@ -1,0 +1,140 @@
+{
+ "id": "PHY-FEQ-010",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-02",
+ "topic": "天びんではかった値が気圧と温度で変わる理由（試料と分銅の浮力の差，空気の密度の変化から試料の密度を求める）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "numeric",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図のような，腕の長さが等しい天びんで，木材の試料（質量 $m$，密度 $\\rho_s$）の質量をはかる．もう一方の皿にはステンレス製の分銅（密度 $\\rho_w$）をのせ，つり合ったときの分銅の質量の合計 $m_w$ を「はかった値」とする．分銅の質量は正確にわかっている．天びんは空気中にあり，空気の密度を $\\rho_a$ とする．試料も分銅も，空気から浮力を受ける．$\\rho_a$ は $\\rho_s,\\ \\rho_w$ に比べて十分小さい．\n\n空気は理想気体とみなせ，その密度は圧力に比例し，絶対温度に反比例する．圧力 $1.00\\times10^{5}\\ \\mathrm{Pa}$，温度 $290\\ \\mathrm K$ の空気の密度を $1.20\\ \\mathrm{kg/m^3}$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$m_w$ を $m,\\ \\rho_s,\\ \\rho_w,\\ \\rho_a$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "$m=1.0\\ \\mathrm{kg}$，$\\rho_s=5.0\\times10^{2}\\ \\mathrm{kg/m^3}$，$\\rho_w=8.0\\times10^{3}\\ \\mathrm{kg/m^3}$ とする．温度 $290\\ \\mathrm K$ のまま，台風が近づいて気圧が $1.00\\times10^{5}\\ \\mathrm{Pa}$ から $0.96\\times10^{5}\\ \\mathrm{Pa}$ に下がった．はかった値 $m_w$ の変化 $\\Delta m_w$ を求めよ（増えるなら正）．$\\rho_a$ が小さいことを用いて近似してよい．"
+     },
+     {
+      "id": "3",
+      "tex": "気圧は $1.00\\times10^{5}\\ \\mathrm{Pa}$ のままで，室温が $290\\ \\mathrm K$ から上がったとする．(2) と同じだけ $m_w$ が変化するのは，室温が何 K 上がったときか．"
+     },
+     {
+      "id": "4",
+      "tex": "密度のわからない別の木材の試料（質量約 $1.0\\ \\mathrm{kg}$）を，空気の密度が $1.20\\ \\mathrm{kg/m^3}$ の日と $1.16\\ \\mathrm{kg/m^3}$ の日にはかったところ，はかった値は後の日のほうが $0.095\\ \\mathrm g$ 大きかった．この試料の密度 $\\rho_s$ を求めよ．分銅は同じものを用いた．"
+     },
+     {
+      "id": "5",
+      "tex": "ある人は「浮力は試料にも分銅にもはたらくので，天びんでは打ち消し合い，空気の密度が変わってもはかった値は変わらない」と考えた．この考えはどのような場合に正しく，どのような場合に誤りか．また，$m_w$ と空気の密度から，試料の本当の質量 $m$ はどう求められるか．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "腕の長さが等しい天びん．左の皿に木材の試料（質量 m，密度 ρs），右の皿にステンレスの分銅（質量 mw，密度 ρw）がのってつり合っている．まわりは密度 ρa の空気．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$m_w=m\\,\\dfrac{1-\\rho_a/\\rho_s}{1-\\rho_a/\\rho_w}$",
+    "grading": "m_w：m(1-ρ_a/ρ_s)/(1-ρ_a/ρ_w)"
+   },
+   {
+    "id": "2",
+    "tex": "$\\Delta m_w=+0.090\\ \\mathrm g$（増える）",
+    "grading": "Δm_w：0.090 [g]"
+   },
+   {
+    "id": "3",
+    "tex": "$12\\ \\mathrm K$",
+    "grading": "ΔT：12 [K]"
+   },
+   {
+    "id": "4",
+    "tex": "$\\rho_s=4.0\\times10^{2}\\ \\mathrm{kg/m^3}$",
+    "grading": "ρ_s：4.0*10^2 [kg/m^3]"
+   },
+   {
+    "id": "5",
+    "tex": "試料と分銅の密度が等しい（体積が等しい）ときだけ正しく，密度が違うと浮力の差が残る．$m=m_w\\,\\dfrac{1-\\rho_a/\\rho_w}{1-\\rho_a/\\rho_s}$ で補正する（解説参照）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　試料の体積は $\\dfrac{m}{\\rho_s}$，分銅の体積は $\\dfrac{m_w}{\\rho_w}$ である．天びんの腕の長さは等しいので，両方の皿にかかる下向きの力（重力 − 浮力）が等しいときにつり合う．\n\\[ mg-\\rho_a\\frac{m}{\\rho_s}g=m_wg-\\rho_a\\frac{m_w}{\\rho_w}g \\]\n\\[ \\therefore\\quad \\boldsymbol{m_w=m\\,\\frac{1-\\rho_a/\\rho_s}{1-\\rho_a/\\rho_w}} \\]\n$\\rho_a$ が小さいので，$\\dfrac{1}{1-x}\\fallingdotseq1+x$ を使うと\n\\[ m_w\\fallingdotseq m\\left\\{1-\\rho_a\\left(\\frac{1}{\\rho_s}-\\frac{1}{\\rho_w}\\right)\\right\\} \\]\n軽い木材ほど浮力が大きく，はかった値は本当の質量より小さく出る．\n\n\\textbf{(2)}　密度は圧力に比例するので，$0.96\\times10^{5}\\ \\mathrm{Pa}$ では $\\rho_a=1.20\\times0.96=1.152\\ \\mathrm{kg/m^3}$，変化は $\\Delta\\rho_a=-0.048\\ \\mathrm{kg/m^3}$．(1) の近似式から\n\\[ \\Delta m_w=-m\\,\\Delta\\rho_a\\left(\\frac{1}{\\rho_s}-\\frac{1}{\\rho_w}\\right)=1.0\\times0.048\\times\\left(\\frac{1}{500}-\\frac{1}{8000}\\right)\\ \\mathrm{kg} \\]\n\\[ =0.048\\times1.875\\times10^{-3}=9.0\\times10^{-5}\\ \\mathrm{kg}=\\boldsymbol{+0.090\\ \\mathrm g} \\]\n空気が薄くなると試料の浮力が分銅の浮力より大きく減るので，はかった値は $90\\ \\mathrm{mg}$ \\textbf{増える}．精密な天びん（$1\\ \\mathrm{mg}$ まで読めるもの）なら，はっきり読み取れる違いである．\n\n\\textbf{(3)}　(2) と同じ変化を起こすには，$\\rho_a$ が同じ $1.152\\ \\mathrm{kg/m^3}$ まで減ればよい．密度は絶対温度に反比例するので\n\\[ 1.20\\times\\frac{290}{T}=1.152\\quad\\therefore\\quad T=\\frac{290}{0.96}\\fallingdotseq302\\ \\mathrm K \\]\nよって室温が $\\boldsymbol{12\\ \\mathrm K}$ 上がったときである（気圧の $4\\%$ の低下は，絶対温度の約 $4\\%$ の上昇と同じ効果をもつ）．\n\n\\textbf{(4)}　(1) の近似式から，空気の密度が $\\Delta\\rho_a=-0.040\\ \\mathrm{kg/m^3}$ 変わったときの変化は $\\Delta m_w=-m\\,\\Delta\\rho_a\\left(\\dfrac1{\\rho_s}-\\dfrac1{\\rho_w}\\right)$ なので\n\\[ \\frac{1}{\\rho_s}=\\frac{\\Delta m_w}{m\\times0.040}+\\frac{1}{\\rho_w}=\\frac{9.5\\times10^{-5}}{1.0\\times0.040}+\\frac{1}{8000}=2.375\\times10^{-3}+0.125\\times10^{-3}=2.5\\times10^{-3} \\]\n\\[ \\therefore\\quad \\boldsymbol{\\rho_s=4.0\\times10^{2}\\ \\mathrm{kg/m^3}} \\]\n空気の密度の違う2日の測定を比べると，試料の体積（密度）がわかる．\n\n\\textbf{(5)}　浮力が打ち消し合うのは，試料と分銅の体積が等しいとき，すなわち（つり合ったときの質量がほぼ等しいので）\\textbf{密度が等しい $\\rho_s=\\rho_w$ のときだけ}である．このときは (1) で $m_w=m$ となり，空気の密度が変わってもはかった値は変わらない．\\textbf{密度が違うと，体積の大きい側（木材）の浮力が大きく，その差 $\\rho_a g\\left(\\dfrac{m}{\\rho_s}-\\dfrac{m_w}{\\rho_w}\\right)$ は打ち消されない}ので，この考えは誤りである．空気の密度が変わればこの差も変わり，(2)(3) のようにはかった値が変わる．\n\n本当の質量は，(1) の式を解いて\n\\[ m=m_w\\,\\frac{1-\\rho_a/\\rho_w}{1-\\rho_a/\\rho_s} \\]\nと，そのときの空気の密度（気圧と温度から求める）と試料の密度を使って補正すれば求まる（真空中ではかった値に等しい）．\\hfill$\\square$"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "天びんは重さではなく「重力 − 浮力」をつり合わせるので，密度の違う試料と分銅では浮力の差が残り，はかった値は $m\\left\\{1-\\rho_a\\left(\\dfrac1{\\rho_s}-\\dfrac1{\\rho_w}\\right)\\right\\}$ となる．空気の密度は気圧に比例し絶対温度に反比例するので，台風や室温の変化ではかった値が変わる．逆に，空気の密度の違う2回の測定の差から試料の密度がわかる．"
+ },
+ "concepts": [
+  "equilibrium",
+  "ideal-gas"
+ ],
+ "laws": [
+  "ideal-gas-law",
+  "torque-equilibrium"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "浮力",
+  "アルキメデスの原理",
+  "天びん",
+  "空気の密度",
+  "理想気体",
+  "近似"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1979 T2 Influence of Humidity on Scales）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,168 @@
+{
+ "id": "PHY-IND-072",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "静止した点電荷のそばを通り過ぎる磁気単極子：電荷が受ける力積と角運動量（速さ・距離によらない値と電荷の量子化）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "written",
+  "numeric"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "磁石の N 極だけを取り出したような粒子（磁気単極子）M を考える．M からは全体で $\\Phi_{\\text m}$ の磁束が，あらゆる向きに一様に出ている．M を頂点とする半頂角 $\\beta$ の円錐の中を通る磁束は $\\dfrac{\\Phi_{\\text m}}{2}(1-\\cos\\beta)$ である．\n\nM は非常に重く，$z$ 軸の上を $z$ 軸の正の向きに一定の速さ $v$ で動き，時刻 $t=0$ に原点 O を通過する．$xy$ 平面上，$z$ 軸から距離 $b$ の点 P に，質量 $m$，電気量 $q$（$q>0$）の点電荷が静止している．M が通り過ぎる間の点電荷の移動は無視でき，M の磁場が点電荷におよぼす力，重力も無視する．O を中心とし P を通る $xy$ 平面上の半径 $b$ の円を C とし，C を貫く磁束は $z$ 軸の正の向きを正とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "M が C の面を横切る瞬間に C を貫く磁束は不連続に変わるが，これは M そのものが面を横切ったためで，P の電場は $t=0$ の前後で連続に変わる．以下，$t>0$ の電場は $t<0$ の結果と対称性を用いて求めてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$t<0$ のとき，C を貫く磁束 $\\Phi(t)$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$t<0$ のとき，点 P の電場の強さ $E(t)$ を求めよ．また，$E(t)$ の最大値 $E_{\\max}$ と，電場の向きを答えよ．"
+     },
+     {
+      "id": "3",
+      "tex": "M が十分遠くから来て十分遠くへ去るまでに，点電荷が受ける力積の大きさ $p$ を求めよ．必要なら $\\displaystyle\\int_{-\\infty}^{\\infty}\\frac{dt}{(v^2t^2+b^2)^{3/2}}=\\frac{2}{vb^2}$ を用いてよい．"
+     },
+     {
+      "id": "4",
+      "tex": "M が去った後の，点電荷の $z$ 軸のまわりの角運動量の大きさ $L$ を求めよ．ミクロな粒子の $z$ 軸のまわりの角運動量の変化は $\\dfrac{h}{2\\pi}$（$h$ はプランク定数）の整数倍に限られるとすると，$q$ が電気素量 $e$ のとき，$\\Phi_{\\text m}$ のとりうる最小の値 $\\Phi_{\\min}$ はいくらか．$h=6.6\\times10^{-34}\\ \\text{J·s}$，$e=1.6\\times10^{-19}\\ \\text{C}$ として有効数字2桁で答えよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$L$ は $b$ にも $v$ にもよらない．このことから，宇宙のどこかに磁気単極子が1つでも存在すれば，あらゆる粒子の電気量は，ある最小の電気量の整数倍でなければならない（電荷が量子化される）と考えられる．その理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "縦の z 軸の上を，磁気単極子 M が上向きに速さ v で動いている．原点 O を含む水平な xy 平面上に，O を中心とする半径 b の円 C があり，円の上の点 P に電気量 q の点電荷がある．M から円 C を見込む半頂角 β の円錐が描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\Phi(t)=\\dfrac{\\Phi_{\\text m}}{2}\\left(1+\\dfrac{vt}{\\sqrt{v^2t^2+b^2}}\\right)$",
+    "grading": "Φ：(Φ_m/2)(1+v t/sqrt(v^2 t^2+b^2))"
+   },
+   {
+    "id": "2",
+    "tex": "$E(t)=\\dfrac{\\Phi_{\\text m}vb}{4\\pi(v^2t^2+b^2)^{3/2}}$，$E_{\\max}=\\dfrac{\\Phi_{\\text m}v}{4\\pi b^2}$，円 C の接線の向き（上から見て時計回り）",
+    "grading": "E：Φ_m v b/(4π(v^2 t^2+b^2)^(3/2)) ; E_max：Φ_m v/(4π b^2) ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$p=\\dfrac{q\\Phi_{\\text m}}{2\\pi b}$",
+    "grading": "p：q Φ_m/(2π b)"
+   },
+   {
+    "id": "4",
+    "tex": "$L=\\dfrac{q\\Phi_{\\text m}}{2\\pi}$，$\\Phi_{\\min}=\\dfrac{h}{e}=4.1\\times10^{-15}\\ \\text{Wb}$",
+    "grading": "L：q Φ_m/(2π) ; Φ_min：4.1*10^(-15) [Wb]"
+   },
+   {
+    "id": "5",
+    "tex": "単極子の磁束 $\\Phi_{\\text m}$ は1つに決まっているので，どの粒子（電気量 $q$）にも $q\\Phi_{\\text m}=nh$ が成り立たなければならず，$q=n\\dfrac{h}{\\Phi_{\\text m}}$ となる．$L$ が $b$ や $v$ によらないので，この条件はどこにある粒子にも同じ形で課される",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　M が近づくと C を貫く磁束が変化し，ファラデーの法則により C に沿った誘導電場が生じる．対称性から電場は C の接線の向きで大きさが一定なので，$2\\pi bE=\\left|\\dfrac{d\\Phi}{dt}\\right|$．力積を時間で積分すると $v$ が消え，さらに $b$ をかけた角運動量では $b$ も消える．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　$t<0$ では M は $z=vt<0$ にあり，M から C を見込む半頂角 $\\beta$ は $\\cos\\beta=\\dfrac{|vt|}{\\sqrt{v^2t^2+b^2}}=\\dfrac{-vt}{\\sqrt{v^2t^2+b^2}}$．磁束は M から外向きに出るので，C を下から上に（正の向きに）貫く．\n\\[ \\Phi(t)=\\boldsymbol{\\frac{\\Phi_{\\text m}}{2}\\left(1+\\frac{vt}{\\sqrt{v^2t^2+b^2}}\\right)} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　\\[ \\frac{d\\Phi}{dt}=\\frac{\\Phi_{\\text m}}{2}\\cdot\\frac{v\\sqrt{v^2t^2+b^2}-vt\\cdot\\frac{v^2t}{\\sqrt{v^2t^2+b^2}}}{v^2t^2+b^2}=\\frac{\\Phi_{\\text m}}{2}\\cdot\\frac{vb^2}{(v^2t^2+b^2)^{3/2}} \\]\n$2\\pi bE=\\dfrac{d\\Phi}{dt}$ より\n\\[ E(t)=\\boldsymbol{\\frac{\\Phi_{\\text m}vb}{4\\pi(v^2t^2+b^2)^{3/2}}} \\]\n$t>0$ では $\\Phi=-\\dfrac{\\Phi_{\\text m}}{2}\\left(1-\\dfrac{vt}{\\sqrt{v^2t^2+b^2}}\\right)$ で，$\\dfrac{d\\Phi}{dt}$ は同じ式になる（電場は連続で，向きも同じ）．最大は $t=0$ で\n\\[ E_{\\max}=\\boldsymbol{\\frac{\\Phi_{\\text m}v}{4\\pi b^2}} \\]\n$\\Phi$ が正の向きに増えるので，誘導電場は C に沿って，$z$ 軸の正の側（上）から見て\\textbf{時計回り}の向き．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　力 $qE$ はつねに C の接線の同じ向きなので\n\\[ p=\\int_{-\\infty}^{\\infty}qE\\,dt=\\frac{q\\Phi_{\\text m}vb}{4\\pi}\\cdot\\frac{2}{vb^2}=\\boldsymbol{\\frac{q\\Phi_{\\text m}}{2\\pi b}} \\]\n（$\\displaystyle\\int qE\\,dt=\\frac{q}{2\\pi b}\\int\\frac{d\\Phi}{dt}dt$ で，磁束の変化は（不連続な分を除いて）合計 $\\dfrac{\\Phi_{\\text m}}{2}+\\dfrac{\\Phi_{\\text m}}{2}=\\Phi_{\\text m}$ と見てもよい．）$v$ によらない：速く通り過ぎると電場は強いが時間が短い．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　力積は C の接線の向きで，$z$ 軸からの距離は $b$ なので\n\\[ L=bp=\\boldsymbol{\\frac{q\\Phi_{\\text m}}{2\\pi}} \\]\n$L=n\\dfrac{h}{2\\pi}$ より $q\\Phi_{\\text m}=nh$．$q=e$，$n=1$ として\n\\[ \\Phi_{\\min}=\\frac{h}{e}=\\frac{6.6\\times10^{-34}}{1.6\\times10^{-19}}=\\boldsymbol{4.1\\times10^{-15}\\ \\textbf{Wb}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　どこかに磁束 $\\Phi_{\\text m}$ の単極子があれば，それが電気量 $q$ の粒子のそばを通り過ぎるとき，粒子は角運動量 $\\dfrac{q\\Phi_{\\text m}}{2\\pi}$ を受け取る．これが $b$，$v$ によらないので，どの距離・どの速さでも同じ条件\n\\[ \\frac{q\\Phi_{\\text m}}{2\\pi}=n\\frac{h}{2\\pi}\\qquad\\therefore\\quad q=n\\frac{h}{\\Phi_{\\text m}} \\]\nが，あらゆる粒子に課される．$\\Phi_{\\text m}$ は単極子に固有の1つの値なので，すべての粒子の電気量は $\\dfrac{h}{\\Phi_{\\text m}}$ の整数倍でなければならない．（逆に，電気量がとびとびであることの説明として，単極子の存在が考えられた．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "動く磁気単極子は，まわりの円を貫く磁束を変化させ，誘導電場で静止した電荷に力積を与える．力積は $q\\Phi_{\\text m}/2\\pi b$ で速さによらず，$z$ 軸のまわりの角運動量 $q\\Phi_{\\text m}/2\\pi$ は距離にもよらない．これを $h/2\\pi$ の整数倍とすると $q\\Phi_{\\text m}=nh$ となり，単極子が1つでもあれば電気量は量子化される．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "momentum-conservation",
+  "bohr-model"
+ ],
+ "laws": [
+  "faraday-law",
+  "impulse-momentum",
+  "bohr-levels"
+ ],
+ "misconceptions": [
+  "MC-INDUCTION-FLUX"
+ ],
+ "tags": [
+  "磁気単極子",
+  "誘導電場",
+  "力積",
+  "角運動量",
+  "量子化",
+  "電荷の量子化"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2025 T3 ディラックの単極子）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

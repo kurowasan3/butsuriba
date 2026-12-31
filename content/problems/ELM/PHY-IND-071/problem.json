@@ -1,0 +1,164 @@
+{
+ "id": "PHY-IND-071",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-05",
+ "topic": "一点を軸に回る長い導体棒と直線レールでつくる三角形の回路（接点の速さ一定なら起電力一定，一定の力のモーメントでは直角に届かない）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "水平面内に，鉛直上向きに磁束密度 $B$ の一様な磁場がある．点 O を通る鉛直な軸のまわりに，十分長い導体棒が水平面内で回ることができる．O から距離 $d$ の所に直線の導体レール $m$ が固定され，O から $m$ に下ろした垂線の足を H とする．O と H の間は抵抗値 $R$ の抵抗を含む導線でつながれ，棒は $m$ と点 Q で接している．棒と H のなす角 $\\angle\\text{HOQ}$ を $\\theta$（$0\\le\\theta<\\dfrac{\\pi}{2}$）とする．回路 O→Q→H→O の抵抗は $R$ だけとし，回路の自己インダクタンス，摩擦，棒の質量は無視する．\n\n必要なら，$\\dfrac{d}{d\\theta}\\tan\\theta=\\dfrac{1}{\\cos^2\\theta}$，$\\dfrac{1}{\\cos^4\\theta}=\\dfrac{1+\\tan^2\\theta}{\\cos^2\\theta}$ を用いてよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "三角形 OHQ を貫く磁束 $\\Phi$ を $\\theta$ の関数として求めよ．また，棒が角 $\\theta$ の位置を角速度 $\\omega$ で回っているときの誘導起電力の大きさ $V$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "接点 Q がレールの上を一定の速さ $u$ で動くように棒を回す．このときの誘導起電力の大きさ $V'$ と，角 $\\theta$ の位置で棒に加えている力のモーメントの大きさ $N$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "棒を一定の角速度 $\\omega$ で $\\theta=0$ から $\\theta=\\dfrac{\\pi}{4}$ まで回す．その間に抵抗で発生するジュール熱 $H$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "棒を $\\theta=0$ に静止させておき，一定の大きさ $N_0$ の力のモーメントを加え続ける．角 $\\theta$ の位置での角速度 $\\omega(\\theta)$ と，$\\theta=\\dfrac{\\pi}{3}$ に達するまでの時間 $t_1$ を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) で棒は $\\theta=\\dfrac{\\pi}{2}$（$m$ と平行）に達することができるか．理由とともに答えよ．また，$\\theta\\to\\dfrac{\\pi}{2}$ に近づく間，$N_0$ がする仕事はどうなっているか説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から見た図．点 O から右に距離 d の所に，縦の直線レール m がある．O から m への垂線の足が H で，O と H の間の導線に抵抗 R が入っている．O を軸に回る長い導体棒が，角 θ（∠HOQ）の向きにのび，m と点 Q で接している．全体に鉛直上向きの磁束密度 B の一様な磁場（⊙印）がある．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\Phi=\\dfrac12Bd^2\\tan\\theta$，$V=\\dfrac{Bd^2\\omega}{2\\cos^2\\theta}$",
+    "grading": "Φ：B d^2 tan(θ)/2 ; V：B d^2 ω/(2cos(θ)^2)"
+   },
+   {
+    "id": "2",
+    "tex": "$V'=\\dfrac12Bdu$，$N=\\dfrac{B^2d^3u}{4R\\cos^2\\theta}$",
+    "grading": "V'：B d u/2 ; N：B^2 d^3 u/(4R cos(θ)^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$H=\\dfrac{B^2d^4\\omega}{3R}$",
+    "grading": "H：B^2 d^4 ω/(3R)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\omega(\\theta)=\\dfrac{4RN_0\\cos^4\\theta}{B^2d^4}$，$t_1=\\dfrac{\\sqrt3B^2d^4}{2RN_0}$",
+    "grading": "ω：4R N_0 cos(θ)^4/(B^2 d^4) ; t_1：sqrt(3)B^2 d^4/(2R N_0)"
+   },
+   {
+    "id": "5",
+    "tex": "達しない．$\\omega\\propto\\cos^4\\theta$ で $0$ に近づき，かかる時間 $\\propto\\tan\\theta+\\frac13\\tan^3\\theta$ が限りなく大きくなる．$N_0$ のした仕事 $N_0\\theta$ は有限で，すべてジュール熱になる（仕事率 $N_0\\omega$ が $0$ に近づく）",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{方針}　三角形 OHQ の面積は $\\dfrac12d^2\\tan\\theta$ で，$\\theta\\to\\dfrac{\\pi}{2}$ で限りなく大きくなる．同じ角速度でも，$\\theta$ が大きいほど磁束の変化が速い．棒の質量を無視するので，加える力のモーメントは電磁力のモーメントとつねにつり合う．"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　$\\text{HQ}=d\\tan\\theta$ なので\n\\[ \\Phi=\\boldsymbol{\\frac12Bd^2\\tan\\theta},\\qquad V=\\frac{d\\Phi}{dt}=\\frac{Bd^2}{2\\cos^2\\theta}\\cdot\\frac{d\\theta}{dt}=\\boldsymbol{\\frac{Bd^2\\omega}{2\\cos^2\\theta}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(2)}　$\\Phi=\\dfrac12Bd\\cdot\\text{HQ}$ で，$\\text{HQ}$ が速さ $u$ で増えるので\n\\[ V'=\\boldsymbol{\\frac12Bdu} \\]\nで一定（角速度は $\\theta$ とともに小さくなる）．電流 $I=\\dfrac{V'}{R}$ は棒の OQ の部分（長さ $\\dfrac{d}{\\cos\\theta}$）だけを流れ，その部分は単位長さあたり $IB$ の一様な力を受ける．O のまわりのモーメントは\n\\[ N=IB\\cdot\\frac12\\left(\\frac{d}{\\cos\\theta}\\right)^2=\\boldsymbol{\\frac{B^2d^3u}{4R\\cos^2\\theta}} \\]\n（仕事率 $N\\omega$ と $\\dfrac{V'^2}{R}$ が等しいことからも確かめられる：$u=\\dfrac{d\\omega}{\\cos^2\\theta}$．）"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(3)}　仕事率は $\\dfrac{V^2}{R}=\\dfrac{B^2d^4\\omega^2}{4R\\cos^4\\theta}$ で，$dt=\\dfrac{d\\theta}{\\omega}$ なので\n\\[ H=\\frac{B^2d^4\\omega}{4R}\\int_0^{\\pi/4}\\frac{d\\theta}{\\cos^4\\theta}=\\frac{B^2d^4\\omega}{4R}\\left[\\tan\\theta+\\frac13\\tan^3\\theta\\right]_0^{\\pi/4}=\\frac{B^2d^4\\omega}{4R}\\cdot\\frac43=\\boldsymbol{\\frac{B^2d^4\\omega}{3R}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(4)}　角速度 $\\omega$ のときの電磁力のモーメントは，(2) と同様に $\\dfrac{V}{R}B\\cdot\\dfrac{d^2}{2\\cos^2\\theta}=\\dfrac{B^2d^4\\omega}{4R\\cos^4\\theta}$．棒の質量を無視するので，これが $N_0$ に等しい：\n\\[ \\omega(\\theta)=\\boldsymbol{\\frac{4RN_0\\cos^4\\theta}{B^2d^4}} \\]\n$dt=\\dfrac{d\\theta}{\\omega}=\\dfrac{B^2d^4}{4RN_0}\\cdot\\dfrac{d\\theta}{\\cos^4\\theta}$ を積分して\n\\[ t_1=\\frac{B^2d^4}{4RN_0}\\left[\\tan\\theta+\\frac13\\tan^3\\theta\\right]_0^{\\pi/3}=\\frac{B^2d^4}{4RN_0}\\left(\\sqrt3+\\sqrt3\\right)=\\boldsymbol{\\frac{\\sqrt3B^2d^4}{2RN_0}} \\]"
+    },
+    {
+     "type": "text",
+     "tex": "\\textbf{(5)}　\\textbf{達することはできない}．$\\theta$ に達するまでの時間は $\\dfrac{B^2d^4}{4RN_0}\\left(\\tan\\theta+\\dfrac13\\tan^3\\theta\\right)$ で，$\\theta\\to\\dfrac{\\pi}{2}$ で限りなく大きくなる．$\\theta$ が $\\dfrac{\\pi}{2}$ に近づくと，三角形の面積が急に大きくなるので，わずかに回るだけで大きな磁束の変化（大きな起電力と電流）が生じ，電磁力のモーメントも大きくなる．そのため，$N_0$ とつり合う角速度は $\\cos^4\\theta$ に比例して $0$ に近づく．\n\n$N_0$ がした仕事は $N_0\\theta$ で，$\\theta\\to\\dfrac{\\pi}{2}$ でも有限の $\\dfrac{\\pi N_0}{2}$ に近づく．棒の運動エネルギーは $0$（質量を無視）なので，この仕事はすべて抵抗のジュール熱になる．仕事率 $N_0\\omega$ が $0$ に近づくので，有限の仕事を無限の時間をかけて熱に変えていくことになる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "三角形の回路の面積が $\\frac12d^2\\tan\\theta$ なので，起電力は $\\omega/\\cos^2\\theta$ に比例して大きくなる．接点の速さを一定にすれば起電力は一定．電磁力のモーメントは $\\omega/\\cos^4\\theta$ に比例するので，一定の力のモーメントで回すと角速度は $\\cos^4\\theta$ に比例して $0$ に近づき，直角には届かない．"
+ },
+ "concepts": [
+  "electromagnetic-induction",
+  "lorentz-force",
+  "torque"
+ ],
+ "laws": [
+  "faraday-law",
+  "motional-emf",
+  "current-force",
+  "joule-heat"
+ ],
+ "misconceptions": [
+  "MC-INDUCTION-FLUX"
+ ],
+ "tags": [
+  "回転する導体棒",
+  "三角形の回路",
+  "磁束",
+  "力のモーメント",
+  "ジュール熱",
+  "極限"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2017 問5 直交レール上の棒）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "id": "PHY-SND-024",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-02",
+ "topic": "音速が軸からの距離の2乗で増える海中の音波チャネル（単振動と同じ形の音線，角によらない集束と到着時刻）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc",
+  "concept"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "海の中の音の速さは深さによって変わり，ある深さで最小になる．この深さを「音波のチャネルの軸」とよぶ．図のように，軸から鉛直方向に測った位置を $z$（上向き・下向きのどちらも軸からの距離として扱う）とし，軸の近くでは音の速さが\n\\[ c(z)=c_0\\left(1+\\frac{z^2}{2H^2}\\right) \\]\nで表されるとする（$c_0$，$H$ は正の定数）．この式は $|z|\\leqq D$ の範囲で成り立ち，$D\\ll H$ である．軸上の点 O に置いた音源から，水平方向と小さな角 $\\theta_0$ をなす向きに音線（音の進む道すじ）が出ていく．音線上の各点で，音線が水平方向となす角を $\\theta$ とし，水平方向に $x$ 軸をとる．角はすべて十分小さく，$\\cos\\theta\\fallingdotseq1-\\dfrac{\\theta^2}{2}$，$\\tan\\theta\\fallingdotseq\\theta$ と近似でき，小さな量どうしの積で2次より高次のものは無視してよい．\n\n必要なら，$\\pi=3.14$ を用いてよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "海を水平な薄い層の重なりとみなし，各層の境界で屈折の法則が成り立つことから，音線上で $\\dfrac{\\cos\\theta}{c(z)}$ が一定であることを示せ．これを用いて，$\\theta^2$ を $\\theta_0$，$z$，$H$ で表し，音線が軸から最も離れる距離 $z_{\\max}$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "(1)の結果は，$\\dfrac{dz}{dx}=\\tan\\theta$ を用いると，単振動のエネルギー保存の式と同じ形になる．このことから，音線の形 $z(x)$ を求めよ（$x=0$ で $z=0$ とし，はじめ $z$ が増える向きに出たとする）．また，音線が O を出てからはじめて軸にもどるまでの水平距離 $X$ を求め，$X$ が $\\theta_0$ によらないことの意味を述べよ．$H=10$ km のときの $X$ の値も求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$|z|>D$ まで達する音線は海面や海底で反射・吸収されて遠くまで届かない．チャネルに閉じこめられて遠くまで届く音線の $\\theta_0$ の最大値 $\\theta_{\\max}$ を $D$，$H$ で表し，$H=10$ km，$D=1.0$ km のときの値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "音が音線に沿って進み，O から水平距離 $\\pi H$ だけ進むのにかかる時間 $T$ を，$\\theta_0$ の2次の項まで求めよ．必要なら，$\\displaystyle\\int_0^{\\pi H}\\cos^2\\frac xH\\,dx=\\frac{\\pi H}{2}$ を用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "「斜めに出た音線は軸に沿って進む音線より道のりが長いので，遅れて届く」という考えの誤りを指摘せよ．また，(2)(4)の結果から，O で短く鳴らしたパルス音が，水平距離 $X$ の整数倍離れた軸上の点でどのように聞こえるかを説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "ray",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左に深さと音の速さ c(z) のグラフ（軸 z=0 で最小の c0，離れるほど大きい）．右に，軸上の音源 O から小さな角 θ0 で出た音線が，軸のまわりで波のように曲がり，水平距離 X ごとに軸にもどるようすを描く．|z|≦D の範囲を点線で示す．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "証明；$\\theta^2=\\theta_0^2-\\dfrac{z^2}{H^2}$，$z_{\\max}=H\\theta_0$",
+    "grading": "記述 ; θ^2：θ_0^2-z^2/H^2 ; z_max：H θ_0"
+   },
+   {
+    "id": "2",
+    "tex": "$z=H\\theta_0\\sin\\dfrac xH$；$X=\\pi H$．どの角で出た音線も同じ距離 $X$ ごとに軸上の同じ点に集まる（集束する）；$X=31$ km",
+    "grading": "z：H θ_0 sin(x/H) ; X：π H ; 記述 ; Xの値：31 [km]"
+   },
+   {
+    "id": "3",
+    "tex": "$\\theta_{\\max}=\\dfrac DH$，$0.10$ rad",
+    "grading": "θ_max：D/H ; θ_maxの値：0.10 [rad]"
+   },
+   {
+    "id": "4",
+    "tex": "$T=\\dfrac{\\pi H}{c_0}$（$\\theta_0$ の2次の項は打ち消し合って現れない）",
+    "grading": "T：π H/c_0"
+   },
+   {
+    "id": "5",
+    "tex": "斜めの音線は道のりが長いが，軸から離れた音の速い所を通るので，2次の近似の範囲では遅れが打ち消され，軸に沿う音線と同時に届く．そのため，いろいろな角で出た音がほぼ同時に同じ点に集まり，パルス音は形がくずれずに強く聞こえる",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 屈折の法則と音線の方程式}\n\n水平な層の境界で屈折の法則を使う．入射角（境界の法線＝鉛直方向となす角）は $90^\\circ-\\theta$ だから，隣り合う層 1，2 について\n\\[ \\frac{\\sin(90^\\circ-\\theta_1)}{c_1}=\\frac{\\sin(90^\\circ-\\theta_2)}{c_2}\\qquad\\text{すなわち}\\qquad\\frac{\\cos\\theta_1}{c_1}=\\frac{\\cos\\theta_2}{c_2} \\]\nこれがどの境界でも成り立つので，音線上で $\\dfrac{\\cos\\theta}{c(z)}$ は一定．O では $z=0$，$\\theta=\\theta_0$ だから $\\cos\\theta=\\cos\\theta_0\\cdot\\dfrac{c(z)}{c_0}$．近似を使うと\n\\[ 1-\\frac{\\theta^2}{2}=\\left(1-\\frac{\\theta_0^2}{2}\\right)\\left(1+\\frac{z^2}{2H^2}\\right)\\fallingdotseq1-\\frac{\\theta_0^2}{2}+\\frac{z^2}{2H^2} \\]\n\\[ \\therefore\\ \\boldsymbol{\\theta^2=\\theta_0^2-\\frac{z^2}{H^2}} \\]\n軸から最も離れるのは音線が水平（$\\theta=0$）になるときで $\\boldsymbol{z_{\\max}=H\\theta_0}$．\n\n\\textbf{(2) 音線の形と集束}\n\n$\\theta\\fallingdotseq\\dfrac{dz}{dx}$ だから\n\\[ \\left(\\frac{dz}{dx}\\right)^2+\\frac{1}{H^2}z^2=\\theta_0^2 \\]\nこれは，単振動 $\\left(\\dfrac{dy}{dt}\\right)^2+\\omega^2y^2=$ 一定 で，$t$ を $x$，$\\omega$ を $\\dfrac1H$ に置きかえた形である．$x=0$ で $z=0$，$\\dfrac{dz}{dx}=\\theta_0>0$ なので\n\\[ \\boldsymbol{z=H\\theta_0\\sin\\frac{x}{H}} \\]\n軸にもどるのは $\\dfrac xH=\\pi$ のときで $\\boldsymbol{X=\\pi H}$．単振動の周期が振幅によらないのと同じく，$X$ は $\\theta_0$ によらない．つまり，O からいろいろな角で出た音線は，すべて水平距離 $X$ ごとに軸上の同じ点に集まる（レンズのように集束する）．\n\\[ X=3.14\\times10\\ \\mathrm{km}\\fallingdotseq\\boldsymbol{31\\ \\mathrm{km}} \\]\n\n\\textbf{(3) チャネルに閉じこめられる条件}\n\n$z_{\\max}=H\\theta_0\\leqq D$ より\n\\[ \\boldsymbol{\\theta_{\\max}=\\frac DH}=\\frac{1.0}{10}=\\boldsymbol{0.10\\ \\mathrm{rad}}\\ (\\text{約}\\ 5.7^\\circ) \\]\n\n\\textbf{(4) 音線に沿って進む時間}\n\n音線の微小な長さは $ds=\\dfrac{dx}{\\cos\\theta}$，そこを進む時間は $\\dfrac{ds}{c}$．(1)より $c=\\dfrac{c_0\\cos\\theta}{\\cos\\theta_0}$ だから\n\\[ dt=\\frac{dx}{c\\cos\\theta}=\\frac{\\cos\\theta_0}{c_0\\cos^2\\theta}dx\\fallingdotseq\\frac{1}{c_0}\\left(1-\\frac{\\theta_0^2}{2}\\right)(1+\\theta^2)\\,dx \\]\n(1)(2)より $\\theta^2=\\theta_0^2-\\dfrac{z^2}{H^2}=\\theta_0^2\\cos^2\\dfrac xH$．2次まで残して\n\\[ T=\\frac1{c_0}\\int_0^{\\pi H}\\left(1-\\frac{\\theta_0^2}{2}+\\theta_0^2\\cos^2\\frac xH\\right)dx=\\frac{1}{c_0}\\left(\\pi H-\\frac{\\theta_0^2}{2}\\pi H+\\theta_0^2\\cdot\\frac{\\pi H}{2}\\right)=\\boldsymbol{\\frac{\\pi H}{c_0}} \\]\n$\\theta_0^2$ の項は打ち消し合い，軸に沿って進む音（$\\theta_0=0$）と同じ時間になる．つまり，斜めに出た音も，水平方向には平均して速さ $c_0$ で進む．\n\n\\textbf{(5) 誤りの指摘とパルス音の聞こえ方}\n\n斜めに出た音線は，たしかに道のりは長い（$ds=\\dfrac{dx}{\\cos\\theta}$ の分）．しかし軸から離れた所を通り，そこでは音の速さが $c_0$ より大きい．(4)のとおり，道のりが長くなる効果と速く進む効果は2次の近似で正確に打ち消し合い，斜めの音線も軸に沿う音線と同時に届く．したがって，この考えは誤りである．\n\n(2)より，いろいろな角で出た音線は水平距離 $X$ の整数倍の軸上の点に集まり，(4)より，水平方向に進む平均の速さはどの音線も $c_0$ に等しいので，それらはほぼ同時に届く（ずれは $\\theta_0$ の2次より高次の小さな量）．そのため，O で鳴らしたパルス音は，時間的に引き伸ばされずに一度に重なって届き，鋭く強いパルス音として聞こえる．（実際の海では，このようなチャネルを伝わる音が数千 km 先まで届くことが知られている．）"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "層状の媒質では $\\dfrac{\\cos\\theta}{c}$ が音線に沿って一定．音速が軸からの距離の2乗で増えると，音線の式は単振動と同じ形になり，どの角で出た音線も同じ距離で軸にもどって集まる．道のりの増加と音速の増加が打ち消し合うので，到着時刻も角によらない．"
+ },
+ "concepts": [
+  "wave-basics"
+ ],
+ "laws": [
+  "refraction-law",
+  "wave-speed",
+  "shm-period"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "屈折の法則",
+  "音線",
+  "音速の勾配",
+  "集束",
+  "単振動との類似",
+  "到着時刻"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1995 第2問 Sound Propagation）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

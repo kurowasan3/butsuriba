@@ -1,0 +1,137 @@
+{
+ "id": "PHY-OPT-100",
+ "schema": "celestia.problem/1",
+ "field": "WAV",
+ "unit": "WAV-03",
+ "topic": "水槽の底の印を斜めから見たときの像の位置（両目で見る深さの角度による変化から屈折率と深さを決める，見る方法による像の深さの違い）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "水平な底をもつ水槽に，深さ $H$ まで屈折率 $n$ の液体が入っている．底の上の小さな印 P を，液面の上の遠く離れた位置から，鉛直と角 $\\theta$ をなす向きに見る．このとき見える P の像の位置（観察者が P があると感じる位置）を考える．空気の屈折率は $1$ とする．\n\n像の位置は，P から出て目に届くわずかに向きの異なる光線を空気中で逆向きにのばしたときの交点で決まる．どの2本の光線を使うかは，目をどう並べるか（どう動かすか）で決まる．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "真上（$\\theta=0$）から見たとき，像の深さ $z_0$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "観察者の両目は，視線に垂直な水平の向き（図の紙面に垂直な向き）に並んでいる．2つの目に届く光線は，P を通る鉛直線のまわりに互いにわずかに回した関係にある．このことから，両目で見る像は P の真上の鉛直線上にあることを説明し，その深さ $z_1$ を $H,\\ n,\\ \\theta$ で表せ．"
+     },
+     {
+      "id": "3",
+      "tex": "両目で見て視差を使う方法で像の深さを測ると，真上から見たとき $18.0\\ \\mathrm{cm}$，$\\sin\\theta=0.80$ の向きから見たとき $13.5\\ \\mathrm{cm}$ であった．$n$ と $H$ を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "次に，片目で，頭を視線に垂直な鉛直面内で上下にわずかに動かして（紙面内でわずかに向きの異なる光線で）像の位置を決める．P から液中に鉛直と角 $\\varphi$ および $\\varphi+\\Delta\\varphi$ で出た2本の光線を空気中で逆にのばした交点の深さ $z_2$ を，$H,\\ n,\\ \\theta,\\ \\varphi$ で表し，(3) の場合の値を求めよ．必要なら，$\\Delta\\varphi,\\ \\Delta\\theta$ が小さいとき $\\cos\\theta\\,\\Delta\\theta=n\\cos\\varphi\\,\\Delta\\varphi$，$\\Delta(\\tan\\varphi)=\\dfrac{\\Delta\\varphi}{\\cos^2\\varphi}$ が成り立つことを用いてよい．"
+     },
+     {
+      "id": "5",
+      "tex": "(2) と (4) の結果から，斜めから見た水底の点の像について何がいえるか．また，真上から見たときには (2) と (4) の考え方の違いが問題にならない理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "深さ H の液体（屈折率 n）の底に印 P がある．P から出た光線が液中で鉛直と角 φ をなして液面に達し，屈折して空気中で鉛直と角 θ をなす向きに右上の観察者の目へ進む．空気中の光線を逆にのばした破線が，P の真上の鉛直線と交わる点が像で，その深さが z₁．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$z_0=\\dfrac Hn$",
+    "grading": "z_0：H/n"
+   },
+   {
+    "id": "2",
+    "tex": "$z_1=\\dfrac{H\\cos\\theta}{\\sqrt{n^2-\\sin^2\\theta}}$",
+    "grading": "z_1：H cos(θ)/sqrt(n^2-sin(θ)^2)"
+   },
+   {
+    "id": "3",
+    "tex": "$n=\\dfrac43\\fallingdotseq1.33$，$H=24\\ \\mathrm{cm}$",
+    "grading": "n：4/3 ; H：24 [cm]"
+   },
+   {
+    "id": "4",
+    "tex": "$z_2=\\dfrac{H\\cos^3\\theta}{n\\cos^3\\varphi}$，$\\dfrac{243}{32}\\ \\mathrm{cm}\\fallingdotseq7.6\\ \\mathrm{cm}$",
+    "grading": "z_2：H cos(θ)^3/(n cos(φ)^3) ; 値：243/32 [cm]"
+   },
+   {
+    "id": "5",
+    "tex": "斜めから見ると，光線の組によって交点の深さが異なり，像は1点に定まらない（向きによって異なる2つの位置に線状にぼける：非点収差）．真上から見るときは，P を通る鉛直線のまわりの回転について光線の配置が対称なので，どの向きに並んだ光線の組でも交点が同じ点になる",
+    "grading": "記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　鉛直に近い光線では，液中の角 $\\varphi$ と空気中の角 $\\theta$ の間に $\\theta\\fallingdotseq n\\varphi$ が成り立つ．液面上で P の真上から $H\\varphi$ の点を出た光線を逆にのばすと，深さ $\\dfrac{H\\varphi}{\\theta}=\\dfrac Hn$ で鉛直線と交わるので\n\\[ z_0=\\boldsymbol{\\frac Hn} \\]\n\n\\textbf{(2)}　液面も底も水平なので，P を通る鉛直線のまわりに光線を回しても，屈折のようすは変わらない．P から出て一方の目に届く光線を，この鉛直線のまわりにわずかに回すと，もう一方の目（視線に垂直な水平の向きに並んでいる）に届く光線になる．回した2本の光線を空気中で逆にのばすと，どちらも回転の軸である鉛直線と同じ点で交わる．よって，両目で見る像は \\textbf{P の真上の鉛直線上} にある．\nその深さは，1本の光線を逆にのばして鉛直線と交わる点の深さである．液中で鉛直と $\\varphi$ をなす光線は，液面上で鉛直線から $H\\tan\\varphi$ の点を出て，空気中で鉛直と $\\theta$ をなすので\n\\[ z_1=\\frac{H\\tan\\varphi}{\\tan\\theta}=H\\cdot\\frac{\\sin\\varphi}{\\cos\\varphi}\\cdot\\frac{\\cos\\theta}{\\sin\\theta} \\]\n$\\sin\\varphi=\\dfrac{\\sin\\theta}n$，$\\cos\\varphi=\\dfrac{\\sqrt{n^2-\\sin^2\\theta}}n$ を代入して\n\\[ z_1=\\boldsymbol{\\frac{H\\cos\\theta}{\\sqrt{n^2-\\sin^2\\theta}}} \\]\n$\\theta=0$ で (1) の $\\dfrac Hn$ に一致し，$\\theta$ が大きいほど浅く見える．\n\n\\textbf{(3)}　$\\dfrac Hn=18.0\\ \\mathrm{cm}$，$\\dfrac{0.60\\,H}{\\sqrt{n^2-0.64}}=13.5\\ \\mathrm{cm}$ ．2式の比をとって\n\\[ \\frac{0.60\\,n}{\\sqrt{n^2-0.64}}=\\frac{13.5}{18.0}=0.75,\\qquad 0.36n^2=0.5625(n^2-0.64) \\]\n$0.2025\\,n^2=0.36$ より $n^2=\\dfrac{16}9$，$n=\\boldsymbol{\\dfrac43}\\fallingdotseq1.33$ ．$H=18.0\\times\\dfrac43=\\boldsymbol{24\\ \\mathrm{cm}}$ ．\n\n\\textbf{(4)}　液中で角 $\\varphi$ の光線は液面の点 $x=H\\tan\\varphi$（P の真上から水平に測る）を出て，空気中を鉛直と $\\theta$ の向きに進む．これを逆にのばすと，深さ $z$ の点の水平位置は $X=H\\tan\\varphi-z\\tan\\theta$ ．わずかに向きの異なる光線との交点では，$X$ の変化が $0$ になる．\n\\[ \\Delta X=\\frac{H\\Delta\\varphi}{\\cos^2\\varphi}-\\frac{z\\,\\Delta\\theta}{\\cos^2\\theta}=0 \\]\n$\\Delta\\theta=\\dfrac{n\\cos\\varphi}{\\cos\\theta}\\Delta\\varphi$ を代入して\n\\[ z_2=\\frac{H\\cos^2\\theta}{\\cos^2\\varphi}\\cdot\\frac{\\cos\\theta}{n\\cos\\varphi}=\\boldsymbol{\\frac{H\\cos^3\\theta}{n\\cos^3\\varphi}} \\]\n(3) の場合は $\\cos\\theta=0.60$，$\\sin\\varphi=\\dfrac{0.80}{4/3}=0.60$，$\\cos\\varphi=0.80$ なので\n\\[ z_2=\\frac{24\\times0.216}{\\frac43\\times0.512}=\\boldsymbol{\\frac{243}{32}\\ \\mathrm{cm}}\\fallingdotseq7.6\\ \\mathrm{cm} \\]\n(2) の $13.5\\ \\mathrm{cm}$ よりずっと浅い．（この交点は P の真上ではなく，観察者に近い側へずれた位置にある．）\n\n\\textbf{(5)}　斜めから見ると，紙面に垂直な向きに並んだ光線の組は深さ $z_1$ で，紙面内の光線の組は深さ $z_2$ で交わり，\\textbf{像は1点に定まらない}．目の並べ方や動かし方によって像の深さが違って感じられ，点がわずかに線状にぼけて見える（非点収差）．\n真上から見る場合は，P を通る鉛直線のまわりに光線の配置が対称で，紙面内の向きも紙面に垂直な向きも区別がない．どちらの組の光線も同じ深さ $\\dfrac Hn$ で交わるので，像は1点に定まり，見かけの深さ $\\dfrac Hn$ がそのまま使える．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "像の位置は，近い2本の光線を逆にのばした交点である．斜めから見るとき，P を通る鉛直線のまわりに回した光線の組（両目が水平に並ぶ場合）は鉛直線上で交わり，深さは $\\dfrac{H\\cos\\theta}{\\sqrt{n^2-\\sin^2\\theta}}$ になる．鉛直面内の光線の組は別の深さで交わるので，斜めから見た像は1点に定まらない．"
+ },
+ "concepts": [
+  "refraction-light"
+ ],
+ "laws": [
+  "refraction-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "見かけの深さ",
+  "屈折",
+  "斜めから見た像",
+  "近軸近似",
+  "非点収差",
+  "屈折率の測定"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：INPhO 2026 Q6）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

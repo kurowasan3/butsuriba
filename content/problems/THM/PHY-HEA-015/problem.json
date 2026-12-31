@@ -1,0 +1,129 @@
+{
+ "id": "PHY-HEA-015",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "温度センサーの応答の遅れと自分の発熱（時定数，上がり続ける温度への遅れ，2 つの電流による補正，大きさを変えたときの得失）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 20,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "空気の温度をはかる小さな温度センサー（サーミスター）を考える．センサーの熱容量は $C$ で，センサーの温度を $T$，まわりの空気の温度を $T_{\\mathrm a}$ とすると，空気からセンサーへ単位時間に $G(T_{\\mathrm a}-T)$ の熱が流れる（$G$ は定数）．センサーの温度は全体で一様とし，表示される値はつねにセンサーの温度 $T$ に等しい．温度をはかるためにセンサーに電流 $I$ を流すと，センサーの抵抗 $R_{\\mathrm s}$（一定とみなす）で単位時間に $R_{\\mathrm s}I^2$ のジュール熱が生じる．\n\nある量 $x$ が $\\dfrac{\\Delta x}{\\Delta t}=-\\dfrac{x}{\\tau}$（$\\tau$ は正の定数）を満たして変化するとき，$x=x_0e^{-t/\\tau}$（$x_0$ は $t=0$ での値）となることを用いてよい．数値は $C=2.0\\times10^{-3}\\,\\mathrm{J/K}$，$G=1.0\\times10^{-3}\\,\\mathrm{W/K}$ とする．"
+   },
+   {
+    "type": "text",
+    "tex": "必要なら，$e^{-3}=0.050$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "電流によるジュール熱が無視できるとする．時刻 $0$ に，センサーを温度 $T_1$ の空気から温度 $T_2$ の空気の中へ移した．$T_2-T$ が $e^{-t/\\tau}$ に比例して減っていくときの $\\tau$ を $C$ と $G$ で表し，その値を求めよ．また，$T_2-T$ が初めの $5\\,\\%$ になるまでの時間を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "ジュール熱が無視できるとする．空気の温度が一定の割合 $\\beta$（$\\beta>0$）で上がり続けている．十分時間がたった後の，表示の値 $T$ の空気の温度 $T_{\\mathrm a}$ からの遅れ $T_{\\mathrm a}-T$ を求めよ．また，$\\beta=0.50\\,\\mathrm{K/s}$ のときの値を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "空気の温度が一定のとき，電流 $I_1$ で十分長く測ると表示は $T_1$ に，電流 $I_2$（$I_2>I_1$）で十分長く測ると $T_2$ になった．$G$ と空気の温度 $T_{\\mathrm a}$ を，$R_{\\mathrm s}$，$I_1$，$I_2$，$T_1$，$T_2$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "センサーを同じ材料で半径が半分の球に作りかえる．熱容量 $C$ は体積に，$G$ は半径に比例するものとする．(1) の $\\tau$ と，同じジュール熱 $R_{\\mathrm s}I^2$ による表示のずれ（(3) の $T-T_{\\mathrm a}$）は，それぞれ何倍になるか．"
+     },
+     {
+      "id": "5",
+      "tex": "「空気の温度が上がり続ける間は，表示の遅れが時間とともにどんどん大きくなる」という考えは正しくない．その理由を説明せよ．また，ジュール熱が無視できるとき，空気の温度が変化している最中のある時刻に，表示が $25.0\\,$℃ で毎秒 $0.30\\,\\mathrm K$ の割合で上がっていた．この時刻の空気の温度を求めよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\tau=\\dfrac CG=2.0\\,\\mathrm s$，$6.0\\,\\mathrm s$",
+    "grading": "τ：C/G ; τの値：2.0 [s] ; 時間：6.0 [s]"
+   },
+   {
+    "id": "2",
+    "tex": "$T_{\\mathrm a}-T=\\dfrac{\\beta C}{G}$，$1.0\\,\\mathrm K$",
+    "grading": "T_a-T：β C/G ; 値：1.0 [K]"
+   },
+   {
+    "id": "3",
+    "tex": "$G=\\dfrac{R_{\\mathrm s}(I_2^2-I_1^2)}{T_2-T_1}$，$T_{\\mathrm a}=\\dfrac{I_2^2T_1-I_1^2T_2}{I_2^2-I_1^2}$",
+    "grading": "G：R_s(I_2^2-I_1^2)/(T_2-T_1) ; T_a：(I_2^2 T_1-I_1^2 T_2)/(I_2^2-I_1^2)"
+   },
+   {
+    "id": "4",
+    "tex": "$\\tau$ は $\\dfrac14$ 倍，表示のずれは $2$ 倍",
+    "grading": "τの倍率：1/4 ; ずれの倍率：2"
+   },
+   {
+    "id": "5",
+    "tex": "遅れ $T_{\\mathrm a}-T$ が大きいほど流れこむ熱が多くなり，センサーの温度の上がる速さが増す．遅れが $\\beta\\tau$ になると上がる速さが $\\beta$ に等しくなって，遅れはそれ以上増えない．空気の温度は $25.6\\,$℃",
+    "grading": "記述 ; 空気の温度：25.6 [℃]"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "センサーの熱のつり合いは\n\\[ C\\frac{\\Delta T}{\\Delta t}=G(T_{\\mathrm a}-T)+R_{\\mathrm s}I^2 \\]\nである．\n\n\\textbf{(1)}　$R_{\\mathrm s}I^2=0$，$T_{\\mathrm a}=T_2$（一定）とし，$x=T_2-T$ とおくと $\\dfrac{\\Delta x}{\\Delta t}=-\\dfrac{\\Delta T}{\\Delta t}=-\\dfrac{G}{C}x$．与えられた式と比べて\n\\[ \\tau=\\boldsymbol{\\frac CG}=\\frac{2.0\\times10^{-3}}{1.0\\times10^{-3}}=\\boldsymbol{2.0\\,\\mathrm s}. \\]\n$x=x_0e^{-t/\\tau}$ が $0.050x_0=e^{-3}x_0$ になるのは $t=3\\tau=\\boldsymbol{6.0\\,\\mathrm s}$．\n\n\\textbf{(2)}　十分時間がたつと，センサーの温度も空気と同じ割合 $\\beta$ で上がるようになる（遅れが一定になる．理由は (5)）．このとき $C\\beta=G(T_{\\mathrm a}-T)$ より\n\\[ T_{\\mathrm a}-T=\\boldsymbol{\\frac{\\beta C}{G}}=\\beta\\tau=0.50\\times2.0=\\boldsymbol{1.0\\,\\mathrm K}. \\]\n\n\\textbf{(3)}　十分長く測ると温度は一定になり，$0=G(T_{\\mathrm a}-T)+R_{\\mathrm s}I^2$，すなわち $T=T_{\\mathrm a}+\\dfrac{R_{\\mathrm s}I^2}{G}$ となる（ジュール熱の分だけ高く表示される）．\n\\[ T_1=T_{\\mathrm a}+\\frac{R_{\\mathrm s}I_1^2}{G},\\qquad T_2=T_{\\mathrm a}+\\frac{R_{\\mathrm s}I_2^2}{G}. \\]\n辺々引いて\n\\[ G=\\boldsymbol{\\frac{R_{\\mathrm s}(I_2^2-I_1^2)}{T_2-T_1}}, \\]\nこれを第 1 式に代入して\n\\[ T_{\\mathrm a}=T_1-\\frac{I_1^2(T_2-T_1)}{I_2^2-I_1^2}=\\boldsymbol{\\frac{I_2^2T_1-I_1^2T_2}{I_2^2-I_1^2}}. \\]\n表示を $I^2$ に対してグラフにかき，$I^2=0$ まで延ばした値が空気の温度である．\n\n\\textbf{(4)}　半径が $\\frac12$ 倍になると，$C$ は $\\left(\\frac12\\right)^3=\\frac18$ 倍，$G$ は $\\frac12$ 倍になる．$\\tau=\\frac CG$ は $\\boldsymbol{\\dfrac14}$ \\textbf{倍}で応答は速くなるが，ジュール熱による表示のずれ $\\dfrac{R_{\\mathrm s}I^2}{G}$ は $\\boldsymbol{2}$ \\textbf{倍}になる．小さくすれば速く応答するが，同じ電流では自分の発熱の影響を受けやすくなる．\n\n\\textbf{(5)}　遅れを $d=T_{\\mathrm a}-T$ とすると，センサーの温度の上がる速さは $\\dfrac{\\Delta T}{\\Delta t}=\\dfrac{G}{C}d=\\dfrac d\\tau$ で，遅れが大きいほど速く上がる．遅れが小さいうちはセンサーの上がる速さが $\\beta$ より小さいので遅れは増えるが，$d=\\beta\\tau$ になるとセンサーも $\\beta$ の割合で上がり，遅れはそれ以上増えない（$d$ が $\\beta\\tau$ を超えれば逆に減る）．したがって，遅れは $\\beta\\tau$ に近づいて一定になり，どんどん大きくなることはない．\nまた，つり合いの式は $T_{\\mathrm a}=T+\\tau\\dfrac{\\Delta T}{\\Delta t}$ と書けるので，表示とその変化の速さから，その時刻の空気の温度がわかる（空気の温度の変わり方が一定でなくても成り立つ）．\n\\[ T_{\\mathrm a}=25.0+2.0\\times0.30=\\boldsymbol{25.6\\,\\text{℃}}. \\]"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "センサーの温度は $C\\frac{\\Delta T}{\\Delta t}=G(T_{\\mathrm a}-T)+R_{\\mathrm s}I^2$ に従い，応答の速さは時定数 $\\tau=C/G$ で決まる．一定の割合で変わる温度には遅れ $\\beta\\tau$ で追いつき，自分の発熱は $R_{\\mathrm s}I^2/G$ のずれを生む．つり合いの式を $T_{\\mathrm a}=T+\\tau\\frac{\\Delta T}{\\Delta t}$ と読めば，表示とその変化から空気の温度を求め直せる．"
+ },
+ "concepts": [
+  "heat-temperature",
+  "electric-power"
+ ],
+ "laws": [
+  "heat-capacity",
+  "joule-heat",
+  "thermal-capacity-def"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱容量",
+  "時定数",
+  "指数関数的な変化",
+  "ジュール熱",
+  "測定の誤差",
+  "大きさの依存性"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2008 2 Microcalorimeter）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

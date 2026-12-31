@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "ELM",
  "unit": "ELM-04",
- "topic": "交流電圧で2回加減速する周回型質量分析器（戻ってくる条件と高調波による同位体の除去）",
+ "topic": "180°扇形磁場型の質量分析器（同位体の分離と，入射の向きのずれ・電圧のゆらぎによる広がり）",
  "course": "物理",
  "level": 4,
- "minutes": 30,
+ "minutes": 25,
  "format": [
   "derivation"
  ],
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，紙面に垂直で一様な磁束密度 $B$ の磁場の中に，点 O を通る直線上に，O をはさんで反対側にスリット X と，狭い加速領域 Y がある．電荷 $q\\,(>0)$，質量 $M$ のイオンは，X の中心から直線に垂直な向きに速さ $v_0$ で入射し，磁場中で円運動して Y を直線に垂直に横切る．Y には交流電圧 $V(t)=V_0\\cos(2\\pi ft)$ がかかっており，時刻 $t$ に Y を横切ったイオンの運動エネルギーは瞬時に $qV(t)$ だけ変化する（負なら減少）．イオンは Y を 2 回横切った後に X の位置に戻り，X の中心からのずれが $\\frac d2$ 以下なら X を通り抜けて検出される．イオンの入射時刻は交流電圧の位相と無関係にばらばらである．$|qV_0|$ はイオンの運動エネルギーより十分小さく，Y の幅とスリットの厚さは無視し，イオンは障害物に当たらないものとする．"
+    "tex": "図のように，直線 $\\ell$ の上側の領域にだけ，紙面の裏から表へ向かう磁束密度 $B$ の一様な磁場がある．電荷 $q\\ (q>0)$，質量 $m$ のイオンをイオン源からほぼ静止した状態で出し，電圧 $V$ で加速して，$\\ell$ 上のスリット S から $\\ell$ に垂直に磁場の領域に入れる．イオンは半円をえがいて，$\\ell$ に沿って置いた検出板に達する．S から到達点までの距離を $D$ とする．重力と，イオンどうしの力は無視する．"
    },
    {
     "type": "figure",
@@ -26,27 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "イオンが Y を横切る点は，速さが変わっても毎回同じ点であることを示せ．また，Y を横切る時間間隔 $T$ を求めよ．"
+      "tex": "磁場に入るときのイオンの速さ $v$，円運動の半径 $r$，距離 $D$ を $q,\\ m,\\ V,\\ B$ で表せ．"
      },
      {
       "id": "2",
-      "tex": "2 回目に Y を横切った後の運動エネルギーが，入射時より $\\Delta K$ だけ変化していたとする．X の位置に戻ったときの，X の中心からのずれ $\\Delta y$ を $\\Delta K,q,B,v_0$ で表せ（$\\Delta K$ の 1 次まで）．"
+      "tex": "質量が $m(1+\\varepsilon)$（$0<\\varepsilon\\ll1$）の同位体のイオンを同じ電圧で加速すると，到達点は (1) の点から $\\Delta D$ だけずれる．$\\varepsilon$ の1次の近似で $\\Delta D$ を $q,\\ m,\\ V,\\ B,\\ \\varepsilon$ で表せ．"
      },
      {
       "id": "3",
-      "tex": "入射時刻によらずすべてのイオンが X の中心に戻るための周波数 $f$ をすべて求め，小さい方から $f_0,f_1,\\dots,f_n,\\dots$ とする．$f_n$ を $n,q,B,M$ で表せ．"
+      "tex": "実際には，S を通るイオンの向きは $\\ell$ の垂線から紙面内で角 $\\delta$ だけずれることがある．質量 $m$ のイオンが角 $\\delta$ で入ったときの，S から到達点までの距離 $D(\\delta)$ を求めよ．また，$-\\delta_0\\leqq\\delta\\leqq\\delta_0$ のイオンが達する範囲の幅 $w$ を，$\\delta_0$ が小さいとして $\\delta_0$ の2次の近似で $q,\\ m,\\ V,\\ B,\\ \\delta_0$ で表せ．"
      },
      {
       "id": "4",
-      "tex": "周波数を質量 $M=m$ のイオンに対する $f_n$ に合わせたまま，質量 $m'=m(1+\\varepsilon)$（$\\varepsilon>0$）の同位体イオンを同じ速さ $v_0$ で入射させる．1 回目に Y を横切るときの電圧の位相を $\\phi$（$V=V_0\\cos\\phi$）とするとき，2 回目を横切った後の運動エネルギーの変化 $\\Delta K$ を $q,V_0,\\phi$ と $\\alpha=\\pi(2n+1)\\varepsilon$ を用いて表せ．"
+      "tex": "さらに，加速電圧が $V$ から $V(1+\\eta)$（$0<\\eta\\ll1$）の範囲でゆらぐとする．入射の向きのずれ（$|\\delta|\\leqq\\delta_0$）と電圧のゆらぎの両方があるとき，質量 $m$ と $m(1+\\varepsilon)$ のイオンの到達範囲が重ならないための条件を，$\\varepsilon,\\ \\eta,\\ \\delta_0$ が小さいとして最も低い次数の近似で求めよ．"
      },
      {
       "id": "5",
-      "tex": "前問の同位体イオンのうち検出されるものの割合 $P$ を求めよ．ただし $\\phi$ は $0\\le\\phi<2\\pi$ に一様に分布し，$s=\\dfrac{dBv_0}{8V_0\\sin(\\alpha/2)}$ は $1$ より小さいとする．"
-     },
-     {
-      "id": "6",
-      "tex": "(5) では $s<1$ を仮定したが，ここではその仮定を外し，$\\sigma=\\dfrac{dBv_0}{8V_0}$（$0<\\sigma<1$ とする）とおく．$n$ を大きくするほど同位体イオンの検出される割合 $P$ が小さくなる，とは限らない．$\\varepsilon$ を一定として，$P$ がとりうる最も小さい値になるための $n$ の条件とそのときの $P$ を求めよ（$\\varepsilon$ は，そのような $n$ が存在する値であるとする）．また，$P=1$（同位体イオンがすべて検出される）となるための条件を $\\alpha$ と $\\sigma$ で表し，$(2n+1)\\varepsilon$ が偶数 $2k$（$k$ は正の整数）のときには必ず $P=1$ となることを示せ．さらに，このとき何が起きているかを，同位体イオンに対する (3) の周波数と比べて説明せよ．"
+      "tex": "ある生徒は「入射の向きが $\\delta$ ずれれば，到達点も $\\delta$ に比例してずれるはずだ」と考えた．(3) の結果を用いてこの考えの誤りを指摘せよ．また，比べるために，$\\ell$ から高さ $r$ の点で（S から $\\ell$ に沿って $r$ の点を通る $\\ell$ の垂線上で）イオンを検出する装置を考える．入射の向きが $\\delta$ ずれたときの検出点のずれを $\\delta$ の1次の近似で $q,\\ m,\\ V,\\ B,\\ \\delta$ で表し，半円の後で検出する利点を説明せよ．"
      }
     ]
    }
@@ -59,7 +55,7 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "紙面の裏から表向きの一様な磁場Bの円形領域の中に，中心Oを通る鉛直な直線がある．直線上のOの真上に幅dのスリットX，真下に電圧V(t)=V₀cos2πftがかかる加速領域Yがある．イオンはXから右向きに速さv₀で入り，時計回りの円を描いてYを左向きに横切る．",
+   "alt": "扇形磁場型（180°型）の質量分析器の図．直線ℓの上側に紙面の裏から表へ向かう磁場B．下側でイオン源から出たイオンが電圧Vで加速され，ℓ上のスリットSからℓに垂直に磁場の領域へ入り，半円をえがいてℓ上の検出板に達する．Sから到達点までの距離がD．Sでの入射の向きが垂直から角δだけずれた向き（破線）も示されている．",
    "caption": ""
   }
  ],
@@ -67,33 +63,28 @@
   "parts": [
    {
     "id": "1",
-    "tex": "（解説参照）$T=\\dfrac{2\\pi M}{qB}$",
-    "grading": "T：2π M/(q B) ; 記述"
+    "tex": "$v=\\sqrt{\\dfrac{2qV}{m}}$，$r=\\dfrac1B\\sqrt{\\dfrac{2mV}{q}}$，$D=\\dfrac2B\\sqrt{\\dfrac{2mV}{q}}$",
+    "grading": "v：sqrt(2q V/m) ; r：sqrt(2m V/q)/B ; D：2sqrt(2m V/q)/B"
    },
    {
     "id": "2",
-    "tex": "$\\Delta y=\\dfrac{2\\Delta K}{qBv_0}$",
-    "grading": "Δy：2ΔK/(q B v_0)"
+    "tex": "$\\Delta D=\\dfrac{\\varepsilon}{B}\\sqrt{\\dfrac{2mV}{q}}$",
+    "grading": "ΔD：ε sqrt(2m V/q)/B"
    },
    {
     "id": "3",
-    "tex": "$f_n=\\dfrac{(2n+1)qB}{4\\pi M}$（$n=0,1,2,\\dots$）",
-    "grading": "f_n：(2n+1)q B/(4π M)"
+    "tex": "$D(\\delta)=\\dfrac2B\\sqrt{\\dfrac{2mV}{q}}\\cos\\delta$，$w=\\dfrac{\\delta_0^2}{B}\\sqrt{\\dfrac{2mV}{q}}$",
+    "grading": "D(δ)：2sqrt(2m V/q)cos(δ)/B ; w：δ_0^2 sqrt(2m V/q)/B"
    },
    {
     "id": "4",
-    "tex": "$\\Delta K=qV_0\\{\\cos\\phi-\\cos(\\phi+\\alpha)\\}=2qV_0\\sin\\dfrac\\alpha2\\sin\\left(\\phi+\\dfrac\\alpha2\\right)$",
-    "grading": "ΔK：q V_0(cos(φ)-cos(φ+α))"
+    "tex": "$\\varepsilon>\\eta+\\delta_0^2$",
+    "grading": "ε>η+δ_0^2"
    },
    {
     "id": "5",
-    "tex": "$P=\\dfrac2\\pi\\sin^{-1}s$",
-    "grading": "記述"
-   },
-   {
-    "id": "6",
-    "tex": "一般に $P=\\dfrac2\\pi\\sin^{-1}\\left(\\min\\left\\{1,\\ \\dfrac{\\sigma}{|\\sin(\\alpha/2)|}\\right\\}\\right)$．最小は $|\\sin(\\alpha/2)|=1$，すなわち $(2n+1)\\varepsilon$ が奇数のときで $P=\\dfrac2\\pi\\sin^{-1}\\sigma$．$P=1$ の条件は $\\left|\\sin\\dfrac\\alpha2\\right|\\le\\sigma$．$(2n+1)\\varepsilon=2k$ なら $\\alpha=2k\\pi$，$\\sin\\dfrac\\alpha2=0$ で $P=1$．このとき $f_n=\\dfrac{(2n+1)qB}{4\\pi m}=\\dfrac{\\{2(n+k)+1\\}qB}{4\\pi m'}$ は同位体イオンに対する $f_{n+k}$ に一致し，同位体もすべて X の中心に戻る",
-    "grading": "記述"
+    "tex": "ずれ $\\dfrac{\\delta}{B}\\sqrt{\\dfrac{2mV}{q}}$，説明は解説",
+    "grading": "ずれ：δ sqrt(2m V/q)/B ; 記述"
    }
   ]
  },
@@ -104,31 +95,35 @@
    "blocks": [
     {
      "type": "text",
-     "tex": "\\textbf{(1)}　X で直線に垂直に入射するので，円の中心はこの直線上にあり，Y を横切る点は直線と円の反対側の交点で，そこでも速度は直線に垂直である．Y で速さだけが変わると，新しい円も同じ点で同じ向きの速度をもつので，中心はやはりこの直線上にあり，1 周して同じ点に戻る．よって Y を横切る点は毎回同じである．周期 $T=\\dfrac{2\\pi r}{v}=\\boldsymbol{\\dfrac{2\\pi M}{qB}}$ は速さによらないので，横切る時間間隔は常に $T$ である（X から最初に Y までは $T/2$）．\n\n\\textbf{(2)}　Y を横切る点を P とすると，X の位置に戻るときの点は P から直径 $2r$ だけ離れた点である．入射時は $2r_0$ で X の中心に一致していたので $\\Delta y=2(r-r_0)$．$r=\\dfrac{Mv}{qB}$，$\\Delta K=Mv_0\\Delta v$（1次）より\n\\[ \\Delta y=\\frac{2M\\Delta v}{qB}=\\boldsymbol{\\frac{2\\Delta K}{qBv_0}} . \\]\nX に戻るかどうかは，2 回の加減速の正味のエネルギー変化だけで決まる．\n\n\\textbf{(3)}　1 回目を時刻 $t_1$ に横切ると 2 回目は $t_1+T$．すべての $t_1$ で $\\Delta K=qV_0\\{\\cos2\\pi ft_1+\\cos2\\pi f(t_1+T)\\}=0$ となるには，$\\cos(\\theta+2\\pi fT)=-\\cos\\theta$ が恒等的に成り立てばよく，$2\\pi fT=(2n+1)\\pi$．よって\n\\[ \\boldsymbol{f_n=\\frac{2n+1}{2T}=\\frac{(2n+1)qB}{4\\pi M}}\\quad(n=0,1,2,\\dots) . \\]\n逆に，検出が起こる $f_n$ を見つければ $M=\\dfrac{(2n+1)qB}{4\\pi f_n}$ から質量が決まる．\n\n\\textbf{(4)}　同位体の周期は $T'=T(1+\\varepsilon)$ なので $2\\pi f_nT'=(2n+1)\\pi(1+\\varepsilon)=(2n+1)\\pi+\\alpha$．\n\\[ \\Delta K=qV_0\\{\\cos\\phi+\\cos(\\phi+(2n+1)\\pi+\\alpha)\\}=\\boldsymbol{qV_0\\{\\cos\\phi-\\cos(\\phi+\\alpha)\\}=2qV_0\\sin\\frac\\alpha2\\,\\sin\\!\\left(\\phi+\\frac\\alpha2\\right)} . \\]\n（質量が違っても (1)(2) の議論はそのまま使え，入射点が X の中心なので戻る位置のずれは $\\Delta K$ だけで決まる．）\n\n\\textbf{(5)}　(2)(4) より $|\\Delta y|=\\dfrac{4V_0\\sin(\\alpha/2)}{Bv_0}\\left|\\sin\\left(\\phi+\\frac\\alpha2\\right)\\right|$．検出条件 $|\\Delta y|\\le\\frac d2$ は\n\\[ \\left|\\sin\\left(\\phi+\\tfrac\\alpha2\\right)\\right|\\le\\frac{dBv_0}{8V_0\\sin(\\alpha/2)}=s . \\]\n$\\phi+\\frac\\alpha2$ も一様に分布するので，$|\\sin\\psi|\\le s$ を満たす $\\psi$ の割合は，$0\\le\\psi<2\\pi$ のうち $\\sin^{-1}s$ の幅の区間が 4 つ：\n\\[ P=\\frac{4\\sin^{-1}s}{2\\pi}=\\boldsymbol{\\frac2\\pi\\sin^{-1}s} . \\]\n$\\sin\\psi=0$ 付近の位相（加速と減速がほぼ打ち消す位相）で入る同位体はどんな $n$ でも必ず検出されてしまうので，完全には除けない．\n\n\\textbf{(6) 次数を上げすぎるとどうなるか}　(4) の式は $\\alpha$ の大きさによらず成り立ち，$\\sin\\dfrac\\alpha2$ が負になることもあるので，(5) の検出条件は一般に\n\\[ \\left|\\sin\\left(\\phi+\\tfrac\\alpha2\\right)\\right|\\le\\frac{\\sigma}{|\\sin(\\alpha/2)|} \\]\nである．右辺が $1$ 以上なら，すべての位相で成り立つ．よって\n\\[ P=\\boldsymbol{\\frac2\\pi\\sin^{-1}\\left(\\min\\left\\{1,\\ \\frac{\\sigma}{|\\sin(\\alpha/2)|}\\right\\}\\right)} . \\]\n$P$ は $|\\sin(\\alpha/2)|$ が大きいほど小さく，$\\alpha=\\pi(2n+1)\\varepsilon$ は $n$ とともに増えるが，$|\\sin(\\alpha/2)|$ は増減をくり返す．したがって $P$ は単調には減らない．\n\n\\textbf{最小となる条件}　$\\left|\\sin\\dfrac\\alpha2\\right|=1$，すなわち $\\dfrac\\alpha2=\\dfrac{\\pi(2n+1)\\varepsilon}{2}$ が $\\dfrac\\pi2$ の奇数倍となる\n\\[ \\boldsymbol{(2n+1)\\varepsilon\\text{ が奇数}} \\]\nのときで，そのとき $P=\\boldsymbol{\\dfrac2\\pi\\sin^{-1}\\sigma}$（たとえば $\\varepsilon=\\dfrac12$ では $(2n+1)\\varepsilon$ が整数にならず，このような $n$ はない．問題では，$n$ が存在する $\\varepsilon$ を考えている）．これは，2 回の電圧の位相差が $\\alpha=\\pi$ の奇数倍で，同位体は1回目に受けたエネルギー変化を2回目に打ち消すどころか2倍にして受けるときである．\n\n\\textbf{$P=1$ となる条件}　$\\dfrac{\\sigma}{|\\sin(\\alpha/2)|}\\ge1$，すなわち\n\\[ \\boldsymbol{\\left|\\sin\\frac\\alpha2\\right|\\le\\sigma} . \\]\nとくに $(2n+1)\\varepsilon=2k$ なら $\\alpha=2k\\pi$，$\\sin\\dfrac\\alpha2=0$ で，(4) より入射の位相 $\\phi$ によらず $\\Delta K=0$ となるから，必ず $P=1$ である．\n\n\\textbf{何が起きているか}　同位体イオン（質量 $m'=m(1+\\varepsilon)$）に対する (3) の周波数は $f'_{n'}=\\dfrac{(2n'+1)qB}{4\\pi m'}$ である．$(2n+1)\\varepsilon=2k$ のとき\n\\[ f_n=\\frac{(2n+1)qB}{4\\pi m}=\\frac{(2n+1)(1+\\varepsilon)qB}{4\\pi m'}=\\frac{(2n+1+2k)qB}{4\\pi m'}=f'_{n+k} \\]\nとなり，$m$ に合わせた周波数が，ちょうど同位体に対する $n+k$ 番目の周波数にもなっている．周期のずれ $\\varepsilon T$ が積み重なって電圧の位相がちょうど $2k\\pi$ ずれ，同位体にとっても「加速と減速が必ず打ち消す」条件が成り立つので，同位体もすべて X の中心に戻ってしまう．次数を上げると分解能は上がるが（(5)），このような重なりを避けるように $n$ を選ぶ必要がある（$\\varepsilon$ が小さい通常の使い方では $(2n+1)\\varepsilon<1$ の範囲で使えば，$n$ とともに $P$ は減る）．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　到達点までの距離は円の直径（を入射の向きで補正したもの）で，半径は $r=\\dfrac{mv}{qB}=\\dfrac1B\\sqrt{\\dfrac{2mV}{q}}$ と $\\sqrt{mV}$ に比例する．質量・電圧の小さな違いは $\\sqrt{\\ }$ の1次の近似で，入射の向きのずれは $\\cos\\delta$ を通して2次で効く．\n\n\\textbf{(1)}　加速で $\\dfrac12mv^2=qV$ より $v=\\boldsymbol{\\sqrt{\\dfrac{2qV}{m}}}$．磁場中では $\\dfrac{mv^2}{r}=qvB$ より\n\\[ r=\\frac{mv}{qB}=\\boldsymbol{\\frac1B\\sqrt{\\frac{2mV}{q}}},\\qquad D=2r=\\boldsymbol{\\frac2B\\sqrt{\\frac{2mV}{q}}} \\]\n\n\\textbf{(2)}　$D\\propto\\sqrt m$ なので $D'=D\\sqrt{1+\\varepsilon}\\fallingdotseq D\\left(1+\\dfrac\\varepsilon2\\right)$．\n\\[ \\Delta D=\\frac{\\varepsilon}{2}D=\\boldsymbol{\\frac{\\varepsilon}{B}\\sqrt{\\frac{2mV}{q}}} \\]\n\n\\textbf{(3)}　S を原点，$\\ell$ に沿って到達点の向きに $x$ 軸，$\\ell$ に垂直に磁場の側へ $y$ 軸をとる．速度 $v(\\sin\\delta,\\ \\cos\\delta)$ で入ったイオンの円の中心は，速度に垂直に $r$ 離れた $(r\\cos\\delta,\\ -r\\sin\\delta)$ にある．この円と $y=0$ の交点は $x=0$ と $x=2r\\cos\\delta$ なので\n\\[ D(\\delta)=2r\\cos\\delta=\\boldsymbol{\\frac2B\\sqrt{\\frac{2mV}{q}}\\cos\\delta} \\]\n$D(\\delta)$ は $\\delta=0$ で最大で，$|\\delta|=\\delta_0$ で最小．$\\cos\\delta_0\\fallingdotseq1-\\dfrac{\\delta_0^2}{2}$ より\n\\[ w=2r(1-\\cos\\delta_0)\\fallingdotseq r\\delta_0^2=\\boldsymbol{\\frac{\\delta_0^2}{B}\\sqrt{\\frac{2mV}{q}}} \\]\n\n\\textbf{(4)}　質量 $m$ のイオンの到達点の最大は電圧 $V(1+\\eta)$，$\\delta=0$ のときで $D\\sqrt{1+\\eta}\\fallingdotseq D\\left(1+\\dfrac\\eta2\\right)$．質量 $m(1+\\varepsilon)$ のイオンの最小は電圧 $V$，$|\\delta|=\\delta_0$ のときで $D\\sqrt{1+\\varepsilon}\\cos\\delta_0\\fallingdotseq D\\left(1+\\dfrac\\varepsilon2-\\dfrac{\\delta_0^2}2\\right)$．重ならない条件は後者が前者より大きいことで\n\\[ 1+\\frac\\varepsilon2-\\frac{\\delta_0^2}{2}>1+\\frac\\eta2\\quad\\Longrightarrow\\quad \\boldsymbol{\\varepsilon>\\eta+\\delta_0^2} \\]\n電圧のゆらぎは1次で効くが，向きのずれは2次でしか効かない．\n\n\\textbf{(5)}　(3) より $D(\\delta)=D\\cos\\delta\\fallingdotseq D\\left(1-\\dfrac{\\delta^2}{2}\\right)$ で，$\\delta$ の1次の項がない．$\\delta$ と $-\\delta$ で同じ点に達し，到達点のずれは $\\delta^2$ に比例する．「$\\delta$ に比例してずれる」は誤りで，半円の後では向きの少しずれたイオンがほぼ同じ点に集まる（方向収束）．\n$\\ell$ から高さ $r$ の点で検出する場合，その垂線は $x=r$ で，中心 $(r\\cos\\delta,\\ -r\\sin\\delta)$ の円との交点（上側）は\n\\[ y=-r\\sin\\delta+\\sqrt{r^2-r^2(1-\\cos\\delta)^2}\\fallingdotseq r-r\\delta \\]\nとなる．ずれは $\\delta$ の1次で\n\\[ r|\\delta|=\\boldsymbol{\\frac{\\delta}{B}\\sqrt{\\frac{2mV}{q}}} \\]\n（大きさ）．$\\delta$ が小さいとき，$r\\delta$ は $r\\delta^2$ よりずっと大きい．半円の後で検出すると，向きのずれの影響が1次から2次に下がるので，質量のわずかな違いを見分けやすくなる．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "一様磁場中の周期は速さによらず，加減速点も毎回同じなので，戻る位置のずれは2回の加減速の正味のエネルギー変化だけで決まる．どの入射位相でも打ち消し合う条件 $2\\pi fT=(2n+1)\\pi$ から質量が決まり，質量の異なる同位体では周期のずれが $(2n+1)$ 倍の位相差になって正味のエネルギー変化が残るので，次数を上げるほど同位体をよく除ける（ただし打ち消す位相のものは必ず残り，位相差が $2\\pi$ の整数倍に近づく次数では同位体も戻ってしまう）．"
+  "tex": "一様磁場中の円運動の半径は $\\sqrt{mV}$ に比例するので，質量や加速電圧の小さな違いは到達点を1次でずらす．一方，入射の向きのずれ $\\delta$ は半円の直径を $\\cos\\delta$ 倍にするだけなので2次でしか効かない（180° での方向収束）．分解能の条件は，それぞれの広がりを近似で足し合わせて求める．"
  },
  "concepts": [
   "lorentz-force",
-  "wave-basics",
-  "ac-circuit"
+  "circular-motion",
+  "work-energy"
  ],
- "laws": [],
+ "laws": [
+  "lorentz-force",
+  "cyclotron-motion",
+  "energy-conservation"
+ ],
  "misconceptions": [],
  "tags": [
-  "サイクロトロン運動",
-  "周期の速さ依存性",
-  "交流電圧",
   "質量分析",
+  "等速円運動",
+  "方向収束",
+  "近似",
   "分解能"
  ],
  "provenance": {
   "created": "2026-11-08",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

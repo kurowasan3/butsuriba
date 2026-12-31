@@ -1,62 +1,29 @@
-# T20203-1: Brayton-type refrigerator cooling a finite body Y (1 mol monatomic, const volume)
-import sympy as sp
-TH,b,R,TY=sp.symbols('T_H b R T_Y',positive=True)
-Cp=sp.Rational(5,2)*R; Cv=sp.Rational(3,2)*R
-# adiabat pH -> pL=pH/b^5 : T ∝ p^{2/5}
-T1=TH*(1/b**5)**sp.Rational(2,5); print('T after expansion:',sp.simplify(T1), ' V ratio:',sp.simplify((TH/b**2)/(TH)*b**5))
-Tp=sp.symbols('Tp'); Tprime=sp.solve(sp.Eq(Cp*(Tp-TH/b**2),Cv*(TY-Tp)),Tp)[0]; print("T'=",sp.simplify(Tprime))
-QY=sp.simplify(Cp*(Tprime-TH/b**2)); QZ=sp.simplify(Cp*(b**2*Tprime-TH)); print('QZ/QY=',sp.simplify(QZ/QY))
-# work done on gas per cycle (gas returns to initial state)
-W=sp.simplify(QZ-QY); print('W/QY=',sp.simplify(W/QY))
-# recurrence and limit
-n=sp.symbols('n',integer=True,nonnegative=True)
-Tinf=TH/b**2
-Tn=Tinf+(TH-Tinf)*sp.Rational(3,8)**n
-print('check recurrence:',sp.simplify(Tprime.subs(TY,Tn)-Tn.subs(n,n+1)))
-print('T1 =',sp.simplify(Tn.subs(n,1)))
-Wtot=sp.simplify((b**2-1)*Cv*(TH-Tinf)); print('Wtot=',sp.factor(Wtot))
-# brute-force numeric: iterate cycles and sum works directly
-import numpy as np
-THv,bv,Rv=300.0,np.sqrt(2),8.314
-TYv=THv; Wsum=0; QYs=0
-for i in range(200):
-    T1v=THv/bv**2
-    Tpv=(5*T1v+3*TYv)/8
-    qy=2.5*Rv*(Tpv-T1v)
-    # adiabatic compression work on gas = Cv*(b^2 Tp - Tp); expansion work by gas = Cv*(TH - T1); isobaric works
-    w_on=1.5*Rv*(bv**2*Tpv-Tpv) - 1.5*Rv*(THv-T1v) - Rv*(Tpv-T1v) + Rv*(bv**2*Tpv-THv)
-    Wsum+=w_on; TYv=Tpv
-print('numeric limit T_Y',TYv,' pred',THv/bv**2,' Wtot numeric',Wsum,' pred',float(Wtot.subs({TH:THv,b:bv,R:Rv})))
-print('b^2=2 :',sp.simplify(Wtot.subs(b,sp.sqrt(2))))
-# specific case p_H/p_L = 32  ->  b^5=32, b^2=4
-sub={b:2}
-print('T after expansion:',sp.simplify(T1.subs(sub)),' T_Y1:',sp.simplify(Tn.subs(n,1).subs(sub)),' Tinf:',Tinf.subs(sub))
-print('W_total:',sp.simplify(Wtot.subs(sub)),' total heat from Y:',sp.simplify((Cv*(TH-Tinf)).subs(sub)),' heat to Z total:',sp.simplify((b**2*Cv*(TH-Tinf)).subs(sub)))
-print('first-cycle W:',sp.simplify((W.subs(TY,TH)).subs(sub)))
-import math
-for N in range(1,10):
-    if (3/8)**N*(3/4) <= 0.01*(1/4): print('cycles needed for within 1% of T_inf:',N); break
-# V ratios (pV=RT): state0 V0=R TH/pH ; state1 = 8 V0
-print('V1/V0=',sp.simplify((TH/b**2)/(TH)*b**5).subs(sub))
-
-# 登録した答えとの照合
+# 改題（2026-12-30）：熱容量 K の H（4T0）、L（T0）の間で、定積の接触と断熱変化のサイクルを回す。止まる温度と仕事
+import sympy as sp, numpy as np
+R,K,T0,TH,TL,tau=sp.symbols('R K T_0 T_H T_L tau',positive=True)
+def simulate(tv,Kc=3000.0,Rv=1.0,T0v=1.0):
+    # 有限の K で、接触ごとに X と物体の温度をそろえる厳密な計算（cv=3R/2）
+    cv=1.5*Rv; Kv=Kc*cv; th,tl=4*T0v,T0v; x=tv*tl; W=0.0
+    for _ in range(2000000):
+        # ① 定積で H と接触
+        tf=(cv*x+Kv*th)/(cv+Kv); qh=cv*(tf-x); th=tf; x=tf/tv
+        tf=(cv*x+Kv*tl)/(cv+Kv); ql=cv*(x-tf); tl=tf; x=tf*tv
+        W+=qh-ql
+        if qh<1e-12*Kv*T0v: break
+    return th,tl,W,Kv
+th,tl,W,Kv=simulate(9/4)
+print('final',th,tl,'W/K',W/Kv)
+assert abs(th-25/8)<2e-3 and abs(tl-25/18)<2e-3 and abs(W/Kv-35/72)<2e-3
+ws={t:simulate(t,Kc=600.)[2]/simulate(t,Kc=600.)[3] for t in (1.5,1.9,2.0,2.1,3.0)}
+assert max(ws,key=ws.get)==2.0 and abs(ws[2.0]-0.5)<5e-3, ws
+for t,w in ws.items(): assert abs(w-(t-1)*(4-t)/(2*t))<5e-3
+# 1サイクルの熱（K→∞）を記号で
+r=sp.Rational(9,4)
+QH=sp.Rational(3,2)*R*(TH-r*TL); QL=sp.Rational(3,2)*R*(TH/r-TL)
+assert sp.simplify(QL/QH-sp.Rational(4,9))==0
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_V=sp.Symbol('V',positive=True)
-_rV=sp.solve(sp.Eq(_V**5/sp.Integer(32)**3,1),_V)[0]; _rT=_rV/32       # (p/32)V^{5/3} が一定 → V^5=32^3，温度は pV に比例
-_step=sp.lambdify((TY,TH),Tprime.subs(b,2)); _wk=sp.lambdify((TY,TH,R),W.subs(b,2))
-def _T(k,th):                       # k 回目のサイクルの後の Y の温度（1回ずつ計算する）
-    t=th
-    for _ in range(int(k)): t=_step(t,th)
-    return t
-_inf=sp.solve(sp.Eq(Tprime.subs(b,2),TY),TY)[0]                         # 温度が変わらなくなるところ
-_N=next(k for k in range(100) if _T(k,1.)-float(_inf.subs(TH,1))<=.01*float(_inf.subs(TH,1)))
-def _Wt(s):                         # 仕事を1サイクルずつ足す
-    t,w=s[TH],0
-    for _ in range(200): w+=_wk(t,s[TH],s[R]); t=_step(t,s[TH])
-    return w
-_qz,_w=sp.simplify((QZ/QY).subs(b,2)),sp.simplify((W/QY).subs(b,2)); assert not _qz.free_symbols|_w.free_symbols     # どのサイクルでも同じ倍率
-check(__file__, [('1','温度',_rT), ('1','体積',_rV), ('2','T_1',lambda s:_T(1,s[TH])), ('3','Q_Z/Q_Y',_qz), ('3','W/Q_Y',_w),
-                 ('4','T_n',lambda s:_T(s[n],s[TH])), ('4','T_∞',_inf), ('4','n',_N), ('5','W_tot',_Wt)],
-      vals=[{TH:317.,n:3,R:8.31},{TH:283.,n:7,R:8.31}])
-assert abs(TYv/(THv/bv**2)-1)<1e-9 and abs(Wsum/float(Wtot.subs({TH:THv,b:bv,R:Rv}))-1)<1e-9
+vals=[{R:8.31,K:2.7,T0:300.,TH:900.,TL:200.,tau:1.7},{R:1.3,K:0.4,T0:1.1,TH:5.0,TL:0.9,tau:3.2}]
+check(__file__,[('1','②の後',TH/r),('1','④の後',r*TL),('2','Q_H',QH),('2','Q_L',QL),('2','Q_L/Q_H',QL/QH),('2','e',1-QL/QH),
+ ('3','T_H∞',lambda v:simulate(9/4)[0]*v[T0]),('3','T_L∞',lambda v:simulate(9/4)[1]*v[T0]),('4','W',lambda v:W/Kv*v[K]*v[T0]),('4','直接接触の温度',sp.Rational(5,2)*T0),
+ ('5','W(τ)',K*T0*(tau-1)*(4-tau)/(2*tau)),('5','τ',2),('5','最大値',K*T0/2)],vals=vals,tol=3e-3)

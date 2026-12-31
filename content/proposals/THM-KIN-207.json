@@ -1,0 +1,317 @@
+{
+ "format": "butsuriba.proposal/1",
+ "id": "THM-KIN-207",
+ "author": "ai",
+ "status": "shown",
+ "created": "2026-12-21",
+ "basis": "c841441e06db362f",
+ "note": "Phase 2-4 第2段階：気体分子の速さの分布（thermo.maxwell）のグラフ4枚。分布・代表的な速さ・脱出速度を同じ分布のデータから。人の確認はまだ",
+ "blocks": [
+  {
+   "type": "plot",
+   "part": "2",
+   "ref": "ai-mb-speeds",
+   "tex": "分布の同じ式から，3つの代表的な速さが決まる：最も多い速さ $v_p=\\sqrt{\\dfrac{2RT}M}$，平均の速さ $\\bar v=\\sqrt{\\dfrac{8RT}{\\pi M}}$，二乗平均の平方根 $v_{\\text{rms}}=\\sqrt{\\dfrac{3RT}M}$ で，いつも $v_p<\\bar v<v_{\\text{rms}}$．縦軸は確率密度（$1\\,\\mathrm{m/s}$ あたりの割合）で，曲線の高さそのものは確率ではない．ある速さの範囲にある分子の割合は，その範囲の曲線の下の面積になる．このグラフは分子の速さ（速度の大きさ）の分布で，速度の各成分の分布とは別のもの．"
+  },
+  {
+   "type": "plot",
+   "part": "5",
+   "ref": "ai-mb-earth",
+   "tex": "地球の上層（$T=1000\\,\\mathrm K$）で比べると，水素やヘリウムは軽いので，分布が速い側に大きく広がる．窒素の分布は，脱出速度 $v_{\\text e}=\\sqrt{2ga}$ よりずっと遅いところに集まっている．$v_{\\text e}$ より速い分子の割合は，どの気体でもグラフでは見えないほど小さいが，軽い気体ほどけた違いに大きい．"
+  },
+  {
+   "type": "plot",
+   "part": "5",
+   "ref": "ai-mb-moon",
+   "tex": "月（$T=400\\,\\mathrm K$）では $v_{\\text e}$ が小さく，分布の山から数倍の位置にある（地球の窒素では十数倍）．$v_{\\text e}$ より速い分子の割合はグラフでは見えないほど小さいが，(6) のように長い時間には効いてくる．$v_{\\text{rms}}\\leqq\\dfrac{v_{\\text e}}6$ という目安は問題文が与える条件で，この図はその背景（分布の裾）を示すもの．"
+  },
+  {
+   "type": "plot",
+   "part": "6",
+   "ref": "ai-mb-temp",
+   "tex": "温度を上げると，分布は速い側へ広がり，山は低くなる（面積は $1$ のまま）．$v_{\\text e}$ を超える分子の割合は分布の裾で決まり，裾は速さとともに急に小さくなるので，温度が少し上がるだけでその割合は大きく増える．"
+  }
+ ],
+ "figures": [
+  {
+   "id": "ai-mb-speeds",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "地球の上層（1000 K）の窒素分子の速さの分布。縦軸は確率密度。最も多い速さ・平均の速さ・二乗平均の平方根の位置に縦線",
+   "caption": "窒素（$28\\,\\mathrm{g/mol}$，$1000\\,\\mathrm K$）の速さの分布と，3つの代表的な速さ",
+   "sim": {
+    "id": "thermo.maxwell",
+    "preset": {
+     "T": 1000,
+     "g": 9.8,
+     "a": 6.4,
+     "R": 8.31,
+     "M": 28
+    }
+   },
+   "plot": {
+    "x": "v",
+    "y": [
+     "f"
+    ],
+    "annotate": [
+     {
+      "kind": "mark",
+      "measure": "vp"
+     },
+     {
+      "kind": "mark",
+      "measure": "vmean"
+     },
+     {
+      "kind": "mark",
+      "measure": "vrms"
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "T",
+     "value": 1000,
+     "source": "statement",
+     "quote": "上層の温度 $T=1000\\,\\mathrm K$"
+    },
+    {
+     "param": "g",
+     "value": 9.8,
+     "source": "statement",
+     "quote": "g=9.8\\,\\mathrm{m/s^2}"
+    },
+    {
+     "param": "a",
+     "value": 6.4,
+     "source": "statement",
+     "quote": "a=6.4\\times10^6\\,\\mathrm m"
+    },
+    {
+     "param": "R",
+     "value": 8.31,
+     "source": "constant",
+     "quote": "R=8.31\\,\\mathrm{J/(mol\\cdot K)}"
+    },
+    {
+     "param": "M",
+     "value": 28,
+     "source": "statement",
+     "quote": "窒素（$28$）"
+    }
+   ]
+  },
+  {
+   "id": "ai-mb-earth",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "地球の上層（1000 K）での水素・ヘリウム・窒素の速さの分布と、脱出速度の縦線",
+   "caption": "地球の上層：水素（$2$）・ヘリウム（$4$）・窒素（$28$）と脱出速度",
+   "sim": {
+    "id": "thermo.maxwell",
+    "preset": {
+     "T": 1000,
+     "g": 9.8,
+     "a": 6.4,
+     "R": 8.31,
+     "M": 28
+    }
+   },
+   "plot": {
+    "x": "v",
+    "y": [
+     "f"
+    ],
+    "baseLabel": "窒素 28 g/mol",
+    "compare": [
+     {
+      "preset": {
+       "M": 4
+      },
+      "label": "ヘリウム 4 g/mol"
+     },
+     {
+      "preset": {
+       "M": 2
+      },
+      "label": "水素 2 g/mol"
+     }
+    ],
+    "annotate": [
+     {
+      "kind": "mark",
+      "measure": "ve"
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "T",
+     "value": 1000,
+     "source": "statement",
+     "quote": "上層の温度 $T=1000\\,\\mathrm K$"
+    },
+    {
+     "param": "g",
+     "value": 9.8,
+     "source": "statement",
+     "quote": "g=9.8\\,\\mathrm{m/s^2}"
+    },
+    {
+     "param": "a",
+     "value": 6.4,
+     "source": "statement",
+     "quote": "a=6.4\\times10^6\\,\\mathrm m"
+    },
+    {
+     "param": "R",
+     "value": 8.31,
+     "source": "constant",
+     "quote": "R=8.31\\,\\mathrm{J/(mol\\cdot K)}"
+    },
+    {
+     "param": "M",
+     "value": 28,
+     "source": "statement",
+     "quote": "窒素（$28$）"
+    }
+   ]
+  },
+  {
+   "id": "ai-mb-moon",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "月（400 K）での窒素と二酸化炭素の速さの分布と、脱出速度の縦線。分布の裾が脱出速度に届く",
+   "caption": "月：窒素（$28$）・二酸化炭素（$44$）と脱出速度",
+   "sim": {
+    "id": "thermo.maxwell",
+    "preset": {
+     "T": 400,
+     "g": 1.6,
+     "a": 1.7,
+     "R": 8.31,
+     "M": 28
+    }
+   },
+   "plot": {
+    "x": "v",
+    "y": [
+     "f"
+    ],
+    "baseLabel": "窒素 28 g/mol",
+    "compare": [
+     {
+      "preset": {
+       "M": 44
+      },
+      "label": "二酸化炭素 44 g/mol"
+     }
+    ],
+    "annotate": [
+     {
+      "kind": "mark",
+      "measure": "ve"
+     }
+    ]
+   },
+   "matches": [
+    {
+     "param": "T",
+     "value": 400,
+     "source": "statement",
+     "quote": "昼の表面付近の温度 $T=400\\,\\mathrm K$"
+    },
+    {
+     "param": "g",
+     "value": 1.6,
+     "source": "statement",
+     "quote": "g=1.6\\,\\mathrm{m/s^2}"
+    },
+    {
+     "param": "a",
+     "value": 1.7,
+     "source": "statement",
+     "quote": "a=1.7\\times10^6\\,\\mathrm m"
+    },
+    {
+     "param": "R",
+     "value": 8.31,
+     "source": "constant",
+     "quote": "R=8.31\\,\\mathrm{J/(mol\\cdot K)}"
+    },
+    {
+     "param": "M",
+     "value": 28,
+     "source": "statement",
+     "quote": "窒素（$28$）"
+    }
+   ]
+  },
+  {
+   "id": "ai-mb-temp",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "窒素の速さの分布を 1000 K と 2000 K で比べたグラフ。高温では山が低く、速い側へ広がる",
+   "caption": "(6)：温度を上げたとき（窒素，$1000\\,\\mathrm K$ と $2000\\,\\mathrm K$）",
+   "sim": {
+    "id": "thermo.maxwell",
+    "preset": {
+     "T": 1000,
+     "g": 9.8,
+     "a": 6.4,
+     "R": 8.31,
+     "M": 28
+    }
+   },
+   "plot": {
+    "x": "v",
+    "y": [
+     "f"
+    ],
+    "baseLabel": "1000 K",
+    "compare": [
+     {
+      "preset": {
+       "T": 2000
+      },
+      "label": "2000 K（比べるための例）"
+     }
+    ]
+   },
+   "example": "比べる 2000 K は、温度による違いを見るための例の値（問題文の値ではない）",
+   "matches": [
+    {
+     "param": "T",
+     "value": 1000,
+     "source": "statement",
+     "quote": "上層の温度 $T=1000\\,\\mathrm K$"
+    },
+    {
+     "param": "g",
+     "value": 9.8,
+     "source": "statement",
+     "quote": "g=9.8\\,\\mathrm{m/s^2}"
+    },
+    {
+     "param": "a",
+     "value": 6.4,
+     "source": "statement",
+     "quote": "a=6.4\\times10^6\\,\\mathrm m"
+    },
+    {
+     "param": "R",
+     "value": 8.31,
+     "source": "constant",
+     "quote": "R=8.31\\,\\mathrm{J/(mol\\cdot K)}"
+    },
+    {
+     "param": "M",
+     "value": 28,
+     "source": "statement",
+     "quote": "窒素（$28$）"
+    }
+   ]
+  }
+ ]
+}

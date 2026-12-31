@@ -3,7 +3,7 @@
  "schema": "celestia.problem/1",
  "field": "MEC",
  "unit": "MEC-05",
- "topic": "テーブルの穴から落ちる鎖（山からの取り込み・床での停止・自由落下の切り替わり）",
+ "topic": "床に積まれた鎖を引き上げる運動（運動量の流入・取り込みによるエネルギー損失・一定の力での最高点）",
  "course": "物理",
  "level": 4,
  "minutes": 30,
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "高さ $h$ の水平なテーブルの中央に小さな穴があいている．長さ $2h$，単位長さあたりの質量 $\\lambda$ の細くて柔らかい鎖を，図のように穴のすぐそばに小さく丸めて置き，鎖の一端をわずかに穴から引き出して静かに放した．鎖はテーブル上の山から順に引き出され，穴を通って鉛直に落下する．重力加速度の大きさを $g$ とし，次のように考えてよい．\n\\begin{itemize}\n\\item 山の中の鎖は穴を通るまでは静止しており，穴の所で一瞬のうちに下の部分と同じ速さになる．穴や鎖の摩擦，空気抵抗は無視する．\n\\item 床に達した鎖はその場で直ちに静止し（はね返らない），床の上に積み重なる．床の上の鎖は垂れ下がった部分の運動に影響しない．\n\\end{itemize}"
+    "tex": "水平な床の上に，単位長さあたりの質量 $\\lambda$ の細くて柔らかい長い鎖が小さく積まれている．鎖の一端（先端）を手で持ち，鉛直上向きに引き上げる．次のように考えてよい．\n\\begin{itemize}\n\\item 積まれた部分の鎖は，床を離れるまでは静止しており，床を離れる瞬間に一瞬のうちに上の部分と同じ速さになる．床から離れた部分はつねに鉛直で，全体が同じ速さで動く．\n\\item 積まれた部分の大きさは無視でき，鎖は十分長い．空気抵抗は無視する．\n\\end{itemize}\n先端の床からの高さを $x$，そのときの鎖の上昇の速さを $v$ とし，重力加速度の大きさを $g$ とする．"
    },
    {
     "type": "figure",
@@ -26,19 +26,23 @@
     "items": [
      {
       "id": "1",
-      "tex": "鎖の先端が床に達するまでの間，垂れ下がった部分の長さを $x$，速さを $v$ とする．穴の所で鎖を加速するのに必要な力を考えて，垂れ下がった部分の加速度 $a$ を $x,v,g$ で表せ．さらに，$v^2=kx$（$k$ は定数）の形の解を仮定して $k$ を求め，先端が床に達するまでの時間 $t_1$ を求めよ．"
+      "tex": "先端を一定の速さ $v$ で引き上げる．先端の高さが $x$ のとき，手が鎖を引く力の大きさ $F_1$ を求めよ．"
      },
      {
       "id": "2",
-      "tex": "(1) の間に失われた力学的エネルギーは，位置エネルギーの減少量の何倍か．"
+      "tex": "(1) で先端の高さが $0$ から $\\ell$ になるまでの間に，手がした仕事から鎖の力学的エネルギーの増加を引いた量 $Q$ を求めよ．また，$Q$ と，高さ $\\ell$ のときの鎖の運動エネルギー $K$ の比 $\\dfrac QK$ を求めよ．ただし，はじめから先端は速さ $v$ で動いていたとする．"
      },
      {
       "id": "3",
-      "tex": "先端が床に達した後，鎖の後端が穴を通過するまでの間，垂れ下がった部分の加速度は $g-\\dfrac{v^2}{h}$ となることを示せ．また，後端が穴を通過する直前の速さ $v_2$ を求めよ．必要なら，$y$ が $s$ の関数で $\\dfrac{\\Delta y}{\\Delta s}=-c\\,(y-y_\\infty)$（$c,y_\\infty$ は定数）を満たすとき $y-y_\\infty=\\{y(0)-y_\\infty\\}e^{-cs}$ となることを用いよ．"
+      "tex": "次に，静止している鎖の先端を，床の位置から一定の大きさ $F$ の力で引き上げ始めた．床から離れた部分の運動量の変化を考えると，$v^2$ は $x$ の1次式 $v^2=\\alpha+\\beta x$ で表されることがわかる．定数 $\\alpha$，$\\beta$ を $F,\\ \\lambda,\\ g$ で表せ．"
      },
      {
       "id": "4",
-      "tex": "後端が穴を通過する直前に，床が鎖から受ける力の大きさ $F_2$ を求めよ．また，後端が穴を通過してから鎖がすべて床に達するまでの時間 $t_3$ を $v_2,g,h$ で表せ．"
+      "tex": "(3) で先端が達する最高点の高さ $x_{\\rm m}$ を求めよ．また，手の力と床から離れた部分の重力がつり合う高さ $x_0$ に対する比 $\\dfrac{x_{\\rm m}}{x_0}$ と，最高点に達するまでに手がした仕事のうち力学的エネルギーにならなかった割合を求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(3) で，引き始めた直後（$x\\to0$）の鎖の速さを求めよ．静止していた鎖を有限の大きさの力で引いたのに，引き始めた直後の速さが $0$ にならない理由を説明せよ．"
      }
     ]
    }
@@ -51,40 +55,36 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "高さhの水平なテーブルの中央に小さな穴がある．穴のすぐ右の台上に鎖が丸めて置かれ，鎖の一端が穴を通って鉛直に垂れ下がり，下向きに速さvで動いている．先端はまだ床に達していない．",
+   "alt": "水平な床の上に鎖が小さく積まれ，そこから鎖が鉛直に引き上げられている．鎖の先端の床からの高さはx．先端には手の力が鉛直上向きにはたらく．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "横軸が穴を通過した長さS，縦軸がv²のグラフ．Sが0からhまでは原点を通る直線で，S＝hのとき2gh/3（取り込みのみ，加速度g/3）．hから2hまでは増え方が鈍る曲線で，水平な破線ghに下から近づく（長さhのまま，加速度g−v²/h）．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$a=g-\\dfrac{v^2}{x}$，$k=\\dfrac{2g}{3}$，$t_1=\\sqrt{\\dfrac{6h}{g}}$",
-    "grading": "a：g-v^2/x ; k：2g/3 ; t_1：sqrt(6h/g)"
+    "tex": "$F_1=\\lambda gx+\\lambda v^2$",
+    "grading": "F_1：λ g x+λ v^2"
    },
    {
     "id": "2",
-    "tex": "$\\dfrac13$ 倍",
-    "grading": "何倍か：1/3"
+    "tex": "$Q=\\dfrac12\\lambda v^2\\ell$，$\\dfrac QK=1$",
+    "grading": "Q：(1/2)λ v^2 l ; Q/K：1"
    },
    {
     "id": "3",
-    "tex": "$v_2=\\sqrt{gh\\left(1-\\dfrac{1}{3e^{2}}\\right)}$",
-    "grading": "v_2：sqrt(g h(1-1/(3e^2))) ; 記述"
+    "tex": "$\\alpha=\\dfrac F\\lambda$，$\\beta=-\\dfrac23g$",
+    "grading": "α：F/λ ; β：-2g/3"
    },
    {
     "id": "4",
-    "tex": "$F_2=\\lambda gh\\left(2-\\dfrac{1}{3e^{2}}\\right)$，$t_3=\\dfrac{\\sqrt{v_2^2+2gh}-v_2}{g}$",
-    "grading": "t_3：(sqrt(v_2^2+2g h)-v_2)/g ; 記述"
+    "tex": "$x_{\\rm m}=\\dfrac{3F}{2\\lambda g}$，$\\dfrac{x_{\\rm m}}{x_0}=\\dfrac32$，割合 $\\dfrac14$",
+    "grading": "x_m：3F/(2λ g) ; x_m/x_0：3/2 ; 割合：1/4"
+   },
+   {
+    "id": "5",
+    "tex": "$\\sqrt{\\dfrac F\\lambda}$（理由は解説参照）",
+    "grading": "速さ：sqrt(F/λ) ; 記述"
    }
   ]
  },
@@ -94,34 +94,35 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{穴の所での力}　速さ $v$ のとき，時間 $\\Delta t$ の間に長さ $v\\Delta t$（質量 $\\lambda v\\Delta t$）の鎖が穴の所で速さ $0$ から $v$ になる．その運動量の変化 $\\lambda v\\Delta t\\cdot v$ を与えるのは垂れ下がった部分の張力なので，穴の所の張力は $\\lambda v^2$ であり，反作用として垂れ下がった部分は上向きに $\\lambda v^2$ の力を受ける．この取り込みは完全非弾性衝突と同じなので，力学的エネルギーは保存しない．\n\n\\textbf{(1)}　垂れ下がった部分（質量 $\\lambda x$）の各部分は同じ速度で動くので，運動方程式は\n\\[ \\lambda x\\,a=\\lambda xg-\\lambda v^2\\quad\\text{より}\\quad a=\\boldsymbol{g-\\frac{v^2}{x}}. \\]\n$v^2=kx$ とすると，$\\Delta(v^2)=2v\\Delta v$，$\\Delta x=v\\Delta t$ より $a=\\frac{\\Delta v}{\\Delta t}=\\frac12\\frac{\\Delta (v^2)}{\\Delta x}=\\frac k2$．これを代入して $\\frac k2=g-k$，よって $\\boldsymbol{k=\\frac{2g}{3}}$ で，加速度は一定の $\\frac g3$ である．$h=\\frac12\\cdot\\frac g3t_1^2$ より\n\\[ t_1=\\boldsymbol{\\sqrt{\\frac{6h}{g}}}. \\]\n\n\\textbf{(2)}　垂れ下がった部分の重心は穴から $\\frac x2$ 下にあるので，位置エネルギーの減少量は $\\lambda x\\cdot g\\cdot\\frac x2=\\frac12\\lambda gx^2$．運動エネルギーは $\\frac12\\lambda x\\cdot\\frac{2g}{3}x=\\frac13\\lambda gx^2$．よって失われたのは $\\frac16\\lambda gx^2$ で，位置エネルギーの減少量の $\\boldsymbol{\\frac13}$ 倍．これは穴での取り込み（非弾性）による損失である．\n\n\\textbf{(3)}　先端が床に達した後は，垂れ下がった部分の長さは $h$ のまま変わらない．上端では (1) と同じく上向きに $\\lambda v^2$ の力を受ける．下端では床に達した部分が止まるが，それを止めるのは床であって鎖の張力ではない（下端の張力は $0$）．よって垂れ下がった部分（質量 $\\lambda h$）について\n\\[ \\lambda h\\,a=\\lambda hg-\\lambda v^2\\quad\\text{より}\\quad a=g-\\frac{v^2}{h}. \\]\n（加速度は正で，$v^2$ は $gh$ に近づく．）先端が床に達した後に穴を通過した長さを $s$ とすると，$a=\\frac12\\frac{\\Delta(v^2)}{\\Delta s}$ だから\n\\[ \\frac{\\Delta (v^2)}{\\Delta s}=2g-\\frac{2v^2}{h}=-\\frac2h\\left(v^2-gh\\right). \\]\n$s=0$ で $v^2=\\frac23gh$ なので，$v^2=gh-\\frac13gh\\,e^{-2s/h}$．後端が穴を通過するのは $s=h$ のときなので\n\\[ v_2=\\boldsymbol{\\sqrt{gh\\left(1-\\frac{1}{3e^{2}}\\right)}}. \\]\n\n\\textbf{(4)}　このとき床の上には長さ $h$ の鎖が積もっていて，その重さ $\\lambda gh$ を床が支える．さらに，床は単位時間に質量 $\\lambda v_2$ の鎖を速さ $v_2$ から止めるので，その分の力 $\\lambda v_2^2$ も受ける．よって\n\\[ F_2=\\lambda gh+\\lambda v_2^2=\\boldsymbol{\\lambda gh\\left(2-\\frac{1}{3e^{2}}\\right)}. \\]\n後端が穴を通過した後は，穴の所での取り込みがなくなり，垂れ下がった部分には張力がはたらかない．各部分は加速度 $g$ で自由落下し，最後に床に達するのは後端である．後端は初速 $v_2$ で $h$ 落ちるので $h=v_2t_3+\\frac12gt_3^2$，正の解をとって\n\\[ t_3=\\boldsymbol{\\frac{\\sqrt{v_2^2+2gh}-v_2}{g}}. \\]\n加速度は後端の通過の瞬間に $g-\\frac{v_2^2}{h}$ から $g$ に不連続に変わる．\\hfill$\\square$"
+     "tex": "\\textbf{方針}　床から離れた部分（質量 $\\lambda x$）の運動量 $p=\\lambda xv$ は，速さが変わらなくても，新しい部分が加わることで増える．鎖全体にはたらく外力は，手の力，鎖全体の重力，床が積まれた部分を支える力なので，運動量の変化は「手の力 $-$ 床から離れた部分の重力」で決まる：\n\\[ \\frac{\\Delta(\\lambda xv)}{\\Delta t}=F_{\\text{手}}-\\lambda xg. \\]\n\n\\textbf{(1)}　$v$ が一定のとき $\\dfrac{\\Delta(\\lambda xv)}{\\Delta t}=\\lambda v\\dfrac{\\Delta x}{\\Delta t}=\\lambda v^2$．時間 $\\Delta t$ の間に質量 $\\lambda v\\Delta t$ の部分が速さ $0$ から $v$ になるための力積が $\\lambda v^2\\Delta t$ である．よって\n\\[ \\boldsymbol{F_1=\\lambda gx+\\lambda v^2}. \\]\n\n\\textbf{(2)}　手の仕事は\n\\[ W=\\int_0^\\ell(\\lambda gx+\\lambda v^2)\\,dx=\\frac12\\lambda g\\ell^2+\\lambda v^2\\ell. \\]\n床から離れた部分の重心は高さ $\\dfrac\\ell2$ なので位置エネルギーの増加は $\\dfrac12\\lambda g\\ell^2$，運動エネルギーの増加は $K=\\dfrac12\\lambda\\ell v^2$．したがって\n\\[ \\boldsymbol{Q=\\frac12\\lambda v^2\\ell},\\qquad \\boldsymbol{\\frac QK=1}. \\]\n静止した部分が一瞬で速さ $v$ になるのは完全非弾性衝突と同じで，持ち上げた部分に与えた運動エネルギーと同じだけのエネルギーが失われる（熱や音になる）．\n\n\\textbf{(3)}　$v^2=\\alpha+\\beta x$ とおく．$\\dfrac{\\Delta(v^2)}{\\Delta x}=\\beta$ より $\\dfrac{\\Delta v}{\\Delta t}=\\dfrac{\\beta}{2v}\\cdot v=\\dfrac\\beta2$（加速度は一定）．\n\\[ \\frac{\\Delta(\\lambda xv)}{\\Delta t}=\\lambda\\left(v\\frac{\\Delta x}{\\Delta t}+x\\frac{\\Delta v}{\\Delta t}\\right)=\\lambda\\left(\\alpha+\\beta x+\\frac\\beta2x\\right)=F-\\lambda gx \\]\nが任意の $x$ で成り立つので\n\\[ \\boldsymbol{\\alpha=\\frac F\\lambda},\\qquad \\boldsymbol{\\beta=-\\frac23g}. \\]\n\n\\textbf{(4)}　最高点では $v=0$ なので $\\dfrac F\\lambda-\\dfrac23gx_{\\rm m}=0$，\n\\[ \\boldsymbol{x_{\\rm m}=\\frac{3F}{2\\lambda g}}. \\]\nつり合う高さは $F=\\lambda gx_0$ より $x_0=\\dfrac{F}{\\lambda g}$ なので $\\boldsymbol{\\dfrac{x_{\\rm m}}{x_0}=\\dfrac32}$．鎖は $x_0$ を通り過ぎ，そこから先は減速しながら上がる．\n\n最高点までの手の仕事は $Fx_{\\rm m}$，力学的エネルギーの増加は位置エネルギー $\\dfrac12\\lambda gx_{\\rm m}^2=\\dfrac12\\lambda g\\cdot\\dfrac{3F}{2\\lambda g}x_{\\rm m}=\\dfrac34Fx_{\\rm m}$（運動エネルギーは $0$）．したがって力学的エネルギーにならなかった割合は\n\\[ \\boldsymbol{\\frac14}. \\]\n\n\\textbf{(5)}　(3) で $x\\to0$ とすると\n\\[ \\boldsymbol{v\\to\\sqrt{\\frac F\\lambda}}. \\]\n理由：引き始めた直後に動いている部分の質量 $\\lambda x$ はほとんど $0$ なので，有限の力 $F$ でもほぼ一瞬で大きな速さになる．速さが大きくなると，床から引き出す部分を毎秒 $\\lambda v$ の質量だけ速さ $v$ にするための力 $\\lambda v^2$（(1) と同じ）が必要になり，それが $F$ と等しくなる $v=\\sqrt{F/\\lambda}$ で速さの増加が止まる．すなわち，引き始めの加速はほぼ一瞬で，その後は運動量の流入とつり合った速さから出発する．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "静止した山から鎖を引き出す所では運動量を与えるための力 $\\lambda v^2$ が張力として必要（非弾性でエネルギーの $\\frac13$ が失われ，加速度 $g/3$）だが，床で止まる所はその力を床が受け持つので張力を必要としない．この非対称のため，先端が着床した後は長さ一定の垂れ下がり部分が $g-v^2/h$ で終端速度 $\\sqrt{gh}$ に近づき，山が尽きると自由落下に切り替わる．"
+  "tex": "床から引き上げられる鎖では，床から離れた部分の運動量 $\\lambda xv$ が新しい部分の取り込みによっても増える．このため一定の速さでも $\\lambda v^2$ の余分な力が必要で，静止部分を一瞬で動かす完全非弾性的な取り込みにより，与えた運動エネルギーと同じだけのエネルギーが失われる．一定の力のときは $v^2$ が $x$ の1次式になる．"
  },
  "concepts": [
-  "momentum-conservation"
+  "momentum-conservation",
+  "work-energy",
+  "mechanical-energy"
  ],
- "laws": [],
+ "laws": [
+  "impulse-momentum",
+  "work-energy-theorem"
+ ],
  "misconceptions": [],
  "tags": [
   "変化する質量",
   "運動量",
-  "非弾性",
-  "終端速度",
-  "鎖"
+  "完全非弾性",
+  "鎖",
+  "エネルギー損失"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

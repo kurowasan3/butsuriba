@@ -1,57 +1,65 @@
-import numpy as np
+# PHY-MOM-028 検算：棒でつないだ2小球の一端に小球が弾性衝突
+# (a) 衝突：P→A の撃力 J（x 方向）と棒の撃力 K（棒の方向 y）を未知数とし，運動量・エネルギー・棒の長さ一定の条件で解く
+# (b) 衝突後：棒の張力を拘束条件から求めながら2質点の運動方程式を数値積分
+import numpy as np, sympy as sp
 from scipy.integrate import solve_ivp
-# D1: P1 (0,0) lower, Q1 (0,2a) upper, vel +x ; D2: Q2 (0,0) upper, P2 (0,-4a) lower, vel -x
-a=1.0; v=1.0; m=1.0
-kr=4e5; kc=4e6; rad=0.01
-L1,L2=2*a,4*a
-def rhs(t,s):
-    p=s[:8].reshape(4,2); u=s[8:].reshape(4,2); F=np.zeros((4,2))
-    for (i,j,L) in [(0,1,L1),(2,3,L2)]:
-        dvec=p[j]-p[i]; dist=np.linalg.norm(dvec); f=kr*(dist-L)*dvec/dist
-        F[i]+=f; F[j]-=f
-    for i in (0,1):
-        for j in (2,3):
-            dvec=p[j]-p[i]; dist=np.linalg.norm(dvec)
-            if dist<2*rad:
-                f=kc*(2*rad-dist)*dvec/dist; F[j]+=f; F[i]-=f
-    return np.concatenate([u.ravel(),(F/m).ravel()])
-# start slightly before contact so that P1 and Q2 approach head on
-x0=0.05
-p0=np.array([[-x0-rad,0],[-x0-rad,2*a],[x0+rad,0],[x0+rad,-4*a]])
-u0=np.array([[v,0],[v,0],[-v,0],[-v,0]])
-s0=np.concatenate([p0.ravel(),u0.ravel()])
-T=10.0
-sol=solve_ivp(rhs,[0,T],s0,method='DOP853',rtol=1e-9,atol=1e-11,max_step=2e-3,dense_output=True)
-ts=np.linspace(0,T,2001)
-for tt in [0.02,0.2,1.0,3.0,6.0,6.4,7.0,9.0]:
-    s=sol.sol(tt); u=s[8:].reshape(4,2)
-    c1=(u[0]+u[1])/2; c2=(u[2]+u[3])/2
-    print(f't={tt:5.2f} vcm1={np.linalg.norm(c1):.4f} vcm2={np.linalg.norm(c2):.4f}', np.round(u,3).tolist())
-print('expected 2nd collision at t ~',0.05/1+2*np.pi*a/v)
+m, v, a, t, lam = sp.symbols('m v a t lambda', positive=True)
+J, K, vP = sp.symbols('J K vP')
+def collide(mB):
+    vAx, vAy, vBy = J/m, K/m, -K/mB              # A は x に J，y に K．B は y に -K
+    sol = sp.solve([sp.Eq(vAy, vBy),               # 棒の長さ一定（y 方向の相対速度 0）
+                    sp.Eq(m*v, m*vP + m*vAx),
+                    sp.Eq(m*v**2, m*vP**2 + m*(vAx**2 + vAy**2) + mB*vBy**2)], [J, K, vP], dict=True)
+    s = [d for d in sol if d[J] != 0][0]
+    return s[vP], vAx.subs(s), sp.sqrt(vAy.subs(s)**2 + 0)  # P, A の x 速度, B の速さ（|vBy|）
+vPs, vAs, vBs = collide(2*m)
+print('after collision P', vPs, 'A', vAs, 'B', vBs)
 
-# 登録した答えとの照合
+def run(mA, mB, vv, aa, tend):
+    L = 3*aa
+    def rhs(tt, y):
+        rA, rB, uA, uB = y[0:2], y[2:4], y[4:6], y[6:8]
+        d = rB - rA; dd = uB - uA
+        l = dd @ dd / (d @ d * (1/mA + 1/mB))
+        return np.r_[uA, uB, l*d/mA, -l*d/mB]
+    sol = solve_ivp(rhs, [0, tend], [0, 0, 0, L, vv, 0, 0, 0], rtol=1e-11, atol=1e-12, dense_output=True, max_step=tend/4000)
+    return sol
+vv, aa, mm = 1.3, 0.7, 0.9
+sol = run(mm, 2*mm, vv, aa, 3*6*np.pi*aa/vv)
+ts = np.linspace(0, 3*6*np.pi*aa/vv, 20001)
+Y = sol.sol(ts)
+uB = Y[6:8]; speedB = np.hypot(*uB)
+G = (mm*Y[4:6] + 2*mm*Y[6:8]) / (3*mm)
+d = Y[2:4] - Y[0:2]; dd = Y[6:8] - Y[4:6]
+tension = mm*2*mm/(3*mm) * np.sum(dd*dd, 0) / np.sqrt(np.sum(d*d, 0))
+om = np.abs(d[0]*dd[1] - d[1]*dd[0]) / np.sum(d*d, 0)
+print('VG', G[0].mean(), ' omega', om.mean(), ' T', tension.mean(), ' vmax', speedB.max())
+iz = [i for i in range(1, len(ts)-1) if speedB[i] < speedB[i-1] and speedB[i] <= speedB[i+1]]
+print('rest times', ts[iz], ' expected', [6*np.pi*aa/vv*N for N in (1, 2, 3)])
+Kg = 0.5*3*mm*np.sum(G[:, 0]**2); KA = 0.5*mm*np.sum((Y[4:6, 0]-G[:, 0])**2); KB = 0.5*2*mm*np.sum((Y[6:8, 0]-G[:, 0])**2)
+print('Kr/KG', (KA+KB)/Kg)
+fx = sp.lambdify(t, ((v/3)*(1-sp.cos(v*t/(3*a)))).subs({v: vv, a: aa}))
+assert np.max(np.abs(uB[0] - fx(ts))) < 1e-6 and np.max(np.abs(uB[1] + vv/3*np.sin(vv*ts/(3*aa)))) < 1e-6
+for N, i in zip((1, 2), iz[:2]):
+    assert abs(ts[i] - 6*np.pi*aa/vv*N) < 2*(ts[1]-ts[0])
+# (5) B の質量 λm：角速度と B が静止すること
+for lv in (0.3, 4.0):
+    s5 = run(mm, lv*mm, vv, aa, 6*np.pi*aa/vv*1.0001)
+    y = s5.y[:, -1]; d = y[2:4]-y[0:2]; dd = y[6:8]-y[4:6]
+    om5 = abs(d[0]*dd[1]-d[1]*dd[0])/(d@d)
+    yy = s5.sol(6*np.pi*aa/vv)
+    print('lambda', lv, 'omega', om5, vv/(3*aa), ' B speed at 6πa/v', np.hypot(*yy[6:8]))
+    assert abs(om5 - vv/(3*aa)) < 1e-6 and np.hypot(*yy[6:8]) < 1e-5
+
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'tools'))
 from anscheck import check
-_ok=lambda a,b,t=1e-6: abs(float(a)-float(b))<=t*abs(float(b))
-import sympy as sp
-_a,_v,_m,_p,_q=sp.symbols('a v m p q',positive=True); _x,_y=sp.symbols('_x _y')
-# 棒は y 方向なので撃力は P1,Q2 の間の x 方向だけ。運動量とエネルギーの保存（衝突前と同じ解は除く）
-_s=[s for s in sp.solve([_x+_y, _x**2+_y**2-2*_v**2],[_x,_y],dict=True) if s[_x]!=_v][0]
-_P1,_Q1,_Q2,_P2=_s[_x],_v,_s[_y],-_v
-_w1=(_Q1-_P1)/(2*_a); _w2=(_Q2-_P2)/(4*_a)    # 上の球が右、下の球が左なら正（時計回り）
-assert _P1+_Q1==0 and _Q2+_P2==0
-# 小球が O に来るのは、D1 は半周 π/ω1 ごと、D2 は半周 π/ω2 ごと。初めて一致する時刻
-_r=sp.nsimplify(_w1/_w2); _t2=_r.p*sp.pi/_w1
-assert _r.p%2==0 and _r.q%2==1    # D1 は P1（偶数回目）、D2 は P2（奇数回目）
-check(__file__, [('1',1,_P1), ('1',2,_Q1), ('1',3,_Q2), ('1',4,_P2), ('1',5,_w1), ('1',6,_w2), ('2','張力',_m*_a*_w1**2), ('3','時刻',_t2)],
-      vals=[{_a:1.3,_v:2.7,_m:.6}, {_a:.45,_v:1.9,_m:3.1}])
-# (5) 2b：半周の時間の比が b/a=p/q なので、D1 が p 回・D2 が q 回半周したとき
-_wb=2*_v/(2*_a*_p/_q); assert sp.simplify(_p*sp.pi/_w1-_q*sp.pi/_wb)==0 and sp.simplify(_p*sp.pi/_w1-_p*sp.pi*_a/_v)==0
-# 数値積分（かたいばねの棒）：衝突は t=0.05 ごろ。重心の速さは v → 0 → v
-_c=lambda tt: [np.linalg.norm(q) for q in ((sol.sol(tt)[8:10]+sol.sol(tt)[10:12])/2,(sol.sol(tt)[12:14]+sol.sol(tt)[14:16])/2)]
-for _t in (.02,9.): assert all(abs(q-v)<.02 for q in _c(_t))
-for _t in (.2,1.,3.,6.): assert all(q<.02 for q in _c(_t))
-_j=next(tt for tt in np.arange(1,T,1e-3) if _c(tt)[0]>v/2); assert _ok(_j-x0/v,_t2.subs({_a:a,_v:v}),5e-3)
-_u=sol.sol(.05+1.)[8:].reshape(4,2)       # 1 だけ後：相対速度の大きさ/棒の長さ＝角速度
-assert _ok(np.linalg.norm(_u[1]-_u[0])/L1,v/a,.02) and _ok(np.linalg.norm(_u[3]-_u[2])/L2,v/(2*a),.02)
-_u=sol.sol(9.)[8:].reshape(4,2); assert np.allclose(_u,[[v,0],[v,0],[-v,0],[-v,0]],atol=.05)
+_v = [{m: 0.9, v: 1.3, a: 0.7, t: 2.2}, {m: 2.1, v: 0.6, a: 1.9, t: 13.0}]
+num = lambda arr_fn: arr_fn
+vals0 = {m: mm, v: vv, a: aa}
+check(__file__, [('1', 'P の速さ', sp.Abs(vPs)), ('1', 'A の速さ', vAs), ('1', 'B の速さ', vBs),
+                 ('2', 'V_G', m*v/(3*m)), ('2', 'ω', (v - v/3)/(2*a)), ('2', 'T', (2*m*m/(3*m))*v**2/(3*a)),
+                 ('3', 'v_Bx', v/3 - (v/3)*sp.cos(v*t/(3*a))), ('3', 'v_By', -(v/3)*sp.sin(v*t/(3*a))), ('3', 'v_max', 2*v/3),
+                 ('4', 'K_r/K_G', 2), ('5', 'ω′', v/(3*a))], vals=_v)
+# 数値積分の値（vals0）との一致
+assert abs(G[0].mean() - vv/3) < 1e-8 and abs(om.mean() - vv/(3*aa)) < 1e-6 and abs(tension.mean() - 2*mm*vv**2/(9*aa)) < 1e-6
+assert abs(speedB.max() - 2*vv/3) < 1e-6 and abs((KA+KB)/Kg - 2) < 1e-9

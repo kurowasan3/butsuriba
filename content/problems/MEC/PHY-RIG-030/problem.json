@@ -1,0 +1,143 @@
+{
+ "id": "PHY-RIG-030",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-08",
+ "topic": "円弧の壁に沿って進むパックのすべりから転がりへの移行（壁との摩擦で回りはじめる円板の速さと，摩擦係数によらない発熱）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "なめらかな水平な氷の上に，鉛直な壁が円弧状に立っている．質量 $m$，半径 $r$ の一様な円板（パック）が，回転せずに速さ $v_0$ ですべってきて，壁の内側に接線方向から接し，壁に沿って進みはじめた（図は上から見たもの）．パックの中心は半径 $R$ の円を描き，パックは壁から離れない．パックと壁の間の動摩擦係数を $\\mu$ とし，氷との摩擦と空気の抵抗は無視する．パックの中心のまわりの慣性モーメントは $\\dfrac12mr^2$ で，パックが中心のまわりに図の向き（時計回り）に角速度 $\\Omega$ で回るとき，力のモーメント $N$ を受けると $\\dfrac12mr^2\\dfrac{\\Delta\\Omega}{\\Delta t}=N$ が成り立つ．\n\nパックが壁に沿って進んだ角（壁の円弧の中心から見た角）を $\\theta$ とする．必要なら，$\\dfrac{\\Delta y}{\\Delta\\theta}=-ky$（$k$ は定数）を満たす量 $y$ は $y=y_0e^{-k\\theta}$（$y_0$ は $\\theta=0$ での値，$e$ は自然対数の底）となることを用いてよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "パックが壁に対してすべっている間（壁との接点の速さ $v-r\\Omega>0$ の間），パックの速さ $v$ と回転の角速度 $\\Omega$ の時間変化の割合 $\\dfrac{\\Delta v}{\\Delta t},\\ \\dfrac{\\Delta\\Omega}{\\Delta t}$ を，$v,\\ \\mu,\\ R,\\ r$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "すべっている間の $v$ と $r\\Omega$ を $\\theta$ の関数として求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "パックのすべりが止まって壁の上を転がりはじめる角 $\\theta_1$ と，そのときの速さ $v_1$ を求めよ．また，その後のパックの運動を説明せよ．"
+     },
+     {
+      "id": "4",
+      "tex": "壁が十分に長いとき，パックと壁の間で発生する熱の合計 $Q$ を求めよ．また，壁が $\\dfrac14$ 周の円弧のとき，壁を出るまでにすべりが止まるための $\\mu$ の最小値を求めよ（$\\log_e\\dfrac32=0.405$，$\\pi=3.14$ とし，有効数字2桁）．"
+     },
+     {
+      "id": "5",
+      "tex": "ある人は「摩擦係数が小さいほど，壁との摩擦で失われるエネルギーは少ない」と考えた．壁が十分長い場合について，この考えの誤りを指摘せよ．また，パックが初めに時計回りの角速度 $\\Omega_0$（$r\\Omega_0>v_0$）で回りながら入ってきた場合，十分長い壁を出るときの速さを求め，それが $v_0$ より大きくなる理由を説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上から見た図．中心 C の円弧状の鉛直な壁があり，その内側に半径 r の円板（パック）が接している．パックの中心は C を中心とする半径 R の円の上を速さ v で進む．パックは時計回りに角速度 Ω で回転している．壁に沿って進んだ角 θ が C から測って示されている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$\\dfrac{\\Delta v}{\\Delta t}=-\\dfrac{\\mu v^2}{R}$，$\\dfrac{\\Delta\\Omega}{\\Delta t}=\\dfrac{2\\mu v^2}{Rr}$",
+    "grading": "dv/dt：-μ v^2/R ; dΩ/dt：2μ v^2/(R r)"
+   },
+   {
+    "id": "2",
+    "tex": "$v=v_0e^{-\\mu\\theta}$，$r\\Omega=2v_0(1-e^{-\\mu\\theta})$",
+    "grading": "v：v_0 e^(-μ θ) ; rΩ：2v_0(1-e^(-μ θ))"
+   },
+   {
+    "id": "3",
+    "tex": "$\\theta_1=\\dfrac1\\mu\\log_e\\dfrac32$，$v_1=\\dfrac23v_0$．その後は摩擦力がはたらかず，速さ $\\dfrac23v_0$ のまま壁の上をすべらずに転がる",
+    "grading": "θ_1：ln(3/2)/μ ; v_1：2v_0/3 ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$Q=\\dfrac16mv_0^2$，$\\mu$ の最小値 $0.26$",
+    "grading": "Q：m v_0^2/6 ; μの最小値：0.26"
+   },
+   {
+    "id": "5",
+    "tex": "$Q$ は $\\mu$ によらず $\\dfrac16mv_0^2$．出るときの速さ $\\dfrac{2v_0+r\\Omega_0}{3}$．回転の運動エネルギーの一部が摩擦力を通して並進の運動エネルギーに移るから（解説参照）",
+    "grading": "速さ：(2v_0+rΩ_0)/3 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) すべっている間の運動}\n\n壁からの垂直抗力 $N_{\\rm w}$ はパックの中心が描く円の向心力になるので $N_{\\rm w}=\\dfrac{mv^2}{R}$．接点は壁に対して進む向きに速さ $v-r\\Omega>0$ ですべるので，動摩擦力 $\\mu N_{\\rm w}$ は進む向きと逆向きにはたらく．進む向きの運動方程式は\n\\[ m\\frac{\\Delta v}{\\Delta t}=-\\mu\\frac{mv^2}{R}\\qquad\\therefore\\quad\\boldsymbol{\\frac{\\Delta v}{\\Delta t}=-\\frac{\\mu v^2}{R}} \\]\n摩擦力は中心から $r$ の接点で接線方向にはたらき，接点のすべりを減らす向き（時計回り）の力のモーメント $\\mu N_{\\rm w}r$ を与えるので\n\\[ \\frac12mr^2\\frac{\\Delta\\Omega}{\\Delta t}=\\mu\\frac{mv^2}{R}r\\qquad\\therefore\\quad\\boldsymbol{\\frac{\\Delta\\Omega}{\\Delta t}=\\frac{2\\mu v^2}{Rr}} \\]\n\n\\textbf{(2) 角 $\\theta$ との関係}\n\n時間 $\\Delta t$ に中心が進む角は $\\Delta\\theta=\\dfrac{v\\Delta t}{R}$ である．(1) を $\\Delta\\theta$ あたりに書き直すと\n\\[ \\frac{\\Delta v}{\\Delta\\theta}=-\\mu v,\\qquad\\frac{\\Delta(r\\Omega)}{\\Delta\\theta}=2\\mu v \\]\n前者から $\\boldsymbol{v=v_0e^{-\\mu\\theta}}$．また2式を合わせると $\\dfrac{\\Delta}{\\Delta\\theta}(2v+r\\Omega)=0$ で，$2v+r\\Omega$ は一定（$=2v_0$）だから\n\\[ \\boldsymbol{r\\Omega=2v_0-2v=2v_0(1-e^{-\\mu\\theta})} \\]\n\n\\textbf{(3) 転がりはじめる角と速さ}\n\nすべりが止まるのは $v=r\\Omega$ のとき．$2v+r\\Omega=2v_0$ に代入して $3v=2v_0$，$\\boldsymbol{v_1=\\dfrac23v_0}$．$e^{-\\mu\\theta_1}=\\dfrac23$ より $\\boldsymbol{\\theta_1=\\dfrac1\\mu\\log_e\\dfrac32}$．\nその後，接点はすべらないので，摩擦力がはたらかなくても転がりを続けられる．摩擦力が $0$ なら速さも角速度も変わらず，転がる条件 $v=r\\Omega$ も保たれるので，矛盾はない．パックは速さ $\\dfrac23v_0$ のまま壁の上をすべらずに転がって進む．\n\n\\textbf{(4) 発生する熱と必要な摩擦係数}\n\n壁は動かないので，失われた力学的エネルギーがすべて熱になる．転がりはじめた後の運動エネルギーは\n\\[ \\frac12m\\left(\\frac23v_0\\right)^2+\\frac12\\cdot\\frac12mr^2\\left(\\frac{2v_0}{3r}\\right)^2=\\frac{4}{18}mv_0^2+\\frac{2}{18}mv_0^2=\\frac13mv_0^2 \\]\nだから $\\boldsymbol{Q=\\dfrac12mv_0^2-\\dfrac13mv_0^2=\\dfrac16mv_0^2}$．\n$\\dfrac14$ 周の壁では $\\theta_1\\le\\dfrac\\pi2$ が必要で\n\\[ \\mu\\ge\\frac{2}{\\pi}\\log_e\\frac32=\\frac{2\\times0.405}{3.14}\\approx\\boldsymbol{0.26} \\]\n\n\\textbf{(5) 誤りの指摘と，回転しながら入ってきた場合}\n\n(4) のとおり，壁が十分長ければ熱は $\\mu$ によらず $\\dfrac16mv_0^2$ である．$\\mu$ が小さいとすべりが止まるまでに長い距離（角 $\\theta_1\\propto\\dfrac1\\mu$）を進むだけで，最終的な転がりの状態（$v=\\dfrac23v_0$）は (2) の一定量 $2v+r\\Omega$ で決まり $\\mu$ によらない．失われるエネルギーは「始めと終わりの状態」で決まるので，「$\\mu$ が小さいほど失うエネルギーが少ない」は誤りである（壁が短く途中で出てしまう場合に限って，$\\mu$ が小さいほど熱は少ない）．\n\n初めに $r\\Omega_0>v_0$ のとき，接点は壁に対して後ろ向きにすべるので，摩擦力は前向きにはたらき，$v$ は増え，$\\Omega$ は減る．このときも (1) と同じ大きさで向きだけが逆になるので，$\\dfrac{\\Delta}{\\Delta\\theta}(2v+r\\Omega)=0$ がやはり成り立つ．すべりが止まる $v=r\\Omega$ で\n\\[ 3v=2v_0+r\\Omega_0\\qquad\\therefore\\quad\\boldsymbol{v=\\frac{2v_0+r\\Omega_0}{3}} \\]\nで，$r\\Omega_0>v_0$ ならこれは $v_0$ より大きい．摩擦力は熱を発生させながらも，回転の運動エネルギーの一部を並進の運動エネルギーに移すはたらきをするからである（全体の力学的エネルギーは減っている）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "すべっている間，壁からの摩擦力は並進を減速し回転を加速するが，その比は一定なので $2v+r\\Omega$（壁との接点のまわりの角運動量にあたる量）が保たれる．すべりが止まる状態はこの量だけで決まり，摩擦係数によらない．そのため，壁が十分長ければ発生する熱も $\\mu$ によらない．"
+ },
+ "concepts": [
+  "torque",
+  "circular-motion",
+  "work-energy"
+ ],
+ "laws": [
+  "newton-2nd",
+  "friction-law",
+  "centripetal-acceleration",
+  "energy-conservation"
+ ],
+ "misconceptions": [
+  "MC-KE-ALWAYS-CONSERVED"
+ ],
+ "tags": [
+  "剛体の回転",
+  "動摩擦",
+  "すべりと転がり",
+  "円運動",
+  "摩擦熱",
+  "パック"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：EuPhO 2024 Sliding pucks）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

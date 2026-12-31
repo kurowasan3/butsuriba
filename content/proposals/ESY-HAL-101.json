@@ -1,0 +1,292 @@
+{
+ "format": "butsuriba.proposal/1",
+ "id": "ESY-HAL-101",
+ "author": "ai",
+ "status": "shown",
+ "created": "2026-12-21",
+ "basis": "a6f5f4e2217a0135",
+ "note": "Phase 2-4 第2段階：ホール効果の定常の図（field-motion）3枚と、発展（一次遅れで近似した過渡）のグラフ1枚。人の確認はまだ",
+ "blocks": [
+  {
+   "type": "diagram",
+   "part": "2",
+   "ref": "ai-hall-initial",
+   "tex": "電流を流しはじめた直後（まだ側面に電荷がたまっていない）は，電子にはたらく横向きの力はローレンツ力 $(-e)\\vec v\\times\\vec B$ だけ．電子の速度は電流と逆の $x$ 軸の負の向きなので，力は $y$ 軸の負の向きになる．"
+  },
+  {
+   "type": "diagram",
+   "part": "5",
+   "ref": "ai-hall-steady",
+   "tex": "電子が $y=0$ の面にたまり，$y=w$ の面は電子が不足して正に帯電する．側面の電荷がつくる電場 $\\vec E$ は，正の面から負の面の向き（$y$ 軸の負の向き）．電子が受ける力 $(-e)\\vec E$ は $y$ 軸の正の向きで，ローレンツ力と同じ大きさ・逆向きになったとき，電子はまっすぐ進む．電場は電位の高い面から低い面の向きなので，$y=w$ の面の電位が高い．"
+  },
+  {
+   "type": "diagram",
+   "part": "6",
+   "ref": "ai-hall-hole",
+   "tex": "正孔は電流と同じ $x$ 軸の正の向きに動く．電荷の符号も速度の向きも電子と逆なので，ローレンツ力の向きは同じ（$y$ 軸の負の向き）．同じ $y=0$ の面に，今度は正の電荷がたまる．電場の向きが逆になり，$y=0$ の面の電位が高い．電位の高い面から，電流を担う粒子の電荷の符号がわかる．"
+  },
+  {
+   "type": "plot",
+   "part": "3",
+   "ref": "ai-hall-transient",
+   "tex": "発展：電流を流しはじめてから定常状態になるまでの途中を，一次遅れで近似したモデルで描いた．電場は $0$ から定常値 $E_{\\rm H}$ に近づき，横向きの力の差と電子の横向きの速さは，同じ時定数で $0$ に近づく．高校物理で扱うのは，力がつり合った後の定常状態．"
+  }
+ ],
+ "figures": [
+  {
+   "id": "ai-hall-initial",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "導体板の中の電子。電流は +x 向き、磁場は紙面の裏から表。電子の速度は −x 向き、ローレンツ力は −y 向き。側面にはまだ電荷がない",
+   "caption": "流しはじめ：電子にはたらく横向きの力はローレンツ力だけ",
+   "sim": {
+    "id": "elm.hall",
+    "preset": {
+     "s": -1,
+     "I": 1,
+     "B": 0.5,
+     "n": 1e+22,
+     "w": 10,
+     "d": 1
+    }
+   },
+   "figure": {
+    "type": "field-motion",
+    "stage": "initial"
+   },
+   "example": "数値は例（I・B・n・w・d は文字式の問題のため）。電流・磁場の向きとキャリアの電荷の符号は問題文のとおり",
+   "matches": [
+    {
+     "param": "s",
+     "value": -1,
+     "source": "statement",
+     "quote": "電気量 $-e$ の電子"
+    },
+    {
+     "param": "I",
+     "value": 1,
+     "source": "example",
+     "note": "大きさは例。向き（+x、I > 0）は問題文「x 軸の正の向きに電流 I を流す」"
+    },
+    {
+     "param": "B",
+     "value": 0.5,
+     "source": "example",
+     "note": "大きさは例。向き（+z、B > 0）は問題文「z 軸の正の向きに磁束密度 B」"
+    },
+    {
+     "param": "n",
+     "value": 1e+22,
+     "source": "example"
+    },
+    {
+     "param": "w",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "d",
+     "value": 1,
+     "source": "example"
+    }
+   ]
+  },
+  {
+   "id": "ai-hall-steady",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "定常状態の導体板。y = 0 の面に負電荷、y = w の面に正電荷。電場は −y 向き、電子が受ける電場の力は +y 向きでローレンツ力とつり合う。y = w の面の電位が高い",
+   "caption": "定常：電場による力とローレンツ力がつり合う",
+   "sim": {
+    "id": "elm.hall",
+    "preset": {
+     "s": -1,
+     "I": 1,
+     "B": 0.5,
+     "n": 1e+22,
+     "w": 10,
+     "d": 1
+    }
+   },
+   "figure": {
+    "type": "field-motion",
+    "stage": "steady"
+   },
+   "example": "数値は例（I・B・n・w・d は文字式の問題のため）。電流・磁場の向きとキャリアの電荷の符号は問題文のとおり",
+   "matches": [
+    {
+     "param": "s",
+     "value": -1,
+     "source": "statement",
+     "quote": "電気量 $-e$ の電子"
+    },
+    {
+     "param": "I",
+     "value": 1,
+     "source": "example",
+     "note": "大きさは例。向き（+x、I > 0）は問題文「x 軸の正の向きに電流 I を流す」"
+    },
+    {
+     "param": "B",
+     "value": 0.5,
+     "source": "example",
+     "note": "大きさは例。向き（+z、B > 0）は問題文「z 軸の正の向きに磁束密度 B」"
+    },
+    {
+     "param": "n",
+     "value": 1e+22,
+     "source": "example"
+    },
+    {
+     "param": "w",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "d",
+     "value": 1,
+     "source": "example"
+    }
+   ]
+  },
+  {
+   "id": "ai-hall-hole",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "正孔の場合の定常状態。正孔の速度は +x 向き、ローレンツ力は −y 向き。y = 0 の面に正電荷、y = w の面に負電荷。電場は +y 向き。y = 0 の面の電位が高い",
+   "caption": "正孔の場合（(6)）：曲がる向きは同じで，たまる電荷の符号が逆",
+   "sim": {
+    "id": "elm.hall",
+    "preset": {
+     "s": 1,
+     "I": 1,
+     "B": 0.5,
+     "n": 1e+22,
+     "w": 10,
+     "d": 1
+    }
+   },
+   "figure": {
+    "type": "field-motion",
+    "stage": "steady"
+   },
+   "example": "数値は例（I・B・n・w・d は文字式の問題のため）。電流・磁場の向きとキャリアの電荷の符号は問題文のとおり",
+   "matches": [
+    {
+     "param": "s",
+     "value": 1,
+     "source": "statement",
+     "quote": "電気量 $+e$ の粒子（ホール）"
+    },
+    {
+     "param": "I",
+     "value": 1,
+     "source": "example",
+     "note": "大きさは例。向き（+x、I > 0）は問題文「x 軸の正の向きに電流 I を流す」"
+    },
+    {
+     "param": "B",
+     "value": 0.5,
+     "source": "example",
+     "note": "大きさは例。向き（+z、B > 0）は問題文「z 軸の正の向きに磁束密度 B」"
+    },
+    {
+     "param": "n",
+     "value": 1e+22,
+     "source": "example"
+    },
+    {
+     "param": "w",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "d",
+     "value": 1,
+     "source": "example"
+    }
+   ]
+  },
+  {
+   "id": "ai-hall-transient",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "発展。横軸は時刻 t/τ_H。電場 E/E_H は 0 から 1 に近づき、横向きの速度（はじめの値に対する比）は 1 から 0 に近づく",
+   "caption": "発展：電場の立ち上がりと，電子の横向きの速さ（一次遅れで近似したモデル）",
+   "sim": {
+    "id": "elm.hall",
+    "preset": {
+     "s": -1,
+     "I": 1,
+     "B": 0.5,
+     "n": 1e+22,
+     "w": 10,
+     "d": 1,
+     "mu": 0.1,
+     "tauH": 100,
+     "taum": 0.1,
+     "metal": 0
+    }
+   },
+   "plot": {
+    "x": "tau",
+    "y": [
+     "Er",
+     "vr"
+    ]
+   },
+   "example": "数値は例（I・B・n・w・d は文字式の問題のため）。電流・磁場の向きとキャリアの電荷の符号は問題文のとおり。τ_H = 100 ps・τ_m = 0.1 ps（τ_m/τ_H = 0.001）も例",
+   "matches": [
+    {
+     "param": "s",
+     "value": -1,
+     "source": "statement",
+     "quote": "電気量 $-e$ の電子"
+    },
+    {
+     "param": "I",
+     "value": 1,
+     "source": "example",
+     "note": "大きさは例。向き（+x、I > 0）は問題文「x 軸の正の向きに電流 I を流す」"
+    },
+    {
+     "param": "B",
+     "value": 0.5,
+     "source": "example",
+     "note": "大きさは例。向き（+z、B > 0）は問題文「z 軸の正の向きに磁束密度 B」"
+    },
+    {
+     "param": "n",
+     "value": 1e+22,
+     "source": "example"
+    },
+    {
+     "param": "w",
+     "value": 10,
+     "source": "example"
+    },
+    {
+     "param": "d",
+     "value": 1,
+     "source": "example"
+    },
+    {
+     "param": "tauH",
+     "value": 100,
+     "source": "example"
+    },
+    {
+     "param": "taum",
+     "value": 0.1,
+     "source": "example"
+    },
+    {
+     "param": "metal",
+     "value": 0,
+     "source": "example",
+     "note": "金属ではこの近似の条件が成り立たないので、半導体を例にした"
+    }
+   ]
+  }
+ ]
+}

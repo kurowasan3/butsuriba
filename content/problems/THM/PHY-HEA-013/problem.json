@@ -1,0 +1,139 @@
+{
+ "id": "PHY-HEA-013",
+ "schema": "celestia.problem/1",
+ "field": "THM",
+ "unit": "THM-01",
+ "topic": "熱電発電機の出力と効率（負荷抵抗による電力の最大，カルノー効率との比較と損失の原因）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "温度 $T_{\\mathrm h}$ の高温の熱源と温度 $T_{\\mathrm c}$ の低温の熱源（$T_{\\mathrm h}>T_{\\mathrm c}$）の間に熱電素子をはさみ，その両端を負荷抵抗 $R$ につないで発電する（熱電発電機）．$\\Delta T=T_{\\mathrm h}-T_{\\mathrm c}$ とする．熱電素子は，起電力 $\\alpha\\Delta T$（$\\alpha>0$ は定数）と内部抵抗 $r$ をもつ電池としてはたらく．\n\n熱電素子に電流 $I$ が流れるとき，熱電素子が高温の熱源から単位時間に受け取る熱 $Q_{\\mathrm h}$ と，低温の熱源へ単位時間に渡す熱 $Q_{\\mathrm c}$ は，次の式で表されるとする．\n\\[ Q_{\\mathrm h}=K\\Delta T+\\alpha T_{\\mathrm h}I-\\frac12rI^2,\\qquad Q_{\\mathrm c}=K\\Delta T+\\alpha T_{\\mathrm c}I+\\frac12rI^2 \\]\nここで $K\\Delta T$ は熱伝導で素子を通り抜ける熱（$K$ は定数），$\\alpha T I$ は電流が熱を運ぶ効果，$\\pm\\frac12rI^2$ は素子の中で生じるジュール熱の半分ずつがそれぞれの熱源へ流れることを表す．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "回路に流れる電流 $I$ と，負荷抵抗で消費される電力 $P$ を求めよ（$\\Delta T$ を使わずに $T_{\\mathrm h}$，$T_{\\mathrm c}$ で答えよ．以下の小問も同様）．また，$R$ を変えたとき $P$ が最大になる $R$ と，その最大値 $P_{\\max}$ を求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "$Q_{\\mathrm h}-Q_{\\mathrm c}$ が $P$ に等しいことを確かめよ．また，$R=r$ のときの $Q_{\\mathrm h}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$R=r$ のときの発電の効率 $\\eta=\\dfrac{P}{Q_{\\mathrm h}}$ を，$Z=\\dfrac{\\alpha^2}{Kr}$ と $T_{\\mathrm h}$，$T_{\\mathrm c}$ を用いて表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\alpha=2.0\\times10^{-4}\\,\\mathrm{V/K}$，$r=2.0\\times10^{-3}\\,\\Omega$，$K=1.0\\times10^{-2}\\,\\mathrm{W/K}$，$T_{\\mathrm h}=500\\,\\mathrm K$，$T_{\\mathrm c}=300\\,\\mathrm K$ のとき，$P_{\\max}$ と，$R=r$ での効率 $\\eta$ を有効数字 2 桁で求めよ．また，$\\eta$ は同じ 2 つの温度の間ではたらくカルノー機関の効率の何倍か．"
+     },
+     {
+      "id": "5",
+      "tex": "仮に熱伝導が無い（$K\\to0$）素子があったとする．負荷抵抗を $R\\to\\infty$ としたときの効率 $\\eta$ の極限を $T_{\\mathrm h}$ と $T_{\\mathrm c}$ で表し，この結果の意味を述べよ．また，(4) の効率がこれよりずっと小さくなる原因を 2 つ挙げよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "上に温度Thの高温の熱源，下に温度Tcの低温の熱源があり，その間に熱電素子（ゼーベック係数α，内部抵抗r，熱コンダクタンスK）がはさまれている．熱電素子の両端は導線で負荷抵抗Rにつながれ，電流Iが流れている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$I=\\dfrac{\\alpha\\Delta T}{R+r}$，$P=\\dfrac{\\alpha^2\\Delta T^2R}{(R+r)^2}$，$R=r$，$P_{\\max}=\\dfrac{\\alpha^2\\Delta T^2}{4r}$",
+    "grading": "I：α(T_h-T_c)/(R+r) ; P：α^2 (T_h-T_c)^2 R/(R+r)^2 ; R：r ; P_max：α^2 (T_h-T_c)^2/(4r)"
+   },
+   {
+    "id": "2",
+    "tex": "$Q_{\\mathrm h}-Q_{\\mathrm c}=\\alpha\\Delta TI-rI^2=RI^2=P$，$Q_{\\mathrm h}=K\\Delta T+\\dfrac{\\alpha^2T_{\\mathrm h}\\Delta T}{2r}-\\dfrac{\\alpha^2\\Delta T^2}{8r}$",
+    "grading": "Q_h：K(T_h-T_c)+α^2 T_h (T_h-T_c)/(2r)-α^2 (T_h-T_c)^2/(8r) ; 記述"
+   },
+   {
+    "id": "3",
+    "tex": "$\\eta=\\dfrac{T_{\\mathrm h}-T_{\\mathrm c}}{\\dfrac4Z+\\dfrac{3T_{\\mathrm h}+T_{\\mathrm c}}{2}}$",
+    "grading": "η：(T_h-T_c)/(4/Z+(3T_h+T_c)/2)"
+   },
+   {
+    "id": "4",
+    "tex": "$P_{\\max}=0.20\\,\\mathrm W$，$\\eta=0.069$，カルノー効率の $0.17$ 倍",
+    "grading": "P_max：0.20 [W] ; η：0.069 ; 倍：0.17"
+   },
+   {
+    "id": "5",
+    "tex": "$\\eta\\to\\dfrac{T_{\\mathrm h}-T_{\\mathrm c}}{T_{\\mathrm h}}$（カルノー効率）．熱の逃げとジュール熱による損失がなくなり，電流も限りなく小さい（可逆に近い）極限では，熱力学第 2 法則が許す最大の効率に達する．(4) では，熱伝導 $K\\Delta T$ で発電に使われずに逃げる熱と，内部抵抗でのジュール熱による損失のために効率が小さい",
+    "grading": "η：(T_h-T_c)/T_h ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)}　起電力 $\\alpha\\Delta T$，内部抵抗 $r$ の電池に $R$ をつないだ回路なので\n\\[ I=\\boldsymbol{\\frac{\\alpha\\Delta T}{R+r}},\\qquad P=RI^2=\\boldsymbol{\\frac{\\alpha^2\\Delta T^2R}{(R+r)^2}}. \\]\n$\\dfrac{R}{(R+r)^2}=\\dfrac{1}{\\frac{(R-r)^2}{R}+4r}$ で，分母は $R=r$ のとき最小なので，$P$ は $\\boldsymbol{R=r}$ で最大になり\n\\[ P_{\\max}=\\boldsymbol{\\frac{\\alpha^2\\Delta T^2}{4r}}. \\]\n\n\\textbf{(2)}　与えられた式から\n\\[ Q_{\\mathrm h}-Q_{\\mathrm c}=\\alpha(T_{\\mathrm h}-T_{\\mathrm c})I-rI^2=(\\alpha\\Delta T-rI)I=RI^2=P \\]\nとなり，高温側から受け取った熱と低温側へ渡した熱の差が電力になる（エネルギー保存）．$R=r$ では $I=\\dfrac{\\alpha\\Delta T}{2r}$ なので\n\\[ Q_{\\mathrm h}=\\boldsymbol{K\\Delta T+\\frac{\\alpha^2T_{\\mathrm h}\\Delta T}{2r}-\\frac{\\alpha^2\\Delta T^2}{8r}}. \\]\n\n\\textbf{(3)}　(1)(2) より，分子・分母を $\\dfrac{\\alpha^2\\Delta T}{4r}$ で割ると\n\\[ \\eta=\\frac{\\frac{\\alpha^2\\Delta T^2}{4r}}{K\\Delta T+\\frac{\\alpha^2T_{\\mathrm h}\\Delta T}{2r}-\\frac{\\alpha^2\\Delta T^2}{8r}}=\\frac{\\Delta T}{\\frac4Z+2T_{\\mathrm h}-\\frac{\\Delta T}{2}}=\\boldsymbol{\\frac{T_{\\mathrm h}-T_{\\mathrm c}}{\\frac4Z+\\frac{3T_{\\mathrm h}+T_{\\mathrm c}}{2}}}. \\]\n\n\\textbf{(4)}　$\\Delta T=200\\,\\mathrm K$ なので\n\\[ P_{\\max}=\\frac{(2.0\\times10^{-4})^2\\times200^2}{4\\times2.0\\times10^{-3}}=\\frac{1.6\\times10^{-3}}{8.0\\times10^{-3}}=\\boldsymbol{0.20\\,\\mathrm W}. \\]\n$Z=\\dfrac{(2.0\\times10^{-4})^2}{1.0\\times10^{-2}\\times2.0\\times10^{-3}}=2.0\\times10^{-3}\\,\\mathrm{K^{-1}}$，$\\dfrac4Z=2000\\,\\mathrm K$ より\n\\[ \\eta=\\frac{200}{2000+1000-100}=\\frac{200}{2900}\\fallingdotseq\\boldsymbol{0.069}. \\]\nカルノー効率は $\\dfrac{200}{500}=0.40$ なので，$\\dfrac{0.069}{0.40}\\fallingdotseq\\boldsymbol{0.17}$ \\textbf{倍}．\n\n\\textbf{(5)}　$K=0$ のとき，$I=\\dfrac{\\alpha\\Delta T}{R+r}$ を用いると\n\\[ \\eta=\\frac{RI^2}{\\alpha T_{\\mathrm h}I-\\frac12rI^2}=\\frac{RI}{\\alpha T_{\\mathrm h}-\\frac12rI}=\\frac{\\frac{R}{R+r}\\alpha\\Delta T}{\\alpha T_{\\mathrm h}-\\frac{r}{2(R+r)}\\alpha\\Delta T}. \\]\n$R\\to\\infty$ で $\\dfrac{R}{R+r}\\to1$，$\\dfrac{r}{R+r}\\to0$ なので\n\\[ \\eta\\to\\boldsymbol{\\frac{T_{\\mathrm h}-T_{\\mathrm c}}{T_{\\mathrm h}}}, \\]\nすなわちカルノー機関の効率になる．熱が熱伝導で素通りせず，電流が限りなく小さくてジュール熱の損失も無視できる極限では，熱電素子も可逆な熱機関に近づき，熱力学第 2 法則が許す最大の効率に達する（ただし電力そのものは $0$ に近づく）．(4) の効率が小さいのは，(i) 熱伝導 $K\\Delta T$ によって電力に使われない熱が高温側から低温側へ逃げること，(ii) 内部抵抗でジュール熱が発生し，起電力の一部が素子の中で失われること，の 2 つが原因である（$Z$ が大きい材料ほどどちらの損失も相対的に小さい）．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "熱電発電機は「起電力 $\\alpha\\Delta T$ と内部抵抗 $r$ の電池」とみなせ，電力は $R=r$ で最大になる．効率は電力を高温側から受け取る熱で割ったもので，熱伝導による熱の素通りとジュール熱が損失になる．損失を除いた極限（$K\\to0$，$R\\to\\infty$）ではカルノー効率に一致し，熱力学第 2 法則の上限と整合する．"
+ },
+ "concepts": [
+  "heat-engine",
+  "electric-power"
+ ],
+ "laws": [
+  "thermal-efficiency",
+  "joule-heat",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "熱電効果",
+  "熱機関の効率",
+  "カルノー効率",
+  "最大電力",
+  "内部抵抗",
+  "極限"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：APhO 2018 T3 Thermoelectric Effects）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

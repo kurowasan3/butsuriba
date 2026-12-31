@@ -23,7 +23,8 @@
    "origin": "fundamental",
    "basis": "これも出発点となる法則です。「加速度は合力に比例し、質量に反比例する」という実験事実（台車を一定の力で引く実験など）をまとめたもので、力の単位 $1\\,\\mathrm{N}=1\\,\\mathrm{kg\\cdot m/s^2}$ はこの式で決めます。",
    "simulations": [
-    "mech.incline"
+    "mech.incline",
+    "mech.drag"
    ]
   },
   {
@@ -76,7 +77,8 @@
    "origin": "empirical",
    "basis": "実験から得られた経験則です（アモントン＝クーロンの法則）。$\\mu$ は面の材質と状態で決まり，接触面積にはほぼよらない．微視的には，表面の凹凸どうしが実際に接している部分の面積が垂直抗力に比例することが理由と考えられています．ふつう $\\mu'<\\mu$（動き出すと摩擦は小さくなる）．",
    "simulations": [
-    "mech.incline"
+    "mech.incline",
+    "mech.rigid"
    ]
   },
   {
@@ -114,7 +116,8 @@
     }
    ],
    "simulations": [
-    "mech.spring"
+    "mech.spring",
+    "mech.coupled"
    ]
   },
   {
@@ -238,7 +241,8 @@
     }
    ],
    "simulations": [
-    "mech.collision"
+    "mech.collision",
+    "mech.collision2d"
    ]
   },
   {
@@ -266,7 +270,8 @@
     }
    ],
    "simulations": [
-    "mech.collision"
+    "mech.collision",
+    "mech.collision2d"
    ]
   },
   {
@@ -440,6 +445,9 @@
     {
      "tex": "よって1秒あたりに流れ込む電気量と流れ出す電気量は等しい：$\\sum I_{\\text{入}}=\\sum I_{\\text{出}}$．"
     }
+   ],
+   "simulations": [
+    "elm.wheatstone"
    ]
   },
   {
@@ -461,6 +469,9 @@
     {
      "tex": "一周の和が $0$ なので \\[\\sum E-\\sum RI=0\\quad\\Longrightarrow\\quad\\sum E=\\sum RI\\] （電池がした仕事が抵抗で熱になる，というエネルギー保存の言いかえでもある．）"
     }
+   ],
+   "simulations": [
+    "elm.wheatstone"
    ]
   },
   {
@@ -492,8 +503,11 @@
    "concepts": [
     "torque"
    ],
-   "origin": "definition",
-   "basis": "力のモーメント $M=Fl$（$l$：回転軸から力の作用線までの距離．反時計回りを正）は，力が物体を回転させるはたらきの大きさです．剛体が静止し続けるには，並進しない条件（合力 $0$）に加えて，回転しない条件（どの点のまわりでもモーメントの和 $0$）が必要です．合力が $0$ なら，モーメントの和はどの点のまわりで計算しても同じになるので，計算しやすい点（未知の力がはたらく点）を軸に選べます．"
+   "origin": "fundamental",
+   "basis": "力のモーメント $M=Fl$（$l$：回転軸から力の作用線までの距離．反時計回りを正）は，力が物体を回転させるはたらきの大きさです．剛体が静止し続けるには，並進しない条件（合力 $0$）に加えて，回転しない条件（どの点のまわりでもモーメントの和 $0$）が必要です．合力が $0$ なら，モーメントの和はどの点のまわりで計算しても同じになるので，計算しやすい点（未知の力がはたらく点）を軸に選べます．",
+   "simulations": [
+    "mech.rigid"
+   ]
   },
   {
    "id": "center-of-mass",
@@ -514,6 +528,9 @@
     {
      "tex": "一様な棒の重心は中点．形の分かれた物体は，部分ごとの重心に部分の質量を置いて，同じ式で求める．"
     }
+   ],
+   "simulations": [
+    "mech.coupled"
    ]
   },
   {
@@ -577,7 +594,9 @@
    "simulations": [
     "wave.standing",
     "wave.beats",
-    "wave.interference"
+    "wave.interference",
+    "mech.coupled",
+    "wave.reflection"
    ]
   },
   {
@@ -601,7 +620,8 @@
     }
    ],
    "simulations": [
-    "wave.standing"
+    "wave.standing",
+    "wave.reflection"
    ]
   },
   {
@@ -673,7 +693,8 @@
     }
    ],
    "simulations": [
-    "wave.doppler"
+    "wave.doppler",
+    "wave.doppler2d"
    ]
   },
   {
@@ -700,7 +721,9 @@
     }
    ],
    "simulations": [
-    "wave.interference"
+    "wave.interference",
+    "optics.grating",
+    "optics.thinfilm"
    ]
   },
   {
@@ -907,6 +930,9 @@
     {
      "tex": "極板間の電位差は $V=Ed=\\dfrac{Qd}{\\varepsilon S}$．よって \\[Q=\\varepsilon\\frac Sd\\,V=CV,\\qquad C=\\varepsilon\\frac Sd\\]"
     }
+   ],
+   "simulations": [
+    "elm.capacitor"
    ]
   },
   {
@@ -930,7 +956,8 @@
     }
    ],
    "simulations": [
-    "elm.rc"
+    "elm.rc",
+    "elm.capacitor"
    ]
   },
   {
@@ -965,7 +992,8 @@
    "origin": "fundamental",
    "basis": "磁場が動く電荷に及ぼす力で，出発点となる法則です．力の向きは速度と磁場の両方に垂直（フレミングの左手の法則の向き：正電荷の速度の向きを電流の向きとみなして左手の法則を使う）．速度に垂直なので仕事をせず，速さを変えない．",
    "simulations": [
-    "elm.lorentz"
+    "elm.lorentz",
+    "elm.hall"
    ]
   },
   {
@@ -987,6 +1015,9 @@
     {
      "tex": "電子が受けた力は導線（陽イオン）に伝わり，導線全体が力を受ける．"
     }
+   ],
+   "simulations": [
+    "elm.generator"
    ]
   },
   {
@@ -1022,7 +1053,10 @@
     "electromagnetic-induction"
    ],
    "origin": "empirical",
-   "basis": "ファラデーが実験で見いだした法則です．起電力の大きさは磁束の変化の速さに比例し，向きは磁束の変化を妨げる向き（レンツの法則，式の負号）．磁束が大きくても，変化しなければ起電力は生じません．"
+   "basis": "ファラデーが実験で見いだした法則です．起電力の大きさは磁束の変化の速さに比例し，向きは磁束の変化を妨げる向き（レンツの法則，式の負号）．磁束が大きくても，変化しなければ起電力は生じません．",
+   "simulations": [
+    "elm.generator"
+   ]
   },
   {
    "id": "motional-emf",
@@ -1093,7 +1127,8 @@
     }
    ],
    "simulations": [
-    "elm.rlc"
+    "elm.rlc",
+    "elm.lc"
    ]
   },
   {
@@ -1115,6 +1150,10 @@
     {
      "tex": "同じ電力を出す直流の電流 $I_e$ を実効値とよぶ：$RI_e^2=\\dfrac{RI_0^2}2$ より $I_e=\\dfrac{I_0}{\\sqrt2}$．電圧も同様．家庭の $100\\,\\mathrm V$ は実効値で，最大値は約 $141\\,\\mathrm V$．"
     }
+   ],
+   "simulations": [
+    "elm.generator",
+    "elm.transformer"
    ]
   },
   {
@@ -1137,6 +1176,9 @@
     {
      "tex": "比をとると $\\dfrac{V_1}{V_2}=\\dfrac{N_1}{N_2}$．損失がなければ電力は等しい（$V_1I_1=V_2I_2$）ので，電流は巻き数に反比例する．"
     }
+   ],
+   "simulations": [
+    "elm.transformer"
    ]
   },
   {
@@ -1212,7 +1254,8 @@
     }
    ],
    "simulations": [
-    "thermo.molecules"
+    "thermo.molecules",
+    "thermo.maxwell"
    ]
   },
   {
@@ -1234,6 +1277,9 @@
     {
      "tex": "内部エネルギーは温度だけで決まる．温度が変わらなければ $\\Delta U=0$．"
     }
+   ],
+   "simulations": [
+    "thermo.adiabatic"
    ]
   },
   {
@@ -1247,7 +1293,9 @@
    "origin": "fundamental",
    "basis": "エネルギー保存則を，熱を含めて表したものです．気体に与えた熱 $Q$ は，内部エネルギーの増加 $\\Delta U$ と，気体が外にする仕事 $W$ に分かれる．気体がする仕事は $P$-$V$ 図で，変化を表す線と $V$ 軸の間の面積（膨張なら正）．（$W$ を「気体がされた仕事」とする書き方では $\\Delta U=Q+W$．）",
    "simulations": [
-    "thermo.pv"
+    "thermo.pv",
+    "thermo.adiabatic",
+    "thermo.cycle"
    ]
   },
   {
@@ -1285,7 +1333,8 @@
    "origin": "empirical",
    "basis": "高校では結果として用いる関係です（第1法則 $0=\\Delta U+W$ を少しずつの変化について積み重ねると導けます）．断熱変化では $Q=0$ なので，膨張して仕事をすると $\\Delta U=-W<0$ で温度が下がり，圧縮されると温度が上がる．等温変化より $P$-$V$ 図の傾きが急．",
    "simulations": [
-    "thermo.pv"
+    "thermo.pv",
+    "thermo.adiabatic"
    ]
   },
   {
@@ -1297,7 +1346,10 @@
     "heat-engine"
    ],
    "origin": "definition",
-   "basis": "1サイクルでは内部エネルギーが元に戻る（$\\Delta U=0$）ので，第1法則から正味の仕事は $W=Q_{\\text{入}}-Q_{\\text{出}}$．効率は吸収した熱のうち仕事になった割合で定義します．$Q_{\\text{出}}=0$ にはできない（熱力学第2法則）ので，効率は必ず $1$ より小さい．"
+   "basis": "1サイクルでは内部エネルギーが元に戻る（$\\Delta U=0$）ので，第1法則から正味の仕事は $W=Q_{\\text{入}}-Q_{\\text{出}}$．効率は吸収した熱のうち仕事になった割合で定義します．$Q_{\\text{出}}=0$ にはできない（熱力学第2法則）ので，効率は必ず $1$ より小さい．",
+   "simulations": [
+    "thermo.cycle"
+   ]
   },
   {
    "id": "photon-energy",
@@ -1310,7 +1362,9 @@
    "origin": "fundamental",
    "basis": "アインシュタインの光量子仮説です．光は振動数 $f$ ごとに決まったエネルギー $hf$ の粒（光子）の集まりとしてふるまう．光の強さは光子の数に，1個の光子のエネルギーは振動数に対応します．光電効果やコンプトン効果がこの仮説を支持しています．",
    "simulations": [
-    "atom.photoelectric"
+    "atom.photoelectric",
+    "atom.hydrogen",
+    "atom.xray"
    ]
   },
   {
@@ -1373,6 +1427,9 @@
     {
      "tex": "定数を計算すると $13.6\\,\\mathrm{eV}$．準位 $n$ から $n'$ に移るとき，差のエネルギーの光子 $hf=E_n-E_{n'}$ を出す（線スペクトル）．"
     }
+   ],
+   "simulations": [
+    "atom.hydrogen"
    ]
   },
   {
@@ -1423,6 +1480,396 @@
    ],
    "origin": "empirical",
    "basis": "エルステッドの発見（電流のまわりの方位磁針が振れる）にはじまる実験事実です．磁場は電流を中心とする同心円の向き（右ねじの法則）で，強さは電流に比例し距離に反比例します．$\\mu_0=4\\pi\\times10^{-7}\\,\\mathrm{N/A^2}$ は真空の透磁率．"
+  },
+  {
+   "id": "velocity-def",
+   "name": "速度",
+   "tex": "v=\\frac{\\Delta x}{\\Delta t}",
+   "conditions": "一直線上の運動では正の向きを決め、向きを符号で表す。$\\Delta t$ の間の平均の速度。$\\Delta t\\to0$ の極限が瞬間の速度（$x$-$t$ グラフの接線の傾き）",
+   "concepts": [
+    "velocity-concept",
+    "kinematics-components"
+   ],
+   "origin": "definition",
+   "basis": "位置の変化（変位）$\\Delta x$ を，かかった時間で割った「1秒あたりの変位」です．速さ（道のり÷時間）と違って速度は向きをもつ量（ベクトル）で，平面上の運動では $\\vec v=\\dfrac{\\Delta\\vec r}{\\Delta t}$ を成分ごとに考えます．"
+  },
+  {
+   "id": "acceleration-def",
+   "name": "加速度",
+   "tex": "a=\\frac{\\Delta v}{\\Delta t}",
+   "conditions": "$\\Delta t$ の間の平均の加速度。$\\Delta t\\to0$ の極限が瞬間の加速度（$v$-$t$ グラフの接線の傾き）。速度と同じく正の向きを決めて符号で向きを表す",
+   "concepts": [
+    "acceleration-concept"
+   ],
+   "origin": "definition",
+   "basis": "「1秒あたりの速度の変化」です．速さが変わらなくても，速度の向きが変われば加速度がある（等速円運動）．$a$ の符号は速度の符号とは別で，$v>0$，$a<0$ なら減速を表します．運動方程式 $m\\vec a=\\vec F$ で力と直接結びつくのは，速度ではなく加速度です．"
+  },
+  {
+   "id": "angular-velocity-def",
+   "name": "角速度と周期（円運動）",
+   "tex": "\\omega=\\frac{\\Delta\\theta}{\\Delta t},\\qquad T=\\frac{2\\pi}{\\omega}",
+   "conditions": "角 $\\theta$ はラジアン（$\\mathrm{rad}$）で測る。$T$ は等速円運動で1周する時間。1秒あたりの回転数は $n=\\dfrac1T$",
+   "concepts": [
+    "circular-motion"
+   ],
+   "origin": "definition",
+   "basis": "回転の速さを「1秒あたりに回る角度」で表します．角をラジアンで測ると半径 $r$ の円の弧の長さが $r\\theta$ になるので，速さは $v=r\\omega$ と簡単に書けます．1周は $2\\pi\\,\\mathrm{rad}$ なので，1周の時間は $T=\\dfrac{2\\pi}{\\omega}=\\dfrac{2\\pi r}{v}$．"
+  },
+  {
+   "id": "momentum-def",
+   "name": "運動量",
+   "tex": "\\vec p=m\\vec v",
+   "conditions": "向きは速度の向き。単位は $\\mathrm{kg\\cdot m/s}$。物体が複数あるときは各物体の運動量をベクトルとして足す",
+   "concepts": [
+    "momentum-conservation"
+   ],
+   "origin": "definition",
+   "basis": "運動方程式は $\\Delta(m\\vec v)=\\vec F\\Delta t$ と書き直せます（「運動量と力積の関係」）．力が変えるのは $m\\vec v$ という組み合わせなので，これを1つの量として扱います．物体どうしが及ぼし合う力（内力）の力積は作用・反作用で打ち消し合うので，外力がなければ運動量の和が保存されます．"
+  },
+  {
+   "id": "impulse-def",
+   "name": "力積",
+   "tex": "\\vec I=\\vec F\\Delta t",
+   "conditions": "力 $\\vec F$ が時間 $\\Delta t$ の間一定のとき。変化する力では $F$-$t$ グラフと $t$ 軸の間の面積。単位は $\\mathrm{N\\cdot s}$（$=\\mathrm{kg\\cdot m/s}$）",
+   "concepts": [
+    "momentum-conservation"
+   ],
+   "origin": "definition",
+   "basis": "力の効果を，力の大きさとはたらいた時間の積で測る量です．同じ力でも長くはたらくほど運動量を大きく変えます．衝突のように力の大きさが分からなくても，力積は運動量の変化から求められます．"
+  },
+  {
+   "id": "work-def",
+   "name": "仕事",
+   "tex": "W=Fx\\cos\\theta",
+   "conditions": "一定の力 $F$ がはたらく物体が、直線上を距離 $x$ 動くとき。$\\theta$ は力と移動の向きのなす角で、$\\theta>90^\\circ$ なら負の仕事。単位は $\\mathrm J=\\mathrm{N\\cdot m}$",
+   "concepts": [
+    "work-energy"
+   ],
+   "origin": "definition",
+   "basis": "力のうち移動の向きの成分 $F\\cos\\theta$ だけが物体の速さを変えるので，その成分と移動距離の積を仕事とします．移動に垂直な力（垂直抗力，等速円運動の向心力）は仕事をしません．こう定義すると，された仕事の和が運動エネルギーの変化に等しくなります（「仕事と運動エネルギーの関係」）．"
+  },
+  {
+   "id": "power-def",
+   "name": "仕事率",
+   "tex": "P=\\frac{W}{t}",
+   "conditions": "時間 $t$ の間の平均の仕事率。単位は $\\mathrm W=\\mathrm{J/s}$。一定の力 $F$ が速度 $v$ の向きにはたらくときは $P=Fv$",
+   "concepts": [
+    "work-energy"
+   ],
+   "origin": "definition",
+   "basis": "同じ仕事でも短い時間でするほど能率が高いので，「1秒あたりの仕事」で比べます．$W=Fx$ を $t$ で割ると $P=F\\dfrac xt=Fv$ となり，力と速さの積でも求められます．"
+  },
+  {
+   "id": "kinetic-energy-def",
+   "name": "運動エネルギー",
+   "tex": "K=\\frac12mv^2",
+   "conditions": "$v$ は速さ（向きによらない）。単位は $\\mathrm J$。速さが光速より十分小さいとき",
+   "concepts": [
+    "work-energy"
+   ],
+   "origin": "definition",
+   "basis": "速さ $v$ の物体は，止まるまでに外に $\\dfrac12mv^2$ の仕事をすることができます．運動方程式と等加速度運動の式から，された仕事がちょうどこの量の変化になる（「仕事と運動エネルギーの関係」）ので，運動している物体のもつエネルギーをこの形で定めます．"
+  },
+  {
+   "id": "potential-energy-def",
+   "name": "位置エネルギー（重力・弾性力）",
+   "tex": "U=mgh,\\qquad U=\\frac12kx^2",
+   "conditions": "保存力（重力・弾性力・静電気力・万有引力）についてだけ定義できる。重力では基準の高さ（$h=0$）を自由に選べる。弾性力ではばねの自然長（$x=0$）を基準とする",
+   "concepts": [
+    "mechanical-energy"
+   ],
+   "origin": "definition",
+   "basis": "位置エネルギーは「その位置から基準の位置まで物体が動くとき，保存力がする仕事」で定義します．重力では $mg\\times h$，弾性力では $F$-$x$ グラフの三角形の面積 $\\dfrac12kx^2$ です．保存力のする仕事は道すじによらないので，値が位置だけで決まります．摩擦力のように道すじで仕事が変わる力には定義できません．"
+  },
+  {
+   "id": "torque-def",
+   "name": "力のモーメント",
+   "tex": "M=Fl",
+   "conditions": "$l$ は回転軸から力の作用線までの距離（うでの長さ）。反時計回りを正とすることが多い。軸から作用点までの距離 $r$ と、力と線分のなす角 $\\theta$ を使うと $M=Fr\\sin\\theta$。単位は $\\mathrm{N\\cdot m}$",
+   "concepts": [
+    "torque"
+   ],
+   "origin": "definition",
+   "basis": "てこやドアのように，同じ力でも作用線が軸から遠くを通るほど物体を回すはたらきが大きい．この「回転させるはたらき」を，力とうでの長さの積で測ります．大きさのある物体のつり合いでは，力の和に加えてモーメントの和も $0$ になる必要があります（「剛体のつり合いの条件」）．"
+  },
+  {
+   "id": "absolute-temperature-def",
+   "name": "絶対温度",
+   "tex": "T=t+273",
+   "conditions": "$T$ は絶対温度（単位 $\\mathrm K$）、$t$ はセルシウス温度（単位 ${}^\\circ\\mathrm C$）。正確には $T=t+273.15$。目盛りの間隔は同じなので温度差は $\\Delta T=\\Delta t$",
+   "concepts": [
+    "heat-temperature"
+   ],
+   "origin": "definition",
+   "basis": "圧力が一定の気体の体積は温度を下げると直線的に減り，外挿すると約 $-273\\,{}^\\circ\\mathrm C$ で $0$ になります．この温度（絶対零度）を原点にとると，ボイル・シャルルの法則が $\\dfrac{PV}{T}=$ 一定という比例の形で書け，分子の平均運動エネルギーも $T$ に比例します（「分子の平均運動エネルギーと温度」）．"
+  },
+  {
+   "id": "thermal-capacity-def",
+   "name": "熱容量",
+   "tex": "C=\\frac{Q}{\\Delta T}=mc",
+   "conditions": "物体全体の温度を $1\\,\\mathrm K$ 上げるのに必要な熱量。単位は $\\mathrm{J/K}$。1種類の物質でできた質量 $m$ の物体では $C=mc$（$c$：比熱）",
+   "concepts": [
+    "heat-temperature"
+   ],
+   "origin": "definition",
+   "basis": "比熱が物質ごとの性質なのに対し，熱容量はその物体全体の性質です．熱量計の容器のように，材質と質量をまとめて1つの数で扱いたいときに使い，熱量の保存の式には $C\\Delta T$ の形で入ります．"
+  },
+  {
+   "id": "pressure-def",
+   "name": "圧力",
+   "tex": "P=\\frac{F}{S}",
+   "conditions": "面に垂直な力 $F$ が面積 $S$ に一様にかかるとき。単位は $\\mathrm{Pa}=\\mathrm{N/m^2}$。大気圧は約 $1.0\\times10^5\\,\\mathrm{Pa}$",
+   "concepts": [
+    "ideal-gas"
+   ],
+   "origin": "definition",
+   "basis": "気体や液体が面を押す力は面積に比例するので，「$1\\,\\mathrm{m^2}$ あたりの力」にすると面の大きさによらない量になります．気体の圧力は，分子が壁に衝突するときの力積の平均から生まれます（「気体分子の運動と圧力」）．"
+  },
+  {
+   "id": "mole-def",
+   "name": "物質量",
+   "tex": "n=\\frac{N}{N_{\\mathrm A}}",
+   "conditions": "$N$ は粒子（分子・原子）の数、$N_{\\mathrm A}\\fallingdotseq6.02\\times10^{23}\\,/\\mathrm{mol}$ はアボガドロ定数。モル質量 $M$ を使うと $n=\\dfrac{m}{M}$",
+   "concepts": [
+    "ideal-gas"
+   ],
+   "origin": "definition",
+   "basis": "気体の圧力や内部エネルギーは分子の種類によらず分子の数で決まるので，膨大な数を $6.02\\times10^{23}$ 個ずつ1組（$1\\,\\mathrm{mol}$）にして数えます．気体定数 $R$ と1分子あたりのボルツマン定数 $k$ は $R=N_{\\mathrm A}k$ で結ばれます．"
+  },
+  {
+   "id": "internal-energy-def",
+   "name": "内部エネルギー",
+   "tex": "U=\\sum(\\text{分子の運動エネルギー})+\\sum(\\text{分子間の位置エネルギー})",
+   "conditions": "物体全体の運動（重心の運動）のエネルギーや、外から見た位置エネルギーは含めない。状態（$P$, $V$, $T$）だけで決まる量。理想気体では分子間の位置エネルギーを無視できる",
+   "concepts": [
+    "first-law"
+   ],
+   "origin": "definition",
+   "basis": "物体に与えた熱は，物体をつくる分子のエネルギーとしてたくわえられます．その総和を内部エネルギーとし，熱力学第1法則でエネルギーの出入りを帳簿のようにつけます．理想気体では分子の運動エネルギーだけが残るので，温度だけで決まります（「単原子分子理想気体の内部エネルギー」）．"
+  },
+  {
+   "id": "molar-heat-def",
+   "name": "モル比熱",
+   "tex": "C=\\frac{Q}{n\\,\\Delta T}",
+   "conditions": "$1\\,\\mathrm{mol}$ の物質の温度を $1\\,\\mathrm K$ 上げるのに必要な熱量。単位は $\\mathrm{J/(mol\\cdot K)}$。気体では変化のさせ方で値が変わる（定積 $C_V$、定圧 $C_P$）",
+   "concepts": [
+    "first-law"
+   ],
+   "origin": "definition",
+   "basis": "気体の性質は分子の数で決まるので，質量でなく物質量あたりで比熱を表します．同じ温度上昇でも，体積が変われば気体が仕事をする分だけ必要な熱が変わるので，体積一定・圧力一定のように条件を決めて定義します（「定積モル比熱と定圧モル比熱」）．"
+  },
+  {
+   "id": "period-frequency-def",
+   "name": "周期と振動数",
+   "tex": "f=\\frac1T,\\qquad \\omega=2\\pi f=\\frac{2\\pi}{T}",
+   "conditions": "$T$ は1回振動する時間（単位 $\\mathrm s$）、$f$ は1秒あたりの振動の回数（単位 $\\mathrm{Hz}=1/\\mathrm s$）、$\\omega$ は角振動数（単位 $\\mathrm{rad/s}$）",
+   "concepts": [
+    "wave-basics",
+    "simple-harmonic-motion"
+   ],
+   "origin": "definition",
+   "basis": "繰り返す運動は「1回にかかる時間」でも「1秒あたりの回数」でも表せ，この2つは逆数の関係です．単振動を等速円運動の正射影とみると，$\\omega$ は円運動の角速度にあたり，変位は $x=A\\sin\\omega t$ と書けます．"
+  },
+  {
+   "id": "phase-def",
+   "name": "位相",
+   "tex": "y=A\\sin\\phi,\\qquad \\phi=2\\pi\\left(\\frac tT-\\frac x\\lambda\\right)",
+   "conditions": "$x$ 軸の正の向きに進む正弦波で、原点の媒質が $t=0$ に $y=0$ から正の向きに動き出すとき。位相が $2\\pi$ ずれると同じ振動の状態",
+   "concepts": [
+    "wave-basics"
+   ],
+   "origin": "definition",
+   "basis": "媒質の各点が振動のどの段階（山・谷・つり合いの位置を上向きに通過，など）にあるかを角度で表した量です．2つの振動の位相の差が $2\\pi$ の整数倍なら同位相，$\\pi$ の奇数倍なら逆位相で，干渉で強め合うか弱め合うかはこの差で決まります．"
+  },
+  {
+   "id": "refractive-index-def",
+   "name": "屈折率（絶対屈折率）",
+   "tex": "n=\\frac{c}{v}",
+   "conditions": "$c\\fallingdotseq3.0\\times10^8\\,\\mathrm{m/s}$ は真空中の光の速さ、$v$ はその媒質中の光の速さ。真空で $n=1$、空気はほぼ $1$",
+   "concepts": [
+    "refraction-light"
+   ],
+   "origin": "definition",
+   "basis": "光が媒質中で遅くなる割合を，真空中の速さとの比で表します．振動数は変わらないので，媒質中の波長は $\\dfrac{\\lambda}{n}$ になります．屈折の向きは速さの比だけで決まるので，$n$ を使うと屈折の法則が $n_1\\sin\\theta_1=n_2\\sin\\theta_2$ と対称な形になります．"
+  },
+  {
+   "id": "relative-refractive-index-def",
+   "name": "相対屈折率",
+   "tex": "n_{12}=\\frac{n_2}{n_1}=\\frac{v_1}{v_2}",
+   "conditions": "媒質1に対する媒質2の屈折率。媒質1から媒質2へ進むとき $n_{12}=\\dfrac{\\sin\\theta_1}{\\sin\\theta_2}$（$\\theta_1$：入射角、$\\theta_2$：屈折角）",
+   "concepts": [
+    "refraction-light"
+   ],
+   "origin": "definition",
+   "basis": "2つの媒質の境界での屈折は，両側の光の速さの比だけで決まります．その比を1つの数にまとめたのが相対屈折率で，$n_{12}>1$ なら光は境界で法線に近づく向きに曲がります．"
+  },
+  {
+   "id": "optical-path-def",
+   "name": "光路長（光学距離）",
+   "tex": "L=nl",
+   "conditions": "屈折率 $n$ の媒質中を光が距離 $l$ 進むとき。いくつかの媒質を通る経路では、区間ごとの $nl$ を足す",
+   "concepts": [
+    "light-interference"
+   ],
+   "origin": "definition",
+   "basis": "媒質中では光の波長が $\\dfrac{\\lambda}{n}$ に縮むので，距離 $l$ の中に入る波の数は，真空中で距離 $nl$ 進むときと同じです．光路長を使うと，媒質が混じる経路でも真空中の波長 $\\lambda$ のままで干渉の条件を書けます（薄膜・くさび形空気層など）．"
+  },
+  {
+   "id": "magnification-def",
+   "name": "像の倍率",
+   "tex": "m=\\frac{h'}{h}",
+   "conditions": "$h$ は物体の大きさ、$h'$ は像の大きさ。薄いレンズでは $m=\\dfrac{|b|}{a}$（$a$：レンズから物体まで、$b$：レンズから像まで）",
+   "concepts": [
+    "lens-imaging"
+   ],
+   "origin": "definition",
+   "basis": "像が物体の何倍の大きさになるかを，長さの比で表します．レンズの中心を通る光線は直進するので，相似な三角形から $\\dfrac{h'}{h}=\\dfrac{|b|}{a}$ となり，レンズの式と組み合わせて求めます．"
+  },
+  {
+   "id": "current-def",
+   "name": "電流",
+   "tex": "I=\\frac{\\Delta q}{\\Delta t}",
+   "conditions": "導線のある断面を時間 $\\Delta t$ に通過する電気量が $\\Delta q$ のとき。向きは正電荷の動く向き（電子の動く向きと逆）。単位は $\\mathrm A=\\mathrm{C/s}$",
+   "concepts": [
+    "ohm-law-use",
+    "current-conservation"
+   ],
+   "origin": "definition",
+   "basis": "電荷の流れの強さを「1秒あたりに断面を通る電気量」で表します．自由電子（電気量 $-e$，数密度 $n$）が平均の速さ $v$ で動くと，断面積 $S$ の導線では $I=enSv$ になります．"
+  },
+  {
+   "id": "electric-field-def",
+   "name": "電場",
+   "tex": "\\vec E=\\frac{\\vec F}{q}",
+   "conditions": "その点に置いた試験電荷 $q$ が受ける静電気力 $\\vec F$ から求める（試験電荷はまわりの電荷の配置を乱さないほど小さいとする）。向きは正電荷が受ける力の向き。単位は $\\mathrm{N/C}=\\mathrm{V/m}$",
+   "concepts": [
+    "coulomb-field"
+   ],
+   "origin": "definition",
+   "basis": "静電気力は置いた電荷 $q$ に比例するので，$+1\\,\\mathrm C$ あたりの力にすると，まわりの電荷がその点につくる状態だけを表す量になります．これを電場とよび，電荷 $q$ が受ける力は $\\vec F=q\\vec E$ で求められます．"
+  },
+  {
+   "id": "electric-potential-def",
+   "name": "電位と電位差",
+   "tex": "V=\\frac{U}{q},\\qquad V_{\\mathrm{AB}}=V_{\\mathrm A}-V_{\\mathrm B}",
+   "conditions": "$U$ は電荷 $q$ がその点でもつ静電気力による位置エネルギー。基準の点（ふつう無限遠や接地点）で $V=0$。単位は $\\mathrm V=\\mathrm{J/C}$",
+   "concepts": [
+    "coulomb-field"
+   ],
+   "origin": "definition",
+   "basis": "静電気力は保存力なので位置エネルギーを定義でき，その値も $q$ に比例します．$+1\\,\\mathrm C$ あたりにしたものが電位です．2点の電位の差 $V_{\\mathrm{AB}}$（電位差・電圧）は，$+1\\,\\mathrm C$ を B から A までゆっくり運ぶのに必要な仕事に等しい．電荷 $q$ が電位差 $V$ だけ電位の低い点へ移ると，静電気力は $qV$ の仕事をします．"
+  },
+  {
+   "id": "capacitance-def",
+   "name": "電気容量",
+   "tex": "C=\\frac{Q}{V}",
+   "conditions": "コンデンサーの極板に $+Q$、$-Q$ がたまり、極板間の電位差が $V$ のとき。単位は $\\mathrm F=\\mathrm{C/V}$",
+   "concepts": [
+    "capacitor"
+   ],
+   "origin": "definition",
+   "basis": "コンデンサーにたまる電気量は極板間の電位差に比例するので，その比例定数で「電気のたくわえやすさ」を表します．$C$ は極板の形と極板間の物質だけで決まり，平行板では $C=\\varepsilon\\dfrac Sd$ です（「平行板コンデンサーの電気容量」）．"
+  },
+  {
+   "id": "relative-permittivity-def",
+   "name": "比誘電率",
+   "tex": "\\varepsilon_{\\mathrm r}=\\frac{\\varepsilon}{\\varepsilon_0}",
+   "conditions": "$\\varepsilon$ は物質の誘電率、$\\varepsilon_0\\fallingdotseq8.85\\times10^{-12}\\,\\mathrm{F/m}$ は真空の誘電率。$\\varepsilon_{\\mathrm r}\\ge1$（空気はほぼ $1$）",
+   "concepts": [
+    "capacitor"
+   ],
+   "origin": "definition",
+   "basis": "誘電体を極板間に入れると，誘電分極によって極板間の電場が $\\dfrac1{\\varepsilon_{\\mathrm r}}$ 倍に弱まり，同じ電気量でも電位差が小さくなります．そのため電気容量は $\\varepsilon_{\\mathrm r}$ 倍になります（$C=\\varepsilon_{\\mathrm r}\\varepsilon_0\\dfrac Sd$）．"
+  },
+  {
+   "id": "resistivity-def",
+   "name": "抵抗率",
+   "tex": "R=\\rho\\frac{l}{S}",
+   "conditions": "長さ $l$、断面積 $S$ の一様な導体。$\\rho$ は物質と温度で決まる（単位 $\\Omega\\cdot\\mathrm m$）。金属では温度が上がると大きくなる",
+   "concepts": [
+    "ohm-law-use"
+   ],
+   "origin": "definition",
+   "basis": "抵抗 $R=\\dfrac VI$ は導体の長さに比例し断面積に反比例するので，形の影響を取り除いた比例定数 $\\rho$ が，物質そのものの電流の流れにくさを表します．自由電子のモデルでは，$\\rho$ は電子の数密度と陽イオンとの衝突の起こりやすさで決まります（「オームの法則」の導出）．"
+  },
+  {
+   "id": "magnetic-flux-density-def",
+   "name": "磁束密度",
+   "tex": "\\vec B=\\mu\\vec H",
+   "conditions": "$\\mu$ は透磁率（真空では $\\mu_0=4\\pi\\times10^{-7}\\,\\mathrm{N/A^2}$）。単位は $\\mathrm T=\\mathrm{Wb/m^2}$。磁場に垂直な長さ $l$ の導線に電流 $I$ が流れると、受ける力の大きさは $F=IBl$",
+   "concepts": [
+    "lorentz-force"
+   ],
+   "origin": "definition",
+   "basis": "電流や磁石がつくる磁場 $\\vec H$ に，その場所の物質の透磁率 $\\mu$ をかけた量です．電流や動く電荷が受ける力（$F=IBl$，$f=qvB$）も電磁誘導も $\\vec B$ で決まるので，磁場の強さはふつう $B$ で表します．"
+  },
+  {
+   "id": "magnetic-flux-def",
+   "name": "磁束",
+   "tex": "\\Phi=BS",
+   "conditions": "磁束密度 $B$ に垂直な面積 $S$ の面を貫く磁束。面の法線が磁場と角 $\\theta$ をなすときは $\\Phi=BS\\cos\\theta$。単位は $\\mathrm{Wb}=\\mathrm{T\\cdot m^2}$",
+   "concepts": [
+    "electromagnetic-induction"
+   ],
+   "origin": "definition",
+   "basis": "磁束密度は「$1\\,\\mathrm{m^2}$ あたりの磁束線の本数」とみなせるので，面全体を貫く本数が $\\Phi=BS$ です．誘導起電力はこの $\\Phi$ の変化の速さで決まり（「ファラデーの電磁誘導の法則」），$B$ が変わっても，面積や面の向きが変わっても生じます．"
+  },
+  {
+   "id": "self-inductance-def",
+   "name": "自己インダクタンス",
+   "tex": "V=-L\\frac{\\Delta I}{\\Delta t}",
+   "conditions": "コイル自身を流れる電流 $I$ が変化するときに、そのコイルに生じる誘導起電力。$L$ はコイルの形・巻き数・芯で決まる（単位 $\\mathrm H=\\mathrm{V\\cdot s/A}$）",
+   "concepts": [
+    "electromagnetic-induction",
+    "ac-circuit"
+   ],
+   "origin": "definition",
+   "basis": "コイルを貫く磁束は自分の電流に比例するので，誘導起電力は電流の変化の速さに比例します．その比例定数を自己インダクタンスとします．負号は，起電力が電流の変化を妨げる向きに生じること（レンツの法則）を表します．"
+  },
+  {
+   "id": "electron-volt-def",
+   "name": "電子ボルト",
+   "tex": "1\\,\\mathrm{eV}\\fallingdotseq1.60\\times10^{-19}\\,\\mathrm J",
+   "conditions": "電気素量 $e\\fallingdotseq1.60\\times10^{-19}\\,\\mathrm C$ の電荷が、電位差 $1\\,\\mathrm V$ で加速されて得るエネルギー",
+   "concepts": [
+    "photon"
+   ],
+   "origin": "definition",
+   "basis": "原子や電子のエネルギーはジュールで表すと非常に小さいので，電子を電位差で加速する実験に合わせた単位を使います．電位差 $V$（ボルト）で加速された電子の運動エネルギーは $eV$ なので，ちょうど $V\\,\\mathrm{eV}$ になります．"
+  },
+  {
+   "id": "mass-number-def",
+   "name": "原子番号と質量数",
+   "tex": "A=Z+N",
+   "conditions": "$Z$：陽子の数（原子番号）、$N$：中性子の数、$A$：質量数（核子の数）。原子核を ${}^{A}_{Z}\\mathrm X$ と書く",
+   "concepts": [
+    "nuclear-decay",
+    "mass-energy"
+   ],
+   "origin": "definition",
+   "basis": "元素の化学的性質は電子の数，つまり陽子の数 $Z$ で決まり，原子核の質量はおよそ核子の数 $A$ に比例します．$Z$ が同じで $N$ が異なる原子核を同位体とよびます．原子核反応や放射性崩壊の前後で，$Z$ の和（電荷）と $A$ の和はそれぞれ保存されます．"
+  },
+  {
+   "id": "atomic-mass-unit-def",
+   "name": "原子質量単位",
+   "tex": "1\\,\\mathrm u=\\frac{m({}^{12}\\mathrm C)}{12}\\fallingdotseq1.66\\times10^{-27}\\,\\mathrm{kg}",
+   "conditions": "$m({}^{12}\\mathrm C)$ は炭素12原子1個の質量。$1\\,\\mathrm u$ の質量に相当するエネルギーは約 $931\\,\\mathrm{MeV}$",
+   "concepts": [
+    "mass-energy"
+   ],
+   "origin": "definition",
+   "basis": "原子核や粒子の質量を，扱いやすい大きさの単位で表します．陽子・中性子の質量はどちらもほぼ $1\\,\\mathrm u$ なので，原子の質量は $\\mathrm u$ 単位でほぼ質量数に等しくなります．"
+  },
+  {
+   "id": "binding-energy-def",
+   "name": "質量欠損と結合エネルギー",
+   "tex": "\\Delta m=Zm_{\\mathrm p}+Nm_{\\mathrm n}-M,\\qquad E_{\\mathrm B}=\\Delta m\\,c^2",
+   "conditions": "$M$ は原子核の質量、$m_{\\mathrm p}$・$m_{\\mathrm n}$ は陽子・中性子の質量。$\\Delta m>0$",
+   "concepts": [
+    "mass-energy"
+   ],
+   "origin": "definition",
+   "basis": "原子核の質量は，ばらばらの核子の質量の和より $\\Delta m$（質量欠損）だけ小さい．これに相当するエネルギー $\\Delta m\\,c^2$ が，原子核をばらばらの核子に分けるのに必要なエネルギー（結合エネルギー）です．核子1個あたりの結合エネルギーが大きい原子核ほど安定で，核分裂・核融合はこれが大きくなる向きに進んでエネルギーを放出します．"
   }
  ]
 }

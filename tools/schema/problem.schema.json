@@ -34,7 +34,16 @@
       "text",
       "figure",
       "parts",
-      "simulation"
+      "simulation",
+      "concept",
+      "equation",
+      "derivation",
+      "diagram",
+      "plot",
+      "comparison",
+      "reasoning",
+      "warning",
+      "summary"
      ]
     }
    },
@@ -144,10 +153,505 @@
       }
      },
      "then": {
+      "required": [],
       "properties": {
        "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
        "caption": {
         "type": "string"
+       },
+       "preset": {
+        "type": "object"
+       },
+       "try": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "concept"
+       }
+      }
+     },
+     "then": {
+      "required": [],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "concept": {
+        "type": "string"
+       },
+       "law": {
+        "type": "string"
+       },
+       "tex": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "equation"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "label",
+       "tex"
+      ],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "label": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{1,3}$"
+       },
+       "tex": {
+        "type": "string"
+       },
+       "note": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "derivation"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "steps"
+      ],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "title": {
+        "type": "string"
+       },
+       "steps": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "tex"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "tex": {
+           "type": "string"
+          },
+          "why": {
+           "type": "string"
+          }
+         }
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "diagram"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "ref"
+      ],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "ref": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "title": {
+        "type": "string"
+       },
+       "tex": {
+        "type": "string"
+       },
+       "highlight": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "plot"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "ref"
+      ],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "ref": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "title": {
+        "type": "string"
+       },
+       "tex": {
+        "type": "string"
+       },
+       "annotate": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "required": [
+          "kind"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "enum": [
+            "slope",
+            "area",
+            "point",
+            "asymptote",
+            "mark"
+           ]
+          },
+          "at": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 1,
+           "maxItems": 2
+          },
+          "tex": {
+           "type": "string"
+          },
+          "measure": {
+           "type": "string",
+           "description": "kind = mark：場面の測定値（登録簿の measures。横軸と同じ単位）の位置に縦線を引く（v0.7.3）"
+          },
+          "axis": {
+           "enum": [
+            "x",
+            "y"
+           ],
+           "description": "kind = mark：x は縦線（横軸の量）、y は横線（縦軸の量）。既定 x"
+          }
+         }
+        }
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "comparison"
+       }
+      }
+     },
+     "then": {
+      "required": [],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "title": {
+        "type": "string"
+       },
+       "rows": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+         "type": "object",
+         "required": [
+          "label",
+          "tex"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "label": {
+           "type": "string"
+          },
+          "tex": {
+           "type": "string"
+          }
+         }
+        }
+       },
+       "plots": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^[a-z][a-z0-9-]*$"
+        }
+       }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+       {
+        "required": [
+         "rows"
+        ]
+       },
+       {
+        "required": [
+         "plots"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "reasoning"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "tex"
+      ],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "tex": {
+        "type": "string"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "warning"
+       }
+      }
+     },
+     "then": {
+      "required": [
+       "tex"
+      ],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "tex": {
+        "type": "string"
+       },
+       "misconception": {
+        "type": "string",
+        "pattern": "^MC-[A-Z0-9]+(-[A-Z0-9]+)*$"
+       }
+      },
+      "additionalProperties": false
+     }
+    },
+    {
+     "if": {
+      "properties": {
+       "type": {
+        "const": "summary"
+       }
+      }
+     },
+     "then": {
+      "required": [],
+      "properties": {
+       "type": true,
+       "part": {
+        "type": "string",
+        "pattern": "^([0-9]+[a-z]?|main)$",
+        "description": "どの小問の解説か（v0.7.2）"
+       },
+       "id": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+       },
+       "origin": {
+        "enum": [
+         "human",
+         "ai"
+        ],
+        "description": "ai は content/proposals/ だけで使う（problem.json では検査で落とす）"
+       },
+       "tex": {
+        "type": "string"
+       },
+       "points": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
        }
       },
       "additionalProperties": false
@@ -290,7 +794,8 @@
        "webp",
        "plot-json",
        "sim-plot",
-       "sim-snapshot"
+       "sim-snapshot",
+       "sim-figure"
       ]
      },
      "src": {
@@ -330,8 +835,175 @@
        },
        "snap": {
         "type": "boolean"
+       },
+       "view": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "表示範囲（数値データとは別。v0.7.2）",
+        "properties": {
+         "x": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         },
+         "y": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          },
+          "minItems": 2,
+          "maxItems": 2
+         }
+        }
+       },
+       "compare": {
+        "type": "array",
+        "maxItems": 4,
+        "description": "条件を変えた比較（同じシミュレーションでパラメータだけ変える。v0.7.2）",
+        "items": {
+         "type": "object",
+         "required": [
+          "label"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "preset": {
+           "type": "object"
+          },
+          "label": {
+           "type": "string"
+          },
+          "t": {
+           "type": "number"
+          }
+         },
+         "anyOf": [
+          {
+           "required": [
+            "preset"
+           ]
+          },
+          {
+           "required": [
+            "t"
+           ]
+          }
+         ]
+        }
+       },
+       "annotate": {
+        "type": "array",
+        "maxItems": 6,
+        "description": "傾き・面積・特徴点の注記。値は場面から計算する（書かない。v0.7.2）",
+        "items": {
+         "type": "object",
+         "required": [
+          "kind"
+         ],
+         "additionalProperties": false,
+         "properties": {
+          "kind": {
+           "enum": [
+            "slope",
+            "area",
+            "point",
+            "asymptote",
+            "mark"
+           ]
+          },
+          "at": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 1,
+           "maxItems": 2
+          },
+          "which": {
+           "enum": [
+            "max",
+            "min",
+            "zero"
+           ]
+          },
+          "y": {
+           "type": "string"
+          },
+          "measure": {
+           "type": "string",
+           "description": "kind = mark：場面の測定値（登録簿の measures。横軸と同じ単位）の位置に縦線を引く（v0.7.3）"
+          },
+          "axis": {
+           "enum": [
+            "x",
+            "y"
+           ],
+           "description": "kind = mark：x は縦線（横軸の量）、y は横線（縦軸の量）。既定 x"
+          }
+         }
+        }
+       },
+       "fn": {
+        "type": "object",
+        "required": [
+         "expr",
+         "x"
+        ],
+        "additionalProperties": false,
+        "description": "解析式のグラフ。文字は場面のパラメータと defs だけ（v0.7.2）",
+        "properties": {
+         "expr": {
+          "type": "string"
+         },
+         "defs": {
+          "type": "object",
+          "additionalProperties": {
+           "type": "string"
+          }
+         },
+         "x": {
+          "type": "object",
+          "required": [
+           "key",
+           "range"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "key": {
+            "type": "string"
+           },
+           "symbol": {
+            "type": "string"
+           },
+           "range": {
+            "type": "array",
+            "items": {
+             "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 2
+           }
+          }
+         },
+         "y": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+           "key": {
+            "type": "string"
+           }
+          }
+         }
+        }
+       },
+       "baseLabel": {
+        "type": "string"
        }
-      }
+      },
+      "additionalProperties": false
      },
      "alt": {
       "type": "string",
@@ -501,6 +1173,199 @@
         }
        }
       }
+     },
+     "figure": {
+      "type": "object",
+      "required": [
+       "type"
+      ],
+      "description": "場面から描く物理図の型（js/figs/。v0.7.2）",
+      "properties": {
+       "type": {
+        "enum": [
+         "spring",
+         "fbd",
+         "wave",
+         "standing",
+         "rays",
+         "circuit",
+         "pv",
+         "trajectory",
+         "field-motion",
+         "levels",
+         "doppler2d",
+         "cycle"
+        ]
+       },
+       "heat": {
+        "type": "boolean",
+        "description": "cycle：熱の出入りの矢印を描く（既定 true）"
+       },
+       "fronts": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12,
+        "description": "doppler2d：観測者を通る波面の前後に描く、間引いた波面の数"
+       },
+       "nmax": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 7,
+        "description": "levels：描く準位の数（n = 1〜nmax と ∞）"
+       },
+       "ionization": {
+        "type": "boolean",
+        "description": "levels：はじめの準位からのイオン化のエネルギーを描く"
+       },
+       "photon": {
+        "type": "boolean",
+        "description": "levels：光子の波線と、エネルギー・振動数・波長を描く（既定 true）"
+       },
+       "stage": {
+        "enum": [
+         "initial",
+         "steady"
+        ],
+        "description": "field-motion：流しはじめ（電場 0）か定常か"
+       },
+       "values": {
+        "type": "boolean",
+        "description": "field-motion：例の数値を図に書く（「数値は例」と出る）"
+       },
+       "components": {
+        "type": "boolean"
+       },
+       "marks": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 20,
+        "description": "trajectory：運動の時間を何等分して位置の点を打つか（0 で点なし）"
+       },
+       "show": {
+        "type": "array",
+        "items": {
+         "type": "string"
+        }
+       }
+      },
+      "additionalProperties": false
+     },
+     "matches": {
+      "type": "array",
+      "description": "問題文の条件と場面のパラメータの対応（tools/check_scenes.mjs が、値の一致と問題文に quote があることを確かめる）。問題文が文字式のときは example を使う",
+      "items": {
+       "type": "object",
+       "required": [
+        "param",
+        "value"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "param": {
+         "type": "string"
+        },
+        "value": {
+         "type": "number"
+        },
+        "quote": {
+         "type": "string"
+        },
+        "note": {
+         "type": "string"
+        },
+        "source": {
+         "enum": [
+          "statement",
+          "figure",
+          "answer",
+          "derived",
+          "example",
+          "constant"
+         ],
+         "description": "値の出どころ（docs/phase2-4_stage2_design.md §2）。省略時は第1段階の形（quote があれば問題文の値として確かめる）"
+        },
+        "formula": {
+         "type": "string",
+         "description": "source = derived のとき：inputs の文字だけを使う式（js/parser.js の書き方）"
+        },
+        "inputs": {
+         "type": "object",
+         "description": "source = derived のときの式の文字 → 問題の値",
+         "additionalProperties": {
+          "type": "object",
+          "required": [
+           "value",
+           "source",
+           "quote"
+          ],
+          "additionalProperties": false,
+          "properties": {
+           "value": {
+            "type": "number"
+           },
+           "source": {
+            "enum": [
+             "statement",
+             "answer"
+            ]
+           },
+           "quote": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "figure": {
+         "type": "string",
+         "description": "source = figure のとき：値が書かれた問題の図の id"
+        },
+        "numeric": {
+         "type": "boolean",
+         "description": "false：引用の中の数が値そのものではない（CI の数値の照合をしない）。v0.7.3"
+        }
+       }
+      }
+     },
+     "variant": {
+      "type": "string",
+      "description": "問題の条件から意図して変えた場面（比較・別の場合）の説明。matches の一致を求めない"
+     },
+     "expects": {
+      "type": "array",
+      "description": "モデルから出る量（登録簿の measures）が問題文・答えの値と一致することを CI で確かめる（v0.7.3）",
+      "items": {
+       "type": "object",
+       "required": [
+        "measure",
+        "value",
+        "source",
+        "quote"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "measure": {
+         "type": "string"
+        },
+        "value": {
+         "type": "number"
+        },
+        "source": {
+         "enum": [
+          "statement",
+          "answer"
+         ]
+        },
+        "quote": {
+         "type": "string"
+        },
+        "tol": {
+         "type": "number"
+        },
+        "note": {
+         "type": "string"
+        }
+       }
+      }
      }
     },
     "allOf": [
@@ -529,7 +1394,8 @@
         "format": {
          "enum": [
           "sim-plot",
-          "sim-snapshot"
+          "sim-snapshot",
+          "sim-figure"
          ]
         }
        }
@@ -537,6 +1403,21 @@
       "then": {
        "required": [
         "sim"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "format": {
+         "const": "sim-figure"
+        }
+       }
+      },
+      "then": {
+       "required": [
+        "sim",
+        "figure"
        ]
       }
      }

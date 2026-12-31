@@ -1,0 +1,133 @@
+{
+ "id": "PHY-GRV-026",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "亜鈴形の人工衛星にはたらく潮汐力：向きによる棒の張力の違いと，動径方向のまわりの振動（重力傾度による姿勢の安定）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $M$ の地球の中心 O のまわりを，人工衛星が半径 $r_0$ の円軌道に沿って角速度 $\\Omega=\\sqrt{\\dfrac{GM}{r_0^3}}$ で回っている．衛星は，質量 $m$ の2つの小球 A，B を長さ $2d$ の軽くて変形しない棒の両端に取り付けたもので，棒の中点 C が円軌道上を角速度 $\\Omega$ で等速円運動する（図）．$d$ は $r_0$ に比べて十分小さく，以下では力を $d/r_0$ の1次まで考える．地球の自転，地球以外の天体，A と B の間の万有引力は無視し，万有引力定数を $G$ とする．\n\nC を原点とし，O から C へ向かう向き（動径方向外向き）に $x$ 軸，C の進行方向に $y$ 軸，軌道面に垂直に $z$ 軸をとり，C とともに角速度 $\\Omega$ で回る座標系で考える．必要なら，$|\\varepsilon|\\ll1$ のとき $(1+\\varepsilon)^n\\approx1+n\\varepsilon$ を用いてよい．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "回転する座標系で，C に対する位置が $(x,\\,y,\\,z)$ の小球にはたらく地球の万有引力と遠心力の合力は，$(3m\\Omega^2x,\\;0,\\;-m\\Omega^2z)$ と表されることを示せ．"
+     },
+     {
+      "id": "2",
+      "tex": "棒がつねに動径方向を向いて回っている（$x$ 軸に沿っている）とき，棒の張力 $T_1$ を求めよ．また，棒がつねに $y$ 軸に沿っているとき，および $z$ 軸に沿っているときの棒の張力 $T_2$，$T_3$ を求めよ．ただし，張力は棒が小球を C の側に引く向きを正とする．"
+     },
+     {
+      "id": "3",
+      "tex": "棒が軌道面内にあり，$x$ 軸から角 $\\theta$ だけ傾いている（図）．$\\theta$ が小さいとき，棒は $\\theta=0$ のまわりで単振動する．その周期を，円軌道の周期 $T_0=\\dfrac{2\\pi}{\\Omega}$ を用いて表せ．また，$\\theta=90^\\circ$（棒が $y$ 軸に沿う向き）がつり合いとして安定かどうかを理由とともに答えよ．"
+     },
+     {
+      "id": "4",
+      "tex": "棒が $x$ 軸に沿った瞬間に，棒が遠くの恒星に対して回転していなかった（向きが変わっていなかった）とする．その後の運動で，棒と $x$ 軸のなす角 $\\theta$ の最大値 $\\theta_{\\rm m}$ について $\\cos\\theta_{\\rm m}$ を求めよ．回転する座標系では，コリオリの力は小球に仕事をしないことを用いてよい．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "左下に地球の中心 O，そのまわりの円軌道の一部が破線で描かれている．軌道上の点 C に，長さ 2d の棒の両端に小球 A，B を付けた衛星がある．O から C を通る破線が x 軸（動径方向外向き），C の進行方向の矢印が y 軸で，棒は x 軸から角 θ だけ進行方向の側に傾いている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "証明（解説参照）",
+    "grading": "証明"
+   },
+   {
+    "id": "2",
+    "tex": "$T_1=3m\\Omega^2d$，$T_2=0$，$T_3=-m\\Omega^2d$（大きさ $m\\Omega^2d$ で押す）",
+    "grading": "T_1：3m Ω^2 d ; T_2：0 ; T_3：-m Ω^2 d"
+   },
+   {
+    "id": "3",
+    "tex": "周期 $\\dfrac{T_0}{\\sqrt3}$．$\\theta=90^\\circ$ は不安定",
+    "grading": "周期：T_0/sqrt(3) ; 記述"
+   },
+   {
+    "id": "4",
+    "tex": "$\\cos\\theta_{\\rm m}=\\sqrt{\\dfrac23}$（$\\theta_{\\rm m}\\approx35^\\circ$）",
+    "grading": "cosθ_m：sqrt(2/3)"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) 回転座標系での合力（潮汐力）}\n\nO から見た小球の位置は $(r_0+x,\\,y,\\,z)$，その距離は $1$ 次までで $r\\approx r_0+x$ である．万有引力は\n\\[ -\\frac{GMm}{r^3}(r_0+x,\\,y,\\,z)\\approx-\\frac{GMm}{r_0^3}\\left(1-\\frac{3x}{r_0}\\right)(r_0+x,\\,y,\\,z)\\approx-m\\Omega^2\\,(r_0-2x,\\;y,\\;z) \\]\n遠心力は回転軸（$z$ 軸に平行で O を通る）から遠ざかる向きに $m\\Omega^2(r_0+x,\\,y,\\,0)$．合力は\n\\[ m\\Omega^2(r_0+x,\\,y,\\,0)-m\\Omega^2(r_0-2x,\\,y,\\,z)=\\boldsymbol{(3m\\Omega^2x,\\;0,\\;-m\\Omega^2z)} \\]\n$r_0$ の項が打ち消すのは，C が円軌道上にあるからである．$\\hfill\\square$\n\n\\textbf{(2) 3つの向きの張力}\n\n回転座標系で小球は静止しているので，棒の力と (1) の力がつり合う．\n$x$ 軸に沿うとき，外側の小球（$x=d$）には外向きに $3m\\Omega^2d$ がはたらき，棒がこれを引き戻すので $\\boldsymbol{T_1=3m\\Omega^2d}$．\n$y$ 軸に沿うとき，$x=z=0$ なので合力は $0$ で $\\boldsymbol{T_2=0}$．\n$z$ 軸に沿うとき，$z=d$ の小球には軌道面に向かう $m\\Omega^2d$ がはたらくので，棒は小球を押し返す：$\\boldsymbol{T_3=-m\\Omega^2d}$．\n同じ衛星でも，向きによって棒は引かれたり押されたりする．\n\n\\textbf{(3) 動径方向のまわりの振動}\n\n小球 A は C を中心とする半径 $d$ の円周上を動き，その位置は $(d\\cos\\theta,\\,d\\sin\\theta,\\,0)$ である．円周の接線方向（$\\theta$ が増す向き，単位ベクトル $(-\\sin\\theta,\\cos\\theta,0)$）の運動方程式を立てる．棒の力とコリオリの力（速度に垂直，すなわち棒に沿う向き）は接線成分をもたないので，(1) の力の接線成分だけが効く：\n\\[ md\\ddot\\theta=-3m\\Omega^2d\\cos\\theta\\sin\\theta \\]\nB についても同じ式になる．$\\theta$ が小さいと $\\ddot\\theta\\approx-3\\Omega^2\\theta$ で，角振動数 $\\sqrt3\\,\\Omega$ の単振動だから，周期は\n\\[ \\boldsymbol{\\frac{2\\pi}{\\sqrt3\\,\\Omega}=\\frac{T_0}{\\sqrt3}} \\]\n$\\theta=90^\\circ+\\varphi$（$\\varphi$ は小さい）とすると $\\cos\\theta\\sin\\theta\\approx-\\varphi$ で $\\ddot\\varphi\\approx+3\\Omega^2\\varphi$ となり，ずれは指数関数的に大きくなる．よって $\\boldsymbol{\\theta=90^\\circ}$ \\textbf{は不安定}である．進行方向を向いた棒は，わずかに傾くと外側の小球が外へ，内側の小球が内へ引かれて，動径方向へ回り込む．\n\n\\textbf{(4) 恒星に対して回っていない棒}\n\n回転座標系では，(1) の力は位置エネルギー $U=-\\dfrac32m\\Omega^2x^2$ から導かれ（$x$ 方向の力 $-\\dfrac{dU}{dx}=3m\\Omega^2x$），コリオリの力と，C を中心とする円運動に垂直な棒の力は仕事をしないので\n\\[ \\frac12m(d\\dot\\theta)^2-\\frac32m\\Omega^2d^2\\cos^2\\theta=\\text{一定} \\]\n恒星に対して回っていない棒は，回転座標系では角速度 $-\\Omega$ で回って見えるから，$\\theta=0$ で $\\dot\\theta=-\\Omega$．最大の角では $\\dot\\theta=0$ なので\n\\[ \\frac12\\Omega^2-\\frac32\\Omega^2=-\\frac32\\Omega^2\\cos^2\\theta_{\\rm m} \\]\n\\[ \\boldsymbol{\\cos\\theta_{\\rm m}=\\sqrt{\\frac23}}\\quad(\\theta_{\\rm m}\\approx35^\\circ) \\]\n$\\theta=90^\\circ$ に届くには $\\dot\\theta^2\\geqq3\\Omega^2$ が必要だが $\\Omega^2$ しかないので，棒は「宇宙空間で向きを保とう」とはせず，動径方向のまわりで揺れ続ける．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "衛星とともに回る座標系では，万有引力と遠心力の合力が C からの変位に比例する潮汐力 $(3m\\Omega^2x,0,-m\\Omega^2z)$ になる．動径方向の向きは安定なつり合いで，そのまわりの振動の角振動数は $\\sqrt3\\,\\Omega$．コリオリの力は仕事をしないので，回転座標系でのエネルギー保存で揺れの最大角が求まる．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "circular-motion",
+  "simple-harmonic-motion"
+ ],
+ "laws": [
+  "universal-gravitation",
+  "centripetal-acceleration",
+  "energy-conservation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "潮汐力",
+  "回転座標系",
+  "遠心力",
+  "人工衛星の姿勢",
+  "安定性",
+  "単振動",
+  "コリオリの力"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IPhO 1992 理論1（回転する衛星））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

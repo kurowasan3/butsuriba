@@ -3,10 +3,10 @@
  "schema": "celestia.problem/1",
  "field": "MEC",
  "unit": "MEC-06",
- "topic": "二重レールでの抗力の切り替わりと外側レールから離れて中心を通る放物運動",
+ "topic": "円筒の内面から離れた小球が最下点に落ちる条件（垂直抗力が0になる点と放物運動）",
  "course": "物理",
  "level": 4,
- "minutes": 25,
+ "minutes": 30,
  "format": [
   "derivation"
  ],
@@ -15,7 +15,7 @@
   "blocks": [
    {
     "type": "text",
-    "tex": "図のように，鉛直面内に中心 O，半径 $r$ の半円形の二重レールが固定されている．二重レールは内側と外側のなめらかなレールからなり，その間隔は小球の直径に等しい（小球の大きさは $r$ に比べて無視できる）．レールの下端 A と上端 B は O を通る鉛直線上にあり，二重レールは鉛直線の右側にある．質量 $m$ の小球を，A から水平右向きに速さ $v_0$ でレールの間に進入させる．A から反時計回りに測った O まわりの角を $\\theta$（$0\\le\\theta\\le\\pi$）とし，小球がレールから受ける力を，円の中心に向かう向きを正として $F$ とする（$F>0$ なら外側レール，$F<0$ なら内側レールから力を受ける）．重力加速度の大きさを $g$ とする．"
+    "tex": "図のように，中心軸を水平にして固定した，内径 $R$ の中空の円筒がある．円筒の内面はなめらかで，軸に垂直な鉛直断面の円の中心を C，最下点を L とする．質量 $m$ の小球を，L から内面に沿って水平右向きに速さ $v_0$ で打ち出した．小球はこの鉛直断面内で運動し，大きさは無視できる．小球の位置 P を，鉛直上向きの線分と CP がなす角 $\\varphi$（$0\\leqq\\varphi\\leqq\\pi$，L では $\\varphi=\\pi$）で表し，小球が内面から受ける垂直抗力の大きさを $N$ とする．重力加速度の大きさを $g$ とし，空気抵抗は無視する．"
    },
    {
     "type": "figure",
@@ -26,23 +26,27 @@
     "items": [
      {
       "id": "1",
-      "tex": "角 $\\theta$ における $F$ を，$m,\\ g,\\ r,\\ v_0,\\ \\theta$ で表せ．"
+      "tex": "小球が円筒の右半分の内面上の角 $\\varphi$ の位置にあるとき，$N$ を $m,\\ g,\\ R,\\ v_0,\\ \\varphi$ で表せ．"
      },
      {
       "id": "2",
-      "tex": "小球が二重レールの途中の角 $\\theta_V\\ (\\frac{\\pi}{2}<\\theta_V<\\pi)$ で速さ $0$ になり，逆戻りした．行きの途中で，力を受けるレールが外側から内側に切り替わる角 $\\theta_F$ について，$\\cos\\theta_F$ を $\\cos\\theta_V$ で表せ．また，このように「途中で内側レールに触れ，かつ B に達しない」ための $v_0$ の範囲を求めよ．"
+      "tex": "小球が円筒の上半分（$0<\\varphi<\\dfrac\\pi2$）のどこかで内面から離れるための $v_0$ の条件を求めよ．"
      },
      {
       "id": "3",
-      "tex": "次に内側レールを取り外し，外側レールだけにした．ある速さ $v_0$ で進入させたところ，小球は外側レールから離れて放物運動をし，ちょうど中心 O を通過した．小球がレールを離れた角を $\\theta_1$ として，$\\cos\\theta_1$ と $v_0^2$ を求めよ．"
+      "tex": "小球は角 $\\varphi_1$ の位置で内面から離れて放物運動をし，ちょうど L に落下した．$\\varphi_1$ と $v_0$ を求めよ．"
      },
      {
       "id": "4",
-      "tex": "(3)と同じ $v_0$ で，内側レールがある場合に小球が速さ $0$ になる角 $\\theta_V$ を求めよ．"
+      "tex": "(3) で，小球が内面から離れてから L に落下するまでの時間と，L に落下する直前の速度が水平となす角 $\\beta$ の正接 $\\tan\\beta$ を求めよ．"
      },
      {
       "id": "5",
-      "tex": "(3)の放物運動で小球が達する最高点の，A からの高さ $H_1$ を求め，(4)で速さ $0$ になる点の A からの高さ $H_2$ と比べよ．差 $H_2-H_1$ が何を表すかも答えよ．また，小球が O を通過するときの速さを求めよ．"
+      "tex": "L に落下したとき，小球の速度のうち内面に垂直な成分は失われ，内面に沿った成分だけが残った．その後，小球が内面に沿って達する最高点の L からの高さを求めよ．また，落下によって失われた力学的エネルギーは，落下直前の力学的エネルギー（L を基準とする）の何倍か．"
+     },
+     {
+      "id": "6",
+      "tex": "ある人は (3) の場合について，「$v_0^2=\\dfrac72gR$ では最上点の高さ $2R$ まで上がるだけのエネルギーがないので，小球は内面に沿って高さ $\\dfrac74R$ まで上がって止まり，内面に沿ってもどってくる」と考えた．この考えの誤りを指摘せよ．また，小球が内面から離れずに円筒の内面を一周するための $v_0$ の条件を求めよ．"
      }
     ]
    }
@@ -55,45 +59,41 @@
    "kind": "diagram",
    "format": "svg",
    "src": "q-fig.svg",
-   "alt": "鉛直な破線上に下からA，中心O，上端Bが並び，その右側に内側レールと外側レールからなる半径rの半円形の二重レールがある．Aの左には水平な床が続き，Aで水平右向きに速さv₀の矢印がある．レールの間に小球があり，OAから反時計回りに測った角がθである．",
+   "alt": "中心軸が水平な中空の円筒の鉛直断面．内径 R の円の中心を C，最下点を L とする．質量 m の小球が L から内面に沿って水平右向きに速さ v0 で打ち出される．小球の位置 P は，鉛直上向きの線分と CP のなす角 φ で表す．重力 g は鉛直下向き．",
    "caption": ""
-  },
-  {
-   "id": "a-fig",
-   "role": "answer",
-   "kind": "diagram",
-   "format": "svg",
-   "src": "a-fig.svg",
-   "alt": "二重レールの右上部分に，離れる点θ₁（cosθ₁=−1/√3）と，それより上の二重レールで止まる点（150°）が示される．離れる点から左上へ出て最高点H₁を過ぎ，中心Oを通って左下へ抜ける放物線が破線で描かれる．Aから測った高さはH₂がH₁より少し高い．",
-   "caption": "解答図"
   }
  ],
  "answer": {
   "parts": [
    {
     "id": "1",
-    "tex": "$F=\\dfrac{mv_0^2}{r}-2mg+3mg\\cos\\theta$",
-    "grading": "F：m v_0^2/r-2m g+3m g cos(θ)"
+    "tex": "$N=\\dfrac{mv_0^2}{R}-2mg-3mg\\cos\\varphi$",
+    "grading": "N：m v_0^2/R-2m g-3m g cos(φ)"
    },
    {
     "id": "2",
-    "tex": "$\\cos\\theta_F=\\dfrac23\\cos\\theta_V$，$2gr<v_0^2<4gr$",
-    "grading": "cos(θ_F)：(2/3)cos(θ_V) ; 記述"
+    "tex": "$\\sqrt{2gR}<v_0<\\sqrt{5gR}$",
+    "grading": "sqrt(2g R)<v_0<sqrt(5g R)"
    },
    {
     "id": "3",
-    "tex": "$\\cos\\theta_1=-\\dfrac{1}{\\sqrt3}$，$v_0^2=(2+\\sqrt3)gr$",
-    "grading": "cos(θ_1)：-1/sqrt(3) ; v_0^2：(2+sqrt(3))g r"
+    "tex": "$\\varphi_1=\\dfrac\\pi3\\ (60^\\circ)$，$v_0=\\sqrt{\\dfrac72gR}$",
+    "grading": "φ_1：π/3 [rad] ; v_0：sqrt(7g R/2)"
    },
    {
     "id": "4",
-    "tex": "$\\theta_V=150^\\circ\\ \\left(\\dfrac{5}{6}\\pi\\right)$",
-    "grading": "θ_V：5π/6 [rad]"
+    "tex": "時間 $\\sqrt{\\dfrac{6R}{g}}$，$\\tan\\beta=3\\sqrt3$",
+    "grading": "時間：sqrt(6R/g) ; tan(β)：3sqrt(3)"
    },
    {
     "id": "5",
-    "tex": "$H_1=\\left(1+\\dfrac{4\\sqrt3}{9}\\right)r$，$H_2=\\left(1+\\dfrac{\\sqrt3}{2}\\right)r$，$H_2-H_1=\\dfrac{\\sqrt3}{18}r$（最高点でも残る水平方向の速度の運動エネルギー $\\frac12mv_x^2$ を高さに換算したもの），O での速さ $3^{1/4}\\sqrt{gr}$",
-    "grading": "H_1：(1+4sqrt(3)/9)r ; H_2：(1+sqrt(3)/2)r ; H_2-H_1：(sqrt(3)/18)r ; O での速さ：3^(1/4) sqrt(g r) ; 記述"
+    "tex": "高さ $\\dfrac{R}{16}$，$\\dfrac{27}{28}$ 倍",
+    "grading": "高さ：R/16 ; 倍率：27/28"
+   },
+   {
+    "id": "6",
+    "tex": "$v_0\\geqq\\sqrt{5gR}$",
+    "grading": "記述 ; sqrt(5g R)<=v_0"
    }
   ]
  },
@@ -103,36 +103,38 @@
    "kind": "main",
    "blocks": [
     {
-     "type": "figure",
-     "ref": "a-fig"
-    },
-    {
      "type": "text",
-     "tex": "\\textbf{(1) 中心方向の運動方程式}　位置 $\\theta$ で，重力の中心向き成分は $-mg\\cos\\theta$（下半分では中心から遠ざける向き）．速さを $v$ とすると\n\\[ m\\frac{v^2}{r}=F-mg\\cos\\theta,\\qquad v^2=v_0^2-2gr(1-\\cos\\theta) \\]\n（エネルギー保存）．よって $\\boldsymbol{F=\\dfrac{mv_0^2}{r}-2mg+3mg\\cos\\theta}$．\n\n\\textbf{(2) 力を受けるレールの切り替わり}　$\\theta_V$ で $v=0$ なので $v_0^2=2gr(1-\\cos\\theta_V)$．代入すると\n\\[ F=mg(3\\cos\\theta-2\\cos\\theta_V). \\]\n$F$ は $\\theta$ とともに単調に減少し，$F=0$ となるのは $\\boldsymbol{\\cos\\theta_F=\\frac23\\cos\\theta_V}$．$\\theta_V>\\frac{\\pi}{2}$ なら $\\cos\\theta_V<0$ で，$\\cos\\theta_F$ は $\\cos\\theta_V$ と $0$ の間にあるから $\\frac{\\pi}{2}<\\theta_F<\\theta_V$ で，確かに途中で内側レールに切り替わる（$\\theta_V\\le\\frac{\\pi}{2}$ なら $F>0$ のまま）．\n条件は $\\frac{\\pi}{2}<\\theta_V<\\pi$，すなわち $0>\\cos\\theta_V>-1$ で，$v_0^2=2gr(1-\\cos\\theta_V)$ より $\\boldsymbol{2gr<v_0^2<4gr}$．\n\n\\textbf{(3) 外側レールだけのとき}　内側レールがなければ，$F$ が $0$ になる角 $\\theta_1$ でレールを離れる．そこで $v_1^2=-gr\\cos\\theta_1$．$c=-\\cos\\theta_1\\ (>0)$ とおき，O を原点，右向き $x$，上向き $y$ にとると，離れる点は $(r\\sin\\theta_1,\\ rc)$，速度は接線方向で $v_1(\\cos\\theta_1,\\ \\sin\\theta_1)=v_1(-c,\\ s)$（$s=\\sin\\theta_1$）．\n$x=0$ に達する時刻は $t=\\dfrac{rs}{v_1c}$．そのとき $y=0$ となる条件は\n\\[ rc+v_1s\\,t-\\frac12gt^2=rc+\\frac{rs^2}{c}-\\frac{gr^2s^2}{2v_1^2c^2}=0. \\]\n$v_1^2=grc$ を代入して $r/c$ をくくると $c^2+s^2-\\dfrac{s^2}{2c^2}=0$，すなわち $1=\\dfrac{1-c^2}{2c^2}$，$c^2=\\frac13$．\nよって $\\boldsymbol{\\cos\\theta_1=-\\dfrac{1}{\\sqrt3}}$（$\\theta_1\\fallingdotseq125^\\circ$）．\n進入速度は $v_0^2=v_1^2+2gr(1-\\cos\\theta_1)=\\dfrac{gr}{\\sqrt3}+2gr\\left(1+\\dfrac{1}{\\sqrt3}\\right)=\\boldsymbol{(2+\\sqrt3)gr}$．\n\n\\textbf{(4) 同じ速さで内側レールがある場合}　$v_0^2=2gr(1-\\cos\\theta_V)$ より $\\cos\\theta_V=1-\\dfrac{2+\\sqrt3}{2}=-\\dfrac{\\sqrt3}{2}$，$\\boldsymbol{\\theta_V=150^\\circ}$．\n検算：(2)の関係 $\\cos\\theta_F=\\frac23\\cos\\theta_V=-\\frac{1}{\\sqrt3}$ は(3)の $\\cos\\theta_1$ と一致する．内側レールの有無にかかわらず，外側レールから離れようとする点は同じである．\n\n\\textbf{(5) 最高点の比較}　離れる点の高さ（A から）は $r(1+c)=r\\left(1+\\frac{1}{\\sqrt3}\\right)$．鉛直成分 $v_1s$ による上昇は $\\dfrac{v_1^2s^2}{2g}=\\dfrac{grc\\cdot\\frac23}{2g}=\\dfrac{r}{3\\sqrt3}$ なので\n\\[ H_1=r\\left(1+\\frac{1}{\\sqrt3}+\\frac{1}{3\\sqrt3}\\right)=\\boldsymbol{\\left(1+\\frac{4\\sqrt3}{9}\\right)r}\\fallingdotseq1.770r. \\]\n一方 $H_2=r(1-\\cos150^\\circ)=\\boldsymbol{\\left(1+\\frac{\\sqrt3}{2}\\right)r}\\fallingdotseq1.866r$ で，$H_1<H_2$．\n二重レールでは，内側レールが小球を外向き（中心から遠ざかる右上の向き）に押して左向きの速度も $0$ まで減らすので，運動エネルギーがすべて位置エネルギーになる．放物運動では水平方向の速度 $v_1c$ が最高点でも残るので，その分だけ低い：\n\\[ H_2-H_1=\\frac{(v_1c)^2}{2g}=\\frac{grc^3}{2g}=\\boldsymbol{\\frac{\\sqrt3}{18}r}. \\]\nO を通過するときは離れる点より $rc$ だけ低いので，$v_{\\rm O}^2=v_1^2+2grc=3grc=\\sqrt3\\,gr$，$\\boldsymbol{v_{\\rm O}=3^{1/4}\\sqrt{gr}}$．\\hfill$\\square$"
+     "tex": "\\textbf{方針} 内面に沿って動く間は，力学的エネルギー保存と中心方向の運動方程式で $N$ を求める．$N=0$ となった点で離れ，その後は放物運動．離れる点の速さが $N=0$ の条件で決まることを使う．\n\n\\textbf{(1)} 角 $\\varphi$ の位置の L からの高さは $R(1+\\cos\\varphi)$ なので，速さ $v$ は\n\\[ v^2=v_0^2-2gR(1+\\cos\\varphi) \\]\n中心 C に向かう向きの力は，垂直抗力 $N$ と重力の成分 $mg\\cos\\varphi$ なので\n\\[ N+mg\\cos\\varphi=\\frac{mv^2}{R}\\qquad\\therefore\\quad N=\\boldsymbol{\\frac{mv_0^2}{R}-2mg-3mg\\cos\\varphi} \\]\n\n\\textbf{(2)} $N$ は $\\varphi$ が減る（高く上がる）ほど小さくなる．上半分で $N=0$ になり，そこで速さが残っていればよい．$\\varphi=\\dfrac\\pi2$（C と同じ高さ）で $N=\\dfrac{mv_0^2}{R}-2mg>0$ かつ $\\varphi=0$（最上点）に達する前に $N=0$ となる条件は\n\\[ \\frac{mv_0^2}{R}-2mg>0,\\qquad \\frac{mv_0^2}{R}-5mg<0 \\]\n（$v_0^2\\leqq2gR$ では C の高さまでで速さが $0$ になって引き返す．$N=0$ となる点では $v^2=gR\\cos\\varphi>0$ なので，速さが残ったまま離れる．）よって $\\boldsymbol{\\sqrt{2gR}<v_0<\\sqrt{5gR}}$．\n\n\\textbf{(3)} $N=0$ の点では $v_1^2=gR\\cos\\varphi_1$．C を原点とし，水平右向きに $X$，鉛直上向きに $Y$ をとる．離れる点は $(R\\sin\\varphi_1,\\ R\\cos\\varphi_1)$，速度は接線方向で $(-v_1\\cos\\varphi_1,\\ v_1\\sin\\varphi_1)$．離れてからの時間を $t$ として，$X=0$ となるのは $t=\\dfrac{R\\tan\\varphi_1}{v_1}$ で，そのときの $Y$ は\n\\[ Y=R\\cos\\varphi_1+R\\sin\\varphi_1\\tan\\varphi_1-\\frac{gR^2\\tan^2\\varphi_1}{2v_1^2}=\\frac{R}{\\cos\\varphi_1}-\\frac{R\\tan^2\\varphi_1}{2\\cos\\varphi_1} \\]\nこれが $-R$ になる条件は，$c=\\cos\\varphi_1$ として\n\\[ 1-\\frac{1-c^2}{2c^2}=-c\\iff 2c^2+c-1=0\\iff (2c-1)(c+1)=0 \\]\n$c=\\dfrac12$ より $\\varphi_1=\\boldsymbol{\\dfrac\\pi3}$．$v_1^2=\\dfrac{gR}{2}$ で，(1) の式で $N=0$ とおくと\n\\[ v_0^2=2gR+3gR\\cos\\varphi_1+gR\\cos\\varphi_1=\\frac72gR,\\qquad v_0=\\boldsymbol{\\sqrt{\\frac72gR}} \\]\n（離れた後の放物線は L に達するまで円の内側にあり，途中で内面に当たらない．）\n\n\\textbf{(4)} 時間は $t=\\dfrac{R\\tan\\varphi_1}{v_1}=\\dfrac{\\sqrt3R}{\\sqrt{gR/2}}=\\boldsymbol{\\sqrt{\\dfrac{6R}{g}}}$．\nL に達する直前の速度の成分は\n\\[ v_X=-v_1\\cos\\varphi_1=-\\frac12\\sqrt{\\frac{gR}{2}},\\qquad v_Y=v_1\\sin\\varphi_1-gt=\\sqrt{gR}\\left(\\frac{\\sqrt6}{4}-\\sqrt6\\right)=-\\frac{3\\sqrt6}{4}\\sqrt{gR} \\]\n\\[ \\tan\\beta=\\frac{|v_Y|}{|v_X|}=\\frac{3\\sqrt6/4}{1/(2\\sqrt2)}=\\boldsymbol{3\\sqrt3} \\]\n（確かめ：$v_X^2+v_Y^2=\\dfrac{gR}{8}+\\dfrac{27gR}{8}=\\dfrac72gR=v_0^2$．）\n\n\\textbf{(5)} L で内面は水平なので，残るのは水平成分 $|v_X|$ だけで，$v_X^2=\\dfrac{gR}{8}$．達する高さは\n\\[ \\frac{v_X^2}{2g}=\\boldsymbol{\\frac{R}{16}} \\]\n失われるのは鉛直成分の運動エネルギーで，その割合は $\\dfrac{v_Y^2}{v_0^2}=\\dfrac{27/8}{7/2}=\\boldsymbol{\\dfrac{27}{28}}$ 倍．\n\n\\textbf{(6)} \\textbf{誤り} 内面に沿って運動するには $N\\geqq0$ でなければならない．上半分（$\\cos\\varphi>0$）で速さが $0$ になると，(1) の運動方程式から $N=-mg\\cos\\varphi<0$ となり不可能である．すなわち，上半分では，速さが $0$ になる前に必ず $N=0$ となって内面から離れる．$v_0^2=\\dfrac72gR$ では，高さ $\\dfrac32R$（$\\varphi=\\dfrac\\pi3$）で速さ $\\sqrt{\\dfrac{gR}{2}}$ をもったまま離れ，放物運動をする．\n\\textbf{一周する条件} 最上点 $\\varphi=0$ まで $N\\geqq0$ であればよい．$N$ は最上点で最小なので\n\\[ \\frac{mv_0^2}{R}-5mg\\geqq0\\qquad\\therefore\\quad \\boldsymbol{v_0\\geqq\\sqrt{5gR}} \\]\n最上点まで上がるエネルギーだけなら $v_0^2\\geqq4gR$ で足りるが，最上点では重力だけで円運動の向心力をまかなえる速さ $\\sqrt{gR}$ が必要なので，それだけ大きな $v_0$ が要る．"
     }
    ]
   }
  ],
  "idea": {
-  "tex": "鉛直円の二重レールでは，速さ0になる角 $\\theta_V$ が $90^\\circ$ を超えると抗力が外側から内側へ $\\cos\\theta_F=\\frac23\\cos\\theta_V$ で切り替わり，その角は外側レールだけのときに離れる角と同じである．離れた後の放物運動が中心を通る条件を逆にたどると進入速度と $\\theta_V$ が決まり，最高点の差は残った水平速度の運動エネルギーに等しい．"
+  "tex": "内面に沿う運動では，垂直抗力 $N=\\frac{mv^2}{R}-mg\\cos\\varphi$ が $0$ になった点で面から離れる．離れる点では $v^2=gR\\cos\\varphi$ となるので，離れた後の放物運動は離れる角だけで決まる．上半分では速さが $0$ になる前に必ず $N=0$ になる．"
  },
  "concepts": [
-  "simple-harmonic-motion",
+  "circular-motion",
   "projectile-motion",
-  "circular-motion"
+  "normal-force",
+  "mechanical-energy"
  ],
- "laws": [],
- "misconceptions": [],
+ "laws": [
+  "centripetal-acceleration",
+  "energy-conservation"
+ ],
+ "misconceptions": [
+  "MC-KE-ALWAYS-CONSERVED"
+ ],
  "tags": [
   "鉛直面内の円運動",
-  "抗力の符号",
+  "面から離れる条件",
   "放物運動",
   "エネルギー保存",
-  "逆問題"
+  "垂直抗力"
  ],
  "provenance": {
   "created": "2026-11-07",
-  "method": "AI生成（問題管理表から取り込み）"
+  "method": "AI生成（類題点検 C を受けて 2026-12-30 に改題）"
  },
  "quality": {
   "status": "published",

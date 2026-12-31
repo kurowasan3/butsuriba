@@ -15,7 +15,7 @@ const sims = JSON.parse(fs.readFileSync(path.join(root, 'content/simulations.jso
 const D = Math.PI / 180;
 
 // 登録簿：ready のものはモデルがあり、ID が一致し、既定値で軌跡が作れて、グラフの量が状態にある
-for (const s of sims.filter(x => x.status === 'ready')) {
+for (const s of sims.filter(x => x.status === 'ready' || x.status === 'figure')) {   // figure（解説の図だけに使うモデル。v0.7.3）も同じ検査
   const m = (await import(`../js/sim/models/${s.model}.js`)).default;
   ok(m.id === s.id, `${s.id}：モデルの id が一致`);
   const tr = buildTrace(m, toModel(s, merge(s)));
@@ -32,6 +32,22 @@ for (const s of sims.filter(x => x.status === 'ready')) {
 
 // 斜方投射：到達距離 v0² sin2θ / g、最高点 v0² sin²θ / 2g、着地で止まる
 {
+  // モデルの前提（v0.7.3 で明記）：空気抵抗なし・重力一定（g は高さによらない）・投射中の加速度は一定（ax = 0、ay = −g）。
+  //   これらの前提の下での式であり、一般の投射運動（空気抵抗のある運動など）すべてに成り立つわけではない
+  {
+    const mp = await load('projectile');
+    for (const q of [{ v0: 20, theta: 30 * D, h0: 0, g: 9.8 }, { v0: 35, theta: -20 * D, h0: 40, g: 1.6 }, { v0: 5, theta: 89 * D, h0: 3, g: 20 }]) {
+      const T = mp.endTime(q), h = T / 1000;
+      let constA = true;
+      for (let i = 1; i < 999; i++) {
+        const a0 = mp.at(q, i * h - h), a1 = mp.at(q, i * h + h);
+        const ax = (a1.vx - a0.vx) / (2 * h), ay = (a1.vy - a0.vy) / (2 * h);
+        if (Math.abs(ax) > 1e-9 || Math.abs(ay + q.g) > 1e-9 * q.g * 1e3) constA = false;
+      }
+      ok(constA, `斜方投射の前提：投射中の加速度は一定（ax = 0、ay = −g）${JSON.stringify(q)}`);
+      ok(mp.validity(q).length === 0 && !('drag' in q), '斜方投射の前提：空気抵抗のパラメータを持たない（空気抵抗なしのモデル）');
+    }
+  }
   const m = await load('projectile');
   const p = { v0: 20, theta: 30 * D, h0: 0, g: 9.8 };
   const tr = buildTrace(m, p), end = tr.states[tr.states.length - 1];

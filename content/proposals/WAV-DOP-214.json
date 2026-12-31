@@ -1,0 +1,487 @@
+{
+ "format": "butsuriba.proposal/1",
+ "id": "WAV-DOP-214",
+ "author": "ai",
+ "status": "shown",
+ "created": "2026-12-21",
+ "basis": "09e192a0bf662bb4",
+ "note": "Phase 2-4 第2段階：2次元のドップラー効果（wave.doppler2d）のグラフ2枚・図2枚。音源と観測者を共通の座標で、視線方向の成分から振動数を出す。人の確認はまだ",
+ "blocks": [
+  {
+   "type": "plot",
+   "part": "2",
+   "ref": "ai-dop-graph",
+   "tex": "道路を $x$ 軸，観測者を $(0,\\ 34\\,\\mathrm m)$ に置き，救急車が最も近づく時刻を $t=0$ とした共通の座標で計算した．聞こえる振動数は，音を出したときの救急車の速度のうち，観測者に向かう成分（視線方向の成分 $v\\cos\\theta$）だけで決まる：$f=f_0\\dfrac{V}{V-v\\cos\\theta}$．十分遠いときは $\\cos\\theta\\to\\pm1$ で，1直線上のドップラー効果の $720\\,\\mathrm{Hz}$・$640\\,\\mathrm{Hz}$ に近づく．"
+  },
+  {
+   "type": "diagram",
+   "part": "3",
+   "ref": "ai-dop-approach",
+   "tex": "近づいている途中のある瞬間．いま聞こえる音は，少し前に救急車が出した音．そのときの速度を，視線方向（観測者に向かう向き）と，それに垂直な向きに分けると，振動数を変えるのは視線方向の成分だけ．近づくにつれて $\\theta$ が大きくなり，この成分が小さくなるので，近づいている間も振動数は少しずつ下がる．"
+  },
+  {
+   "type": "diagram",
+   "part": "4",
+   "ref": "ai-dop-f0",
+   "tex": "最接近点（$x=0$）で出した音は，視線（真上の観測者へ向かう向き）が速度に垂直なので $\\cos\\theta=0$，$f=f_0$．その音が届くのは $\\dfrac{34}{340}=0.10\\,\\mathrm s$ 後で，そのとき救急車は $2.0\\,\\mathrm m$ 先にいる．図の「いまの音源」と「音を出した位置」のずれがそれにあたる．"
+  },
+  {
+   "type": "plot",
+   "part": "5",
+   "ref": "ai-dop-near",
+   "tex": "道路から離れた距離 $D$ を小さくすると，$\\theta$ が $0^\\circ$ から $180^\\circ$ に変わる時間が $D$ に比例して短くなり，$720\\,\\mathrm{Hz}$ から $640\\,\\mathrm{Hz}$ への変化は階段に近づく．"
+  }
+ ],
+ "figures": [
+  {
+   "id": "ai-dop-graph",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "聞こえる振動数と、聞いた時刻のグラフ。720 Hz の線に近いところから単調に下がり、t = 0.10 s で f₀、その後 640 Hz の線に近づく",
+   "caption": "聞こえる振動数（共通の座標で，視線方向の成分から計算）",
+   "sim": {
+    "id": "wave.doppler2d",
+    "preset": {
+     "f0": 677.6470588235294,
+     "V": 340,
+     "vs": 20,
+     "D": 34,
+     "vox": 0,
+     "voy": 0
+    }
+   },
+   "plot": {
+    "x": "tr",
+    "y": [
+     "f"
+    ],
+    "annotate": [
+     {
+      "kind": "mark",
+      "measure": "fApproach",
+      "axis": "y"
+     },
+     {
+      "kind": "mark",
+      "measure": "fRecede",
+      "axis": "y"
+     },
+     {
+      "kind": "mark",
+      "measure": "delay"
+     }
+    ],
+    "view": {
+     "x": [
+      -8,
+      8
+     ],
+     "y": [
+      620,
+      740
+     ]
+    }
+   },
+   "matches": [
+    {
+     "param": "D",
+     "value": 34,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた"
+    },
+    {
+     "param": "V",
+     "value": 340,
+     "source": "statement",
+     "quote": "音の速さを $340\\,\\mathrm{m/s}$"
+    },
+    {
+     "param": "vs",
+     "value": 20,
+     "source": "answer",
+     "quote": "20\\,\\mathrm{m/s}",
+     "note": "(1) の答え"
+    },
+    {
+     "param": "f0",
+     "value": 677.6470588235294,
+     "source": "derived",
+     "formula": "f_a*(V-v)/V",
+     "inputs": {
+      "f_a": {
+       "value": 720,
+       "source": "statement",
+       "quote": "720\\,\\mathrm{Hz}"
+      },
+      "V": {
+       "value": 340,
+       "source": "statement",
+       "quote": "340\\,\\mathrm{m/s}"
+      },
+      "v": {
+       "value": 20,
+       "source": "answer",
+       "quote": "20\\,\\mathrm{m/s}"
+      }
+     },
+     "note": "(2)：近づく極限 720 = f₀V/(V − v) から"
+    },
+    {
+     "param": "vox",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    },
+    {
+     "param": "voy",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    }
+   ],
+   "expects": [
+    {
+     "measure": "fApproach",
+     "value": 720,
+     "source": "statement",
+     "quote": "近づいてくるときは $720\\,\\mathrm{Hz}$"
+    },
+    {
+     "measure": "fRecede",
+     "value": 640,
+     "source": "statement",
+     "quote": "遠ざかったときは $640\\,\\mathrm{Hz}$"
+    }
+   ]
+  },
+  {
+   "id": "ai-dop-approach",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "道路と観測者。いま聞こえる音を出したときの救急車の位置と、その速度の視線方向の成分・垂直な成分。観測者を通る波面",
+   "caption": "(3)：近づく途中（聞いた時刻 $t=-1.0\\,\\mathrm s$）",
+   "sim": {
+    "id": "wave.doppler2d",
+    "preset": {
+     "f0": 677.6470588235294,
+     "V": 340,
+     "vs": 20,
+     "D": 34,
+     "vox": 0,
+     "voy": 0
+    },
+    "t": 41.5
+   },
+   "figure": {
+    "type": "doppler2d"
+   },
+   "matches": [
+    {
+     "param": "D",
+     "value": 34,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた"
+    },
+    {
+     "param": "V",
+     "value": 340,
+     "source": "statement",
+     "quote": "音の速さを $340\\,\\mathrm{m/s}$"
+    },
+    {
+     "param": "vs",
+     "value": 20,
+     "source": "answer",
+     "quote": "20\\,\\mathrm{m/s}",
+     "note": "(1) の答え"
+    },
+    {
+     "param": "f0",
+     "value": 677.6470588235294,
+     "source": "derived",
+     "formula": "f_a*(V-v)/V",
+     "inputs": {
+      "f_a": {
+       "value": 720,
+       "source": "statement",
+       "quote": "720\\,\\mathrm{Hz}"
+      },
+      "V": {
+       "value": 340,
+       "source": "statement",
+       "quote": "340\\,\\mathrm{m/s}"
+      },
+      "v": {
+       "value": 20,
+       "source": "answer",
+       "quote": "20\\,\\mathrm{m/s}"
+      }
+     },
+     "note": "(2)：近づく極限 720 = f₀V/(V − v) から"
+    },
+    {
+     "param": "vox",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    },
+    {
+     "param": "voy",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    }
+   ],
+   "expects": [
+    {
+     "measure": "fApproach",
+     "value": 720,
+     "source": "statement",
+     "quote": "近づいてくるときは $720\\,\\mathrm{Hz}$"
+    },
+    {
+     "measure": "fRecede",
+     "value": 640,
+     "source": "statement",
+     "quote": "遠ざかったときは $640\\,\\mathrm{Hz}$"
+    }
+   ]
+  },
+  {
+   "id": "ai-dop-f0",
+   "kind": "diagram",
+   "format": "sim-figure",
+   "alt": "最接近点で出した音が観測者に届いた瞬間。視線は真上で速度に垂直。救急車は 2.0 m 先にいる",
+   "caption": "(4)：$f=f_0$ が聞こえる瞬間（$t=0.10\\,\\mathrm s$）",
+   "sim": {
+    "id": "wave.doppler2d",
+    "preset": {
+     "f0": 677.6470588235294,
+     "V": 340,
+     "vs": 20,
+     "D": 34,
+     "vox": 0,
+     "voy": 0
+    },
+    "t": 42.6
+   },
+   "figure": {
+    "type": "doppler2d"
+   },
+   "matches": [
+    {
+     "param": "D",
+     "value": 34,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた"
+    },
+    {
+     "param": "V",
+     "value": 340,
+     "source": "statement",
+     "quote": "音の速さを $340\\,\\mathrm{m/s}$"
+    },
+    {
+     "param": "vs",
+     "value": 20,
+     "source": "answer",
+     "quote": "20\\,\\mathrm{m/s}",
+     "note": "(1) の答え"
+    },
+    {
+     "param": "f0",
+     "value": 677.6470588235294,
+     "source": "derived",
+     "formula": "f_a*(V-v)/V",
+     "inputs": {
+      "f_a": {
+       "value": 720,
+       "source": "statement",
+       "quote": "720\\,\\mathrm{Hz}"
+      },
+      "V": {
+       "value": 340,
+       "source": "statement",
+       "quote": "340\\,\\mathrm{m/s}"
+      },
+      "v": {
+       "value": 20,
+       "source": "answer",
+       "quote": "20\\,\\mathrm{m/s}"
+      }
+     },
+     "note": "(2)：近づく極限 720 = f₀V/(V − v) から"
+    },
+    {
+     "param": "vox",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    },
+    {
+     "param": "voy",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    }
+   ],
+   "expects": [
+    {
+     "measure": "fApproach",
+     "value": 720,
+     "source": "statement",
+     "quote": "近づいてくるときは $720\\,\\mathrm{Hz}$"
+    },
+    {
+     "measure": "fRecede",
+     "value": 640,
+     "source": "statement",
+     "quote": "遠ざかったときは $640\\,\\mathrm{Hz}$"
+    }
+   ]
+  },
+  {
+   "id": "ai-dop-near",
+   "kind": "graph",
+   "format": "sim-plot",
+   "alt": "道路から 34 m の場合と 1 m の場合の、聞こえる振動数のグラフ。1 m では t = 0 付近で 720 Hz から 640 Hz へ急に下がる",
+   "caption": "(5)：道路のすぐそば（$D=1\\,\\mathrm m$）と比べる",
+   "sim": {
+    "id": "wave.doppler2d",
+    "preset": {
+     "f0": 677.6470588235294,
+     "V": 340,
+     "vs": 20,
+     "D": 34,
+     "vox": 0,
+     "voy": 0
+    }
+   },
+   "plot": {
+    "x": "tr",
+    "y": [
+     "f"
+    ],
+    "baseLabel": "D = 34 m",
+    "compare": [
+     {
+      "preset": {
+       "D": 1
+      },
+      "label": "D = 1 m（すぐそばの例）"
+     }
+    ],
+    "annotate": [
+     {
+      "kind": "mark",
+      "measure": "fApproach",
+      "axis": "y"
+     },
+     {
+      "kind": "mark",
+      "measure": "fRecede",
+      "axis": "y"
+     }
+    ],
+    "view": {
+     "x": [
+      -8,
+      8
+     ],
+     "y": [
+      620,
+      740
+     ]
+    }
+   },
+   "example": "比べる D = 1 m は「道路のすぐそば」を表す例の値（問題文の値ではない）",
+   "matches": [
+    {
+     "param": "D",
+     "value": 34,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた"
+    },
+    {
+     "param": "V",
+     "value": 340,
+     "source": "statement",
+     "quote": "音の速さを $340\\,\\mathrm{m/s}$"
+    },
+    {
+     "param": "vs",
+     "value": 20,
+     "source": "answer",
+     "quote": "20\\,\\mathrm{m/s}",
+     "note": "(1) の答え"
+    },
+    {
+     "param": "f0",
+     "value": 677.6470588235294,
+     "source": "derived",
+     "formula": "f_a*(V-v)/V",
+     "inputs": {
+      "f_a": {
+       "value": 720,
+       "source": "statement",
+       "quote": "720\\,\\mathrm{Hz}"
+      },
+      "V": {
+       "value": 340,
+       "source": "statement",
+       "quote": "340\\,\\mathrm{m/s}"
+      },
+      "v": {
+       "value": 20,
+       "source": "answer",
+       "quote": "20\\,\\mathrm{m/s}"
+      }
+     },
+     "note": "(2)：近づく極限 720 = f₀V/(V − v) から"
+    },
+    {
+     "param": "vox",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    },
+    {
+     "param": "voy",
+     "value": 0,
+     "source": "statement",
+     "quote": "道路から $34\\,\\mathrm m$ 離れた地点で",
+     "numeric": false,
+     "note": "観測者は静止"
+    }
+   ],
+   "expects": [
+    {
+     "measure": "fApproach",
+     "value": 720,
+     "source": "statement",
+     "quote": "近づいてくるときは $720\\,\\mathrm{Hz}$"
+    },
+    {
+     "measure": "fRecede",
+     "value": 640,
+     "source": "statement",
+     "quote": "遠ざかったときは $640\\,\\mathrm{Hz}$"
+    }
+   ]
+  }
+ ]
+}

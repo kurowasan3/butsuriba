@@ -1,0 +1,140 @@
+{
+ "id": "PHY-GRV-054",
+ "schema": "celestia.problem/1",
+ "field": "MEC",
+ "unit": "MEC-07",
+ "topic": "恒星のまわりで同じ距離にある標的に届かせる最小の打ち出しの速さと向き（もう一方の焦点の条件，一様な重力での 45° の投射との対応）",
+ "course": "物理",
+ "level": 5,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "質量 $M$ の恒星 S から距離 $R$ の点 P に発射台があり，P から，S から同じ距離 $R$ にある標的 Q に向けて小物体を打ち出す．$\\angle\\mathrm{PSQ}=2\\varphi$（$0<\\varphi\\leqq\\dfrac{\\pi}{2}$）で，P，Q は S に対して静止している（図）．小物体は打ち出された後，S の万有引力だけを受けて運動し，Q に届くまでに S に衝突しないものとする．恒星の大きさと他の天体の影響は無視し，万有引力定数を $G$ とする．\n\n小物体の軌道は S を一方の焦点とする楕円（長半径 $a$）の一部である．必要なら，次のことを用いてよい．\n(i) 楕円上の任意の点から2つの焦点までの距離の和は $2a$ である．\n(ii) 楕円上の点での接線は，その点と2つの焦点を結ぶ2本の線分がつくる角の外角を二等分する．\n(iii) 楕円軌道上の速さ $v$ と S からの距離 $r$ の間には $v^2=GM\\left(\\dfrac2r-\\dfrac1a\\right)$ の関係がある．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "長半径 $a$ の楕円が P と Q を通るとき，もう一方の焦点 F は線分 PQ の垂直二等分線上で，P からの距離が $2a-R$ の点にある．そのような F が存在するための $a$ の最小値 $a_{\\min}$ を $R$，$\\varphi$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "Q に届かせるのに必要な打ち出しの速さの最小値 $v_{\\min}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "速さ $v_{\\min}$ で打ち出すとき，打ち出す向きが S から P へ向かう向き（真上の向き）となす角 $\\theta$ を $\\varphi$ で表せ．"
+     },
+     {
+      "id": "4",
+      "tex": "$\\varphi\\ll1$ のとき，P での重力加速度の大きさを $g=\\dfrac{GM}{R^2}$，PQ 間の距離を $L$ として，$v_{\\min}$ を $g$，$L$ で表せ．また，$\\theta$ の値を求め，これらが一様な重力のもとでの物体の投射の結果と一致することを確かめよ．"
+     },
+     {
+      "id": "5",
+      "tex": "$\\varphi=\\dfrac{\\pi}{2}$（Q が S について P の反対側）のとき，速さ $v_{\\min}$ で打ち出した小物体が Q に届くまでの時間 $t$ を求めよ．また，一般に，$v_{\\min}$ より少し大きい速さで打ち出すとき，Q に届く打ち出しの向きが2通りある理由を，焦点 F の位置をもとに説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "恒星 S から距離 R の点 P と Q があり，∠PSQ = 2φ．P から，S から P へ向かう向き（真上）と角 θ をなす向きに速度 v の矢印が出ており，P から Q へ向かう弧状の軌道が破線で描かれている．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$a_{\\min}=\\dfrac{R(1+\\sin\\varphi)}{2}$",
+    "grading": "a_min：R(1+sin(φ))/2"
+   },
+   {
+    "id": "2",
+    "tex": "$v_{\\min}=\\sqrt{\\dfrac{2GM\\sin\\varphi}{R(1+\\sin\\varphi)}}$",
+    "grading": "v_min：sqrt(2G M sin(φ)/(R(1+sin(φ))))"
+   },
+   {
+    "id": "3",
+    "tex": "$\\theta=\\dfrac{\\pi}{4}+\\dfrac{\\varphi}{2}$",
+    "grading": "θ：π/4+φ/2"
+   },
+   {
+    "id": "4",
+    "tex": "$v_{\\min}=\\sqrt{gL}$，$\\theta=\\dfrac{\\pi}{4}$（一様な重力で最も遠くへ届く 45° の投射と一致）",
+    "grading": "v_min：sqrt(g L) ; θ：π/4 ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$t=\\pi\\sqrt{\\dfrac{R^3}{GM}}$．F の候補が垂直二等分線上の PQ の両側に2つでき，それぞれ別の楕円になるため",
+    "grading": "t：π sqrt(R^3/(G M)) ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) もう一方の焦点の位置と長半径の最小値}\n\n(i) より $\\mathrm{PF}=2a-R$，$\\mathrm{QF}=2a-R$ なので，F は PQ の垂直二等分線上にある．この直線と P との距離は $\\dfrac{\\mathrm{PQ}}{2}=R\\sin\\varphi$ だから，F が存在するには\n\\[ 2a-R\\geqq R\\sin\\varphi\\quad\\Rightarrow\\quad a\\geqq\\frac{R(1+\\sin\\varphi)}{2} \\]\n等号のとき F は PQ の中点 N に一致する．$\\boldsymbol{a_{\\min}=\\dfrac{R(1+\\sin\\varphi)}{2}}$．\n\n\\textbf{(2) 最小の速さ}\n\n(iii) より P での速さは $v^2=GM\\left(\\dfrac2R-\\dfrac1a\\right)$ で，$a$ が小さいほど小さい．$a=a_{\\min}$ として\n\\[ v_{\\min}^2=GM\\left(\\frac2R-\\frac{2}{R(1+\\sin\\varphi)}\\right)=\\frac{2GM\\sin\\varphi}{R(1+\\sin\\varphi)} \\]\n\\[ \\boldsymbol{v_{\\min}=\\sqrt{\\frac{2GM\\sin\\varphi}{R(1+\\sin\\varphi)}}} \\]\n\n\\textbf{(3) 打ち出す向き}\n\nこのとき F は PQ の中点 N にある．三角形 SPN は N で直角で $\\angle\\mathrm{PSN}=\\varphi$ なので，$\\angle\\mathrm{SPN}=\\dfrac{\\pi}{2}-\\varphi$．(ii) より，速度の向き（接線）は $\\angle\\mathrm{SPN}$ の外角を二等分するから，$\\angle\\mathrm{SPN}$ の二等分線（法線）に垂直である．真上の向き（$\\overrightarrow{\\rm SP}$ の向き）から測ると，法線は内向きの $\\overrightarrow{\\rm PS}$ から Q 側へ $\\dfrac12\\left(\\dfrac{\\pi}{2}-\\varphi\\right)$ 傾いた向きで，速度はそれに垂直な Q 側の向きなので\n\\[ \\boldsymbol{\\theta=\\pi-\\frac{\\pi}{2}-\\frac12\\left(\\frac{\\pi}{2}-\\varphi\\right)=\\frac{\\pi}{4}+\\frac{\\varphi}{2}} \\]\n\n\\textbf{(4) 近い標的の極限}\n\n$\\varphi\\ll1$ では $\\sin\\varphi\\approx\\varphi$，$L=2R\\sin\\varphi\\approx2R\\varphi$．\n\\[ v_{\\min}^2\\approx\\frac{2GM\\varphi}{R}=\\frac{GM}{R^2}\\cdot2R\\varphi=gL\\quad\\Rightarrow\\quad \\boldsymbol{v_{\\min}=\\sqrt{gL}},\\qquad \\boldsymbol{\\theta\\to\\frac{\\pi}{4}} \\]\n一様な重力 $g$ のもとで速さ $v$ で投げると水平到達距離は $\\dfrac{v^2\\sin2\\theta}{g}$ で，距離 $L$ に届く最小の速さは $\\theta=45^\\circ$ のときの $\\sqrt{gL}$ である．近い標的では，恒星の重力が一様な重力とみなせることと一致する．\n\n\\textbf{(5) 反対側の標的と2通りの打ち出し}\n\n$\\varphi=\\dfrac{\\pi}{2}$ では $a_{\\min}=R$，F は N すなわち S に一致し，軌道は半径 $R$ の円になる（$v_{\\min}=\\sqrt{GM/R}$，$\\theta=\\dfrac{\\pi}{2}$）．Q までは半周なので\n\\[ \\boldsymbol{t=\\frac12\\cdot2\\pi\\sqrt{\\frac{R^3}{GM}}=\\pi\\sqrt{\\frac{R^3}{GM}}} \\]\n速さを $v_{\\min}$ より大きくすると，(iii) で $a>a_{\\min}$ となり，$2a-R>R\\sin\\varphi$ である．P を中心とする半径 $2a-R$ の円は，PQ の垂直二等分線と N の両側の2点で交わるので，F の候補が2つある．それぞれが S を焦点とする別の楕円を与え，接線の向き（打ち出す向き）も異なる．一様な重力のもとで同じ距離に届く投射角が「高い弾道」と「低い弾道」の2通りあることに対応する．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "2点を通る楕円の長半径は，もう一方の焦点が2点からの等距離（$2a-R$）にある条件で下限をもち，下限は焦点が弦の中点に来るときである．速さは長半径だけで決まるので最小の速さがわかり，接線の反射の性質から打ち出す向きが決まる．近い標的では一様な重力での 45° の投射に戻る．"
+ },
+ "concepts": [
+  "universal-gravitation",
+  "projectile-motion"
+ ],
+ "laws": [
+  "gravitational-potential",
+  "energy-conservation",
+  "universal-gravitation"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "楕円軌道",
+  "焦点",
+  "最小の速さ",
+  "弾道",
+  "一様な重力との対応",
+  "極限"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2015 問4（スター・ウォーズ））"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

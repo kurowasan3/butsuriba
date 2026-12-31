@@ -1,0 +1,137 @@
+{
+ "id": "PHY-DCC-024",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-03",
+ "topic": "引張りを受ける丸棒にはった4枚のひずみゲージのブリッジ（並べ方による感度・温度補償・曲げの打ち消しと曲げの取り出し）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 25,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図1のように，鉄鋼の丸棒（断面積 $S$，ヤング率 $Y$）の両端を軸の向きに大きさ $F$ の力で引くと，棒は軸方向に $\\varepsilon=\\dfrac{F}{SY}$ の割合で伸び，軸に垂直な方向（周方向）には $\\nu\\varepsilon$ の割合で縮む（$\\nu$ はポアソン比）．この棒に，同じ4枚のひずみゲージ G$_1$〜G$_4$ をはる．ひずみゲージは，はった向きに $e$ の割合で伸びると抵抗値が $R_0$ から $R_0(1+Ke)$ に変わる抵抗である（$K$ は定数，縮むときは $e<0$）．G$_1$ は前面に軸方向，G$_2$ は前面に周方向，G$_3$ は裏面に軸方向，G$_4$ は裏面に周方向にはってある．\n\n4枚のゲージを図2のブリッジ回路にくみこみ，A と C の間に電圧 $V_0$ を加えて，D に対する B の電位 $v$ を測る．辺 AB，BC，AD，DC の抵抗を $R_0(1+\\delta_a)$，$R_0(1+\\delta_b)$，$R_0(1+\\delta_c)$，$R_0(1+\\delta_d)$ とし，$|\\delta_a|,\\ |\\delta_b|,\\ |\\delta_c|,\\ |\\delta_d|\\ll1$ で2次以上の微小量は無視する．電圧計に電流は流れない．以下，$K=2.0$，$\\nu=0.30$，$S=2.0\\times10^{-4}\\ {\\rm m^2}$，$Y=2.0\\times10^{11}\\ {\\rm Pa}$，$V_0=5.0\\ {\\rm V}$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "$v$ を $V_0$ と $\\delta_a,\\ \\delta_b,\\ \\delta_c,\\ \\delta_d$ で表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "図2のように AB に G$_2$，BC に G$_1$，AD に G$_3$，DC に G$_4$ をつないだ．$v$ を $V_0,\\ K,\\ \\nu,\\ F,\\ S,\\ Y$ で表し，$F=4.0\\times10^4\\ {\\rm N}$ のときの値を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "温度が $\\Delta T$ だけ上がると，ゲージの抵抗値はどれも力と無関係に $R_0\\beta\\Delta T$ だけ増える（$\\beta=1.0\\times10^{-5}\\ {\\rm K^{-1}}$）．図2の回路では $v$ が温度の影響を受けないことを示せ．また，G$_1$ だけを BC にくみこみ，ほかの3辺を温度で変わらない抵抗 $R_0$ にした回路で，(1) の式から $F$ を読みとるとき，$\\Delta T=5.0\\ {\\rm K}$ の温度上昇は何 N の力と読み違えられるか．"
+     },
+     {
+      "id": "4",
+      "tex": "力の作用線が棒の中心軸から前面の側へわずかにずれると，棒は曲がり，軸方向の伸びの割合が前面で $\\varepsilon(1+\\eta)$，裏面で $\\varepsilon(1-\\eta)$ となる（周方向の縮みはそれぞれの面で軸方向の伸びの $\\nu$ 倍）．図2の回路の $v$ が $\\eta$ によらないことを示せ．また，AB と AD のゲージを入れかえた（AB に G$_3$，AD に G$_2$ をつないだ）回路の電位差 $v'$ を $V_0,\\ K,\\ \\nu,\\ \\varepsilon,\\ \\eta$ で表せ．"
+     },
+     {
+      "id": "5",
+      "tex": "同じ荷重のもとで，図2の回路では $v=6.5\\ {\\rm mV}$，(4) の入れかえた回路では $v'=0.70\\ {\\rm mV}$ であった．$\\eta$ を求めよ．また，(4) の入れかえた回路で荷重の大きさを測ろうとするのが誤りである理由を述べよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "circuit",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "図1は上下に力Fで引かれる丸棒の前面と裏面を並べた図．前面に軸方向のゲージG1と周方向のゲージG2，裏面に軸方向のゲージG3と周方向のゲージG4がはってある．図2はブリッジ回路で，上の点A，左の点B，下の点C，右の点D．辺ABにG2，辺BCにG1，辺ADにG3，辺DCにG4．AとCの間に電圧V0の電源，BとDの間に電圧計をつなぎ，電位差vを測る．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$v=\\dfrac{V_0}{4}(\\delta_b-\\delta_a+\\delta_c-\\delta_d)$",
+    "grading": "v：V_0 (δ_b-δ_a+δ_c-δ_d)/4"
+   },
+   {
+    "id": "2",
+    "tex": "$v=\\dfrac{V_0K(1+\\nu)F}{2SY}$，$v=6.5\\times10^{-3}\\ {\\rm V}$",
+    "grading": "v：V_0 K (1+ν) F/(2S Y) ; vの値：6.5*10^(-3) [V]"
+   },
+   {
+    "id": "3",
+    "tex": "証明は解説．$1.0\\times10^3\\ {\\rm N}$",
+    "grading": "記述 ; 見かけの力：1.0*10^3 [N]"
+   },
+   {
+    "id": "4",
+    "tex": "証明は解説．$v'=\\dfrac{V_0}{2}K\\varepsilon\\eta(1-\\nu)$",
+    "grading": "記述 ; v'：V_0 K ε η (1-ν)/2"
+   },
+   {
+    "id": "5",
+    "tex": "$\\eta=0.20$．$v'$ は $\\varepsilon\\eta$（曲げ）に比例し，作用線のずれで変わるため（解説）",
+    "grading": "η：0.20 ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} C の電位を $0$ とすると，B の電位は辺 AB，BC の抵抗による分圧で\n\\[ V_{\\rm B}=V_0\\frac{1+\\delta_b}{2+\\delta_a+\\delta_b}\\fallingdotseq\\frac{V_0}{2}(1+\\delta_b)\\left(1-\\frac{\\delta_a+\\delta_b}{2}\\right)\\fallingdotseq\\frac{V_0}{2}\\left(1+\\frac{\\delta_b-\\delta_a}{2}\\right). \\]\n同様に $V_{\\rm D}\\fallingdotseq\\dfrac{V_0}{2}\\left(1+\\dfrac{\\delta_d-\\delta_c}{2}\\right)$．よって\n\\[ \\boldsymbol{v=V_{\\rm B}-V_{\\rm D}=\\frac{V_0}{4}(\\delta_b-\\delta_a+\\delta_c-\\delta_d)}. \\]\n向かい合う辺（BC と AD，AB と DC）の変化は同じ符号で，隣り合う辺の変化は逆の符号で効く．\n\n\\textbf{(2)} G$_1$，G$_3$ は軸方向に $\\varepsilon$ 伸び，G$_2$，G$_4$ は周方向に $\\nu\\varepsilon$ 縮むから，$\\delta_b=\\delta_c=K\\varepsilon$，$\\delta_a=\\delta_d=-K\\nu\\varepsilon$．\n\\[ v=\\frac{V_0}{4}\\cdot2K\\varepsilon(1+\\nu)=\\boldsymbol{\\frac{V_0K(1+\\nu)F}{2SY}}. \\]\n$\\varepsilon=\\dfrac{4.0\\times10^4}{2.0\\times10^{-4}\\times2.0\\times10^{11}}=1.0\\times10^{-3}$ なので\n\\[ v=\\frac{5.0\\times2.0\\times1.30\\times1.0\\times10^{-3}}{2}=\\boldsymbol{6.5\\times10^{-3}\\ {\\rm V}}. \\]\n\n\\textbf{(3)} 温度上昇で4つの辺がすべて $\\beta\\Delta T$ ずつ増えると，(1) の式で $\\delta_b-\\delta_a$ と $\\delta_c-\\delta_d$ の中で打ち消し，$v$ は変わらない（証明終）．\n\nG$_1$ だけを使う回路では，$\\delta_b=K\\varepsilon+\\beta\\Delta T$，$\\delta_a=\\delta_c=\\delta_d=0$ で $v=\\dfrac{V_0}{4}(K\\varepsilon+\\beta\\Delta T)$．力が $F$ のとき $v=\\dfrac{V_0}{4}\\cdot\\dfrac{KF}{SY}$ と読むので，温度による分 $\\dfrac{V_0}{4}\\beta\\Delta T$ は\n\\[ F'=\\frac{\\beta\\Delta T\\,SY}{K}=\\frac{1.0\\times10^{-5}\\times5.0\\times2.0\\times10^{-4}\\times2.0\\times10^{11}}{2.0}=\\boldsymbol{1.0\\times10^3\\ {\\rm N}} \\]\nの力と読み違えられる（実際の荷重 $4.0\\times10^4\\ {\\rm N}$ の $2.5\\%$）．\n\n\\textbf{(4)} 曲げがあると\n\\[ \\delta_b=K\\varepsilon(1+\\eta),\\quad \\delta_c=K\\varepsilon(1-\\eta),\\quad \\delta_a=-K\\nu\\varepsilon(1+\\eta),\\quad \\delta_d=-K\\nu\\varepsilon(1-\\eta). \\]\n図2の回路では\n\\[ v=\\frac{V_0}{4}K\\varepsilon\\{(1+\\eta)+\\nu(1+\\eta)+(1-\\eta)+\\nu(1-\\eta)\\}=\\frac{V_0K\\varepsilon(1+\\nu)}{2} \\]\nで，$\\eta$ によらない（証明終）．前面と裏面のゲージが向かい合う辺にあるので，曲げによる前面の伸びと裏面の縮みが打ち消し合う．\n\n入れかえた回路では $\\delta_a=K\\varepsilon(1-\\eta)$（G$_3$），$\\delta_c=-K\\nu\\varepsilon(1+\\eta)$（G$_2$）となり，\n\\[ v'=\\frac{V_0}{4}K\\varepsilon\\{(1+\\eta)-(1-\\eta)-\\nu(1+\\eta)+\\nu(1-\\eta)\\}=\\boldsymbol{\\frac{V_0}{2}K\\varepsilon\\eta(1-\\nu)}. \\]\n\n\\textbf{(5)} (4) の2つの式の比をとると\n\\[ \\frac{v'}{v}=\\frac{\\eta(1-\\nu)}{1+\\nu}\\quad\\Longrightarrow\\quad\\eta=\\frac{v'}{v}\\cdot\\frac{1+\\nu}{1-\\nu}=\\frac{0.70}{6.5}\\times\\frac{1.30}{0.70}=\\boldsymbol{0.20}. \\]\n入れかえた回路では，同じ面の軸方向のゲージが隣り合う辺に入り，引張りによる一様な伸び $\\varepsilon$ は打ち消し合って，前面と裏面の伸びの差（曲げ）$\\varepsilon\\eta$ だけが出力に残る．$v'$ は力の作用線のずれ（$\\eta$）によって変わり，作用線が中心軸を通れば荷重があっても $0$ になるので，荷重の大きさを測ることはできない．同じゲージでも，どの辺に入れるかで「引張り」と「曲げ」のどちらを取り出すかが決まる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "ブリッジの出力は，向かい合う辺の抵抗変化の和から隣り合う辺の変化の和を引いたものに比例する．引張りで同じ向きに変わるゲージを向かい合う辺に置けば感度が上がり，温度のような全部のゲージに共通の変化や，前後で逆向きになる曲げは打ち消される．並べ方を変えれば逆に曲げだけを取り出せる．"
+ },
+ "concepts": [
+  "series-parallel",
+  "ohm-law-use"
+ ],
+ "laws": [
+  "ohm-law",
+  "kirchhoff-2nd"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "ひずみゲージ",
+  "ホイートストンブリッジ",
+  "微小量の近似",
+  "温度補償",
+  "ロードセル"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2023 問題5）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

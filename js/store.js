@@ -5,10 +5,10 @@
 //     ・保存に失敗したら、前に保存できていた記録をそのまま残す（localStorage.setItem は失敗すると前の値のまま）
 //     ・別のタブが先に保存していたら、上書きせずに合わせてから保存する
 //     ・移行・読み込み（置き換え）・全消去の前に、端末の中に控えを残す
-//   保存キーは CELESTIA だけのもの（同じドメインの Lemma の lemma.v2・ぶつりばの lemma-physics.v1 と混ざらない）。
+//   保存キーはこのアプリだけのもの（celestia.v1。旧名のまま）（同じドメインの Lemma の lemma.v2・SPINOZA（旧名ぶつりば）の lemma-physics.v1 と混ざらない）。
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.7.2';
+export const FILE_VERSION = '0.8.0';
 export const KEY = 'celestia.v1';                   // 学習記録の本体（v0.1 から同じキー）
 export const SNAP_KEY = 'celestia.snap.v1';         // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'celestia.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
@@ -295,10 +295,10 @@ function checkSize(st) {
 //   旧形式（v0.5 までの書き出し＝記録そのもの）も読める（付帯情報が無いので、確認用の値による確認はできない）。
 export function readBackup(d, ctx = {}) {
   const now = ctx.now || Date.now();
-  if (!isObj(d)) throw new BackupError('CELESTIA の学習記録のファイルではありません', 'not_celestia');
+  if (!isObj(d)) throw new BackupError('ぶつりばの学習記録のファイルではありません', 'not_celestia');
   let st, meta, extra = [];
   if ('format' in d) {
-    if (d.format !== BACKUP_FORMAT) throw new BackupError('CELESTIA の学習記録のファイルではありません', 'not_celestia');
+    if (d.format !== BACKUP_FORMAT) throw new BackupError('ぶつりばの学習記録のファイルではありません', 'not_celestia');
     if (!Number.isInteger(d.version) || d.version < 1) throw new BackupError(`バックアップの形式の版 (version) が正しくありません：${JSON.stringify(d.version)}`, 'bad_version');
     if (d.version > BACKUP_VERSION) throw new BackupError(`新しい版のアプリで作ったバックアップです（形式 ${d.version}）。アプリを更新してから読み込んでください`, 'newer_version');
     if (!isObj(d.state)) throw new BackupError('バックアップに記録 (state) が入っていないか、形が正しくありません', 'bad_state');
@@ -309,7 +309,7 @@ export function readBackup(d, ctx = {}) {
     meta = { format: d.version, app: d.app, createdAt: d.createdAt, schema: d.schema };
   } else {
     st = d;
-    if (!Array.isArray(st.log) || !isObj(st.problems)) throw new BackupError('CELESTIA の学習記録のファイルではありません', 'not_celestia');
+    if (!Array.isArray(st.log) || !isObj(st.problems)) throw new BackupError('ぶつりばの学習記録のファイルではありません', 'not_celestia');
     checkSize(st);
     meta = { format: 0, app: '', createdAt: '', schema: st.schema };
   }

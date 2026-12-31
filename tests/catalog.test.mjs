@@ -120,7 +120,7 @@ for (const e of CAT.ENTRIES) {
   const b = CAT.getBody(e.id), figs = b.figs || {};
   const refs = (html) => [...html.matchAll(/data-fig="([^"]+)"/g)].map(m => m[1]);
   for (const r of refs(b.q)) if (!figs[r] || figs[r].role === 'answer') { figBad++; console.log('  問題文の図', e.id, r); }
-  for (const r of refs(b.s)) if (!figs[r]) { figBad++; console.log('  解説の図', e.id, r); }
+  for (const r of [...refs(b.s), ...refs(b.sa || '')]) if (!figs[r]) { figBad++; console.log('  解説の図', e.id, r); }   // sa：AI の下書きの補足（v0.7.2）
   for (const f of Object.values(figs)) if (f.src && !fs.existsSync(path.join(root, f.src))) { figBad++; console.log('  ファイル', e.id, f.src); }
 }
 ok(figBad === 0, '図の枠・情報・ファイルがそろい、問題文に解答用の図が無い');

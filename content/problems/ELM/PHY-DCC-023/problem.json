@@ -1,0 +1,142 @@
+{
+ "id": "PHY-DCC-023",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-03",
+ "topic": "負性抵抗の素子と LC 共振回路による発振（振動が育つ条件と振幅の決まり方，振動の電力の出どころ）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "図1のような電流-電圧特性をもつ素子 N がある．N の両端の電圧を $V$，N を流れる電流を $I$ とすると，$0.10\\ {\\rm V}\\leqq V\\leqq0.50\\ {\\rm V}$ の範囲で\n\\[ I=I_0-g\\,u\\left(1-\\frac{u^2}{3a^2}\\right),\\qquad u=V-V_0 \\]\nが成り立つ．ここで $V_0=0.30\\ {\\rm V}$，$I_0=5.0\\ {\\rm mA}$，$g=5.0\\times10^{-2}\\ {\\rm S}$（$1\\ {\\rm S}=1\\ \\Omega^{-1}$），$a=0.10\\ {\\rm V}$ である．\n\n図2のように，自己インダクタンス $L$ のコイル，電気容量 $C$ のコンデンサー，抵抗値 $R$ の抵抗を並列にした部分（点 T と点 G の間）に，内部抵抗の無視できる直流電源（起電力 $V_0$）と N を直列にしたものをつなぐ．N の電流 $I$ は図2の矢印の向きに T へ流れこむ．G に対する T の電位を $v$ とすると $V=V_0-v$ である．はじめ回路は定常状態にあって $v=0$，$I=I_0$ であり，コイルには一定の電流 $I_0$ が流れている．この状態からわずかな乱れが生じると，$v$ が振動を始める．コイルの電流を $I_0+i_L$ とし，振動のエネルギーを $W=\\dfrac12Cv^2+\\dfrac12Li_L^{\\,2}$ とする．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "text",
+    "tex": "振動がほぼ $v=A\\sin\\omega t$ の形とみなせるとき，1周期についての平均は $\\overline{\\sin^2\\omega t}=\\dfrac12$，$\\overline{\\sin^4\\omega t}=\\dfrac38$ である．必要なら，$\\sqrt3=1.73$，$\\pi=3.14$ を用いてよい．"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "N の電流 $I$ が極大となる点と極小となる点の電圧と電流を，それぞれ有効数字2桁で求めよ．"
+     },
+     {
+      "id": "2",
+      "tex": "T での電流の分かれ方とコイルの性質 $L\\dfrac{\\Delta i_L}{\\Delta t}=v$ を用いて，$W$ の時間変化の割合が\n\\[ \\frac{\\Delta W}{\\Delta t}=g\\,v^2\\left(1-\\frac{v^2}{3a^2}\\right)-\\frac{v^2}{R} \\]\nとなることを示せ．また，$v$ が小さい間に振動が育つ（$W$ が増える）のは $R>R_{\\rm c}$ のときである．$R_{\\rm c}$ を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "$L=0.25\\ \\mu{\\rm H}$，$C=10\\ {\\rm nF}$ とする．振動はほぼ $L$，$C$ だけで決まる振動数で起こる．その振動数 $f$ を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "十分に時間がたつと，$v$ はほぼ $v=A\\sin\\omega t$ の形の一定の振幅の振動になる．$A$ を $a,\\ g,\\ R$ で表し，$R=80\\ \\Omega$ のときの値を有効数字2桁で求めよ．"
+     },
+     {
+      "id": "5",
+      "tex": "(4) の一定の振動のとき（$R=80\\ \\Omega$），直流電源が供給する平均の電力と，N が消費する平均の電力は，それぞれ振動が起こる前に比べてどれだけ変わるか．N の変化は有効数字2桁で答えよ．また，$R\\to\\infty$ のときの振幅 $A_\\infty$ を $a$ で表し，振幅が N の電流が減る範囲（$|u|<a$）を越えて振動が続く理由を，エネルギーの出入りから説明せよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "circuit",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "図1は素子Nの電流-電圧特性のグラフ．横軸V〔V〕，縦軸I〔mA〕．V=0.30 V, I=5.0 mA の動作点を通る3次曲線で，V=0.20 V付近で極大，V=0.40 V付近で極小となり，その間は右下がり．図2は回路．点Tと点Gの間にコンデンサーC，コイルL，抵抗Rが並列につながる．GからTへ向かって，起電力V0の直流電源（上が正極）と素子Nが直列につながり，Nの電流IがTへ流れこむ．vはGに対するTの電位．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "極大：$V=0.20\\ {\\rm V}$，$I=8.3\\ {\\rm mA}$；極小：$V=0.40\\ {\\rm V}$，$I=1.7\\ {\\rm mA}$",
+    "grading": "極大のV：0.20 [V] ; 極大のI：8.3 [mA] ; 極小のV：0.40 [V] ; 極小のI：1.7 [mA]"
+   },
+   {
+    "id": "2",
+    "tex": "証明は解説．$R_{\\rm c}=\\dfrac1g=20\\ \\Omega$",
+    "grading": "記述 ; R_c：20 [Ω]"
+   },
+   {
+    "id": "3",
+    "tex": "$f=\\dfrac{1}{2\\pi\\sqrt{LC}}=3.2\\times10^6\\ {\\rm Hz}$",
+    "grading": "f：3.2*10^6 [Hz]"
+   },
+   {
+    "id": "4",
+    "tex": "$A=2a\\sqrt{1-\\dfrac{1}{gR}}$，$A=0.17\\ {\\rm V}$",
+    "grading": "A：2a sqrt(1-1/(g R)) ; Aの値：0.17 [V]"
+   },
+   {
+    "id": "5",
+    "tex": "電源の電力は変わらない．N の消費電力は $\\dfrac{A^2}{2R}=1.9\\times10^{-4}\\ {\\rm W}$ だけ減る．$A_\\infty=2a$．理由は解説",
+    "grading": "電源の電力の変化：0 [W] ; Nの消費電力の減少：1.9*10^(-4) [W] ; A_∞：2a ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1)} $I$ を $u$ の関数とみて $\\dfrac{\\Delta I}{\\Delta u}=-g\\left(1-\\dfrac{u^2}{a^2}\\right)$ なので，$I$ は $u=-a$ で極大，$u=+a$ で極小となる．\n\\[ u=\\mp a\\ \\text{のとき}\\quad I=I_0\\pm g a\\left(1-\\frac13\\right)=I_0\\pm\\frac23ga=5.0\\pm\\frac23\\times5.0\\times10^{-2}\\times0.10\\times10^3\\ {\\rm mA}. \\]\nよって \\textbf{極大}：$\\boldsymbol{V=0.20\\ {\\rm V}}$，$\\boldsymbol{I=8.3\\ {\\rm mA}}$，\\textbf{極小}：$\\boldsymbol{V=0.40\\ {\\rm V}}$，$\\boldsymbol{I=1.7\\ {\\rm mA}}$．その間（$|u|<a$）では電圧を上げると電流が減る（負性抵抗）．動作点 $u=0$ の付近では $I\\fallingdotseq I_0-gu$ で，N は抵抗値 $-\\dfrac1g=-20\\ \\Omega$ の「負の抵抗」としてはたらく．\n\n\\textbf{(2)} $u=V-V_0=-v$ なので\n\\[ I=I_0+g v\\left(1-\\frac{v^2}{3a^2}\\right). \\]\nT に流れこむ電流 $I$ は，コイル（$I_0+i_L$），コンデンサー（$C\\dfrac{\\Delta v}{\\Delta t}$），抵抗（$\\dfrac vR$）に分かれるから\n\\[ C\\frac{\\Delta v}{\\Delta t}=g v\\left(1-\\frac{v^2}{3a^2}\\right)-\\frac vR-i_L. \\]\n$W$ の変化の割合は，$L\\dfrac{\\Delta i_L}{\\Delta t}=v$ を使って\n\\[ \\frac{\\Delta W}{\\Delta t}=Cv\\frac{\\Delta v}{\\Delta t}+Li_L\\frac{\\Delta i_L}{\\Delta t}=v\\left\\{g v\\left(1-\\frac{v^2}{3a^2}\\right)-\\frac vR-i_L\\right\\}+i_Lv=g\\,v^2\\left(1-\\frac{v^2}{3a^2}\\right)-\\frac{v^2}{R}. \\]\n（証明終）$v$ が小さい間は $\\dfrac{\\Delta W}{\\Delta t}\\fallingdotseq\\left(g-\\dfrac1R\\right)v^2$ なので，$W$ が増えるのは $g>\\dfrac1R$，すなわち $R>\\dfrac1g$ のとき．$\\boldsymbol{R_{\\rm c}=\\dfrac1g=20\\ \\Omega}$．N が負の抵抗として振動にエネルギーを渡す割合 $gv^2$ が，抵抗 $R$ の消費 $\\dfrac{v^2}{R}$ を上回ればよい．\n\n\\textbf{(3)} エネルギーの出入りが小さいとき，振動は $L$ と $C$ の電気振動であるから\n\\[ f=\\frac{1}{2\\pi\\sqrt{LC}}=\\frac{1}{2\\times3.14\\times\\sqrt{0.25\\times10^{-6}\\times10\\times10^{-9}}}=\\frac{1}{2\\times3.14\\times5.0\\times10^{-8}}=\\boldsymbol{3.2\\times10^6\\ {\\rm Hz}}. \\]\n\n\\textbf{(4)} 振幅が一定なら，1周期で $W$ は元に戻るので $\\overline{\\dfrac{\\Delta W}{\\Delta t}}=0$．$v=A\\sin\\omega t$ を代入して平均すると\n\\[ \\left(g-\\frac1R\\right)\\frac{A^2}{2}-\\frac{g}{3a^2}\\cdot\\frac{3A^4}{8}=0\\quad\\Longrightarrow\\quad A^2=4a^2\\left(1-\\frac{1}{gR}\\right),\\qquad \\boldsymbol{A=2a\\sqrt{1-\\frac1{gR}}}. \\]\n$gR=5.0\\times10^{-2}\\times80=4$ なので $A=2a\\sqrt{\\dfrac34}=\\sqrt3\\,a=1.73\\times0.10=\\boldsymbol{0.17\\ {\\rm V}}$．振幅が大きくなるほど $-\\dfrac{v^4}{3a^2}$ の項（N が振動からエネルギーを取り返す分）が効いてきて，育ち方が止まる．\n\n\\textbf{(5)} 電源を流れる電流は $I$ なので，電源の平均の電力は $V_0\\overline{I}$．$v$ の奇数乗の平均は $0$ だから $\\overline I=I_0$ で，電源の電力は $V_0I_0$ のまま\\textbf{変わらない}（$\\boldsymbol{0\\ {\\rm W}}$）．\n\nN の消費電力は\n\\[ \\overline{VI}=\\overline{(V_0-v)\\left\\{I_0+gv\\left(1-\\frac{v^2}{3a^2}\\right)\\right\\}}=V_0I_0-\\left\\{g\\overline{v^2}-\\frac{g}{3a^2}\\overline{v^4}\\right\\} \\]\nで，(4) の関係から $\\{\\ \\}$ は $\\dfrac{\\overline{v^2}}{R}=\\dfrac{A^2}{2R}$ に等しい．よって N の消費電力は\n\\[ \\frac{A^2}{2R}=\\frac{0.030}{2\\times80}=\\boldsymbol{1.9\\times10^{-4}\\ {\\rm W}} \\]\nだけ\\textbf{減る}．抵抗 $R$ で消費される振動のエネルギーは，N の中で熱になるはずだった電源のエネルギーの一部が振動に回ったものである（N 自身がエネルギーを生むわけではない）．\n\n$R\\to\\infty$ では (4) より $\\boldsymbol{A_\\infty=2a}$ で，$v$ は N の電流が減る範囲 $|u|<a$ を越えて振れる．$\\dfrac{\\Delta W}{\\Delta t}=gv^2\\left(1-\\dfrac{v^2}{3a^2}\\right)$ は $|v|<\\sqrt3a$ で正（N が振動にエネルギーを渡す），$|v|>\\sqrt3a$ で負（N が受け取る）である．N が振動に渡すかどうかは，その瞬間の電流と電圧の関係 $I-I_0$ と $u$ の向きで決まり，$a<|u|<\\sqrt3a$ では傾きは正でも $I-I_0$ はまだ $u$ と逆向きなので渡し続ける．1周期で渡す量と受け取る量がつり合うところで振幅が決まるので，振幅は負性抵抗の範囲より広くなる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "負性抵抗の素子を LC 共振回路につなぐと，小さな振動に対しては負の抵抗として振動にエネルギーを渡し，抵抗の消費を上回れば振動が育つ．振幅は，1周期で素子が渡すエネルギーと抵抗の消費がつり合うところで決まる．振動の電力は素子の消費電力が減った分から来ている．"
+ },
+ "concepts": [
+  "electric-power",
+  "ac-circuit"
+ ],
+ "laws": [
+  "kirchhoff-1st",
+  "joule-heat",
+  "resonance-frequency"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "負性抵抗",
+  "発振",
+  "エネルギー収支",
+  "非線形素子",
+  "振幅の決定"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：NBPhO 2003 問題4）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}

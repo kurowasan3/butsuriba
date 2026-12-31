@@ -1,0 +1,141 @@
+{
+ "id": "PHY-CAP-036",
+ "schema": "celestia.problem/1",
+ "field": "ELM",
+ "unit": "ELM-02",
+ "topic": "抵抗2個とコンデンサー1個の箱の2通りのつなぎ方（電圧一定と電流一定の応答から素子を決め，端子からは区別できないことを示す）",
+ "course": "物理",
+ "level": 4,
+ "minutes": 30,
+ "format": [
+  "derivation",
+  "calc",
+  "written"
+ ],
+ "examStyle": "original",
+ "statement": {
+  "blocks": [
+   {
+    "type": "text",
+    "tex": "2つの端子P，Qをもつ箱の中に，抵抗2個とコンデンサー1個が，図の X または Y のどちらかのつなぎ方で入っている．X は抵抗 $r$ と，抵抗 $R$ とコンデンサー $C$ を並列にしたものとを直列につないだもの，Y は抵抗 $R_1$ と，抵抗 $R_2$ とコンデンサー $C'$ を直列にしたものとを並列につないだものである．\n\nはじめコンデンサーは帯電していない．時刻 $t=0$ に，P，Q間に起電力 $E=3.0\\ {\\rm V}$ の電池（内部抵抗は無視できる）と電流計（内部抵抗は無視できる）を直列につないだところ，電流は\n\\[ I(t)=1.0\\ {\\rm mA}+2.0\\ {\\rm mA}\\times e^{-t/\\tau},\\qquad \\tau=0.30\\ {\\rm s} \\]\nと変化した．"
+   },
+   {
+    "type": "figure",
+    "ref": "q-fig"
+   },
+   {
+    "type": "parts",
+    "items": [
+     {
+      "id": "1",
+      "tex": "箱の中が X であるとして，$t=0$ の直後の電流 $I(0)$，十分時間がたった後の電流 $I(\\infty)$，および $\\tau$ を，$E$，$r$，$R$，$C$ のうち必要なものを用いて表せ．"
+     },
+     {
+      "id": "2",
+      "tex": "箱の中が X であるとして，$r$，$R$，$C$ の値を求めよ．"
+     },
+     {
+      "id": "3",
+      "tex": "箱の中が Y であるとして，$R_1$，$R_2$，$C'$ の値を求めよ．"
+     },
+     {
+      "id": "4",
+      "tex": "(1)〜(3)の後，コンデンサーを完全に放電させてから，P，Q間に一定の電流 $I_{\\rm s}=1.0\\ {\\rm mA}$ を流し続ける電源（定電流電源）をつなぎ，P，Q間の電圧 $V(t)$ を測る．箱の中が X であるとして，つないだ直後の電圧 $V_{\\rm i}$，十分時間がたった後の電圧 $V_{\\rm f}$，$V(t)$ の変化の時定数 $\\tau'$ を求めよ．また，箱の中が Y であるとしても同じ結果になることを確かめよ．"
+     },
+     {
+      "id": "5",
+      "tex": "箱の中が X のとき，端子の電圧 $V$ と電流 $I$（PからQへ箱を通る向き）は，どのようにつないでも\n\\[ a\\frac{\\Delta V}{\\Delta t}+V=b\\,I+c\\frac{\\Delta I}{\\Delta t} \\]\nの形の関係を満たす．係数 $a$，$b$，$c$ を $r$，$R$，$C$ で表せ．Y についても同じ形の関係が成り立ち，(2)・(3)の値では係数がすべて一致する．このことから，端子に何をつないで測定しても X と Y を区別できるかどうかを答えよ．"
+     }
+    ]
+   }
+  ]
+ },
+ "figures": [
+  {
+   "id": "q-fig",
+   "role": "question",
+   "kind": "diagram",
+   "format": "svg",
+   "src": "q-fig.svg",
+   "alt": "2つの回路図．X：端子Pから抵抗rを通り，抵抗RとコンデンサーCの並列部分を通って端子Qへ．Y：端子PとQの間に，抵抗R₁の枝と，抵抗R₂とコンデンサーC′を直列にした枝が並列につながる．",
+   "caption": ""
+  }
+ ],
+ "answer": {
+  "parts": [
+   {
+    "id": "1",
+    "tex": "$I(0)=\\dfrac{E}{r}$，$I(\\infty)=\\dfrac{E}{r+R}$，$\\tau=\\dfrac{rRC}{r+R}$",
+    "grading": "直後の電流：E/r ; 十分時間後の電流：E/(r+R) ; τ：r R C/(r+R)"
+   },
+   {
+    "id": "2",
+    "tex": "$r=1.0\\ {\\rm k\\Omega}$，$R=2.0\\ {\\rm k\\Omega}$，$C=4.5\\times10^{2}\\ {\\rm \\mu F}$",
+    "grading": "r：1.0 [kΩ] ; R：2.0 [kΩ] ; C：4.5*10^2 [μF]"
+   },
+   {
+    "id": "3",
+    "tex": "$R_1=3.0\\ {\\rm k\\Omega}$，$R_2=1.5\\ {\\rm k\\Omega}$，$C'=2.0\\times10^{2}\\ {\\rm \\mu F}$",
+    "grading": "R_1：3.0 [kΩ] ; R_2：1.5 [kΩ] ; C'：2.0*10^2 [μF]"
+   },
+   {
+    "id": "4",
+    "tex": "$V_{\\rm i}=1.0\\ {\\rm V}$，$V_{\\rm f}=3.0\\ {\\rm V}$，$\\tau'=0.90\\ {\\rm s}$（Y でも $V_{\\rm i}=\\dfrac{R_1R_2}{R_1+R_2}I_{\\rm s}$，$V_{\\rm f}=R_1I_{\\rm s}$，$\\tau'=(R_1+R_2)C'$ で同じ値）",
+    "grading": "V_i：1.0 [V] ; V_f：3.0 [V] ; τ'：0.90 [s] ; 記述"
+   },
+   {
+    "id": "5",
+    "tex": "$a=RC$，$b=r+R$，$c=rRC$．端子の電圧と電流の関係が X と Y でまったく同じなので，端子に何をつないでも測定結果は同じになり，区別できない",
+    "grading": "a：R C ; b：r+R ; c：r R C ; 記述"
+   }
+  ]
+ },
+ "solutions": [
+  {
+   "id": "main",
+   "kind": "main",
+   "blocks": [
+    {
+     "type": "text",
+     "tex": "\\textbf{(1) X の場合の電流}\n\n$t=0$ の直後，帯電していないコンデンサーの電圧は0なので，$R$ と $C$ の並列部分は導線と同じで，電流は $I(0)=\\boldsymbol{\\dfrac{E}{r}}$．十分時間がたつとコンデンサーには電流が流れず，$I(\\infty)=\\boldsymbol{\\dfrac{E}{r+R}}$．\n\nコンデンサーの電圧を $v$ とすると，$r$ を流れる電流は $\\dfrac{E-v}{r}$，$R$ を流れる電流は $\\dfrac{v}{R}$ で，\n\\[ C\\frac{\\Delta v}{\\Delta t}=\\frac{E-v}{r}-\\frac{v}{R}=-\\frac{r+R}{rR}\\left(v-\\frac{RE}{r+R}\\right) \\]\nよって $v$ は時定数 $\\tau=\\boldsymbol{\\dfrac{rRC}{r+R}}$ で変化し，$I=\\dfrac{E-v}{r}$ も同じ時定数で変化する．（コンデンサーから見ると，$r$ と $R$ は並列に見える．）\n\n\\textbf{(2) X としたときの値}\n\n$I(0)=3.0\\ {\\rm mA}$，$I(\\infty)=1.0\\ {\\rm mA}$ より\n\\[ r=\\frac{3.0}{3.0\\times10^{-3}}=\\boldsymbol{1.0\\ {\\rm k\\Omega}},\\qquad r+R=\\frac{3.0}{1.0\\times10^{-3}}=3.0\\ {\\rm k\\Omega}\\ \\Rightarrow\\ R=\\boldsymbol{2.0\\ {\\rm k\\Omega}} \\]\n\\[ C=\\frac{\\tau(r+R)}{rR}=\\frac{0.30\\times3.0\\times10^3}{2.0\\times10^6}=\\boldsymbol{4.5\\times10^{-4}\\ {\\rm F}=4.5\\times10^{2}\\ {\\rm \\mu F}} \\]\n\n\\textbf{(3) Y としたときの値}\n\n$R_1$ には，はじめから終わりまで一定の電流 $\\dfrac{E}{R_1}$ が流れる．$R_2$ と $C'$ の枝の電流は，はじめ $\\dfrac{E}{R_2}$ で，時定数 $R_2C'$ で0に減る．よって\n\\[ \\frac{E}{R_1}=1.0\\ {\\rm mA}\\Rightarrow R_1=\\boldsymbol{3.0\\ {\\rm k\\Omega}},\\qquad \\frac{E}{R_2}=2.0\\ {\\rm mA}\\Rightarrow R_2=\\boldsymbol{1.5\\ {\\rm k\\Omega}} \\]\n\\[ C'=\\frac{\\tau}{R_2}=\\frac{0.30}{1.5\\times10^3}=\\boldsymbol{2.0\\times10^{-4}\\ {\\rm F}=2.0\\times10^{2}\\ {\\rm \\mu F}} \\]\n\n\\textbf{(4) 定電流電源での測定}\n\nX：直後はコンデンサーの電圧が0なので $V_{\\rm i}=rI_{\\rm s}=\\boldsymbol{1.0\\ {\\rm V}}$．十分時間後は $C$ に電流が流れず $V_{\\rm f}=(r+R)I_{\\rm s}=\\boldsymbol{3.0\\ {\\rm V}}$．$r$ には一定の電流 $I_{\\rm s}$ が流れるので，$C$ の電圧は $R$ と $C$ だけで決まる時定数 $\\tau'=RC=2.0\\times10^3\\times4.5\\times10^{-4}=\\boldsymbol{0.90\\ {\\rm s}}$ で変化する．\n\nY：直後は $C'$ の電圧が0で $R_1$ と $R_2$ の並列なので $V_{\\rm i}=\\dfrac{R_1R_2}{R_1+R_2}I_{\\rm s}=1.0\\ {\\rm k\\Omega}\\times1.0\\ {\\rm mA}=1.0\\ {\\rm V}$．十分時間後は $V_{\\rm f}=R_1I_{\\rm s}=3.0\\ {\\rm V}$．$C'$ から見ると $R_1$ と $R_2$ は直列（電流源は開放とみなせる）なので，時定数は $(R_1+R_2)C'=4.5\\times10^3\\times2.0\\times10^{-4}=0.90\\ {\\rm s}$．すべて X と同じ値になる．\n\n\\textbf{(5) 端子での関係と区別の可能性}\n\nX：$r$ の電圧は $rI$ なので，コンデンサーの電圧は $v=V-rI$．$C$ と $R$ について $C\\dfrac{\\Delta v}{\\Delta t}=I-\\dfrac{v}{R}$ だから\n\\[ C\\left(\\frac{\\Delta V}{\\Delta t}-r\\frac{\\Delta I}{\\Delta t}\\right)=I-\\frac{V-rI}{R}\\quad\\Longrightarrow\\quad RC\\frac{\\Delta V}{\\Delta t}+V=(r+R)I+rRC\\frac{\\Delta I}{\\Delta t} \\]\nよって $a=\\boldsymbol{RC}$，$b=\\boldsymbol{r+R}$，$c=\\boldsymbol{rRC}$．\n\nY：$C'$ の枝の電流は $I-\\dfrac{V}{R_1}$，その電圧は $v'=V-R_2\\left(I-\\dfrac{V}{R_1}\\right)$ で，$C'\\dfrac{\\Delta v'}{\\Delta t}=I-\\dfrac{V}{R_1}$．整理すると\n\\[ (R_1+R_2)C'\\frac{\\Delta V}{\\Delta t}+V=R_1I+R_1R_2C'\\frac{\\Delta I}{\\Delta t} \\]\n数値を入れると，X は $a=0.90\\ {\\rm s}$，$b=3.0\\ {\\rm k\\Omega}$，$c=1.0\\times10^3\\times2.0\\times10^3\\times4.5\\times10^{-4}=9.0\\times10^{2}\\ \\Omega\\cdot{\\rm s}$，Y も $a=0.90\\ {\\rm s}$，$b=3.0\\ {\\rm k\\Omega}$，$c=3.0\\times10^3\\times1.5\\times10^3\\times2.0\\times10^{-4}=9.0\\times10^{2}\\ \\Omega\\cdot{\\rm s}$ で一致する．\n\n端子で測れるのは $V$ と $I$ だけで，その間の関係がまったく同じなのだから，電池・定電流電源・交流電源などを端子にどうつないでも，測定結果は同じになる．したがって\\textbf{端子の外からの測定では X と Y を区別できない}（箱を開けて中を見るしかない）．実際，十分時間充電した後にたくわえられる静電エネルギーも，X は $\\dfrac12C\\left(\\dfrac{RE}{r+R}\\right)^2$，Y は $\\dfrac12C'E^2$ で，どちらも $9.0\\times10^{-4}\\ {\\rm J}$ になる．"
+    }
+   ]
+  }
+ ],
+ "idea": {
+  "tex": "抵抗とコンデンサー1個からなる回路は，端子の電圧と電流の間に1階の関係 $a\\dot V+V=bI+c\\dot I$ を与える．つなぎ方が違っても係数が同じなら，端子からのどんな測定でも同じ結果になり区別できない．応答の「直後・十分時間後・時定数」の3つの値から，それぞれのつなぎ方の素子の値が決まる．"
+ },
+ "concepts": [
+  "capacitor",
+  "series-parallel"
+ ],
+ "laws": [
+  "kirchhoff-1st",
+  "kirchhoff-2nd",
+  "ohm-law"
+ ],
+ "misconceptions": [],
+ "tags": [
+  "RC回路",
+  "過渡現象",
+  "時定数",
+  "等価回路",
+  "ブラックボックス",
+  "定電流電源"
+ ],
+ "provenance": {
+  "created": "2026-12-31",
+  "method": "AI生成（類題点検で不採用になった問題の代わりに 2026-12-31 に作成。着想：IZhO 2026 T1.2 テスターで測る箱の中の回路）"
+ },
+ "quality": {
+  "status": "published",
+  "checks": {
+   "schema": true,
+   "units": false,
+   "figures": false,
+   "physics": true,
+   "human": false
+  },
+  "verified": false
+ }
+}
