@@ -634,11 +634,15 @@ details.concept summary::-webkit-details-marker { display: none; }
 details.concept summary .ct { font-size: 12px; color: var(--ink-3); }
 details.concept[open] summary { margin-bottom: 8px; }
 details.concept .btn { margin-top: 10px; }
-.laws { display: grid; gap: 6px; margin-top: 8px; }
-.law { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--paper); color: inherit; text-decoration: none; }
+.laws { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 8px; }
+.law { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 8px 10px; border-radius: 10px; background: var(--paper); color: inherit; text-decoration: none; }
+/* 式は途中で折り返さない。名前の横に入らなければ次の行に回し、それでも長ければ横にスクロール */
+.law > b { flex: none; }
+.law > .qhtml { flex: 0 1 auto; min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; }
+.law > .qhtml .katex { white-space: nowrap; }
 a.law { border: 1px solid var(--line); }
 a.law:active { transform: scale(.99); }
-.law small { grid-column: 1 / -1; line-height: 1.6; }
+.law small { flex-basis: 100%; line-height: 1.6; }
 .origin { display: inline-block; font-size: 11px; font-weight: 600; border-radius: 6px; padding: 0 6px; margin-right: 6px; background: var(--accent-soft); color: var(--accent); font-style: normal; }
 .origin.o-fundamental { background: var(--warn-soft); color: var(--warn); }
 .origin.o-empirical { background: var(--good-soft); color: var(--good); }
@@ -969,7 +973,4 @@ figure.pfig.fig-ai figcaption .xai, .sol figure.fig-ai .xai { display: inline-bl
 .scroll-hint { mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 22px), transparent); }
 .scroll-hint.at-end { mask-image: none; -webkit-mask-image: none; }
 
-/* 定義・法則の一覧の種類の見出し（v0.7.4） */
-.law-kind { font-size: .95rem; margin: 14px 0 6px; color: var(--ink-3); display: flex; gap: 8px; align-items: baseline; }
-.law-kind small { font-weight: 400; }
 .origin.o-definition { background: var(--line); color: var(--ink-2, inherit); }

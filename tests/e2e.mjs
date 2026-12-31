@@ -112,9 +112,9 @@ try {
     await page.goto(U + '#sim'); await page.waitForTimeout(800);
     ok(await page.locator('.sim-card').count() === 43, "シミュレーション一覧（登録簿の43件）");
     await page.goto(U + '#concepts'); await page.waitForTimeout(800);
-    ok(await page.locator('details.concept').count() === 0 && await page.locator('.view a.law, #view a.law, a.law').count() === 103, "「概念」タブは定義・法則の一覧だけ（103件）");
+    ok(await page.locator('details.concept').count() === 0 && await page.locator('.view a.law, #view a.law, a.law').count() === 103, "「概念」タブは法則の一覧だけ（103件）");
     await page.goto(U + '#concept=normal-force'); await page.waitForTimeout(800);
-    ok(page.url().endsWith('#concepts') && await page.locator('a.law').count() === 103, "古い #concept= のリンクは定義・法則の一覧へ");
+    ok(page.url().endsWith('#concepts') && await page.locator('a.law').count() === 103, "古い #concept= のリンクは法則の一覧へ");
     await page.goto(U + '#drill'); await page.waitForTimeout(500);
     ok(await page.locator('.drill-card').count() === 0, '計算トレーニングは無い');
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
