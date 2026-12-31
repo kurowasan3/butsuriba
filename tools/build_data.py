@@ -24,6 +24,7 @@ Lemma（v0.28）と同じ形で足すもの
 アプリが表示するときに figs の情報で中身を入れる（解答用の図は答え合わせまで入れない）。
 quality.status が "published" 以外の問題は出さない。
 """
+import datetime
 import hashlib
 import json
 import re
@@ -114,7 +115,7 @@ def plain(tex):
 def data_version(content, problem_dirs):
     h = hashlib.sha256()
     files = [content / n for n in ('taxonomy.json', 'concepts.json', 'laws.json', 'misconceptions.json',
-                                   'simulations.json', 'tags.json', 'choices.json', 'values.json', 'experiments.json')]
+                                   'simulations.json', 'tags.json', 'choices.json', 'values.json', 'experiments.json', 'revisions.json')]
     files += sorted((content / 'collections').glob('*.json')) if (content / 'collections').exists() else []
     # v0.7.2：AI の下書きと、それを出すかを決める人の確認の台帳も、画面に出る data を変えるので版に入れる
     if (content / 'proposals').exists() and any((content / 'proposals').glob('*.json')):
@@ -161,6 +162,10 @@ def build(content=CONTENT, out=ROOT / 'data'):
     if (out / 'assets').exists():
         shutil.rmtree(out / 'assets')
 
+    # 内容の版の台帳（v0.9.1。tools/check_revisions.py・Lemma v0.70.14 と同じ）：本質的に改題した問題に版 ep と時刻 rs（ミリ秒）を付ける。
+    #   アプリは ep の版より前の学習記録を「旧版の記録」として残し、復習・定着度・統計には使わない（js/revisions.js）
+    rpath = content / 'revisions.json'
+    revs = json.loads(rpath.read_text(encoding='utf-8')).get('problems', {}) if rpath.exists() else {}
     index, bodies, search, hidden = [], {}, [], 0
     for d, p in probs:
         if p['quality']['status'] != 'published':
@@ -168,6 +173,10 @@ def build(content=CONTENT, out=ROOT / 'data'):
             continue
         ctx = {'id': p['id'], 'unknown': unknown, 'names': names}
         e = {'id': p['id'], 'f': p['unit'], 'lv': p['level'], 'fm': p['format']}
+        rv = revs.get(p['id'])
+        if rv and rv.get('epoch', 1) > 1:
+            e['ep'] = rv['epoch']
+            e['rs'] = int(datetime.datetime.fromisoformat(rv['since'].replace('Z', '+00:00')).timestamp() * 1000)
         if p.get('minutes'):
             e['t'] = p['minutes']
         if p.get('topic'):

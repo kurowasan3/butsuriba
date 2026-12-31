@@ -15,6 +15,7 @@ const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'celestia-'));
 
 const steps = [
   ['正規データの Schema（問題・作図仕様・概念・法則・誤概念・シミュレーション）', py, ['tools/check_schema.py']],
+  ['問題の内容の版の台帳（content/revisions.json）と今の問題が一致する（改題したら minor か major を記録する。v0.9.1）', py, ['tools/check_revisions.py']],
   ['正規データの整合（ID の台帳・図の参照と漏れ・SVG の安全性・図と物理条件の照合・参照・単位）', py, ['tools/validate_content.py']],
   ['SVG が作図仕様（*.fig.json）から作り直したものと同じ', py, ['tools/figgen.py', '--check']],
   ['content/ から data/ を作り直すと同じになる', py, ['-c', `
@@ -79,6 +80,9 @@ sys.exit(0 if ok else 1)`]],
   ['学習記録の保全の境界条件（新しい schema・バックアップ形式・保存先の障害・複数タブ・移行の再試行）', 'node', ['tests/store_edge.test.mjs']],
   ['学習記録の点検ツール（v0.5 の実際の形の記録にエラーが無い）', 'node', ['tools/audit_state.mjs', 'tests/fixtures/state-v0.5.json']],
   ['サーバー側の書き込み制限（supabase/guard.sql を PostgreSQL＝PGlite で。Lemma と共通のプロジェクトでも Lemma 側を変えない）', 'node', ['tests/server_guard.test.mjs']],
+  // v0.9.1：Lemma から取り入れた部分（ホーム画面アプリのはね返り止め・改題前の記録の読み分け）
+  ['問題の内容の版と学習記録（改題前の記録を復習・定着度に使わない・消さない・同期での合わせ方・台帳）', 'node', ['tests/revisions.test.mjs']],
+  ['ホーム画面アプリのはね返り止め（端でさらに引っぱる指の動きだけを止める）', 'node', ['tests/page_bounce.test.mjs']],
   // v0.8.0：シミュレーションを増やした（新しい13種類と、解説の図だけだった6種類を遊べるように）
   ['シミュレーション：平面上の2球の衝突（運動量のベクトル保存・直角に分かれる）', 'node', ['tests/sim_collision2d.test.mjs']],
   ['シミュレーション：連成振動（基準振動・うなり・エネルギーの行き来）', 'node', ['tests/sim_coupled.test.mjs']],
