@@ -1,5 +1,5 @@
 :root {
-  --celestia-version: '0.9.0';
+  --celestia-version: '0.9.1';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -102,7 +102,9 @@
 :root[data-theme="light"] { color-scheme: light; }
 
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+/* ページ全体の引っぱり（iOS のホーム画面アプリでのはね返り）を止める。iOS のホーム画面アプリでは効かないので、
+   js/ui.js の stopPageBounce で指の動きも止めている（Lemma v0.70.9・v0.70.10 から） */
+html { -webkit-text-size-adjust: 100%; overscroll-behavior: none; }
 body {
   margin: 0;
   background: var(--paper);
@@ -1052,3 +1054,31 @@ figure.pfig.fig-ai figcaption .xai, .sol figure.fig-ai .xai { display: inline-bl
 .cards-teaser i { font-style: normal; color: var(--accent); font-size: 20px; }
 .grade[hidden], .fback[hidden], .fhint[hidden] { display: none; }
 .deck-go { color: var(--accent); font-weight: 700; }
+
+/* ホーム（v0.9.1。Lemma v0.70.19 のホームにならう）：検索欄を上に、単元は科目ごとの2列の格子、その他は行の一覧 */
+.c-section { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 26px 0 10px; }
+.c-section__title { margin: 0; font-size: 17px; }
+.c-section__more { font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; min-height: 40px; display: inline-flex; align-items: center; }
+.field-subj { display: flex; align-items: baseline; gap: 8px; margin: 14px 2px 6px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
+.field-subj .ct { font-weight: 500; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.field-subj .subj-all { margin-left: auto; font-size: 12.5px; }
+.subj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.subj-cell { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 6px 8px; padding: 12px 12px 10px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; font: inherit; color: inherit; text-align: left; width: 100%; cursor: pointer; min-height: 64px; }
+.subj-cell b { font-size: 14.5px; line-height: 1.4; }
+.subj-cell .ct { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.subj-cell .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; align-self: end; }
+.subj-cell .bar > div { height: 100%; background: var(--good); }
+.subj-cell:active { background: var(--accent-soft); }
+.subj-cell:disabled { opacity: .45; }
+.c-list { border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); overflow: hidden; }
+.c-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 16px; background: transparent; border: 0; border-top: 1px solid var(--line); font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.c-list > .c-row:first-child { border-top: 0; }
+.c-row:active { background: var(--accent-soft); }
+.c-row__body { flex: 1; min-width: 0; }
+.c-row__title { display: block; font-size: 15px; font-weight: 600; }
+.c-row__desc { display: block; font-size: 12.5px; color: var(--ink-2); }
+.c-row__chev { color: var(--ink-3); font-size: 20px; line-height: 1; }
+.sets-h { font-size: 14px; color: var(--ink-2); margin: 16px 2px 8px; }
+/* 検索：この条件で演習するボタンを下に固定（v0.9.1。Lemma の検索にならう） */
+.sgo-bar { position: sticky; bottom: calc(var(--tabbar-h, 58px) + 10px + env(safe-area-inset-bottom, 0px)); margin-top: 12px; z-index: 5; }
+.sgo-bar .btn { box-shadow: 0 6px 18px rgba(0, 0, 0, .14); }

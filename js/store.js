@@ -8,7 +8,7 @@
 //   保存キーはこのアプリだけのもの（celestia.v1。旧名のまま）（同じドメインの Lemma の lemma.v2・SPINOZA（旧名ぶつりば）の lemma-physics.v1 と混ざらない）。
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.9.0';
+export const FILE_VERSION = '0.9.1';
 export const KEY = 'celestia.v1';                   // 学習記録の本体（v0.1 から同じキー）
 export const SNAP_KEY = 'celestia.snap.v1';         // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'celestia.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
@@ -595,6 +595,10 @@ export function mergePstat(a, b, log) {
     const w = o[k];
     if (!w || !ok(w)) { if (v || !w) o[k] = v; continue; }
     if (!ok(v)) continue;
+    // v0.9.1：問題の版 v（js/revisions.js。改題した問題だけに付く）が違うときは、新しい版の方を採る。
+    //   違う版の復習状態を続けて計算すると、旧版の問題の復習が新しい問題に混ざるため（Lemma v0.70.14 と同じ）
+    const ev = (x) => (Number.isInteger(x.v) ? x.v : 1);
+    if (ev(v) !== ev(w)) { o[k] = ev(v) > ev(w) ? v : w; continue; }
     if (v.last === w.last) { o[k] = w.reps > v.reps ? w : v; continue; }   // 同じ時刻：多くの復習を含む方（同じなら手元 a）
     const [older, newer] = v.last < w.last ? [v, w] : [w, v];
     const after = entries(k).filter(l => l.t > older.last);
@@ -641,6 +645,9 @@ export function mergeState(L, R) {
   for (const k of new Set([...Object.keys(L.problems || {}), ...Object.keys(R.problems || {})])) {
     const a = (L.problems || {})[k], b = (R.problems || {})[k];
     out.problems[k] = { last: Math.max(a ? a.last : 0, b ? b.last : 0), n: Math.max(a ? a.n : 0, b ? b.n : 0, count[k] || 0) };
+    // v0.9.1：問題の版の印 v（改題した問題だけ）は大きい方を残す（js/revisions.js）
+    const pv = Math.max(a && Number.isInteger(a.v) ? a.v : 0, b && Number.isInteger(b.v) ? b.v : 0);
+    if (pv) out.problems[k].v = pv;
   }
   // 気づきのメモ：両方を足して、問題ごとに新しい5件
   out.explains = {};

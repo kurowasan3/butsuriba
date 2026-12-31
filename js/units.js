@@ -2,7 +2,7 @@
 //   次元の並び：[m, kg, s, A, K, mol, 角度]。角度（rad・°）は無次元だが、rad/s と Hz（1/s）を区別するため別の軸にする。
 //   「倍・回・個・本・枚・通り」は無次元の数。℃ は K と目盛りの原点が違うので、℃ どうしだけを比べる（換算しない）。
 //   画面・保存を知らない純粋な関数だけ（採点 js/grading.js とテストから使う）
-export const FILE_VERSION = '0.9.0';
+export const FILE_VERSION = '0.9.1';
 
 const D = (m = 0, kg = 0, s = 0, A = 0, K = 0, mol = 0, ang = 0) => [m, kg, s, A, K, mol, ang];
 const ONE = D();

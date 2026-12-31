@@ -16,14 +16,15 @@ import * as M_UNITS from './units.js';
 import { KEY, freshState, createStore, audit, makeBackup, readBackup, restoreState, counts, mergeState, BROKEN_PREFIX } from './store.js';
 import { gradeField, sigHintOf, matchWrong, splitUserUnit, VERDICTS, VERDICT_CODE } from './grading.js';
 import { parseSpec, checkField, fieldHint, fieldUnit, fieldTeX, condTeX, exprTeX, splitAnswerHTML } from './answer.js';
-import { ICON, play, setSound, applyTheme, MASCOT_SVG, MASCOT_NAME, mascotMessage } from './ui.js';
+import { ICON, play, setSound, applyTheme, stopPageBounce, MASCOT_SVG, MASCOT_NAME, mascotMessage } from './ui.js';
 import { review, retrievability, dayKey } from './scheduler.js';
 import {
   LEVELS, SUBJECT_ORDER, FIELDS, ENTRIES, META, fieldByKey, entryById, loadCatalog, ensureBodies, getBody,
   subjectsWithFields, pool, pickPractice, pickReview, dueEntries, nextReviewTime, loadKnowledge, pickToday, similarTo, valueOf, VALUES,
 } from './catalog.js';
+import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
-const VERSION = '0.9.0';
+const VERSION = '0.9.1';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
@@ -62,7 +63,18 @@ const SAVE_MSG = {
 const BIG = 3e6;   // 保存している記録がこの文字数を超えたら1回知らせる（localStorage は多くのブラウザで約500万文字）
 let bigWarned = false;
 const lwwOf = (st) => JSON.stringify([st.settings, st.practice, st.simPrefs, st.cardPrefs]);
+// 今の版の記録（v0.9.1。js/revisions.js・Lemma v0.70.14 と同じ）：本質的に改題した問題の、改題前の記録を除いた見かけの記録。
+//   読む（集計・出題・復習の選び方・定着度）ときは cur()、書くときは state 本体。保存はしない。
+//   state を書きかえたら save() が viewRev を進めるので、次の cur() で作り直す。
+let viewRev = 0, viewMemo = null;
+function cur() {
+  if (viewMemo && viewMemo.st === state && viewMemo.rev === viewRev && viewMemo.n === state.log.length && viewMemo.size === entryById.size) return viewMemo.v;
+  const v = currentView(state, entryById);
+  viewMemo = { st: state, rev: viewRev, n: state.log.length, size: entryById.size, v };
+  return v;
+}
 function save() {
+  viewRev++;
   const sig = lwwOf(state);
   if (lwwSig !== null && sig !== lwwSig) state.settingsAt = Date.now();
   lwwSig = sig;
@@ -267,8 +279,8 @@ let session = null; // { steps, i, results: [], cfg }
 const SKEY = 'celestia.session.v1';
 function saveSession() {
   if (!session) return;
-  const cur = session.steps[session.i];
-  const answered = cur && session.results.length && session.results[session.results.length - 1].pid === cur.pid;
+  const step0 = session.steps[session.i];
+  const answered = step0 && session.results.length && session.results[session.results.length - 1].pid === step0.pid;
   const i = session.i + (answered ? 1 : 0);
   try {
     if (i >= session.steps.length) LS.removeItem(SKEY);
@@ -348,7 +360,7 @@ function levelToolbar(pr, onChange) {
 
 // 今日の演習：復習（scheduler）＋苦手な単元＋新しい問題（catalog.js の pickToday）
 function todayPlan(pr, weak) {
-  return pickToday(state, { levels: pr.levels.slice(), size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '' });
+  return pickToday(cur(), { levels: pr.levels.slice(), size: pr.size, weak: weak ? weak.f.key : null, weakName: weak ? weak.f.name : '' });
 }
 function planSummary(plan) {
   const c = plan.count;
@@ -357,9 +369,9 @@ function planSummary(plan) {
 }
 function renderToday() {
   const pr = state.practice;
-  const solved = (list) => list.filter(e => state.problems[e.id]).length;
+  const solved = (list) => list.filter(e => cur().problems[e.id]).length;
   const all = pool({ levels: pr.levels });
-  const due = dueEntries(state).length;
+  const due = dueEntries(cur()).length;
   const marked = markedIds();
   const bar = levelToolbar(pr, renderToday);
   const today = dayKey();
@@ -382,6 +394,10 @@ function renderToday() {
         <button class="hero" id="firstgo" style="margin-top:12px"><b>まず8問解いてみる</b><span>基礎〜入試基礎の問題を、単元を混ぜて出します。紙と鉛筆を用意してください。</span></button>
         <p class="muted small" style="margin:8px 0 0">慣れてきたら、下の難易度ボタンで範囲を変えられます。シミュレーションと法則の導出は下のタブから見られます。</p>
       </div>` : ''}
+      <form class="search" id="sform" role="search">
+        <input type="search" id="sq" placeholder="問題を探す（例：斜面 摩擦、垂直抗力、単振動）" enterkeyhint="search" autocomplete="off">
+        <button class="btn" type="submit">検索</button>
+      </form>
       ${firstRun ? '' : `<div class="goal" aria-label="今日の進み具合">
         <span>今日 <b>${doneN}</b> / ${goal}問${doneN >= goal ? '　目標達成' : ''}</span>
         <span class="bar"><div style="width:${Math.min(100, Math.round(doneN / Math.max(1, goal) * 100))}%"></div></span>
@@ -398,34 +414,26 @@ function renderToday() {
       ${miscDue ? `<a class="misc-due" href="#misc"><b>確かめ直したい考え方 ${miscDue}件</b><span>前に外れた予測を，別の問いでもう一度予測して確かめます ›</span></a>` : ''}
       ${weak ? `<p class="weak-note">苦手な単元：<b>${esc(weak.f.name)}</b>（得意度 ${Math.round(weak.score * 100)}・${weak.n}問の結果${weak.n < 10 ? '・暫定' : ''}）<button class="linkbtn" id="weakgo">この単元だけ演習 ›</button></p>` : ''}
       ${bar.html}
-      <div class="btn-row" style="margin-top:0">
-        <button class="btn" id="random">全分野ランダム</button>
-        ${due ? `<button class="btn" id="review">復習だけ ${due}問</button>` : ''}
-        ${marked.length ? `<button class="btn" id="bmset">★ ブックマーク ${marked.length}問</button>` : ''}
-      </div>
-      <p class="sub" style="margin:12px 2px 0">解いた問題 ${solved(all)} / ${all.length}（選んだ難易度）</p>
-      <form class="search" id="sform" role="search">
-        <input type="search" id="sq" placeholder="問題を探す（例：斜面 摩擦、垂直抗力、単振動）" enterkeyhint="search" autocomplete="off">
-        <button class="btn" type="submit">検索</button>
-      </form>
-      <div id="sets"></div>
-      <h2>単元ごとに演習</h2>
+      <div class="c-section"><h2 class="c-section__title">分野から選ぶ</h2><a class="c-section__more" href="#practice" id="pick">組み合わせて選ぶ ›</a></div>
+      <p class="sub" style="margin:-6px 2px 4px">解いた問題 ${solved(all)} / ${all.length}（選んだ難易度）</p>
       ${subjectsWithFields().map(sub => {
         const subAll = pool({ fields: sub.fields.map(f => f.key), levels: pr.levels });
-        return `<div class="subj-block">
-          <button class="subj-row" data-s="${esc(sub.name)}" ${subAll.length ? '' : 'disabled'}>
-            <b>${esc(sub.name)}</b><span>${solved(subAll)} / ${subAll.length}</span><i>まとめて ›</i>
-          </button>
-          ${sub.fields.map(f => {
-            const list = pool({ fields: [f.key], levels: pr.levels }), d = solved(list);
-            return `<button class="unit-row" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
-              <span class="nm">${esc(f.name)}</span><span class="ct">${d} / ${list.length}</span>
-              <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span>
-            </button>`;
-          }).join('')}
-        </div>`;
+        return `<div class="field-subj"><span>${esc(sub.name)}</span><span class="ct">${solved(subAll)} / ${subAll.length}</span>
+          <button class="linkbtn subj-all" data-s="${esc(sub.name)}" ${subAll.length ? '' : 'disabled'}>まとめて ›</button></div>
+        <div class="subj-grid">${sub.fields.map(f => {
+          const list = pool({ fields: [f.key], levels: pr.levels }), d = solved(list);
+          return `<button class="subj-cell field-cell" data-f="${esc(f.key)}" ${list.length ? '' : 'disabled'}>
+            <b>${esc(f.name)}</b><span class="ct">${d} / ${list.length}</span>
+            <span class="bar"><div style="width:${list.length ? Math.round(d / list.length * 100) : 0}%"></div></span></button>`;
+        }).join('')}</div>`;
       }).join('')}
-      <button class="btn ghost block" id="pick" style="margin-top:14px">複数の分野を組み合わせて選ぶ</button>
+      <div class="c-section"><h2 class="c-section__title">その他</h2></div>
+      <div class="c-list">
+        <button class="c-row" id="random"><span class="c-row__body"><span class="c-row__title">全分野ランダム</span><span class="c-row__desc">選んだ難易度から ${pr.size}問</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>
+        ${due ? `<button class="c-row" id="review"><span class="c-row__body"><span class="c-row__title">復習だけ</span><span class="c-row__desc">復習の時期が来た問題 ${due}問</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>` : ''}
+        ${marked.length ? `<button class="c-row" id="bmset"><span class="c-row__body"><span class="c-row__title">★ ブックマークした問題</span><span class="c-row__desc">${marked.length}問を混ぜて出題</span></span><span class="c-row__chev" aria-hidden="true">›</span></button>` : ''}
+      </div>
+      <div id="sets"></div>
       <details class="howto">
         <summary>このアプリの学び方</summary>
         <ol style="margin:0;padding-left:1.2em">
@@ -441,7 +449,7 @@ function renderToday() {
   if (!greeted) { greeted = true; setTimeout(() => mascotSay(mascotMessage('greet'), { sound: false }), 700); }
   const go = (fields) => {
     const cfg = { fields, levels: pr.levels.slice(), size: pr.size };
-    const st = pickPractice(state, cfg);
+    const st = pickPractice(cur(), cfg);
     if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
   };
   $('#random').addEventListener('click', () => go(null));
@@ -451,18 +459,18 @@ function renderToday() {
   });
   $('#resume')?.addEventListener('click', () => resumeSession(resume));
   $('#firstgo')?.addEventListener('click', () => {
-    const steps = pickPractice(state, { levels: [0, 1, 2], size: 8 }).map(s => ({ ...s, why: 'はじめての演習（基礎〜入試基礎）' }));
+    const steps = pickPractice(cur(), { levels: [0, 1, 2], size: 8 }).map(s => ({ ...s, why: 'はじめての演習（基礎〜入試基礎）' }));
     if (steps.length) startSession(steps, { levels: [0, 1, 2], size: 8 });
   });
   $('#dropresume')?.addEventListener('click', () => { if (confirm('中断した演習の続きを破棄しますか？（解いた記録は残ります）')) { clearSavedSession(); renderToday(); } });
   $('#weakgo')?.addEventListener('click', () => go([weak.f.key]));
-  $$('.unit-row').forEach(b => b.addEventListener('click', () => go([b.dataset.f])));
-  $$('.subj-row').forEach(b => b.addEventListener('click', () => go(FIELDS.filter(f => f.subject === b.dataset.s).map(f => f.key))));
-  $('#pick').addEventListener('click', () => { location.hash = '#practice'; });
+  // 分野から選ぶ：単元を1つ押せばすぐ演習（Lemma v0.70.19 と同じ）。「まとめて」は科目の全単元から
+  $$('.field-cell').forEach(b => b.addEventListener('click', () => go([b.dataset.f])));
+  $$('.subj-all').forEach(b => b.addEventListener('click', () => go(FIELDS.filter(f => f.subject === b.dataset.s).map(f => f.key))));
   $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const q = $('#sq').value.trim(); if (q) location.hash = '#search=' + encodeURIComponent(q); });
   drawSets();
   $('#review')?.addEventListener('click', () => {
-    const st = pickReview(state, { size: pr.size });
+    const st = pickReview(cur(), { size: pr.size });
     if (st.length) startSession(st, { review: true, size: pr.size });
   });
   // ブックマーク：混ぜて最大30問（交互練習になるように、付けた順ではなく混ぜる）
@@ -480,8 +488,8 @@ async function drawSets() {
   if (!box || !M_CAT.loadCollections) return;
   const cols = await M_CAT.loadCollections();
   if (!cols.length || !document.body.contains(box)) return;
-  box.innerHTML = `<h2>問題セット</h2>${cols.map(c => {
-    const done = M_CAT.collectionProgress(state, c), n = c.items.length;
+  box.innerHTML = `<h3 class="sets-h">問題セット</h3>${cols.map(c => {
+    const done = M_CAT.collectionProgress(cur(), c), n = c.items.length;
     return `<div class="set-card">
       <button class="set-main" data-set="${esc(c.id)}">
         <span class="set-head"><b>${esc(c.title)}</b><span class="ct">${done} / ${n}問</span></span>
@@ -498,14 +506,14 @@ async function drawSets() {
 async function openCollection(id) {
   const col = (await M_CAT.loadCollections()).find(c => c.id === id);
   if (!col) { toast('この問題セットは見つかりません'); route(); return; }
-  const steps = M_CAT.pickCollection(state, col, state.practice.size);
+  const steps = M_CAT.pickCollection(cur(), col, state.practice.size);
   startSession(steps, { collection: id, size: state.practice.size });
 }
 function resRow(e, note = '') {
   const f = fieldByKey[e.f] || {};
   return `<button class="res-row" data-pid="${esc(e.id)}">
         <span class="nm">${e.th || esc(e.id)}${note ? `<span class="muted small note">${esc(note)}</span>` : ''}</span>
-        <span class="muted small">${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${LEVELS[e.lv]}</span>${valueChip(e)}${isMarked(e.id) ? '　★' : ''}${state.problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
+        <span class="muted small">${esc(f.subject || '')}・${esc(f.name || '')}　<span class="chip lv${e.lv}">${LEVELS[e.lv]}</span>${valueChip(e)}${isMarked(e.id) ? '　★' : ''}${cur().problems[e.id] ? '　✓ 解いた' : ''}${(e.tg || []).length ? '　' + e.tg.slice(0, 3).map(esc).join('・') : ''}</span>
       </button>`;
 }
 function openIds(ids) {
@@ -523,10 +531,10 @@ const sfilterKey = () => (SFILTERS[state.practice.sfilter] ? state.practice.sfil
 function filterResults(res) {
   const k = sfilterKey();
   if (k === 'all') return res;
-  if (k === 'fresh') return res.filter(e => !state.problems[e.id]);
+  if (k === 'fresh') return res.filter(e => !cur().problems[e.id]);
   if (k === 'marked') return res.filter(e => isMarked(e.id));
-  if (k === 'due') { const d = new Set(dueEntries(state).map(e => e.id)); return res.filter(e => d.has(e.id)); }
-  const last = new Map(); for (const l of state.log) last.set(l.p, l);
+  if (k === 'due') { const d = new Set(dueEntries(cur()).map(e => e.id)); return res.filter(e => d.has(e.id)); }
+  const last = new Map(); for (const l of cur().log) last.set(l.p, l);
   return res.filter(e => { const l = last.get(e.id); return l && l.g < 3; });
 }
 function sortResults(res) {
@@ -550,32 +558,39 @@ async function renderSearch(q) {
   bar.bind();
   $('#sform').addEventListener('submit', (ev) => { ev.preventDefault(); const v = $('#sq').value.trim(); searchShown = 30; location.hash = '#search=' + encodeURIComponent(v); });
   const box = $('#sres');
-  if (!q) { box.innerHTML = '<p class="muted">テーマ・タグ・概念・法則・問題文の言葉で探せます。空白で区切ると、すべてを含む問題を探します。</p>'; return; }
+  // v0.9.1：言葉を入れなくても、選んだ難易度の問題を一覧にする（Lemma の検索にならう）。科目でも絞り込める
   let res;
-  try { res = await M_CAT.searchProblems(q, { levels: pr.levels }); }
-  catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
+  if (q) {
+    try { res = await M_CAT.searchProblems(q, { levels: pr.levels }); }
+    catch (e) { box.innerHTML = `<p class="muted">検索の索引を読めませんでした（${esc(e.message)}）。</p>`; return; }
+  } else res = pool({ levels: pr.levels });
   dataWarn();
+  const subj = pr.ssubj && SUBJECT_ORDER.includes(pr.ssubj) ? pr.ssubj : '';
+  if (subj) res = res.filter(e => (fieldByKey[e.f] || {}).subject === subj);
   const found = res.length;
   res = sortResults(filterResults(res));
-  const tools = `<div class="sres-tools"><select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
+  const tools = `<div class="sres-tools"><select id="ssubj" aria-label="科目">${['', ...SUBJECT_ORDER].map(k => `<option value="${esc(k)}" ${subj === k ? 'selected' : ''}>${k ? esc(k) : 'すべての科目'}</option>`).join('')}</select>
+      <select id="sfilter" aria-label="絞り込み">${Object.entries(SFILTERS).map(([k, v]) => `<option value="${k}" ${sfilterKey() === k ? 'selected' : ''}>${v}</option>`).join('')}</select>
       <select id="ssort" aria-label="並べ方">${Object.entries(SORTS).map(([k, v]) => `<option value="${k}" ${sortKey() === k ? 'selected' : ''}>${v}順</option>`).join('')}</select></div>`;
   const bindTools = () => {
+    $('#ssubj').addEventListener('change', (ev) => { pr.ssubj = ev.target.value; save(); searchShown = 30; renderSearch(q); });
     $('#ssort').addEventListener('change', (ev) => { pr.sort = ev.target.value; save(); renderSearch(q); });
     $('#sfilter').addEventListener('change', (ev) => { pr.sfilter = ev.target.value; save(); searchShown = 30; renderSearch(q); });
   };
-  if (!found) { box.innerHTML = '<p class="muted">見つかりませんでした。言葉を短くするか、難易度の選択を広げてみてください。</p>'; return; }
+  if (!found) { box.innerHTML = `${tools}<p class="muted">見つかりませんでした。言葉を短くするか、難易度・科目の選択を広げてみてください。</p>`; bindTools(); return; }
   if (!res.length) { box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${found}問のうち「${SFILTERS[sfilterKey()]}」の問題はありません</p>${tools}</div>`; bindTools(); return; }
-  const fresh = res.filter(e => !state.problems[e.id]);
-  const pickIds = [...fresh, ...res.filter(e => state.problems[e.id])].slice(0, pr.size).map(e => e.id);
+  const fresh = res.filter(e => !cur().problems[e.id]);
+  const pickIds = [...fresh, ...res.filter(e => cur().problems[e.id])].slice(0, pr.size).map(e => e.id);
   box.innerHTML = `<div class="toolbar" style="margin:4px 0 10px"><p class="sub" style="margin:0">${sfilterKey() === 'all' ? `${res.length}問 見つかりました（未着手 ${fresh.length}問）` : `${found}問のうち「${SFILTERS[sfilterKey()]}」${res.length}問`}</p>
       ${tools}</div>
-    <div class="btn-row" style="margin-top:0"><button class="btn primary" id="sgo">${pickIds.length}問 演習する</button><button class="btn ghost" id="sshare">リンクをコピー</button></div>
+    ${q ? '<div class="btn-row" style="margin-top:0"><button class="btn ghost" id="sshare">リンクをコピー</button></div>' : ''}
     <div class="results">${res.slice(0, searchShown).map(e => resRow(e)).join('')}</div>
-    ${res.length > searchShown ? `<button class="btn ghost block" id="smore">さらに表示（残り ${res.length - searchShown}問）</button>` : ''}`;
+    ${res.length > searchShown ? `<button class="btn ghost block" id="smore">さらに表示（残り ${res.length - searchShown}問）</button>` : ''}
+    <div class="sgo-bar"><button class="btn primary block" id="sgo">この条件で${pickIds.length}問を演習する</button></div>`;
   math(box);
   $('#sgo').addEventListener('click', () => startSession(pickIds.map(pid => ({ kind: 'problem', pid })), { ids: pickIds, size: pickIds.length }));
   bindTools();
-  $('#sshare').addEventListener('click', () => copyLink(shareURL('search=' + encodeURIComponent(q))));
+  $('#sshare')?.addEventListener('click', () => copyLink(shareURL('search=' + encodeURIComponent(q))));
   $('#smore')?.addEventListener('click', () => { searchShown += 60; renderSearch(q); });
   $$('.res-row', box).forEach(b => b.addEventListener('click', () => openIds([b.dataset.pid])));
 }
@@ -694,7 +709,15 @@ function valueChip(e) {
 // この問題を出した理由（今日の演習・類題）。理由のない演習（単元・検索など）では出さない
 function whyHTML() {
   const st = session && session.steps[session.i];
-  return st && st.why ? `<p class="why">${esc(st.why)}</p>` : '';
+  const ar = st && archivedNote(entryById.get(st.pid));
+  return (st && st.why ? `<p class="why">${esc(st.why)}</p>` : '') + (ar || '');
+}
+// 改題した問題の注記（v0.9.1。Lemma v0.70.14 と同じ）：作り直す前の問題を解いた記録があるときだけ出す。記録は消していない
+function archivedNote(e) {
+  const ar = e && archivedOf(state, e);
+  if (!ar) return '';
+  const d = new Date(ar.since).toLocaleDateString('ja-JP');
+  return `<p class="muted small archived-note">この問題は ${esc(d)} に内容を作り直しました。作り直す前の問題（旧版）の解答の記録 ${ar.count}回は記録として残し、今の問題の復習・定着度には使っていません。</p>`;
 }
 function metaChips(e) {
   const p = problemView(e);
@@ -763,9 +786,11 @@ function recordResult(pid, grade, extra) {
   // 初めて解いたとき：ブラウザに「この記録を勝手に消さないで」と頼む（対応していない環境では何もしない）
   if (!persistAsked) { persistAsked = true; try { navigator.storage?.persist?.(); } catch { /* なし */ } }
   const now = Date.now();
-  state.pstat[pid] = review(state.pstat[pid], grade, now);
-  state.problems[pid] = { last: now, n: ((state.problems[pid] || {}).n || 0) + 1 };
-  state.log.push({ p: pid, t: now, g: grade, ...extra });
+  // 記録には、そのとき画面に出した問題の版 v を付ける（改題した問題では、改題前の復習状態から続けない。js/revisions.js）
+  const ent = entryById.get(pid);
+  state.pstat[pid] = { ...review(currentStat(state.pstat[pid], ent), grade, now), ...statTag(ent) };
+  state.problems[pid] = { last: now, n: ((state.problems[pid] || {}).n || 0) + 1, ...statTag(ent) };
+  state.log.push({ p: pid, t: now, g: grade, ...extra, ...logTag(ent) });
   // v0.6：5000件での切り捨てをやめた（古い記録が消えていた）。保存できなくなったら save() が知らせる
   const today = dayKey(now);
   if (state.streak.last !== today) {
@@ -1197,7 +1222,7 @@ function renderWritten(step, e) {
       a.log.sg = sg; a.log.ok = sg === 'full';
       if (spec) a.log.vd = vdOf();
       a.log.g = gradeOf(sg);
-      state.pstat[e.id] = review(a.prevStat, a.log.g, a.log.t);
+      state.pstat[e.id] = { ...review(a.prevStat, a.log.g, a.log.t), ...statTag(e) };
       const r = [...session.results].reverse().find(x => x.pid === e.id);
       if (r) r.grade = a.log.g;
       save();
@@ -1238,7 +1263,7 @@ function renderWritten(step, e) {
     selfChoice = selfSg;
     const sg = combine(selfSg);
     a.sg = sg;
-    a.prevStat = state.pstat[e.id];
+    a.prevStat = currentStat(state.pstat[e.id], e);
     $$('#self button').forEach(x => { x.disabled = true; x.classList.toggle('on', x.dataset.g === selfSg); });
     play(sg === 'full' ? 'full' : sg === 'part' ? 'part' : 'wrong');
     // vd：欄ごとの判定（c 正解・w 不正解・u 単位・s 符号・f 有効数字・x 判定不能・- 自己採点。p は書き方）。小問ごとの集計に使う
@@ -1247,7 +1272,7 @@ function renderWritten(step, e) {
     const mh = wrongHints();
     a.log = recordResult(e.id, gradeOf(sg), { vd, mh: mh.length ? mh : undefined, h: a.hint ? 1 : 0, c: a.conf, ok: sg === 'full', sg, min: a.min, in: spec ? 1 : 0, md: useChoice ? 'choice' : spec ? 'input' : 'self', disp: a.disputes.length ? a.disputes.slice() : undefined });
     const after = $('#after');
-    const sim = similarTo(state, e.id, session.steps.map(st => st.pid));
+    const sim = similarTo(cur(), e.id, session.steps.map(st => st.pid));
     after.innerHTML = `
       <div class="verdict v-${sg} fade-in">${ICON[sg]}<b>${SELF.find(x => x.id === sg).label}</b></div>
       ${wrongHintHTML(mh)}
@@ -1273,7 +1298,7 @@ function renderWritten(step, e) {
     $('#next').addEventListener('click', () => {
       const t = $('#explain').value.trim();
       if (a.log) { if (t) a.log.note = t; if (a.feel) a.log.feel = a.feel; if (a.disputes.length) a.log.disp = a.disputes.slice(); }
-      if (t) state.explains[e.id] = [...(state.explains[e.id] || []), { t: Date.now(), text: t }].slice(-5);
+      if (t) state.explains[e.id] = [...(state.explains[e.id] || []), { t: Date.now(), text: t, ...logTag(e) }].slice(-5);   // メモにも問題の版 v
       save();
       nextStep();
     });
@@ -1292,7 +1317,7 @@ function confNoteHTML(sg, conf, key) {
 
 // 類題を今の問題の次に差し込む
 async function addSimilar(pid, btn) {
-  const sim = similarTo(state, pid, session.steps.map(st => st.pid));
+  const sim = similarTo(cur(), pid, session.steps.map(st => st.pid));
   if (!sim) { btn.disabled = true; btn.textContent = '類題が見つかりません'; return; }
   btn.disabled = true; btn.textContent = '読み込んでいます…';
   try { await ensureBodies([sim.id]); } catch (err) { btn.disabled = false; btn.textContent = '類題を1問追加'; toast('類題を読み込めませんでした'); return; }
@@ -1310,7 +1335,7 @@ function renderSummary() {
   const solo = r.filter(x => x.grade >= 3).length;
   const withHint = r.filter(x => x.grade === 2).length;
   const missed = r.filter(x => x.grade === 1).length;
-  const next = nextReviewTime(state);
+  const next = nextReviewTime(cur());
   const today = dayKey();
   const doneN = state.log.filter(l => dayKey(l.t) === today).length, goal = state.practice.size;
   const first = state.log.length === r.length;
@@ -1342,7 +1367,7 @@ function renderSummary() {
     const cfg = session.cfg || { size: 8 };
     if (cfg.collection) { openCollection(cfg.collection); return; }
     if (cfg.ids) { openIds(cfg.ids); return; }
-    const steps = cfg.today ? todayPlan({ levels: cfg.levels, size: cfg.size }, weakestField()).steps : cfg.review ? pickReview(state, cfg) : pickPractice(state, cfg);
+    const steps = cfg.today ? todayPlan({ levels: cfg.levels, size: cfg.size }, weakestField()).steps : cfg.review ? pickReview(cur(), cfg) : pickPractice(cur(), cfg);
     if (!steps.length) { toast('今は出題できる問題がありません'); return; }
     startSession(steps, cfg);
   });
@@ -1566,17 +1591,17 @@ async function renderLaw(id) {
 function fieldStats(keys) {
   const set = new Set(keys);
   const list = ENTRIES.filter(e => set.has(e.f));
-  const logs = state.log.filter(l => { const e = entryById.get(l.p); return e && set.has(e.f); });
+  const logs = cur().log.filter(l => { const e = entryById.get(l.p); return e && set.has(e.f); });
   // 各問題の最新の結果
   const last = new Map();
   for (const l of logs) last.set(l.p, l);
   const latest = [...last.values()];
   return {
     total: list.length,
-    solved: list.filter(e => state.problems[e.id]).length,
+    solved: list.filter(e => cur().problems[e.id]).length,
     full: latest.filter(l => l.g >= 3).length,
     tried: latest.length,
-    due: dueEntries(state, { fields: keys }).length,
+    due: dueEntries(cur(), { fields: keys }).length,
   };
 }
 
@@ -1585,7 +1610,7 @@ function fieldStats(keys) {
 function strength(keys) {
   const set = new Set(keys);
   const last = new Map();
-  for (const l of state.log) { const e = entryById.get(l.p); if (e && set.has(e.f)) last.set(l.p, { l, e }); }
+  for (const l of cur().log) { const e = entryById.get(l.p); if (e && set.has(e.f)) last.set(l.p, { l, e }); }
   let sw = 0, ss = 0;
   for (const { l, e } of last.values()) {
     const w = 1 + 0.25 * e.lv;
@@ -1657,7 +1682,7 @@ function strengthHTML() {
 function trendHTML(now = Date.now()) {
   const cut = now - 14 * 86400000;
   const rate = (ls) => ls.filter(l => l.g >= 3).length / ls.length;
-  const recent = state.log.filter(l => l.t >= cut), before = state.log.filter(l => l.t < cut);
+  const recent = cur().log.filter(l => l.t >= cut), before = cur().log.filter(l => l.t < cut);
   if (recent.length < 10 || before.length < 10) return `<p class="muted trend">最近の伸びは、直近2週間とそれ以前にそれぞれ10回以上の解答がたまると表示します。</p>`;
   const a = rate(recent), b = rate(before), d = Math.round((a - b) * 100);
   return `<p class="trend">完答率：直近2週間 <b>${Math.round(a * 100)}%</b>（${recent.length}回）／それ以前 ${Math.round(b * 100)}%（${before.length}回）${Math.abs(d) < 5 ? '　ほぼ同じ' : d > 0 ? `　<span class="up">+${d}</span>` : `　<span class="down">${d}</span>`}<br><span class="muted small">解く問題の難易度が変わると完答率も変わります。目安として見てください。</span></p>`;
@@ -1667,21 +1692,21 @@ function trendHTML(now = Date.now()) {
 let NEXT_ACTS = [];
 function nextActions() {
   const acts = [];
-  const n = state.log.length;
+  const n = cur().log.length;
   if (n < 10) return [{ text: `まだ判定に使える記録が少ないため（${n}回）、得意・苦手の判定は保留しています。あと${10 - n}問ほど解くと判定が始まります。`, label: '今日の演習へ', href: '#today' }];
   const now = Date.now(), cut = now - 14 * 86400000;
-  const recent = state.log.filter(l => l.t >= cut), before = state.log.filter(l => l.t < cut);
+  const recent = cur().log.filter(l => l.t >= cut), before = cur().log.filter(l => l.t < cut);
   const rate = (ls) => ls.filter(l => l.g >= 3).length / ls.length;
-  const lastOf = new Map(); for (const l of state.log) lastOf.set(l.p, l);
+  const lastOf = new Map(); for (const l of cur().log) lastOf.set(l.p, l);
   if (recent.length >= 10 && before.length >= 10 && rate(recent) - rate(before) <= -0.15) {
     const ids = [...lastOf.values()].filter(l => l.t >= cut && l.g < 3 && entryById.has(l.p)).map(l => l.p).slice(-8);
     if (ids.length) acts.push({ text: `直近2週間の完答率（${Math.round(rate(recent) * 100)}%）が、それ以前（${Math.round(rate(before) * 100)}%）より下がっています。`, label: `最近完答できなかった問題を解き直す ${ids.length}問`, steps: ids.map(pid => ({ kind: 'problem', pid, why: '最近完答できなかった問題の解き直し' })) });
   }
-  const due = dueEntries(state).length;
+  const due = dueEntries(cur()).length;
   if (due > 2 * state.practice.size) acts.push({ text: `復習の時期が来た問題が ${due}問たまっています。今日の演習では新しい問題の枠を残すため、一部しか出しません。`, label: '復習だけ解く', review: true });
   const w = weakestField();
   if (w) {
-    const steps = pickPractice(state, { fields: [w.f.key], levels: state.practice.levels.slice(), size: state.practice.size }).map(s => ({ ...s, why: `苦手な単元「${w.f.name}」を補う` }));
+    const steps = pickPractice(cur(), { fields: [w.f.key], levels: state.practice.levels.slice(), size: state.practice.size }).map(s => ({ ...s, why: `苦手な単元「${w.f.name}」を補う` }));
     if (steps.length) acts.push({ text: `単元「${w.f.name}」の得意度が ${Math.round(w.score * 100)} です（${w.n}問の結果${w.n < 10 ? '・暫定' : ''}）。法則のページで成り立つ条件と導出を確かめてから解くと、同じところでつまずきにくくなります。`, label: 'この単元を演習する', steps });
   }
   if (!acts.length) acts.push({ text: '今のところ、特に手当てが必要な点は見つかっていません。今日の演習を続けてください。', label: '今日の演習へ', href: '#today' });
@@ -1696,7 +1721,7 @@ document.addEventListener('click', (ev) => {
   if (!b) return;
   const a = NEXT_ACTS[+b.dataset.act];
   if (!a) return;
-  if (a.review) { const steps = pickReview(state, { size: state.practice.size }); if (steps.length) startSession(steps, { review: true, size: state.practice.size }); return; }
+  if (a.review) { const steps = pickReview(cur(), { size: state.practice.size }); if (steps.length) startSession(steps, { review: true, size: state.practice.size }); return; }
   if (a.steps && a.steps.length) startSession(a.steps, { size: a.steps.length });
 });
 
@@ -1713,14 +1738,14 @@ function predictSummaryHTML() {
     <a class="card-row misc-link" href="#misc"><span><span class="nm">考え方のくせ</span><br><span class="muted">${S.found ? `見つかった ${S.found}件・確かめ直し中 ${open}件` : 'シミュレーションや問題で予測すると，外れた考え方がここに記録されます'}</span></span><span class="chip ${open ? 'st-due' : 'st-new'}">${open ? '確かめ直す' : '一覧'}</span></a>`;
 }
 function renderMap() {
-  const withConf = state.log.filter(l => l.c);
+  const withConf = cur().log.filter(l => l.c);
   NEXT_ACTS = nextActions();
   const high = withConf.filter(l => l.c === 'high');
   const low = withConf.filter(l => l.c === 'low');
   const over = high.filter(l => !l.ok).length;
   const under = low.filter(l => l.ok).length;
-  const total = state.log.length;
-  const solo = state.log.filter(l => l.g >= 3).length;
+  const total = cur().log.length;
+  const solo = cur().log.filter(l => l.g >= 3).length;
   const pct = (a, b) => b ? Math.round(a / b * 100) + '%' : '—';
   view.innerHTML = `
     <div class="fade-in">
@@ -1751,10 +1776,10 @@ function renderMap() {
     </div>`;
   $$('.card-row, .tile').forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.f;
-    const rev = pickReview(state, { fields: [f], size: state.practice.size });
+    const rev = pickReview(cur(), { fields: [f], size: state.practice.size });
     if (rev.length) { startSession(rev, { review: true, fields: [f], size: state.practice.size }); return; }
     const cfg = { fields: [f], levels: state.practice.levels.slice(), size: state.practice.size };
-    const st = pickPractice(state, cfg);
+    const st = pickPractice(cur(), cfg);
     if (st.length) startSession(st, cfg); else toast('この条件の問題はありません');
   }));
 }
@@ -1797,7 +1822,7 @@ function renderPractice() {
     $('#none').addEventListener('click', () => { fields = new Set(); persist(); });
     $('#go').addEventListener('click', () => {
       const cfg = { fields: [...fields], levels: pr.levels.slice(), size: pr.size };
-      const st = pickPractice(state, cfg);
+      const st = pickPractice(cur(), cfg);
       if (st.length) startSession(st, cfg);
     });
   };
@@ -1807,7 +1832,7 @@ function renderPractice() {
 // ---------- 設定 ----------
 // 問題管理表の「弟テスト記録」シートと同じ列で書き出す
 function testLogCSV(since = 0) {
-  const head = ['日付', '問題ID', '科目', '分野', '難易度', '正誤', '所要時間(分)', '手応え(1-5)', 'どこで詰まったか', '感想・改善点'];
+  const head = ['日付', '問題ID', '科目', '分野', '難易度', '正誤', '所要時間(分)', '手応え(1-5)', 'どこで詰まったか', '感想・改善点', '問題の版'];
   const q = (v) => { const t = v == null ? '' : String(v); return /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
   const mark = (l) => l.sg ? { full: '○', part: '△', none: '×' }[l.sg] : (l.g >= 3 ? '○' : l.g === 2 ? '△' : '×');
   const rows = state.log.filter(l => l.t > since).map(l => {
@@ -1816,7 +1841,7 @@ function testLogCSV(since = 0) {
     const date = `${d.getFullYear()}/${d.getMonth() + 1}/${d.getDate()}`;
     const disp = l.disp && l.disp.length ? `判定に異議：${l.disp.join(' / ')}` : '';
     const comment = [l.sg === 'full' ? (l.note || '') : '', disp].filter(Boolean).join('　');
-    return [date, l.p, f ? f.subject : '', f ? f.name : '', e ? e.lv : '', mark(l), l.min || '', l.feel || '', l.sg === 'full' ? '' : (l.note || ''), comment].map(q).join(',');
+    return [date, l.p, f ? f.subject : '', f ? f.name : '', e ? e.lv : '', mark(l), l.min || '', l.feel || '', l.sg === 'full' ? '' : (l.note || ''), comment, e && !isCurrentLog(l, e) ? '旧版（改題前）' : ''].map(q).join(',');
   });
   return '﻿' + [head.join(','), ...rows].join('\r\n');
 }
@@ -2021,6 +2046,7 @@ window.__celestia = { open: (ids) => startSession(ids.map(pid => ({ kind: 'probl
 
 // ---------- 起動 ----------
 applyTheme(state.settings.theme || 'auto');
+stopPageBounce();   // ホーム画面アプリ（iPhone）で、ページの端を引っぱったときのはね返りを止める（Lemma v0.70.10 から）
 setSound(state.settings.sound !== false);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => applyTheme(state.settings.theme || 'auto'));
 mountMascot();
