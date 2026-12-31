@@ -70,7 +70,7 @@ try {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     const tabs = await page.locator('.tabbar a span').allInnerTexts();
-    ok(tabs.join() === '今日,シミュレーション,概念,定着度,設定', `タブが物理版の構成 ${tabs}`);
+    ok(tabs.join() === '今日,シミュレーション,暗記,定着度,設定', `タブが物理版の構成 ${tabs}`);
     ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate("__celestia.open(['MEC-INC-001', 'ELM-DCC-001'])"); await page.waitForTimeout(1200);
@@ -111,10 +111,13 @@ try {
     ok(order, '自己採点の問題で、解答・解説が「どうだった？」より前に出る');
     await page.goto(U + '#sim'); await page.waitForTimeout(800);
     ok(await page.locator('.sim-card').count() === 43, "シミュレーション一覧（登録簿の43件）");
-    await page.goto(U + '#concepts'); await page.waitForTimeout(800);
-    ok(await page.locator('details.concept').count() === 0 && await page.locator('.view a.law, #view a.law, a.law').count() === 103, "「概念」タブは法則の一覧だけ（103件）");
-    await page.goto(U + '#concept=normal-force'); await page.waitForTimeout(800);
-    ok(page.url().endsWith('#concepts') && await page.locator('a.law').count() === 103, "古い #concept= のリンクは法則の一覧へ");
+    // v0.9.0：「概念」タブは ALCHEMIA と同じ「暗記」タブ（定義・法則と誤概念のカード）になった
+    await page.goto(U + '#cards'); await page.waitForTimeout(1000);
+    ok(await page.locator('.deck-card').count() === 10 && (await page.locator('.cards-home h2').allInnerTexts()).join() === '力学,熱力学,波動,電磁気,原子', `暗記タブは分野ごとのデッキ（定義・法則・よくある誤解）${await page.locator('.deck-card').count()}`);
+    await page.goto(U + '#concepts'); await page.waitForTimeout(1000);
+    ok(page.url().endsWith('#cards') && await page.locator('.deck-card').count() === 10, '古い #concepts のリンクは暗記タブへ');
+    await page.goto(U + '#concept=normal-force'); await page.waitForTimeout(1000);
+    ok(page.url().endsWith('#cards'), '古い #concept= のリンクも暗記タブへ');
     await page.goto(U + '#drill'); await page.waitForTimeout(500);
     ok(await page.locator('.drill-card').count() === 0, '計算トレーニングは無い');
     await page.goto(U + '#settings'); await page.waitForTimeout(600);
@@ -179,7 +182,7 @@ try {
     await page.evaluate("__celestia.open(['MEC-INC-001'])"); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.8.0'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.9.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('butsuriba-v0.4.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -261,9 +264,21 @@ try {
     ok(await page.locator('ol.derivation li:not(.open)').count() === 0 && await page.locator('.law-page .katex').count() > 5, 'すべて表示で導出が全部出て、数式が描ける');
     await page.goto(U + '#law=newton-2nd'); await page.waitForTimeout(800);
     ok((await page.locator('.law-page').innerText()).includes('この法則の根拠') && await page.locator('ol.derivation').count() === 0, '出発点となる法則は導出ではなく根拠を出す');
-    await page.goto(U + '#concepts'); await page.waitForTimeout(800);
-    await page.locator('a.law').first().click(); await page.waitForTimeout(800);
-    ok(page.url().includes('#law='), '法則の一覧から法則のページへ');
+    // 暗記カード：デッキの一覧 → 行を開くと式と条件 → 導出・根拠へ。学習で「覚えた」を記録する
+    await page.goto(U + '#deck=laws-mec'); await page.waitForTimeout(1000);
+    ok(await page.locator('.deck-row').count() === 30 && (await page.locator('.deck-row .dr-title').first().innerText()).startsWith('速度'), '力学の定義・法則は30枚で、速度から始まる');
+    await page.locator('.deck-row summary').first().click(); await page.waitForTimeout(300);
+    ok(await page.locator('.deck-row[open] .dr-back .katex').count() > 0, '行を開くと式と成り立つ条件が出る');
+    await page.locator('.deck-row[open] .linkbtn').click(); await page.waitForTimeout(1000);
+    ok(page.url().endsWith('#law=velocity-def') && (await page.locator('#lawback').getAttribute('href')) === '#deck=laws-mec', 'カードから定義・法則のページへ。もどり先はそのデッキ');
+    await page.goto(U + '#deck=laws-mec'); await page.waitForTimeout(800);
+    await page.fill('#dq', 'ケプラー'); await page.waitForTimeout(200);
+    ok(await page.locator('.deck-row:not([hidden])').count() === 2, 'カードを探す（ケプラー → 2枚）');
+    await page.goto(U + '#study=laws-mec'); await page.waitForTimeout(1000);
+    await page.locator('#flash').click(); await page.waitForTimeout(300);
+    await page.locator('#grade .g-good').click(); await page.waitForTimeout(300);
+    const cs = await page.evaluate(() => JSON.parse(localStorage.getItem('celestia.v1')).cards);
+    ok(cs && cs['laws-mec/velocity-def'] && cs['laws-mec/velocity-def'].box === 1 && cs['laws-mec/velocity-def'].n === 1, '学習で「覚えた」と答えると、カードの記録が残る');
     ok(page.errors.length === 0, `ページのエラーなし ${page.errors}`);
   }
   // 7. アカウントと同期：2台の端末でログインすると記録が合わさる（にせ Supabase）
@@ -392,7 +407,7 @@ try {
     ok((await P.locator('.integrity summary').innerText()).includes('記録の点検') && await P.locator('.snap-back').count() === 1, '設定：記録の点検と自動の控え');
     const [exp] = await Promise.all([P.waitForEvent('download'), P.click('#exp')]);
     const bk = JSON.parse(fs.readFileSync(await exp.path(), 'utf8'));
-    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.8.0' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
+    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.9.0' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
     await P.waitForTimeout(400);
     ok((await P.locator('.toast').innerText()).includes('ぶつりばの学習記録のファイルではありません'), '読み込み：別のファイルは断る');

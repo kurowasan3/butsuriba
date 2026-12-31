@@ -19,7 +19,7 @@
 import { checkField, parseSpec } from './answer.js';
 import { parse, compile, freeVars, normalizeInput } from './parser.js';
 import { parseUnit, convert, sameDim, dimName, isDimensionless, superToCaret } from './units.js';
-export const FILE_VERSION = '0.8.0';   // v0.7.1 の範囲の修正（E1〜E4、2026-12-12）は版を上げない
+export const FILE_VERSION = '0.9.0';   // v0.7.1 の範囲の修正（E1〜E4、2026-12-12）は版を上げない
 
 export const VERDICTS = {
   correct: '正解', wrong: '不正解', unit: '単位の誤り', sign: '符号の誤り', sigfig: '有効数字の誤り',

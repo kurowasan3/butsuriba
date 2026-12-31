@@ -9,6 +9,7 @@
   data/knowledge.json    概念・法則・誤概念・シミュレーション登録簿
   data/search.json       検索用の索引
   data/collections.json  問題セット
+  data/cards.json        暗記カード（定義・法則・誤概念から。tools/build_cards.py）
   data/assets/<問題ID>/  図のファイル（名前に中身のハッシュを付ける＝内容が変わればキャッシュも変わる）
 
 Lemma（v0.28）と同じ形で足すもの
@@ -37,6 +38,7 @@ import xblocks as XB  # noqa: E402
 import answer_core as AC  # noqa: E402
 import tags as TG  # noqa: E402
 import review_lib as RV  # noqa: E402
+from build_cards import build_cards  # noqa: E402
 
 FORMAT = 'celestia.data/1'
 LEVELS = {0: '基礎', 1: '標準', 2: '入試基礎', 3: '入試標準', 4: '入試発展', 5: '物理探究'}
@@ -316,6 +318,7 @@ def build(content=CONTENT, out=ROOT / 'data'):
             cols.append({k: v for k, v in {**c, 'items': items}.items() if k != 'schema'})
     cols.sort(key=lambda c: (c.get('order', 10 ** 6), c['id']))
     dump(out / 'collections.json', {'dataVersion': version, 'collections': cols})
+    dump(out / 'cards.json', {'dataVersion': version, 'decks': build_cards(content)})
     return {'count': len(index), 'fields': len(fields), 'choice': sum(1 for e in index if e.get('ch')),
             'value': {k: sum(1 for e in index if e.get('v', 2) == k) for k in (1, 2, 3)}, 'hidden': hidden, 'auto': sum(1 for e in index if e.get('in')),
             'figures': sum(len(b.get('figs', {})) for v in bodies.values() for k, b in v.items() if k != '_meta'),
