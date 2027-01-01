@@ -4,7 +4,7 @@
 
 import { superToCaret } from './units.js';
 
-export const FILE_VERSION = '0.9.1';
+export const FILE_VERSION = '0.10.0';
 const FUNC_NAMES = ['arcsin', 'arccos', 'arctan', 'asin', 'acos', 'atan', 'sinh', 'cosh', 'tanh',
   'sin', 'cos', 'tan', 'exp', 'log', 'ln', 'sqrt', 'abs', 'floor', 'ceil', 'sign'];
 const CONST_NAMES = ['pi', 'e'];

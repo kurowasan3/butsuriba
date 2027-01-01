@@ -8,7 +8,7 @@
 //   保存キーはこのアプリだけのもの（celestia.v1。旧名のまま）（同じドメインの Lemma の lemma.v2・SPINOZA（旧名ぶつりば）の lemma-physics.v1 と混ざらない）。
 import { review } from './scheduler.js';
 
-export const FILE_VERSION = '0.9.1';
+export const FILE_VERSION = '0.10.0';
 export const KEY = 'celestia.v1';                   // 学習記録の本体（v0.1 から同じキー）
 export const SNAP_KEY = 'celestia.snap.v1';         // 自動で残す控え（最大 SNAP_MAX 件。同期しない）
 export const BROKEN_PREFIX = 'celestia.v1.broken.'; // 読めなかった記録の退避先（キー名に時刻）
