@@ -38,7 +38,7 @@ try {
       ok((await page.locator('.pen').innerText()).includes('自己採点'), `${tag}：自己採点であることが画面に出る`);
       await page.locator('#conf button').nth(1).click();
       await page.click('#reveal'); await page.waitForTimeout(600);
-      ok((await page.locator('.ansrow.big .aa').innerText()).includes(`(${n})`), `${tag}：答えの枠に (${n}) までの答え`);
+      ok((await page.locator('.ans-callout .aa').innerText()).includes(`(${n})`), `${tag}：答えの枠に (${n}) までの答え`);
       ok((await page.locator('#self button').count()) === 3, `${tag}：自己採点のボタン`);
       const before = await page.evaluate(() => ((JSON.parse(localStorage.getItem('celestia.v1') || 'null') || {}).log || []).length);
       await page.locator('#self button[data-g="part"]').click(); await page.waitForTimeout(500);

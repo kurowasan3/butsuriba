@@ -4,7 +4,7 @@
 //   結果の「増える・減る・変わらない」は相対的なずれで判定する（軌跡から測る量は数値誤差があるので、同じとみなす幅を広くとる）
 import { buildTrace } from './core/trace.js';
 import { merge, toModel } from './core/params.js';
-export const FILE_VERSION = '0.9.1';
+export const FILE_VERSION = '0.10.0';
 
 const models = new Map();
 export function loadModel(sim) {

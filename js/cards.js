@@ -4,7 +4,7 @@
 //   #deck=ID          デッキのカード一覧（覚えた・まだ）
 //   #study=ID|all     学習（表 → 答えを見る → もう一度・あいまい・覚えた）
 // 記録は state.cards[カードID] = { box, due, last, n }（box 0〜6。覚えるたびに次に出るまでの間隔がのびる）
-export const FILE_VERSION = '0.9.1';
+export const FILE_VERSION = '0.10.0';
 
 const FIELD_NAME = { MEC: '力学', THM: '熱力学', WAV: '波動', ELM: '電磁気', ATM: '原子' };
 const DAY = 86400000;

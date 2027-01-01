@@ -62,7 +62,7 @@ ok(await page.locator('.misc-item[data-mc="MC-PHOTO-INTENSITY"]').count() === 1,
 // 時刻を進める代わりに、確かめ直す時期を過去にして再読み込み
 await page.evaluate(() => { const s = JSON.parse(localStorage.getItem('celestia.v1')); s.misc['MC-PHOTO-INTENSITY'].due = Date.now() - 1000; localStorage.setItem('celestia.v1', JSON.stringify(s)); });
 await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1800);
-ok(await page.locator('a.misc-due').count() === 1, '「今日の学習」に確かめ直しの案内');
+ok(await page.locator('a.c-row[href="#misc"]').count() === 1, '「今日の学習」に確かめ直しの案内');
 await page.goto(U + '#misc'); await page.waitForTimeout(1500);
 const re = page.locator('.misc-item[data-mc="MC-PHOTO-INTENSITY"] a.btn[href^="#exp="]');
 ok(await re.count() === 1, '「別の問いで予測し直す」');

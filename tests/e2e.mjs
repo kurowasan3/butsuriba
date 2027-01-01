@@ -71,7 +71,7 @@ try {
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
     const tabs = await page.locator('.tabbar a span').allInnerTexts();
     ok(tabs.join() === '今日,シミュレーション,暗記,定着度,設定', `タブが物理版の構成 ${tabs}`);
-    ok(await page.locator('#lv button').count() === 6, '難易度ボタンが6つ');
+    ok(await page.locator('#lvq .tog[data-l]').count() === 6 && await page.locator('#lvopen').count() === 1, '難易度ボタンが6つ（今日の演習のカードの中。問題数は「〇問 ›」のシート）');
     ok(await page.locator('.banner').count() === 0, '起動時に警告が出ない');
     await page.evaluate("__celestia.open(['MEC-INC-001', 'ELM-DCC-001'])"); await page.waitForTimeout(1200);
     ok(await page.locator('.question figure.pfig svg').count() === 1, '問題図が本文の中に SVG で入る');
@@ -182,7 +182,7 @@ try {
     await page.evaluate("__celestia.open(['MEC-INC-001'])"); await page.waitForTimeout(1500);
     const v = JSON.parse(fs.readFileSync(path.join(root, 'data/index.json'), 'utf8')).dataVersion;
     const keys = await page.evaluate(async () => caches.keys());
-    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.9.1'), `コード用とデータ用のキャッシュ ${keys}`);
+    ok(keys.includes('celestia-data-' + v) && keys.includes('celestia-v0.10.0'), `コード用とデータ用のキャッシュ ${keys}`);
     ok(keys.includes('lemma-v0.9.0') && keys.includes('butsuriba-v0.4.0'), '同じドメインの他のアプリのキャッシュを消さない');
     await page.context().setOffline(true);
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
@@ -306,7 +306,7 @@ try {
   {
     const page = await newPage();
     await page.goto(U + '#today'); await page.waitForTimeout(1200);
-    ok((await page.locator('h1').innerText()).includes('今日の学習') && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
+    ok((await page.locator('h1').innerText()).includes('今日') && await page.locator('#todaygo').count() === 1, '今日の画面に「今日の演習を始める」');
     ok(await page.locator('.first-run #firstgo').count() === 1 && await page.locator('#resume').count() === 0, '初めての利用では「まず8問解いてみる」、続きは無い');
     await page.click('#todaygo'); await page.waitForTimeout(1500);
     ok(await page.locator('#conf button').count() === 3 && (await page.locator('.why').innerText()).includes('新しい問題'), '今日の演習が始まり、出題の理由が出る');
@@ -329,7 +329,7 @@ try {
     const g = await page.evaluate(() => JSON.parse(localStorage.getItem('celestia.v1')).log.at(-1));
     ok(g.c === 'low' && g.ok && g.g === 2 && g.md === 'self', `自信なしで正解 → 早めに復習（grade ${g.g}）・形式が記録に残る`);
     ok((await page.locator('.conf-note').innerText()).includes('早めに復習'), '自信なしで正解したときの一言');
-    ok(await page.locator('.ansrow.big').count() === 1 && await page.locator('.sol .solsec').count() >= 1, '答えの枠と、小問ごとの解説の枠');
+    ok(await page.locator('.ans-callout .ans-tag').count() === 1 && await page.locator('.sol .solsec').count() >= 1, '答えの枠と、小問ごとの解説の枠');
     const nSteps = await page.evaluate(() => JSON.parse(localStorage.getItem('celestia.session.v1')).steps.length);
     if (await page.locator('#similar').count()) {
       await page.click('#similar'); await page.waitForTimeout(1200);
@@ -346,13 +346,15 @@ try {
     ok(await page.locator('.conf-note.warn').count() === 1, '確実なのに不正解のときは思い込みの確認を促す');
     // ブックマーク
     const pid = await page.evaluate(() => JSON.parse(localStorage.getItem('celestia.v1')).log.at(-1).p);
+    await page.click('#pmenu-btn'); await page.waitForTimeout(150);
     await page.click(`[data-bm="${pid}"]`); await page.waitForTimeout(200);
-    ok(await page.locator(`[data-bm="${pid}"].on`).count() === 1, 'ブックマーク：問題画面の ☆ で付けられる');
+    ok(await page.locator(`[data-bm="${pid}"].on`).count() === 1 && await page.locator('.bm-star:not([hidden])').count() === 1, 'ブックマーク：問題画面の ⋯ の中の ☆ で付けられ、上の段に ★ が出る');
     await page.click('#quit'); await page.waitForTimeout(300);
     await page.goto(U + '#today'); await page.reload(); await page.waitForTimeout(1500);
     ok((await page.locator('#bmset').innerText()).includes('1問'), 'ブックマーク：ホームに「★ ブックマーク 1問」');
     await page.click('#bmset'); await page.waitForTimeout(1200);
     ok(await page.locator(`[data-bm="${pid}"].on`).count() === 1, 'ブックマーク：そこから出題できる');
+    await page.click('#pmenu-btn'); await page.waitForTimeout(150);
     await page.click(`[data-bm="${pid}"]`); await page.waitForTimeout(200);
     const bm = await page.evaluate((p) => JSON.parse(localStorage.getItem('celestia.v1')).bookmarks[p], pid);
     ok(bm && bm.on === false && bm.t > 0, 'ブックマーク：外すと on:false の印が残る（同期でよみがえらない）');
@@ -393,7 +395,7 @@ try {
     const P = await newPage({ state: v05 });
     await P.goto(U + '#today'); await P.waitForTimeout(1500);
     ok(await P.evaluate(() => JSON.parse(localStorage.getItem('celestia.v1')).schema) === 1, '起動しただけでは保存しない（v0.5 の記録はそのまま。画面の中では移行した記録を使う）');
-    await P.locator('#lv button').first().click(); await P.locator('#lv button').first().click(); await P.waitForTimeout(300);   // 何か操作すると保存する
+    await P.locator('#lvq .tog[data-l]').first().click(); await P.waitForTimeout(300); await P.locator('#lvq .tog[data-l]').first().click(); await P.waitForTimeout(300);   // 何か操作すると保存する（難易度をその1つだけ → もう一度押してすべてに戻す）
     const mig = await P.evaluate(() => ({ st: JSON.parse(localStorage.getItem('celestia.v1')), snaps: JSON.parse(localStorage.getItem('celestia.snap.v1') || '[]') }));
     ok(await P.locator('.banner').count() === 0, 'v0.5 の記録で起動しても警告は出ない');
     ok(mig.st.schema === 5 && mig.st.log.length === v05.log.length && JSON.stringify(mig.st.pstat) === JSON.stringify(v05.pstat) && mig.st.predictions.length === 2 && mig.st.misc['MC-PHOTO-INTENSITY'].n === 2 && mig.st.simPrefs['mech.pendulum'].l === 1.5, 'v0.5 の記録（schema 1）を移行し、解答の記録・復習状態・予測・誤概念・シミュレーションの条件を失わない');
@@ -407,7 +409,7 @@ try {
     ok((await P.locator('.integrity summary').innerText()).includes('記録の点検') && await P.locator('.snap-back').count() === 1, '設定：記録の点検と自動の控え');
     const [exp] = await Promise.all([P.waitForEvent('download'), P.click('#exp')]);
     const bk = JSON.parse(fs.readFileSync(await exp.path(), 'utf8'));
-    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.9.1' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
+    ok(bk.format === 'celestia-backup' && bk.version === 1 && bk.schema === 5 && bk.app === '0.10.0' && /^fnv1a32:/.test(bk.hash) && bk.state.log.length === v05.log.length && bk.counts.predictions === 2, '書き出し：形式・版・作成時刻・件数・確認用の値つきのバックアップ');
     await P.setInputFiles('#imp', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"hello":1}') });
     await P.waitForTimeout(400);
     ok((await P.locator('.toast').innerText()).includes('ぶつりばの学習記録のファイルではありません'), '読み込み：別のファイルは断る');
