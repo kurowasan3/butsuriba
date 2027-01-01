@@ -2,8 +2,8 @@
 #   単振り子のストロボ写真：等しい時間ごとのおもりの位置。θ(t) = θ₀ cos ωt なので、
 #   端（速さ 0）の近くでは間隔が狭く、真下（速さ最大）では広い。最後（端）のおもりだけオレンジ
 import math, os
-# 配色：背景（アプリのテーマ色の紺 #1b2552）・線とおもりの残像（明るい水色）・おもり（黄）
-BG, INK, ACC = '#1b2552', '#9fd0ff', '#ffc93c'
+# 配色：背景（アプリのテーマ色のすみれ色の濃い色 #2a1b4d。v0.10.1 で紺から変えた）・線とおもりの残像（明るい藤色）・おもり（黄）
+BG, INK, ACC = '#2a1b4d', '#d6c8ff', '#ffc93c'
 HERE = os.path.dirname(os.path.abspath(__file__))
 def make(n=5, th0=36, L=620, px=512, py=140, r=58, rlast=104, scale=1.0, ghosts=True, arc=True, rod=22, comment=''):
     S = lambda x, y: (512 + (x - 512) * scale, 512 + (y - 512) * scale)
@@ -27,7 +27,7 @@ def make(n=5, th0=36, L=620, px=512, py=140, r=58, rlast=104, scale=1.0, ghosts=
     out.append(f'  <circle cx="{P[0]:.1f}" cy="{P[1]:.1f}" r="{22*scale:.1f}" fill="{INK}"/>')
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">\n'
             '  <!-- ぶつりば のアイコン（v0.7.3 で作り直し）：単振り子のストロボ写真。等しい時間ごとのおもりの位置（θ = θ₀ cos ωt）で、\n'
-            '       端の近くは間隔が狭く、真下では広い。点線はおもりの通り道（円弧）。配色は紺の背景・水色の線・黄のおもり。\n'
+            '       端の近くは間隔が狭く、真下では広い。点線はおもりの通り道（円弧）。配色はすみれ色の濃い背景・藤色の線・黄のおもり（v0.10.1）。\n'
             '       生成：icons/src/gen_icon.py -->\n' + comment +
             f'  <rect width="1024" height="1024" fill="{BG}"/>\n' + '\n'.join(out) + '\n</svg>\n')
 if __name__ == '__main__':
