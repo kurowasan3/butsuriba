@@ -24,7 +24,7 @@ import {
 } from './catalog.js';
 import { currentView, archivedOf, logTag, statTag, currentStat, isCurrentLog } from './revisions.js';
 
-const VERSION = '0.10.0';
+const VERSION = '0.10.1';
 let sync = null, syncApplying = false, syncStatus = null;   // アカウントと同期（initSync で用意）
 const $ = (sel, el = document) => el.querySelector(sel);
 const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];

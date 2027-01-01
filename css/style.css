@@ -1,5 +1,5 @@
 :root {
-  --celestia-version: '0.10.0';
+  --celestia-version: '0.10.1';
   --paper: #f6f4ee;
   --card: #ffffff;
   --ink: #1c1d21;
@@ -1611,3 +1611,39 @@ body.immersive #mascot:not(.talk) { visibility: hidden; }
 .settings-page details[open] > summary::before, details.checks[open] > summary::before { content: "▾"; }
 .settings-page summary::-webkit-details-marker, details.checks > summary::-webkit-details-marker { display: none; }
 @keyframes sheet-up { from { transform: translateY(24px); opacity: .6; } to { transform: none; opacity: 1; } }
+
+/* ======================================================================
+   v0.10.1：ぶつりばの色（すみれ色）。Lemma（青・紺）・ALCHEMIA（青緑）・FLORA（緑）・GAIA（焦げ茶・橙）と被らないようにする。
+   形と寸法は Lemma と同じで、色のトークンだけを上書きする。
+   「解法のカギ」の色（Lemma では紫）は主色と近くなるので、ぶつりばでは紅（ローズ）にする。
+   文字と地の組み合わせは Lemma と同じく、本文 4.5:1 以上・枠線 3:1 以上になるように選んだ
+   ====================================================================== */
+:root {
+  --bg: #f4f2f9; --surface: #ffffff; --surface-2: #f8f6fc;
+  --line: #e1dbeb; --line-strong: #857b9c;
+  --text: #2b2340; --text-2: #5d5474; --text-3: #61587a;
+  --primary: #6a3fc0; --primary-deep: #5230a0; --primary-soft: #efe9fb; --primary-ink: #ffffff;
+  --key: #b8336a; --key-soft: #fbe9f0; --key-ink: #9c2657;
+  --navy: #2a1b4d; --navy-2: #3e2b6e;
+  --shadow-1: 0 1px 2px rgb(42 27 77 / .06), 0 2px 8px rgb(42 27 77 / .04);
+  --shadow-2: 0 8px 24px rgb(42 27 77 / .16);
+  --g-grid: #f0edf5; --g-major: #dcd5e6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #110e19; --surface: #1a1626; --surface-2: #221d31; --line: #302945; --line-strong: #776d92;
+    --text: #ece8f5; --text-2: #b6adca; --text-3: #a096b6;
+    --primary: #b49bff; --primary-deep: #8468dd; --primary-soft: #2a2247; --primary-ink: #150d29;
+    --key: #ff8fb8; --key-soft: #3a1d2a; --key-ink: #ff9cc0;
+    --navy: #150e27; --navy-2: #2a1f49;
+    --g-bg: #1a1626; --g-grid: #241e33; --g-major: #342c49;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #110e19; --surface: #1a1626; --surface-2: #221d31; --line: #302945; --line-strong: #776d92;
+  --text: #ece8f5; --text-2: #b6adca; --text-3: #a096b6;
+  --primary: #b49bff; --primary-deep: #8468dd; --primary-soft: #2a2247; --primary-ink: #150d29;
+  --key: #ff8fb8; --key-soft: #3a1d2a; --key-ink: #ff9cc0;
+  --navy: #150e27; --navy-2: #2a1f49;
+  --g-bg: #1a1626; --g-grid: #241e33; --g-major: #342c49;
+}
